@@ -10,11 +10,13 @@ The one constraint is the melody: each melody note has to fit the new chord, as 
 
 -   **Diatonic substitutes:** replace a chord with another of the same function, I with vi or iii, IV with ii.
 
--   **Secondary dominants and ii–V:** put a chord's own dominant, or its ii–V, before it.
+-   **Secondary dominants and ii–V:** put a chord's own dominant, or its ii–V, before it (see [Secondary Dominants](/secondary-dominants)).
 
--   **Tritone substitutes:** replace a dominant with the one a tritone away, which turns root motion by fifths into half steps.
+-   **Tritone substitutes:** replace a dominant with the one a tritone away, which turns root motion by fifths into half steps (see [Tritone Substitution](/tritone-substitution)).
 
--   **Modal interchange:** borrow chords from the parallel minor, such as the subdominant minor.
+-   **Modal interchange:** borrow chords from the parallel minor, such as the subdominant minor (see [Subdominant Minor](/subdominant-minor)), or from other modes.
+
+-   **Diminished sevenths:** pass between chords with a diminished seventh, or decorate one with a common-tone diminished (see [Using Diminished Sevenths](/using-diminished-sevenths)).
 
 -   **Non-functional ideas:** pedals, constant structures, or chords chosen for each melody note's color.
 
@@ -22,11 +24,13 @@ The one constraint is the melody: each melody note has to fit the new chord, as 
 
 -   **ダイアトニックの代理：** 和音を同じ機能のほかの和音に置き換えます。Iをviやiiiに、IVをiiに。
 
--   **セカンダリー・ドミナントとii–V：** 和音の前に、その和音自身のドミナントやii–Vを置きます。
+-   **セカンダリー・ドミナントとii–V：** 和音の前に、その和音自身のドミナントやii–Vを置きます（[セカンダリー・ドミナント](/secondary-dominants)を参照）。
 
--   **裏コード（トライトーン・サブスティテュート）：** ドミナントを三全音離れたドミナントに置き換え、5度のルートの動きを半音の動きに変えます。
+-   **裏コード（トライトーン・サブスティテュート）：** ドミナントを全音3つ離れたドミナントに置き換え、5度のルートの動きを半音の動きに変えます（[裏コード](/tritone-substitution)を参照）。
 
--   **モーダル・インターチェンジ：** サブドミナント・マイナーなど、同主短調から和音を借ります。
+-   **モーダル・インターチェンジ：** サブドミナント・マイナーなど、同主短調やほかのモードから和音を借ります（[サブドミナント・マイナー](/subdominant-minor)を参照）。
+
+-   **ディミニッシュ・セブンス：** 和音のあいだをディミニッシュ・セブンスでつないだり、コモン・トーン・ディミニッシュで和音を飾ったりします（[ディミニッシュ・セブンスの使い方](/using-diminished-sevenths)を参照）。
 
 -   **機能和声によらない考え方：** 保続音、コンスタント・ストラクチャー、旋律の音ごとの色で選ぶ和音。
 

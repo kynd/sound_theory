@@ -2,9 +2,9 @@
 title: "Coltrane Changes コルトレーン・チェンジ"
 slug: coltrane-changes
 ---
-In 1959, John Coltrane recorded "Giant Steps", built on a progression that moves through three keys a major third apart, B, G, and E♭, so fast that each chord lasts only a bar or half a bar. This cycle, and his habit of fitting it into ordinary progressions, became known as Coltrane changes. They are a rite of passage for jazz players, and their influence runs through later players such as Michael Brecker, who absorbed both the harmony and the patterns Coltrane used to play over it.
+In 1959, John Coltrane recorded "[Giant Steps](https://www.youtube.com/watch?v=KwIC6B_dvW4)", built on a progression that moves through three keys a major third apart, B, G, and E♭, so fast that each chord lasts only a bar or half a bar. This cycle, and his habit of fitting it into ordinary progressions, became known as Coltrane changes. They are a rite of passage for jazz players, and their influence runs through later players such as Michael Brecker, who absorbed both the harmony and the patterns Coltrane used to play over it.
 
-1959年、ジョン・コルトレーンは「ジャイアント・ステップス」を録音しました。長3度ずつ離れた3つの調、B、G、E♭をめぐる進行でできていて、ひとつの和音が1小節か半小節しか続かないほど速く動きます。このめぐり方と、それをふつうの進行の中に組み込むコルトレーンの方法は、コルトレーン・チェンジとして知られるようになりました。ジャズ・ミュージシャンにとっての通過儀礼であり、その影響は、和声もその上で弾くパターンも吸収したマイケル・ブレッカーのような、のちのミュージシャンにまで及んでいます。
+1959年、ジョン・コルトレーンは「[ジャイアント・ステップス](https://www.youtube.com/watch?v=KwIC6B_dvW4)」を録音しました。長3度ずつ離れた3つの調、B、G、E♭をめぐる進行でできていて、ひとつの和音が1小節か半小節しか続かないほど速く動きます。このめぐり方と、それをふつうの進行の中に組み込むコルトレーンの方法は、コルトレーン・チェンジとして知られるようになりました。ジャズ・ミュージシャンにとっての通過儀礼であり、その影響は、和声もその上で弾くパターンも吸収したマイケル・ブレッカーのような、のちのミュージシャンにまで及んでいます。
 
 # Three Keys a Major Third Apart
 # 長3度ずつ離れた3つの調
@@ -24,9 +24,9 @@ Second, lead into each tonic with its own dominant seventh. Before G comes D7, b
 
 次に、それぞれのトニックの前に、そのドミナント・セブンスを置きます。Gの前にD7、E♭の前にB♭7、Bの前にF♯7です。Bmaj7–D7–Gmaj7–B♭7–E♭maj7–F♯7–Bmaj7となります。どのドミナントもいつもどおり5度下へ解決するので、どの到着も説得力がありますが、調は長3度ずつ跳び続けます。これが曲の前半のめぐり方です。最後に、それぞれのドミナントをii–Vにします。Gへ向かうAm7–D7、Bへ向かうC♯m7–F♯7、E♭へ向かうFm7–B♭7です。「ジャイアント・ステップス」の後半はこの形で進み、ii–Vが調のあいだの跳躍をさらになめらかにします。
 
-Where the idea came from is debated. Writers often point to the bridge of Rodgers and Hart's "Have You Met Miss Jones?" (1937), which moves through keys a major third apart, and to Nicolas Slonimsky's *Thesaurus of Scales and Melodic Patterns* (1947), which Coltrane is known to have studied and which divides the octave into equal parts in many ways. Coltrane also drew circle-of-fifths diagrams marked with these symmetrical divisions.
+Where the idea came from is debated. Writers often point to the bridge of Rodgers and Hart's "[Have You Met Miss Jones?](https://www.youtube.com/watch?v=CJv3ILHXlXM)" (1937), which moves through keys a major third apart, and to Nicolas Slonimsky's *Thesaurus of Scales and Melodic Patterns* (1947), which Coltrane is known to have studied and which divides the octave into equal parts in many ways. Coltrane also drew circle-of-fifths diagrams marked with these symmetrical divisions.
 
-このアイデアがどこから来たのかについては、議論があります。よく挙げられるのは、長3度離れた調を通るロジャース＆ハートの「ハヴ・ユー・メット・ミス・ジョーンズ」（1937年）のブリッジと、コルトレーンが学んでいたことで知られる、オクターブをさまざまに等分するニコラス・スロニムスキーの『音階と旋律パターンの辞典』（1947年）です。コルトレーン自身も、こうした対称的な分割を書き込んだ5度圏の図を描いていました。
+このアイデアがどこから来たのかについては、議論があります。よく挙げられるのは、長3度離れた調を通るロジャース＆ハートの「[ハヴ・ユー・メット・ミス・ジョーンズ](https://www.youtube.com/watch?v=CJv3ILHXlXM)」（1937年）のブリッジと、コルトレーンが学んでいたことで知られる、オクターブをさまざまに等分するニコラス・スロニムスキーの『音階と旋律パターンの辞典』（1947年）です。コルトレーン自身も、こうした対称的な分割を書き込んだ5度圏の図を描いていました。
 
 Choose an **Example** and press **Play** to hear the three steps, each chord spelled with the 1-2-3-5 pattern (described below): **Three tonics** alone, **With dominants** (the first half's cycle), and **With ii–Vs** (the second half's). The demo plays on B, as in the text; choose a **Key** to hear it on another root.
 
@@ -37,9 +37,9 @@ Choose an **Example** and press **Play** to hear the three steps, each chord spe
 # The Coltrane Substitution
 # コルトレーンの代理
 
-Coltrane also used the cycle in place of an ordinary ii–V–I. Instead of Dm7–G7–Cmaj7, the substitution passes through the two other keys a major third away before arriving: Dm7, E♭7, A♭maj7, B7, Emaj7, G7, Cmaj7. It starts and ends where the ii–V–I does, so it can replace one in a standard tune. He used it this way in "Countdown" (1959), over the changes of "Tune Up", and in his reharmonization of standards such as "But Not for Me".
+Coltrane also used the cycle in place of an ordinary ii–V–I. Instead of Dm7–G7–Cmaj7, the substitution passes through the two other keys a major third away before arriving: Dm7, E♭7, A♭maj7, B7, Emaj7, G7, Cmaj7. It starts and ends where the ii–V–I does, so it can replace one in a standard tune. He used it this way in "[Countdown](https://www.youtube.com/watch?v=RPS9nDFBeIE)" (1959), over the changes of "[Tune Up](https://www.youtube.com/watch?v=-oocbmW8eLM)", and in his reharmonization of standards such as "[But Not for Me](https://www.youtube.com/watch?v=Ll3NK0usuQ0)".
 
-コルトレーンはこのめぐり方を、ふつうのii–V–Iの代わりにも使いました。Dm7–G7–Cmaj7の代わりに、長3度離れたほかの2つの調を通ってから着きます。Dm7、E♭7、A♭maj7、B7、Emaj7、G7、Cmaj7です。ii–V–Iと同じ場所で始まり、同じ場所で終わるので、スタンダード曲の中でii–V–Iと置き換えられます。彼は「チューン・アップ」のコード進行の上に書いた「カウントダウン」（1959年）や、「バット・ノット・フォー・ミー」のようなスタンダードのリハーモナイズで、このように使いました。
+コルトレーンはこのめぐり方を、ふつうのii–V–Iの代わりにも使いました。Dm7–G7–Cmaj7の代わりに、長3度離れたほかの2つの調を通ってから着きます。Dm7、E♭7、A♭maj7、B7、Emaj7、G7、Cmaj7です。ii–V–Iと同じ場所で始まり、同じ場所で終わるので、スタンダード曲の中でii–V–Iと置き換えられます。彼は「[チューン・アップ](https://www.youtube.com/watch?v=-oocbmW8eLM)」のコード進行の上に書いた「[カウントダウン](https://www.youtube.com/watch?v=RPS9nDFBeIE)」（1959年）や、「[バット・ノット・フォー・ミー](https://www.youtube.com/watch?v=Ll3NK0usuQ0)」のようなスタンダードのリハーモナイズで、このように使いました。
 
 Choose an **Example** and press **Play**, each chord with the 1-2-3-5 pattern. **ii–V–I** is the plain progression, one chord a bar. **Coltrane substitution** passes through E♭7–A♭maj7 and B7–Emaj7 between Dm7 and G7, two beats a chord. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
 

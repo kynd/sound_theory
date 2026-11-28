@@ -30,9 +30,9 @@ Before hearing three and two together, try switching between the two groupings. 
 
 3拍と2拍を同時に聞く前に、まずは2つのまとまりを切り替えて聞いてみましょう。ヘミオラでは、6つの8分音符を2通りに分けます。まず3つずつの2組に、次に2つずつの3組に分けます。2つのまとまりは同時ではなく交互に現れるため、これはポリリズムではありませんが、両方のパターンに慣れるよい練習になります。ヘミオラはクラシック音楽にも見られ、バロックの作曲家やブラームスの作品にも使われています。
 
-The song "America" from Leonard Bernstein's *West Side Story* (1957) alternates between these groupings. A similar pattern can be heard in Mexican huapango and other Latin American music. Press **Play** to hear an example. Listen as the piano and bass switch between two-beat and three-beat groupings.
+The song "[America](https://www.youtube.com/watch?v=YhSKk-cvblc)" from Leonard Bernstein's *West Side Story* (1957) alternates between these groupings. A similar pattern can be heard in Mexican huapango and other Latin American music. Press **Play** to hear an example. Listen as the piano and bass switch between two-beat and three-beat groupings.
 
-レナード・バーンスタインの『ウエスト・サイド・ストーリー』（1957年）の「アメリカ」では、この2つのまとまりが交互に現れます。似たパターンは、メキシコのウアパンゴなど、ラテンアメリカの音楽でも聞かれます。**Play**を押してサンプルを聞いてみましょう。ピアノとベースが2拍と3拍のまとまりを切り替えるところに耳を傾けてみましょう。
+レナード・バーンスタインの『ウエスト・サイド・ストーリー』（1957年）の「[アメリカ](https://www.youtube.com/watch?v=YhSKk-cvblc)」では、この2つのまとまりが交互に現れます。似たパターンは、メキシコのウアパンゴなど、ラテンアメリカの音楽でも聞かれます。**Play**を押してサンプルを聞いてみましょう。ピアノとベースが2拍と3拍のまとまりを切り替えるところに耳を傾けてみましょう。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=polyrhythm&example=six-eight-three-four" title="6/8 and 3/4" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

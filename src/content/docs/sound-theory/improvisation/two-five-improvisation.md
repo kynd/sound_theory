@@ -22,13 +22,13 @@ Choose an **Example** and press **Play** to hear each pair. Each chord is held w
 # Phrases over V
 # Vの上のフレーズ
 
-A scale is raw material; a phrase picks a path through it. The phrases below all start with the same line over Dm7, chord tones on the beats, and then change only the bar of G7. **Mixolydian** stays inside the key and walks down to F, the 7th of G7, which falls to E on Cmaj7. **Altered** runs down from A♭, the ♭9, through the altered tensions, and lands on G. **Half-whole diminished** walks down the diminished scale with B, D, F, and A♭ on the beats, the notes of B°7.
+A scale is raw material; a phrase picks a path through it. The phrases below all start with the same line over Dm7, chord tones on the beats, and then change only the bar of G7. **Mixolydian** stays inside the key and walks down to F, the 7th of G7, which falls to E on Cmaj7. **Altered** runs down from A♭, the ♭9, through the altered tensions, and lands on G. **Half-whole diminished** walks down the diminished scale with B, D, F, and A♭ on the beats, the notes of Bdim7.
 
-音階は素材であり、フレーズはその中を通る道筋です。下のフレーズは、どれもDm7の上の同じ旋律（拍の上に和音の音）で始まり、G7の小節だけを変えています。**Mixolydian**は調の中にとどまり、G7の7度であるFまで下りて、FがCmaj7のEへ下がります。**Altered**は♭9のA♭から変化テンションを通って下り、Gに着地します。**Half-whole diminished**はディミニッシュ・スケールを下り、拍の上にB°7の音であるB、D、F、A♭を置きます。
+音階は素材であり、フレーズはその中を通る道筋です。下のフレーズは、どれもDm7の上の同じ旋律（拍の上に和音の音）で始まり、G7の小節だけを変えています。**Mixolydian**は調の中にとどまり、G7の7度であるFまで下りて、FがCmaj7のEへ下がります。**Altered**は♭9のA♭から変化テンションを通って下り、Gに着地します。**Half-whole diminished**はディミニッシュ・スケールを下り、拍の上にBdim7の音であるB、D、F、A♭を置きます。
 
-A simple and very common trick is to think of the diminished seventh chord a half step above the root of V. Over G7, that is A♭°7 (A♭, B, D, F): G7 with a flat 9th and without its root. Its arpeggio is easy to play in any key, and it brings the ♭9 tension without any other scale. **Diminished, half step up** climbs and falls through A♭°7 over G7 and resolves to C. Finally, **Harmonic minor** plays the minor ii–V–i: D Locrian over Dm7♭5, G Phrygian dominant over G7, with F falling to E♭ on Cm6.
+A simple and very common trick is to think of the diminished seventh chord a half step above the root of V. Over G7, that is A♭dim7 (A♭, B, D, F): G7 with a flat 9th and without its root. Its arpeggio is easy to play in any key, and it brings the ♭9 tension without any other scale. **Diminished, half step up** climbs and falls through A♭dim7 over G7 and resolves to C. Finally, **Harmonic minor** plays the minor ii–V–i: D Locrian over Dm7♭5, G Phrygian dominant over G7, with F falling to E♭ on Cm6.
 
-簡単でとてもよく使われる工夫が、Vのルートの半音上の減七の和音を思い浮かべることです。G7の上では、それはA♭°7（A♭、B、D、F）、つまりルートのないG7(♭9)です。このアルペジオはどの調でも弾きやすく、ほかの音階を使わずに♭9の緊張をもたらします。**Diminished, half step up**は、G7の上でA♭°7を上って下り、Cへ解決します。最後の**Harmonic minor**は短調のii–V–iで、Dm7♭5の上にDロクリアン、G7の上にGフリジアン・ドミナントを使い、FがCm6のE♭へ下がります。
+簡単でとてもよく使われる工夫が、Vのルートの半音上のディミニッシュ・セブンスを思い浮かべることです。G7の上では、それはA♭dim7（A♭、B、D、F）、つまりルートのないG7(♭9)です。このアルペジオはどの調でも弾きやすく、ほかの音階を使わずに♭9の緊張をもたらします。**Diminished, half step up**は、G7の上でA♭dim7を上って下り、Cへ解決します。最後の**Harmonic minor**は短調のii–V–iで、Dm7♭5の上にDロクリアン、G7の上にGフリジアン・ドミナントを使い、FがCm6のE♭へ下がります。
 
 Choose an **Example** and press **Play**, or click a chord to hold it. **Scale** names what is being played over each chord. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
 

@@ -17,9 +17,9 @@ Legato links notes smoothly, without gaps; staccato shortens them, leaving space
 
 レガートは音を切らずになめらかにつなぎ、スタッカートは音を短く切って、そのあいだに間を作ります。アクセントは一部の音をほかより大きくし、その位置がフレーズの形を左右します。強拍を強調すると、旋律は力強く、行進曲のように聞こえます。強弱はフレーズ全体を形づくります。たとえば、クレッシェンドで頂点に向かって盛り上げ、デクレッシェンドでその後に力を抜くと、歌い手が息づかいで自然にフレーズを形づくるような表現になります。
 
-Choose an **Example** and press **Play** to hear the first four bars of Beethoven's "Ode to Joy" (1824) performed four ways, with the same notes each time. **Legato** sustains each note to the next at an even volume; **Staccato** cuts each note short; **Accents** emphasizes beats 1 and 3, playing those notes loudly and the others softly; and **Swell** builds toward the middle of the phrase, then fades. In the piano roll, each note is drawn to reflect its duration and volume. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+Choose an **Example** and press **Play** to hear the first four bars of Beethoven's "[Ode to Joy](https://www.youtube.com/watch?v=fzyO3fLV5O0)" (1824) performed four ways, with the same notes each time. **Legato** sustains each note to the next at an even volume; **Staccato** cuts each note short; **Accents** emphasizes beats 1 and 3, playing those notes loudly and the others softly; and **Swell** builds toward the middle of the phrase, then fades. In the piano roll, each note is drawn to reflect its duration and volume. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
 
-**Example**を選んで**Play**を押すと、ベートーヴェンの「歓喜の歌」（1824年）の最初の4小節を、同じ音で4通りに聴けます。**Legato**はそれぞれの音を同じ音量で次の音まで伸ばし、**Staccato**はそれぞれの音を短く切ります。**Accents**は1拍目と3拍目を強調し、その音を大きく、ほかの音を小さく演奏します。**Swell**はフレーズの中ほどに向かって大きくなり、その後小さくなります。ピアノロールでは、音符の長さと太さが、それぞれ実際の音の長さと音量を表します。デモは本文と同じくCで鳴りますが、**Key**を選ぶと別の調で聴けます。
+**Example**を選んで**Play**を押すと、ベートーヴェンの「[歓喜の歌](https://www.youtube.com/watch?v=fzyO3fLV5O0)」（1824年）の最初の4小節を、同じ音で4通りに聴けます。**Legato**はそれぞれの音を同じ音量で次の音まで伸ばし、**Staccato**はそれぞれの音を短く切ります。**Accents**は1拍目と3拍目を強調し、その音を大きく、ほかの音を小さく演奏します。**Swell**はフレーズの中ほどに向かって大きくなり、その後小さくなります。ピアノロールでは、音符の長さと太さが、それぞれ実際の音の長さと音量を表します。デモは本文と同じくCで鳴りますが、**Key**を選ぶと別の調で聴けます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=articulation&example=ode-legato,ode-staccato,ode-accents,ode-swell&key" title="Length and loudness" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

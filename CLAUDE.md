@@ -54,6 +54,16 @@ Follow `documentation.md`. In short:
   Hiragana 「ひとつ」 (ひとつの主音) stays as it is.
 - In Japanese, a triad is 「トライアド」, never 「三和音」: 「メジャー・トライアド」,
   「マイナー・トライアド」, 「ディミニッシュ・トライアド」, 「オーギュメント・トライアド」.
+- In Japanese, a diminished seventh chord is 「ディミニッシュ・セブンス」, never 「減七の和音」
+  (「ディミニッシュ・セブンスのアルペジオ」).
+- In Japanese, a tritone is 「トライトーン」. Only its first appearance on the site, on
+  Sevenths and Tensions, gives 「トライトーン（三全音）」; everywhere else, never 「三全音」.
+  For a distance ("a tritone away"), write 「全音3つ離れた」, not 「トライトーン離れた」.
+- Chord symbols write diminished and half-diminished chords as `dim`, `dim7`, and `m7♭5`
+  (Bdim, C♯dim7, Dm7♭5), in the text and in demo labels alike. Roman numerals keep `°`
+  and `ø` (vii°, ♯i°7, iiø7). The other forms (C°, C°7, Cø7) are introduced once, on
+  Diatonic Chords, Other Chords, and Sevenths and Tensions; elsewhere they appear only
+  where a sentence is about the notation itself.
 - In Japanese, the minor scales are 「ナチュラル・マイナー」, 「ハーモニック・マイナー」, and
   「メロディック・マイナー」, never 「自然短音階」「和声的短音階」「旋律的短音階」 alone. On each
   page, the first mention gives the Japanese name in parentheses:
@@ -251,11 +261,9 @@ src/content/docs/
     harmony/                     category; index.md has slug: chords-and-harmony
       diatonic-chords.md  chord-types.md  seventh-chords.md
       minor-key-chords.md  chord-voicing.md  functional-harmony.md
-      tension-and-resolution.md  subdominant-minor.md  chord-progressions.md
-      jpop-progressions.md  non-functional-harmony.md  reharmonization.md
-    history/                     category; index.md has slug: music-and-history
-      non-western-music.md  blues.md  jazz-history.md
-      chord-notation.md  breaking-conventions.md  minimal-music.md
+      tension-and-resolution.md  secondary-dominants.md  tritone-substitution.md
+      subdominant-minor.md  using-diminished-sevenths.md  diatonic-progressions.md
+      non-diatonic-progressions.md  non-functional-harmony.md  reharmonization.md
     improvisation/               category; index.md has slug: jazz-improvisation
       pentatonic-improvisation.md  diatonic-improvisation.md  outlining-changes.md
       walking-bass.md  jazz-idioms.md  bebop-scale.md
@@ -265,6 +273,9 @@ src/content/docs/
       modal-jazz.md  upper-structure-triads.md  triads-in-scales.md
       modern-pentatonics.md  playing-outside.md  fourths.md
       coltrane-changes.md
+    history/                     category; index.md has slug: music-and-history
+      non-western-music.md  blues.md  jazz-history.md
+      chord-notation.md  breaking-conventions.md  minimal-music.md
     sound-sources.md             not in a category: a record of the instruments and
                                  effects, listed after every category
 src/layouts/DocLayout.astro      writing's layout + sound-theory additions

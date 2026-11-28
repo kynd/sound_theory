@@ -62,7 +62,7 @@ A diminished scale is an eight-note scale that alternates half steps and whole s
 
 In Japan, the half–whole diminished scale is called the "combination of diminished" (コンビネーション・オブ・ディミニッシュ), or "con-dimi" (コンディミ) for short. The name likely arose when Japanese musicians encountered a jazz method book that described the scale as a "combination of two diminished seventh chords" a half step apart.
 
-日本では、ハーフ・ホールのディミニッシュ・スケールを「コンビネーション・オブ・ディミニッシュ」、略して「コンディミ」と呼びます。この呼び名はおそらく、日本のミュージシャンが、この音階を「半音離れた2つの減七の和音の組み合わせ（combination of two diminished seventh chords）」と説明するジャズ教本に触れたことから生まれたのでしょう。英語圏では通じないので注意してください。
+日本では、ハーフ・ホールのディミニッシュ・スケールを「コンビネーション・オブ・ディミニッシュ」、略して「コンディミ」と呼びます。この呼び名はおそらく、日本のミュージシャンが、この音階を「半音離れた2つのディミニッシュ・セブンスの組み合わせ（combination of two diminished seventh chords）」と説明するジャズ教本に触れたことから生まれたのでしょう。英語圏では通じないので注意してください。
 
 # Altered Scale
 # オルタード・スケール

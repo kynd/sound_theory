@@ -13,16 +13,16 @@ Modal music stays in one mode (see [Church Modes](/church-modes)) for a long tim
 
 モード的な音楽は、ひとつのモード（[チャーチ・モード](/church-modes)を参照）に、1つの和音や短い繰り返し（ヴァンプ）の上で長く留まり、和音の動きの代わりにモードの色で音楽を運びます。マイルス・デイヴィスの『カインド・オブ・ブルー』（1959年）のようなモード・ジャズは、一度に16小節もDmに留まります。**Dorian vamp**の例では、Dm9とG13が交互に鳴ります。G13はここではドミナントではなく、Cへ進むことはありません。DドリアンのIVであり、その中のナチュラルのBが、このモードをドリアンにしています。
 
-**Quartal chords** are stacked fourths instead of thirds. They are neither major nor minor and sound open and ambiguous. The example uses the voicing heard in "So What" from that album: three fourths with a major third on top, moved as a block.
+**Quartal chords** are stacked fourths instead of thirds. They are neither major nor minor and sound open and ambiguous. The example uses the voicing heard in "[So What](https://www.youtube.com/watch?v=zqNTltOGh5c)" from that album: three fourths with a major third on top, moved as a block.
 
-**Quartal chords**（4度堆積和音）は、3度の代わりに4度を積み重ねた和音です。長でも短でもなく、開いた、あいまいな響きになります。例では、同じアルバムの「So What」で聞かれる配置を使っています。3つの4度の上に長3度を重ね、塊のまま動かします。
+**Quartal chords**（4度堆積和音）は、3度の代わりに4度を積み重ねた和音です。長でも短でもなく、開いた、あいまいな響きになります。例では、同じアルバムの「[So What](https://www.youtube.com/watch?v=zqNTltOGh5c)」で聞かれる配置を使っています。3つの4度の上に長3度を重ね、塊のまま動かします。
 
 # Parallel Motion and Pedals
 # 平行移動と保続音
 
-**Planing** moves one chord shape in parallel, the way Debussy did, so the chords belong to no single key: C, D, E, F♯ major and back. **Constant structure** is the same idea with richer chords, one type (here maj7) moving freely. In the example the roots move by major thirds, C, A♭, E, dividing the octave into three equal parts, a cycle John Coltrane built "Giant Steps" (1960) on. The ear follows the shape rather than a function.
+**Planing** moves one chord shape in parallel, the way Debussy did, so the chords belong to no single key: C, D, E, F♯ major and back. **Constant structure** is the same idea with richer chords, one type (here maj7) moving freely. In the example the roots move by major thirds, C, A♭, E, dividing the octave into three equal parts, a cycle John Coltrane built "[Giant Steps](https://www.youtube.com/watch?v=KwIC6B_dvW4)" (1960) on. The ear follows the shape rather than a function.
 
-**Planing**（平行和音）は、ドビュッシーがしたように、ひとつの和音の形を平行に動かすので、和音はどの調にも属しません。C、D、E、F♯のメジャーと上がって戻ります。**Constant structure**（コンスタント・ストラクチャー）は、同じ考え方をより豊かな和音で行うもので、1種類の和音（ここではmaj7）を自由に動かします。例では、ルートがC、A♭、Eと長3度ずつ動き、オクターブを3つに等分します。ジョン・コルトレーンが「ジャイアント・ステップス」（1960年）の土台にした周期です。耳は機能ではなく、形を追います。
+**Planing**（平行和音）は、ドビュッシーがしたように、ひとつの和音の形を平行に動かすので、和音はどの調にも属しません。C、D、E、F♯のメジャーと上がって戻ります。**Constant structure**（コンスタント・ストラクチャー）は、同じ考え方をより豊かな和音で行うもので、1種類の和音（ここではmaj7）を自由に動かします。例では、ルートがC、A♭、Eと長3度ずつ動き、オクターブを3つに等分します。ジョン・コルトレーンが「[ジャイアント・ステップス](https://www.youtube.com/watch?v=KwIC6B_dvW4)」（1960年）の土台にした周期です。耳は機能ではなく、形を追います。
 
 A **pedal point** holds one bass note while the chords above it change. The friction between the bass and the moving chords creates tension without any dominant: D over C sounds Lydian, B♭ over C Mixolydian.
 

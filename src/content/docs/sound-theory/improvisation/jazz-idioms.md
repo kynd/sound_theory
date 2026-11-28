@@ -40,7 +40,7 @@ Press **Play** to hear the three enclosures of C over Cmaj7, one bar each; the l
 
 A single chromatic note a half step below a chord tone, on the "and" just before the beat, is the simplest approach, and bebop lines use it constantly to lead into the 3rd of each new chord. A few short phrases are so common that they have become clichés, played and recognized everywhere. One is known simply as "the lick" (D, E, F, G, E, C, D over Dm7), heard in countless solos across styles. Over a dominant, the arpeggio from the 3rd up to the ♭9 (B, D, F, A♭ over G7) spells a diminished seventh chord, G7(♭9) without its root, and resolves down by step into the tonic.
 
-和音の音の半音下の音をひとつ、拍の直前の裏に置くのが最も簡単なアプローチで、ビバップの旋律は、新しい和音の3度へ導くためにこれを絶えず使います。いくつかの短いフレーズはあまりに頻繁に使われるので、決まり文句になり、どこでも弾かれ、すぐにそれとわかります。そのひとつが、そのまま「ザ・リック」として知られるフレーズ（Dm7の上でD、E、F、G、E、C、D）で、スタイルを問わず、数えきれないソロで聞かれます。ドミナントの上では、3度から♭9へのアルペジオ（G7の上でB、D、F、A♭）が減七の和音、つまりルートのないG7(♭9)をなぞり、順次進行でトニックへ解決します。
+和音の音の半音下の音をひとつ、拍の直前の裏に置くのが最も簡単なアプローチで、ビバップの旋律は、新しい和音の3度へ導くためにこれを絶えず使います。いくつかの短いフレーズはあまりに頻繁に使われるので、決まり文句になり、どこでも弾かれ、すぐにそれとわかります。そのひとつが、そのまま「ザ・リック」として知られるフレーズ（Dm7の上でD、E、F、G、E、C、D）で、スタイルを問わず、数えきれないソロで聞かれます。ドミナントの上では、3度から♭9へのアルペジオ（G7の上でB、D、F、A♭）がディミニッシュ・セブンス、つまりルートのないG7(♭9)をなぞり、順次進行でトニックへ解決します。
 
 Choose an **Example** and press **Play**. **Approach from below** arpeggiates Dm7 and G7 and leads into the next chord's 3rd from a half step below. **The lick, 3 to ♭9** plays the lick over Dm7, the 3-to-♭9 arpeggio over G7, and resolves F to E. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
 

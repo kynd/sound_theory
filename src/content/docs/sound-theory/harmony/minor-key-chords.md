@@ -6,70 +6,67 @@ A minor key has its own diatonic chords, built just as they are in major: a tria
 
 短調にも、長調と同じように、音階のそれぞれの音をルートとして、その音階の音だけを使ってつくるダイアトニック・コードがあります（[ダイアトニック・コード](/diatonic-chords)を参照）。ただし短音階には、ナチュラル・マイナー（自然短音階）、ハーモニック・マイナー（和声的短音階）、メロディック・マイナー（旋律的短音階）の3つの形があり（[短音階](/minor-scales)を参照）、それぞれ少しずつ異なる和音の組み合わせになります。
 
-# Three Scales, Three Sets of Chords
-# 3つの音階、3組の和音
+# Natural Minor
+# ナチュラル・マイナー
 
-## Natural Minor
-## ナチュラル・マイナー
+In C natural minor, the diatonic chords are Cm, Ddim, E♭, Fm, Gm, A♭, and B♭ (i, ii°, ♭III, iv, v, ♭VI, ♭VII). These are the chords of E♭ major, reordered to start on C, its relative minor.
 
-In C natural minor, the diatonic chords are Cm, Ddim, E♭, Fm, Gm, A♭, and B♭ (i, ii°, ♭III, iv, v, ♭VI, ♭VII). These are the chords of E♭ major reordered to begin on C, its relative minor. The same chords that sound bright when heard from E♭ can sound dark when heard from C.
+Cナチュラル・マイナーのダイアトニック・コードは、Cm、Ddim、E♭、Fm、Gm、A♭、B♭（i、ii°、♭III、iv、v、♭VI、♭VII）です。これらは、Cの平行調であるE♭メジャーの和音を、Cから並べ直したものです。
 
-Cナチュラル・マイナーのダイアトニック・コードは、Cm、Ddim、E♭、Fm、Gm、A♭、B♭（i、ii°、♭III、iv、v、♭VI、♭VII）です。これらは、Cの平行調であるE♭メジャーの和音を、Cから並べ直したものです。E♭を中心に聞くと明るく響く同じ和音が、Cを中心に聞くと暗く響きます。
+Let's listen to the chords in the demo. Check **7th** to add a seventh to each chord (see [Sevenths and Tensions](/seventh-chords)).
 
-Check **7th** to add a seventh to each chord (see [Sevenths and Tensions](/seventh-chords)). In natural minor, the chords become Cm7, Dm7♭5, E♭maj7, Fm7, Gm7, A♭maj7, and B♭7.
-
-**7th**にチェックを入れると、それぞれの和音に7度が加わります（[7の和音とテンション](/seventh-chords)を参照）。ナチュラル・マイナーでは、Cm7、Dm7♭5、E♭maj7、Fm7、Gm7、A♭maj7、B♭7になります。
+デモでコードを聞いてみましょう。**7th**にチェックを入れると、それぞれの和音に7度が加わります（[7の和音とテンション](/seventh-chords)を参照）。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diatonic-minor&example=natural-minor-triads&key=minor" title="Diatonic chords in natural minor" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
-## Harmonic Minor
-## ハーモニック・マイナー
+# Harmonic Minor
+# ハーモニック・マイナー
 
-Harmonic minor raises the 7th, from B♭ to B, changing three chords: ♭III becomes an augmented triad (E♭aug), v becomes a major V (G), and ♭VII becomes a diminished vii° (Bdim). One main reason for raising the 7th is to create the major V: B is a half step below C, so it leads strongly back to the tonic, just as the 7th degree does in a major key.
+Harmonic minor raises the 7th from B♭ to B. This creates a strong pull back to the tonic, just as the 7th degree does in a major key. Three chords change: ♭III becomes an augmented triad (E♭aug), v becomes a major triad (V, G), and ♭VII becomes a diminished triad (vii°, Bdim).
 
-ハーモニック・マイナーでは、7番目の音がB♭からBに上がり、3つの和音が変化します。♭IIIはオーギュメント・トライアド（E♭aug）に、vはメジャー・トライアドのV（G）に、♭VIIはディミニッシュ・トライアドのvii°（Bdim）になります。7番目の音を上げる主な理由のひとつは、このメジャー・トライアドのVをつくることです。BはCの半音下にあるため、長調の7番目の音と同じように、主音へ強く導きます。
+ハーモニック・マイナーでは、7番目の音がB♭からBに上がります。これにより、長調の7番目の音と同じように、主音へ強く導く力が生まれます。その結果、3つの和音が変化します。♭IIIはオーギュメント・トライアド（E♭aug）に、vはメジャー・トライアドのV（G）に、♭VIIはディミニッシュ・トライアドのvii°（Bdim）になります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diatonic-minor&example=harmonic-minor-triads&key=minor" title="Diatonic chords in harmonic minor" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
-## Melodic Minor
-## メロディック・マイナー
+# Melodic Minor
+# メロディック・マイナー
 
-Melodic minor also raises the 6th, from A♭ to A. In classical music, the 6th is raised only in ascending passages, but jazz musicians use the raised form in both directions and call it the jazz minor. Its chords are Cm, Dm, E♭aug, F, G, Adim, and Bdim (i, ii, ♭III+, IV, V, vi°, vii°). The raised 6th turns iv into a major IV and gives ii a minor triad instead of a diminished one.
+Melodic minor also raises the 6th, from A♭ to A. In its traditional classical form, the 6th and 7th are raised when ascending; when descending, both return to their natural minor pitches. In jazz, the raised form is often used in both directions and is called jazz minor. Its chords are Cm, Dm, E♭aug, F, G, Adim, and Bdim (i, ii, ♭III+, IV, V, vi°, vii°). Raising the 6th turns iv into the major IV and changes ii from a diminished to a minor triad.
 
-メロディック・マイナーでは、さらに6番目の音もA♭からAに上がります。クラシックでは上行形でのみ6番目の音を上げますが、ジャズでは上行・下行のどちらにもこの形を使い、ジャズ・マイナーと呼びます。和音はCm、Dm、E♭aug、F、G、Adim、Bdim（i、ii、♭III+、IV、V、vi°、vii°）です。6番目の音が上がることで、ivはメジャー・トライアドのIVに変わり、iiはディミニッシュではなくマイナー・トライアドになります。
+メロディック・マイナーでは、第6音もA♭からAに上がります。伝統的なクラシック音楽の形では、上行時に第6音と第7音を上げ、下行時には両方を元に戻してナチュラル・マイナーの形にします。ジャズでは、上行・下行のどちらでも上げた形を使うことが多く、ジャズ・マイナーと呼ばれます。できる和音はCm、Dm、E♭aug、F、G、Adim、Bdim（i、ii、♭III+、IV、V、vi°、vii°）です。第6音を上げると、ivはメジャー・トライアドのIVに変わり、iiはディミニッシュ・トライアドからマイナー・トライアドに変わります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diatonic-minor&example=melodic-minor-triads&key=minor" title="Diatonic chords in melodic minor" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # The Dominant in Minor
 # 短調のドミナント
 
-A piece in a minor key often mixes forms of the scale. One common example is the dominant: when V leads back to i, the 7th is often raised, producing a G chord—or, more often, G7, a dominant seventh chord borrowed from harmonic minor (see [Sevenths and Tensions](/seventh-chords)). In G7, B rises a half step to C while F falls a half step to E♭. This is the same pull that makes G7 resolve to C in a major key. The natural minor's Gm has no B, so its pull is weaker. Gm tends to be used for a softer, modal or folk sound, or in passing, and less often to end a phrase.
+Minor-key music often combines chords from different forms of the scale. A common example is the dominant: in C minor, raising the 7th from B♭ to B, as in harmonic minor, gives us G or G7 (V or V7), which pull strongly toward Cm (see [Sevenths and Tensions](/seventh-chords)). In G7, B resolves up a half step to C, while F resolves down a whole step to E♭. By contrast, natural minor's Gm lacks the leading tone B, so its pull toward Cm is weaker, giving it a softer, modal or folk-like sound.
 
-短調の曲では、音階の形が混ざり合うことがよくあります。よく見られる例がドミナントの扱いです。Vがiに戻るとき、7番目の音を上げることが多く、その結果、G、あるいはより頻繁にG7が使われます。G7はハーモニック・マイナーから借りた属七の和音です（[7の和音とテンション](/seventh-chords)を参照）。G7では、Bが半音上がってCに、Fが半音下がってE♭に進みます。これは、長調でG7がCに解決するときと同じ引力です。ナチュラル・マイナーのGmにはBがないため、その引力は弱くなります。Gmは、より穏やかなモード風や民謡風の響きを出したいときや、経過的に使われることが多く、フレーズの終わりに使われることは比較的少なめです。
+短調の曲では、異なる形の音階から生まれるコードを組み合わせることがよくあります。よくある例がドミナントです。Cマイナーでは、ハーモニック・マイナーの形を用いて第7音をB♭からBに上げると、GやG7（VやV7）が使えるようになり（[7の和音とテンション](/seventh-chords)を参照）、Cmへ強く向かう力が生まれます。Bは半音上のCへ、Fは全音下のE♭へ解決します。一方、ナチュラル・マイナーのGmには導音Bがないため、Cmへ向かう力は弱く、より穏やかでモード風、あるいは民謡風の響きになります。
 
-So minor-key music often mixes scale forms: i, iv, ♭VI, and iiø7 (Dm7♭5) from natural minor, alongside V7 from harmonic minor. Beethoven's "Für Elise" rocks between A minor and its dominant, E (often E7). Jazz tunes in minor, such as "Blue Bossa" (Kenny Dorham, 1963), use i7–iv7–iiø7–V7. Choose an **Example** and press **Play**. The progression **i–iv–v–i** uses the natural minor's Gm; **i–iv–V7–i** uses G7 instead. Compare how the final chord arrives. **i–V7** rocks between the tonic and dominant, while **i7–iv7–iiø7–V7** is the minor ii–V progression that leads back to the beginning. Each chord is struck on every beat. The demo plays in C minor, as in the text; choose a **Key** to hear it in another minor key.
+A progression might combine i, iv, ♭VI, or iiø7 (Dm7♭5) from natural minor with V7 from harmonic minor. In the demo below, **i–V7** is inspired by the movement between A minor and its dominant in Beethoven's "[Für Elise](https://www.youtube.com/watch?v=s71I_EWJk7I)." The **i7–iv7–iiø7–V7** progression is based on the opening of "[Blue Bossa](https://www.youtube.com/watch?v=EUxv3AAaK_Y)" (Kenny Dorham, 1963).
 
-つまり短調の曲では、音階の形が混ざり合うことがよくあります。ナチュラル・マイナーからはi、iv、♭VI、iiø7（Dm7♭5）を、ハーモニック・マイナーからはV7を使います。ベートーヴェンの「エリーゼのために」は、イ短調とそのドミナントであるE（多くはE7）のあいだを揺れ動きます。「ブルー・ボッサ」（ケニー・ドーハム、1963年）のような短調のジャズ曲では、i7–iv7–iiø7–V7が使われます。**Example**を選んで**Play**を押してみましょう。**i–iv–v–i**はナチュラル・マイナーのGmを使い、**i–iv–V7–i**はGmの代わりにG7を使います。最後の和音への着き方を比べてみましょう。**i–V7**はトニックとドミナントのあいだを行き来し、**i7–iv7–iiø7–V7**は冒頭へ戻る短調のii–V進行です。どの和音も拍ごとに鳴ります。デモは本文と同じくCマイナーで鳴りますが、**Key**を選ぶとほかの短調でも聞けます。
+たとえば、ナチュラル・マイナーのi、iv、♭VI、iiø7（Dm7♭5）と、ハーモニック・マイナーのV7を組み合わせることができます。下のデモの**i–V7**は、ベートーヴェンの「[エリーゼのために](https://www.youtube.com/watch?v=s71I_EWJk7I)」でイ短調とそのドミナントが行き来する動きに着想を得ています。**i7–iv7–iiø7–V7**は、「[ブルー・ボッサ](https://www.youtube.com/watch?v=EUxv3AAaK_Y)」（ケニー・ドーハム、1963年）の冒頭をもとにした進行です。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=minor-dominant&key=minor" title="The dominant in minor" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # The Other Chords in Practice
 # ほかの和音の使い方
 
-The remaining chords each have their own uses. ♭VI and ♭VII, from natural minor, move by whole steps without the leading tone and contribute much of the minor-key sound in rock. The progression **i–♭VII–♭VI–♭VII** steps down and back up, as in "All Along the Watchtower" (Bob Dylan, 1967; the Jimi Hendrix Experience, 1968). **i–♭VI–♭III–♭VII** is vi–IV–I–V heard from the relative major's vi (see [Chord Progressions](/chord-progressions)). "Zombie" and "Despacito" are both often heard this way, as minor-key songs.
+The remaining chords each have distinct uses. In natural minor, ♭VI and ♭VII are a whole step apart. Neither contains the leading tone, and together they contribute much of rock's minor-key sound. The progression **i–♭VII–♭VI–♭VII** descends and then rises, as in "[All Along the Watchtower](https://www.youtube.com/watch?v=bT7Hj-ea0VE)" (Bob Dylan, 1967). **i–♭VI–♭III–♭VII** uses the same chords as vi–IV–I–V in the relative major, but with the minor chord heard as the tonic (see [Diatonic Progression Examples](/diatonic-progressions)). For example, Cm–A♭–E♭–B♭ can be heard as a C-minor progression. "[Poker Face](https://www.youtube.com/watch?v=bESGLojNYSo)" (Lady Gaga, 2008) uses this progression in its chorus.
 
-残りの和音にも、それぞれの使い道があります。ナチュラル・マイナーの♭VIと♭VIIは、導音を使わずに全音で動き、ロックの短調らしい響きを大きく形づくっています。**i–♭VII–♭VI–♭VII**は下がってから上がる進行で、「見張塔からずっと」（ボブ・ディラン、1967年。ジミ・ヘンドリックス・エクスペリエンス、1968年）に見られます。**i–♭VI–♭III–♭VII**は、平行長調のviから聞いたvi–IV–I–Vです（[コード進行](/chord-progressions)を参照）。「ゾンビ」と「デスパシート」は、どちらも短調の曲としてこの進行で聞かれることがよくあります。
+ナチュラル・マイナーでは、♭VIと♭VIIは全音離れています。どちらにも導音は含まれず、この2つの和音がロックの短調らしい響きを形づくる大きな要素になっています。**i–♭VII–♭VI–♭VII**は下降してから上昇する進行で、「[見張塔からずっと](https://www.youtube.com/watch?v=bT7Hj-ea0VE)」（ボブ・ディラン、1967年）に見られます。**i–♭VI–♭III–♭VII**は、平行長調のvi–IV–I–Vと同じ和音を使いますが、マイナーの和音をトニックとして聞く進行です（[ダイアトニックなコード進行の例](/diatonic-progressions)を参照）。たとえば、Cm–A♭–E♭–B♭は、Cマイナーの進行として聞くことができます。「[ポーカーフェイス](https://www.youtube.com/watch?v=bESGLojNYSo)」（レディー・ガガ、2008年）は、サビでこの進行を使っています。
 
-The melodic minor's major IV creates a Dorian sound (see [Church Modes](/church-modes)): a minor tonic paired with a bright major chord a fourth above. The progression **i7–IV7** vamps between the two, as in "Oye Como Va" (Tito Puente, 1962; Santana, 1970) and "Evil Ways" (Santana, 1969). The raised and lowered 7ths also meet within a single chord in the **Line cliché**: Cm holds while one voice descends by half steps—C, B, B♭, A—through Cm, CmMaj7, Cm7, and Cm6, as at the opening of "My Funny Valentine" (Rodgers and Hart, 1937).
+A major IV chord paired with a minor tonic can suggest a Dorian sound because it contains Dorian's characteristic raised 6th (see [Church Modes](/church-modes)). The progression **i7–IV7** alternates between these chords, as in "[Chameleon](https://www.youtube.com/watch?v=iqomTAiRnVM)" (Herbie Hancock, 1973). The same two chords are also the ii–V of A♭. Here they never resolve to it, and the bass keeps returning to B♭, so the minor chord is heard as home (see [Functional Harmony](/functional-harmony)).
 
-メロディック・マイナーのメジャー・トライアドのIVは、ドリアンの響きを生みます（[チャーチ・モード](/church-modes)を参照）。短調のトニックに、その4度上の明るいメジャー・トライアドを組み合わせた響きです。**i7–IV7**はこの2つの和音を行き来する進行で、「オイェ・コモ・ヴァ」（ティト・プエンテ、1962年。サンタナ、1970年）や「イーヴィル・ウェイズ」（サンタナ、1969年）に見られます。上げた7番目の音と下げた7番目の音は、**Line cliché**（ライン・クリシェ）ではひとつの和音の中に共存します。Cmを保ったまま、ひとつの声部がC、B、B♭、Aと半音ずつ下がり、Cm、CmMaj7、Cm7、Cm6と進みます。「マイ・ファニー・ヴァレンタイン」（ロジャース＆ハート、1937年）の冒頭がその例です。
+マイナーのトニックにメジャー・トライアドのIVを組み合わせると、ドリアンに特徴的な上げられた第6音を含むため、ドリアンらしい響きが生まれることがあります（[チャーチ・モード](/church-modes)を参照）。**i7–IV7**はこの2つの和音を交互に用いる進行で、「[カメレオン](https://www.youtube.com/watch?v=iqomTAiRnVM)」（ハービー・ハンコック、1973年）に見られます。この2つの和音は、A♭へのii–Vでもあります。ここではA♭に解決せず、ベースがB♭に戻り続けるため、マイナーの和音がトニックとして聞こえます（[機能和声](/functional-harmony)を参照）。
 
-From harmonic minor, the diminished seventh chord on the 7th degree, Bdim7 (vii°7), functions as a dominant. It is equivalent to G7(♭9) without its root and can resolve to i just as strongly. The progression **i–iv–vii°7–i** uses this chord, as many classical pieces in minor do. The augmented ♭III+ is less often heard on its own; it tends to appear as a passing color, for example between E♭ and Cm. For scales that work with each of these chords, see [Minor Chord Scales](/minor-chord-scales).
+A **line cliché** can use both forms of the 7th in succession: over a C-minor harmony, one voice descends by half steps—C, B, B♭, A—as the chords move through Cm, CmMaj7, Cm7, and Cm6. The opening of "[My Funny Valentine](https://www.youtube.com/watch?v=QuMzUXPEPRM)" (Rodgers and Hart, 1937) is one example.
 
-ハーモニック・マイナーからは、7番目の音の上につくられる減七の和音Bdim7（vii°7）がドミナントとして働きます。これはルートを省いたG7(♭9)に相当し、同じように強くiへ解決できます。**i–iv–vii°7–i**はこの和音を使う進行で、短調のクラシック曲でよく見られます。オーギュメント・トライアドの♭III+が単独で使われることは比較的少なく、たとえばE♭とCmのあいだで経過的な色合いを添えることがあります。これらの和音それぞれに合う音階については、[マイナーのコード・スケール](/minor-chord-scales)を参照してください。
+**ライン・クリシェ**では、第7音の異なる形が続けて使われることがあります。Cマイナーの響きの上で、ひとつの声部がC、B、B♭、Aと半音ずつ下がるのに合わせて、コードはCm、CmMaj7、Cm7、Cm6と変化します。「[マイ・ファニー・ヴァレンタイン](https://www.youtube.com/watch?v=QuMzUXPEPRM)」（ロジャース＆ハート、1937年）の冒頭がその一例です。
 
-Choose an **Example** and press **Play** to hear each progression. Each chord is struck on every beat, and the examples loop until stopped. The demo plays in C minor, as in the text; choose a **Key** to hear it in another minor key.
+In harmonic minor, the diminished seventh chord on the 7th degree, Bdim7 (vii°7), functions as a dominant. It is equivalent to G7(♭9) without its root and can resolve to i just as strongly. The progression **i–iv–vii°7–i**, found in many classical pieces in minor, uses this chord. The augmented ♭III+ is less often heard on its own; it tends to add color in passing, for example between E♭ and Cm. For scales that work with each of these chords, see [Minor Chord Scales](/minor-chord-scales).
 
-**Example**を選んで**Play**を押し、それぞれの進行を聞いてみましょう。どの和音も拍ごとに鳴り、どの例も止めるまで繰り返します。デモは本文と同じくCマイナーで鳴りますが、**Key**を選ぶとほかの短調でも聞けます。
+ハーモニック・マイナーでは、第7音の上につくられるディミニッシュ・セブンスBdim7（vii°7）がドミナントとして働きます。これはルートを省いたG7(♭9)に相当し、同じように強くiへ解決できます。短調のクラシック曲によく見られる**i–iv–vii°7–i**は、この和音を使う進行です。オーギュメント・トライアドの♭III+は単独で使われることは比較的少なく、たとえばE♭とCmのあいだで経過的に色彩を添えます。これらの和音それぞれに合う音階については、[マイナーのコード・スケール](/minor-chord-scales)を参照してください。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=minor-colors&key=minor" title="Other chords in minor" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>

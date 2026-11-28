@@ -13,13 +13,13 @@ Almost every convention on the earlier pages has been questioned at some point: 
 
 -   **Microtonality:** pitches between the twelve. Harry Partch built his own instruments for a scale of 43 notes to the octave, and many composers have used quarter tones and just intonation (see [Tuning Systems](/tuning-systems)).
 
--   **Spectralism:** in the 1970s, Gérard Grisey and Tristan Murail derived harmony from the spectrum of a sound, the frequency components that make up its timbre (see [Sound Waves](/sound-waves)). Grisey's *Partiels* (1975) begins from the spectrum of a low trombone note, played out by an ensemble.
+-   **Spectralism:** in the 1970s, Gérard Grisey and Tristan Murail derived harmony from the spectrum of a sound, the frequency components that make up its timbre (see [Sound Waves](/sound-waves)). Grisey's *[Partiels](https://www.youtube.com/watch?v=Mmw8M_e2x_8)* (1975) begins from the spectrum of a low trombone note, played out by an ensemble.
 
 -   **無調と十二音：** トニックを持たない音楽と、12の音すべてを並べた音列から曲を組み立てる、アルノルト・シェーンベルクの方法です（[機能和声の外へ](/non-functional-harmony)を参照）。
 
 -   **微分音：** 12の音のあいだにある音高です。ハリー・パーチは、1オクターブを43の音に分ける音階のために自分で楽器をつくり、多くの作曲家が4分音や純正律を使ってきました（[音律](/tuning-systems)を参照）。
 
--   **スペクトル楽派：** 1970年代、ジェラール・グリゼーとトリスタン・ミュライユは、音のスペクトル、つまり音色をつくる周波数成分から和声を導きました（[音の波](/sound-waves)を参照）。グリゼーの《パルシエル》（1975年）は、トロンボーンの低い音のスペクトルから始まり、それをアンサンブルが奏でます。
+-   **スペクトル楽派：** 1970年代、ジェラール・グリゼーとトリスタン・ミュライユは、音のスペクトル、つまり音色をつくる周波数成分から和声を導きました（[音の波](/sound-waves)を参照）。グリゼーの《[パルシエル](https://www.youtube.com/watch?v=Mmw8M_e2x_8)》（1975年）は、トロンボーンの低い音のスペクトルから始まり、それをアンサンブルが奏でます。
 
 # Noise and Recorded Sound
 # ノイズと録音された音
@@ -31,16 +31,16 @@ In 1913 the Futurist Luigi Russolo wrote *The Art of Noises*, arguing that the s
 # Chance and Silence
 # 偶然と沈黙
 
-John Cage put screws, bolts, and rubber between the strings of a piano (the prepared piano), turning it into a percussion orchestra. He composed with chance operations, tossing coins to consult the *I Ching*, to keep his own taste out of the choices. In *4′33″* (1952) the performer plays nothing for three movements; the music is whatever sounds the room and the audience make. The shift was from making sounds to listening to them.
+John Cage put screws, bolts, and rubber between the strings of a piano (the prepared piano), turning it into a percussion orchestra. He composed with chance operations, tossing coins to consult the *I Ching*, to keep his own taste out of the choices. In *[4′33″](https://www.youtube.com/watch?v=AWVUp12XPpU)* (1952) the performer plays nothing for three movements; the music is whatever sounds the room and the audience make. The shift was from making sounds to listening to them.
 
-ジョン・ケージは、ピアノの弦のあいだにねじやボルト、ゴムを挟み（プリペアド・ピアノ）、ピアノを打楽器のオーケストラに変えました。自分の好みを選択から外すために、硬貨を投げて『易経』を引くという偶然性の手法で作曲しました。《4分33秒》（1952年）では、演奏者は3つの楽章のあいだ何も弾きません。音楽は、その場の部屋や聴衆が立てる音そのものです。音を出すことから、音を聞くことへの転換でした。
+ジョン・ケージは、ピアノの弦のあいだにねじやボルト、ゴムを挟み（プリペアド・ピアノ）、ピアノを打楽器のオーケストラに変えました。自分の好みを選択から外すために、硬貨を投げて『易経』を引くという偶然性の手法で作曲しました。《[4分33秒](https://www.youtube.com/watch?v=AWVUp12XPpU)》（1952年）では、演奏者は3つの楽章のあいだ何も弾きません。音楽は、その場の部屋や聴衆が立てる音そのものです。音を出すことから、音を聞くことへの転換でした。
 
 # Repetition and Process
 # 反復とプロセス
 
-Minimalism in the 1960s went the other way from complexity. La Monte Young held drones for hours. Terry Riley's *In C* (1964) gives a group of players 53 short phrases, each repeated as many times as a player likes. Steve Reich discovered phasing with two tape loops of the same recording that drifted apart (*It's Gonna Rain*, 1965), and then asked live players to do the same: two pianists play the same pattern, and one slowly speeds up until it is one note ahead, then the next. The music is a process that, once set going, unfolds by itself.
+Minimalism in the 1960s went the other way from complexity. La Monte Young held drones for hours. Terry Riley's *[In C](https://www.youtube.com/watch?v=aX96z7AuICs)* (1964) gives a group of players 53 short phrases, each repeated as many times as a player likes. Steve Reich discovered phasing with two tape loops of the same recording that drifted apart (*[It's Gonna Rain](https://www.youtube.com/watch?v=X1zuX6nRHNk)*, 1965), and then asked live players to do the same: two pianists play the same pattern, and one slowly speeds up until it is one note ahead, then the next. The music is a process that, once set going, unfolds by itself.
 
-1960年代のミニマリズムは、複雑さとは逆の方向へ進みました。ラ・モンテ・ヤングは、何時間もドローンを保ち続けました。テリー・ライリーの《In C》（1964年）は、ミュージシャンたちに53の短いフレーズを与え、それぞれが好きなだけ繰り返します。スティーヴ・ライヒは、同じ録音の2つのテープ・ループがずれていくことからフェイズ（位相のずれ）を発見し（《イッツ・ゴナ・レイン》、1965年）、それを生身のミュージシャンにも求めました。2人のピアニストが同じパターンを弾き、一方がゆっくり速くなって1音先に進み、さらに次の音へと進みます。音楽は、いったん動き出せば自ら展開していくプロセスなのです。
+1960年代のミニマリズムは、複雑さとは逆の方向へ進みました。ラ・モンテ・ヤングは、何時間もドローンを保ち続けました。テリー・ライリーの《[In C](https://www.youtube.com/watch?v=aX96z7AuICs)》（1964年）は、ミュージシャンたちに53の短いフレーズを与え、それぞれが好きなだけ繰り返します。スティーヴ・ライヒは、同じ録音の2つのテープ・ループがずれていくことからフェイズ（位相のずれ）を発見し（《[イッツ・ゴナ・レイン](https://www.youtube.com/watch?v=X1zuX6nRHNk)》、1965年）、それを生身のミュージシャンにも求めました。2人のピアニストが同じパターンを弾き、一方がゆっくり速くなって1音先に進み、さらに次の音へと進みます。音楽は、いったん動き出せば自ら展開していくプロセスなのです。
 
 Press **Play** to hear phasing: two pianos, one on each side, play the same twelve-note loop. **Drift** sets how much faster the second piano is, in percent; at 0 they play in unison. As the second pulls ahead, the two lines interlock into new patterns, blur, and line up again one note apart. The rings show the loop for each piano, the first outside and the second inside.
 

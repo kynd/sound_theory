@@ -6,17 +6,17 @@ Adding another third to a triad adds the seventh above the root, creating a seve
 
 A **major seventh**, Cmaj7, combines a major triad with a major seventh (C, E, G, B), giving it a soft, settled sound. A **dominant seventh**, C7, has a minor seventh instead (C, E, G, B♭). The tritone between E and B♭ gives it a strong pull toward a chord a fifth below. A **minor seventh**, Cm7, adds a minor seventh to a minor triad (C, E♭, G, B♭), giving it a mellow sound.
 
-A **half-diminished** chord, Cm7♭5, combines a diminished triad with a minor seventh (C, E♭, G♭, B♭). A **diminished seventh**, Cdim7, stacks minor thirds (C, E♭, G♭, A), creating a symmetrical, tense sound. A **minor major seventh**, CmMaj7, adds a major seventh to a minor triad (C, E♭, G, B); it is found in the [melodic minor](/minor-scales). Its top three notes, E♭, G, and B, form an augmented triad, which can make it sound mysterious and unsettled.
+A **half-diminished** chord, Cm7♭5 (also written Cø7 or Cø), combines a diminished triad with a minor seventh (C, E♭, G♭, B♭). A **diminished seventh**, Cdim7 (also written C°7), stacks minor thirds (C, E♭, G♭, A), creating a symmetrical, tense sound. A **minor major seventh**, CmMaj7, adds a major seventh to a minor triad (C, E♭, G, B); it is found in the [melodic minor](/minor-scales). Its top three notes, E♭, G, and B, form an augmented triad, which can make it sound mysterious and unsettled.
 
 トライアドにもう1つ3度を積み重ねると、ルートから7度上の音が加わり、7の和音（セブンス・コード）になります。7の和音はトライアドより豊かな響きを持ち、ジャズ、ソウル、R&B、ポップスでよく使われます。Cをルートにした代表的なものは次のとおりです。
 
-Cmaj7は**メジャー・セブンス**・コードです。メジャー・トライアドに長7度を加えた和音で、構成音はC、E、G、B。柔らかく落ち着いた響きです。C7は**ドミナント・セブンス**・コードです。メジャー・トライアドに短7度を加えた和音で、構成音はC、E、G、B♭。EとB♭の三全音が、5度下のコードへ強く進もうとする力を生みます。Cm7は**マイナー・セブンス**・コードです。マイナー・トライアドに短7度を加えた和音で、構成音はC、E♭、G、B♭。穏やかで落ち着いた響きです。
+Cmaj7は**メジャー・セブンス**・コードです。メジャー・トライアドに長7度を加えた和音で、構成音はC、E、G、B。柔らかく落ち着いた響きです。C7は**ドミナント・セブンス**・コードです。メジャー・トライアドに短7度を加えた和音で、構成音はC、E、G、B♭。EとB♭のトライトーン（三全音）が、5度下のコードへ強く進もうとする力を生みます。Cm7は**マイナー・セブンス**・コードです。マイナー・トライアドに短7度を加えた和音で、構成音はC、E♭、G、B♭。穏やかで落ち着いた響きです。
 
-Cm7♭5は**ハーフ・ディミニッシュ**・コードです。ディミニッシュ・トライアドに短7度を加えた和音で、構成音はC、E♭、G♭、B♭。Cdim7は**ディミニッシュ・セブンス**・コードです。短3度を積み重ねた和音で、構成音はC、E♭、G♭、A。対称的で緊張感のある響きです。CmMaj7は**マイナー・メジャー・セブンス**・コードです。マイナー・トライアドに長7度を加えた和音で、構成音はC、E♭、G、B。[メロディック・マイナー](/minor-scales)（旋律的短音階）に見られます。上の3音（E♭、G、B）がオーギュメント・トライアドになるため、ミステリアスで落ち着かない響きになることがあります。
+Cm7♭5（Cø7やCøとも書きます）は**ハーフ・ディミニッシュ**・コードです。ディミニッシュ・トライアドに短7度を加えた和音で、構成音はC、E♭、G♭、B♭。Cdim7（C°7とも書きます）は**ディミニッシュ・セブンス**・コードです。短3度を積み重ねた和音で、構成音はC、E♭、G♭、A。対称的で緊張感のある響きです。CmMaj7は**マイナー・メジャー・セブンス**・コードです。マイナー・トライアドに長7度を加えた和音で、構成音はC、E♭、G、B。[メロディック・マイナー](/minor-scales)（旋律的短音階）に見られます。上の3音（E♭、G、B）がオーギュメント・トライアドになるため、ミステリアスで落ち着かない響きになることがあります。
 
-In the C major scale, the diatonic seventh chords are Cmaj7, Dm7, Em7, Fmaj7, G7, Am7, and Bm7♭5.
+In the C major scale, the diatonic seventh chords are Cmaj7, Dm7, Em7, Fmaj7, G7, Am7, and Bm7♭5. In Roman numerals they are Imaj7, ii7, iii7, IVmaj7, V7, vi7, and viiø7, where ø marks a half-diminished chord, as ° marks a diminished one.
 
-Cの長音階に含まれるダイアトニックな7の和音は、Cmaj7、Dm7、Em7、Fmaj7、G7、Am7、Bm7♭5です。
+Cの長音階に含まれるダイアトニックな7の和音は、Cmaj7、Dm7、Em7、Fmaj7、G7、Am7、Bm7♭5です。ローマ数字ではImaj7、ii7、iii7、IVmaj7、V7、vi7、viiø7と書きます。°がディミニッシュの和音を表すように、øはハーフ・ディミニッシュの和音を表します。
 
 A sixth chord adds a 6th rather than a 7th: C6 (C, E, G, A) and Cm6 (C, E♭, G, A). Like a major seventh chord, C6 adds color without changing the chord's function. Cm6, a minor triad with a major 6th, is a common tonic in minor keys (see [Chords in Minor Keys](/minor-key-chords)). Adding a 9th gives C6/9 (C, E, G, A, D), an open-sounding tonic heard in jazz and bossa nova.
 
@@ -33,6 +33,19 @@ Seventh and sixth chords are common across many genres. Choose an **Example** an
 セブンス・コードやシックス・コードは、さまざまなジャンルでよく使われます。**Example**を選んで**Play**を押し、いろいろなコード進行の中でその響きを聴いてみましょう。**Key**を選ぶと、別の調でも聴けます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=sevenths&example=swing-sevenths,bossa-sevenths,soul-sevenths,funk-sevenths&key" title="Sevenths in grooves" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+
+# The Diminished Seventh
+# ディミニッシュ・セブンス
+
+A diminished seventh chord stacks three minor thirds: B, D, F, A♭, written Bdim7 or B°7. One more minor third would return to B, so the four notes divide the octave into four equal parts. The chord is symmetrical: moved up a minor third, it gives the same four notes, so Bdim7, Ddim7, Fdim7, and A♭dim7 are one chord under four names, spelled differently but sounding the same. There are only three different diminished seventh chords in all. On its own the chord is ambiguous, with no note that stands out as the root. How it is used in progressions is on [Using Diminished Sevenths](/using-diminished-sevenths).
+
+ディミニッシュ・セブンスは、短3度を3つ積んだ和音です。B、D、F、A♭で、Bdim7またはB°7と書きます。さらに短3度を積むとBに戻るので、4つの音はオクターブを4つの等しい部分に分けます。この和音は対称的で、短3度上に動かしても同じ4つの音になります。Bdim7、Ddim7、Fdim7、A♭dim7は、綴りは違っても同じ響きの、4つの名前を持つひとつの和音なのです。ディミニッシュ・セブンスは、全部で3種類しかありません。単独では、どの音がルートとも聞こえず曖昧です。コード進行の中での使い方は、[ディミニッシュ・セブンスの使い方](/using-diminished-sevenths)にあります。
+
+Press **Play** to hear Bdim7, Ddim7, Fdim7, and A♭dim7 in turn: the same four notes each time, with a different one at the bottom. Choose an **Example** to hear the other two diminished sevenths, on C (C, E♭, G♭, A) and on C♯ (C♯, E, G, B♭), each under its four names.
+
+**Play**を押して、Bdim7、Ddim7、Fdim7、A♭dim7を順に聞いてみましょう。どれも同じ4つの音で、いちばん下の音だけが変わります。**Example**を選ぶと、残りの2つのディミニッシュ・セブンス、Cの上の和音（C、E♭、G♭、A）とC♯の上の和音（C♯、E、G、B♭）を、それぞれ4つの名前で聞けます。
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diminished&example=symmetry,symmetry-c,symmetry-c-sharp" title="The three diminished sevenths" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Tensions
 # テンション

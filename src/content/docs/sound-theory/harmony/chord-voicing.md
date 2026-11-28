@@ -82,8 +82,52 @@ In the demo below, the I–vi–IV–V progression is played with each chord's r
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=voicing&example=leading-before,leading-after&key" title="Voice leading" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
-The bass line can be smoothed in the same way. The demo below uses a progression based on the I–V–vi–iii–IV–I–IV–V sequence in Johann Pachelbel's Canon in D (see [Chord Progressions](/chord-progressions)). In **Before**, the bass plays each chord's root; in **After**, it follows a smooth descending line.
+The bass line can be smoothed in the same way. The demo below uses a progression based on the I–V–vi–iii–IV–I–IV–V sequence in Johann Pachelbel's [Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0) (see [Diatonic Progression Examples](/diatonic-progressions)). In **Before**, the bass plays each chord's root; in **After**, it follows a smooth descending line.
 
-ベースラインも同様になめらかにできます。下のデモは、ヨハン・パッヘルベルの「カノン ニ長調」に見られるI–V–vi–iii–IV–I–IV–Vの進行をもとにしています（[コード進行](/chord-progressions)を参照）。**Before**ではそれぞれのコードのルート音をベースで弾き、**After**ではベースがなめらかに下降します。
+ベースラインも同様になめらかにできます。下のデモは、ヨハン・パッヘルベルの「[カノン ニ長調](https://www.youtube.com/watch?v=lgh68Swuak0)」に見られるI–V–vi–iii–IV–I–IV–Vの進行をもとにしています（[ダイアトニックなコード進行の例](/diatonic-progressions)を参照）。**Before**ではそれぞれのコードのルート音をベースで弾き、**After**ではベースがなめらかに下降します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=voicing&example=canon-before,canon-after&key" title="Canon bass lines" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+
+# Guide Tones
+# ガイド・トーン
+
+The 3rd and 7th of a seventh chord, its guide tones, carry most of its identity: the 3rd tells major from minor, and the 7th tells the type. When the roots fall by fifths, they also form two smooth lines. The 7th of each chord falls a step to the 3rd of the next, and the 3rd stays or falls a half step to become the next 7th. Arrangers and jazz pianists often hear harmony this way, as voices moving rather than blocks of chords, and a shell voicing plays just these lines over the bass (see [Outlining the Changes](/outlining-changes) for guide tones in improvised lines).
+
+7の和音の3度と7度はガイド・トーンと呼ばれ、和音の性格の大部分を担っています。3度はメジャーとマイナーを、7度は和音の種類を決めます。ルートが5度ずつ下がるとき、ガイド・トーンは2本のなめらかな線にもなります。それぞれの和音の7度は2度下がって次の和音の3度になり、3度はそのままか半音下がって次の7度になります。アレンジャーやジャズ・ピアニストは、和音をかたまりの連続ではなく、声部の動きとして聞くことがよくあります。シェル・ボイシングは、ベースの上でこの線だけを弾くものです（即興の旋律の中のガイド・トーンについては、[コード進行を描き出す](/outlining-changes)を参照してください）。
+
+In the demo below, **Root position** plays Em7–A7–Dm7–G7–Cmaj7 with every chord stacked on its root, and **Guide tones** plays only the 3rd and 7th above the root in the bass.
+
+下のデモでは、**Root position**がEm7–A7–Dm7–G7–Cmaj7のどの和音もルートの上に積んで鳴らし、**Guide tones**はベースのルートの上で3度と7度だけを鳴らします。
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=voicing&example=guide-root,guide-tones&key" title="Guide tones" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+
+# Interpreting Chord Symbols
+# コード・シンボルを解釈する
+
+<aside>
+  <span class="aside-icon">💡</span>
+  <div class="aside-body">
+    <p>This section mentions some concepts that have not yet been fully explained. Follow the links to learn more about them.</p>
+    <p>このセクションでは、まだ詳しく説明していない概念も取り上げます。詳しくはリンク先のページを読んでみてください。</p>
+  </div>
+</aside>
+
+A chord symbol can specify a particular sound or serve as a starting point for improvisation. When only a triad is written, its function and the notes you might add depend on the melody, style, and surrounding harmony. For example, a plain C could function as a tonic, voiced as Cmaj7 or C6, or as a dominant, voiced as C7 and pulling toward F. Writing Cmaj7 or C7 specifies whether the 7th is B or B♭, helping clarify the intended function. Depending on the key and melody, a plain Cm could function as ii or vi (Cm7), iii, or a minor tonic (Cm6 or Cm(maj7)) (see [Minor Chord Scales](/minor-chord-scales)).
+
+コード・シンボルは、特定の響きを指定する場合も、即興演奏の出発点となる場合もあります。トライアドのみが記されている場合、その機能や加える音は、旋律やスタイル、前後の和声によって変わります。たとえば、CはトニックとしてCmaj7やC6の形で弾くことも、Fへ向かうドミナントとしてC7の形で弾くこともできます。Cmaj7やC7と記せば、7度がBかB♭かを指定でき、意図する機能も明確になります。Cmとだけ記されたコードは、調や旋律によって、iiやvi（Cm7）、iii、あるいはマイナー・トニック（Cm6やCm(maj7)）として機能します（[マイナーのコード・スケール](/minor-chord-scales)を参照）。
+
+A diminished triad can also suggest a dominant chord. Cdim (C, E♭, G♭) contains the 3rd, 5th, and 7th of A♭7, forming a rootless dominant chord. With the diminished 7th added, Cdim7 (C, E♭, G♭, and A, spelled B♭♭) functions as a rootless B7(♭9), or, equivalently, as D7, F7, or A♭7 with a ♭9 (see [Using Diminished Sevenths](/using-diminished-sevenths)).
+
+ディミニッシュ・トライアドは、ドミナント・コードを示すこともあります。Cdim（C、E♭、G♭）はA♭7の3度、5度、7度を含み、ルートを省いたドミナント・コードを形作ります。ディミニッシュの7度を加えたCdim7（C、E♭、G♭、およびB♭♭と綴るA）は、ルートを省いたB7(♭9)として機能します。また、同じ音をD7、F7、A♭7の♭9として捉えることもできます（[ディミニッシュ・セブンスの使い方](/using-diminished-sevenths)を参照）。
+
+In modal and modern harmony, composers such as Wayne Shorter and Herbie Hancock sometimes write a triad over a different bass note, as in D/C or E♭/F. These voicings can resemble dominant chords, but the notation presents the triad and bass as separate layers. Depending on the context, they may be used for their color rather than to create a dominant pull toward another chord (see [Modal Jazz](/modal-jazz) and [Triads Inside Scales](/triads-in-scales)).
+
+モーダルな和声やモダンな和声では、ウェイン・ショーターやハービー・ハンコックのような作曲家が、D/CやE♭/Fのように、異なるベース音の上にトライアドを書くことがあります。こうしたボイシングはドミナント・コードに似ることもありますが、この表記ではトライアドとベースが別々の層として示されます。前後の文脈によっては、別のコードへ向かうドミナントの機能ではなく、その響きの色を生かすために使われます（[モード・ジャズ](/modal-jazz)と[スケールの中のトライアド](/triads-in-scales)を参照）。
+
+In blues, gospel, and early swing, a sixth chord (C6 or C6/9) can be a useful way to voice a plain C instead of Cmaj7. The major 7th, B, may clash with the B♭ in a bluesy melody (see [Blues](/blues)).
+
+ブルースやゴスペル、初期のスウィングでは、Cとだけ書かれたコードをCmaj7ではなく、6のコード（C6やC6/9）として弾くのもよいでしょう。長7度のBが、ブルースらしい旋律に含まれるB♭とぶつかることがあるためです（[ブルース](/blues)を参照）。
+
+When a triad sits above a bass note or shell as an upper structure, keeping the upper part as a triad can preserve the distinct sound of the two layers. See [Upper Structure Triads](/upper-structure-triads) for more on how the layers work together.
+
+トライアドがベース音やシェルの上にアッパー・ストラクチャーとして置かれる場合、上声部をトライアドの形に保つことで、2つの層それぞれの響きを際立たせられます。両者の働きについて詳しくは、[アッパー・ストラクチャー・トライアド](/upper-structure-triads)を参照してください。

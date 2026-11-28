@@ -2,51 +2,61 @@
 title: "Functional Harmony 機能和声"
 slug: functional-harmony
 ---
-Functional harmony describes chords by what they do in relation to the tonic, the home chord, rather than by the notes they contain. Every chord in a key belongs to one of three functions (see [Diatonic Chords](/diatonic-chords)): tonic (T) is rest, subdominant (SD) moves away, and dominant (D) is tension that wants to return to the tonic. A progression is then a movement between these states, and the most basic one is a complete round trip: T, SD, D, T.
+Functional harmony describes how chords relate to the tonic—the chord that feels like home—and to one another. Rather than focusing only on the notes a chord contains, it considers the chord’s role in a progression. A chord can feel settled, move away from home, or create tension that draws it back; progressions move among these states. This approach to understanding chords originated in European classical music and was later developed further in jazz and popular-music theory. It is one way to hear chords, not a strict rule, but it helps explain why many progressions sound the way they do.
 
-機能和声は、和音を、含む音によってではなく、主和音（トニック、家となる和音）との関係で何をするかによって説明します。調の中のどの和音も、3つの機能のどれかに属します（[ダイアトニック・コード](/diatonic-chords)を参照）。トニック（T）は休息、サブドミナント（SD）は離れていく動き、ドミナント（D）はトニックへ戻りたがる緊張です。進行は、これらの状態のあいだの動きとして捉えられ、最も基本的なものは一巡りの往復、T、SD、D、Tです。
+機能和声は、和音どうしが主和音（トニック、家のように落ち着く和音）とどう関わるかに注目します。和音に含まれる音だけでなく、和声進行の中で果たす役割を捉えます。和音は安定して聞こえることもあれば、主和音から離れたり、そこへ戻ろうとする緊張を生んだりします。和声進行はこうした状態のあいだを移り変わります。こうした和音の捉え方はヨーロッパのクラシック音楽に由来し、のちにジャズやポピュラー音楽の理論でも発展しました。これは和音を聴くためのひとつの見方であり、厳密な規則ではありませんが、多くの和声進行がなぜそのように聞こえるのかを理解する手がかりになります。
 
-The functions follow some tendencies. A tonic can go to anything. A subdominant usually goes on to a dominant, or back to the tonic. A dominant goes to the tonic. Going from a dominant back to a subdominant is possible but sounds like a step backward.
+# Three Functions
+# 3つの機能
 
-機能にはいくつかの傾向があります。トニックはどこへでも進めます。サブドミナントはふつうドミナントへ進むか、トニックに戻ります。ドミナントはトニックへ進みます。ドミナントからサブドミナントへ戻ることもできますが、後戻りのように聞こえます。
+Every chord in a key belongs to one of three functions (see [Diatonic Chords](/diatonic-chords)). The tonic (T) provides rest: it includes I, along with vi and iii, which share two notes with I. The subdominant (SD) moves away from home: it includes IV and ii, which shares two notes with IV. The dominant (D) creates tension that wants to resolve to the tonic: it includes V and vii°, which shares with V7 the tritone B–F at the heart of the dominant. Chords that share notes also share a function, so one chord can substitute for another within the same function.
 
-Chords that share notes share a function. Am shares two notes with C, so it can stand in for the tonic; Dm shares two with F, a subdominant; and Bdim shares the tritone B–F with G7, the core of the dominant. Roots that move down by a fifth (or up by a fourth), as in D to G to C, make the strongest progressions.
+調の中のどの和音も、3つの機能のいずれかに属します（[ダイアトニック・コード](/diatonic-chords)を参照）。トニック（T）は休息をもたらします。Iに加え、Iと2音を共有するviとiiiもトニックです。サブドミナント（SD）は家から離れる動きを生みます。IVに加え、IVと2音を共有するiiもサブドミナントです。ドミナント（D）はトニックへ解決しようとする緊張を生みます。Vに加え、ドミナントの核となるトライトーンB–FをV7と共有するvii°もドミナントです。音を共有する和音は機能も共有するため、同じ機能の中では、ある和音を別の和音で置き換えられます。
 
-音を共有する和音は、機能も共有します。AmはCと2音を共有するのでトニックの代わりになり、DmはFと2音を共有してサブドミナントに、BdimはG7とドミナントの核である三全音B–Fを共有します。DからG、Cのように、ルートが5度下（または4度上）へ動く進行が最も強い進行になります。
+These functions tend to move in certain ways. A tonic can move to any function. A subdominant usually moves to a dominant or back to the tonic. A dominant moves to the tonic. A dominant can move back to a subdominant, but this sounds like a step backward. The most basic progression makes a complete round trip: T–SD–D–T. Root movements down a fifth (or up a fourth), as in D–G–C, create the strongest connections.
 
-Functional harmony grew out of European classical music and was generalized by the theory of jazz and popular music. It is one way of hearing chords, not a law. Plenty of music works otherwise, as [Beyond Functional Harmony](/non-functional-harmony) shows.
+機能どうしの進み方には、いくつかの傾向があります。トニックはどの機能にも進めます。サブドミナントはふつうドミナントへ進むか、トニックに戻ります。ドミナントはトニックへ進みます。ドミナントからサブドミナントへ戻ることもできますが、後戻りのように聞こえます。最も基本的な進行は、T–SD–D–Tと一巡する形です。D–G–Cのようにルートが5度下（または4度上）へ動くと、最も強いつながりが生まれます。
 
-機能和声はヨーロッパのクラシック音楽から生まれ、ジャズやポピュラー音楽の理論によって一般化されました。和音の聞き方のひとつであって、法則ではありません。[機能和声の外へ](/non-functional-harmony)で見るように、ほかの仕組みで成り立つ音楽もたくさんあります。
+Minor keys use the same three functions: i is the tonic, iv and iiø7 are subdominants, and V7, borrowed from the harmonic minor scale, is the dominant (see [Chords in Minor Keys](/minor-key-chords)).
 
-# Examples
-# 例
+短調にも同じ3つの機能があります。iがトニック、ivとiiø7がサブドミナント、そしてハーモニック・マイナー（和声的短音階）から借りたV7がドミナントです（[短調の和音](/minor-key-chords)を参照）。
 
-Choose an **Example** and press **Play**, or click a chord to hold it. The line at the bottom shows each chord's function. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+# Basic Examples
+# 基本的な例
 
-**Example**を選んで**Play**を押すか、和音をクリックして鳴らしてみましょう。いちばん下の行に、それぞれの和音の機能が表示されます。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+The examples below show a few common ways chords can move between functions. They are not an exhaustive list—many other progressions are possible.
+
+下の例は、コードが異なる機能のあいだを進む、いくつかのよくある形です。すべてを網羅しているわけではなく、ほかにもさまざまな進行があります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=functional&key" title="Functional harmony" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
--   **T–SD–D–T:** Cmaj7, Fmaj7, G7, Cmaj7, the full cycle.
+**T–SD–D–T:** Cmaj7–Fmaj7–G7–Cmaj7 makes a complete round trip. Cmaj7 establishes the tonic; Fmaj7 moves away from it, G7 creates tension, and the return to Cmaj7 brings that tension to rest.
 
--   **ii–V–I:** Dm7, G7, Cmaj7, the most common cadence in jazz and common in pop as well. ii replaces IV as the subdominant, and the roots fall by fifths.
+**T–SD–D–T：** Cmaj7–Fmaj7–G7–Cmaj7は、一巡りする進行です。Cmaj7がトニックを定め、Fmaj7でそこから離れ、G7で緊張を生み、Cmaj7に戻ることで落ち着きます。
 
--   **I–vi–ii–V:** a turnaround, which ends on the dominant so that it leads back to its own start. It loops until stopped.
+**ii–V–I:** Dm7–G7–Cmaj7 is a common cadence in jazz and pop. Dm7 takes a subdominant role like Fmaj7: it prepares the dominant G7, which then resolves to Cmaj7. The roots move down by fifths from D to G to C.
 
--   **iii–vi–ii–V–I:** roots falling by fifths all the way home, each chord pulling to the next.
+**ii–V–I：** Dm7–G7–Cmaj7は、ジャズやポップスでよく使われる終止形です。Dm7はFmaj7と同じようにサブドミナントの役割を担い、ドミナントのG7へ導きます。G7はCmaj7に解決します。ルートはDからG、Cへと5度ずつ下がります。
 
--   **Substitutes:** the same round trip with other chords of the same functions: Cmaj7, Em7 (T), Dm7 (SD), Bm7♭5 (D), and Am7. It ends on a tonic, but on vi rather than I, which sounds less final.
+**I–vi–ii–V:** Cmaj7–Am7–Dm7–G7 is a turnaround: after starting on the tonic, it moves through vi and the subdominant ii to the dominant V. Ending on G7 creates a pull back to Cmaj7 when the progression repeats.
 
--   **I–V–vi–IV:** a pop loop that does not follow the classical order: the dominant goes to vi, a tonic, and then to the subdominant.
+**I–vi–ii–V：** Cmaj7–Am7–Dm7–G7は、ターンアラウンドと呼ばれる進行です。トニックからvi、サブドミナントのiiを経て、ドミナントのVに進みます。G7で終わることで、進行が繰り返されるときにCmaj7へ戻ろうとする力が生まれます。
 
--   **T–SD–D–T：** Cmaj7、Fmaj7、G7、Cmaj7と、一巡りします。
+**iii–vi–ii–V–I:** Em7–Am7–Dm7–G7–Cmaj7 lengthens the path back to the tonic. The roots descend by fifths, connecting the chords in a sequence that leads to the familiar ii–V–I. Although not every chord is a dominant, the descending-fifth motion creates continuity as the functions change.
 
--   **ii–V–I：** Dm7、G7、Cmaj7。ジャズで最もよく使われる終止形で、ポップスでもよく使われます。iiがIVの代わりにサブドミナントを担い、ルートは5度ずつ下がります。
+**iii–vi–ii–V–I：** Em7–Am7–Dm7–G7–Cmaj7は、トニックに戻るまでの道のりを長くする進行です。ルートが5度ずつ下がってコードをつなぎ、おなじみのii–V–Iへと導きます。すべてのコードがドミナントというわけではありませんが、機能が変わる中でも、5度下行が進行に一貫性をもたらします。
 
--   **I–vi–ii–V：** ターンアラウンド。ドミナントで終わるので、自分の始まりへと戻っていきます。止めるまで繰り返します。
+**Substitutes:** Cmaj7–Em7–Dm7–Bm7♭5–Am7 uses different chords to serve the same broad functions. Em7 shares notes with the tonic Cmaj7, and Dm7 prepares for the dominant. Bm7♭5 shares the B–F tritone with G7. The progression ends on Am7 (vi), a tonic substitute, rather than Cmaj7 (I), so the arrival can feel less final.
 
--   **iii–vi–ii–V–I：** ルートが5度ずつ下がって家まで帰り、それぞれの和音が次の和音を引き寄せます。
+**Substitutes：** Cmaj7–Em7–Dm7–Bm7♭5–Am7は、同じ大まかな機能を別のコードで担う進行です。Em7はトニックのCmaj7と音を共有し、Dm7はドミナントへの準備をします。Bm7♭5はG7とトライトーンのB–Fを共有します。最後はCmaj7（I）ではなく、トニックの代理であるAm7（vi）に着くため、終止感が弱くなります。
 
--   **Substitutes：** 同じ往復を、同じ機能のほかの和音で。Cmaj7、Em7（T）、Dm7（SD）、Bm7♭5（D）、そしてAm7。トニックで終わりますが、IではなくviなのでIほどの終止感はありません。
+**I–V–vi–IV:** Cmaj7–G7–Am7–Fmaj7 is a loop that takes a different path. Instead of resolving directly to I, V moves to vi, a tonic substitute. IV then leads back toward I as the loop repeats, creating a sense of continuity rather than strong resolution.
 
--   **I–V–vi–IV：** クラシックの順序に従わないポップスの繰り返しです。ドミナントがトニックのviへ進み、それからサブドミナントへ進みます。
+**I–V–vi–IV：** Cmaj7–G7–Am7–Fmaj7は、別の道筋をたどるループです。Iへ直接解決するのではなく、Vはトニックの代理であるviへ進みます。続いてIVからIへ戻る流れが繰り返されるため、強い終止感よりも連続性が感じられます。
+
+# Next Steps
+# 次のステップ
+
+This is just a starting point. Borrowing chords from other keys, adding chords between existing ones, substituting chords, and changing keys can all add variety to a progression. The following pages explore these techniques.
+
+ここで取り上げたのは、出発点にすぎません。他の調から和音を借りたり、既存の和音の間に加えたり、別の和音に置き換えたり、転調したりすることで、進行に変化をつけられます。以下のページでは、こうした手法を紹介します。

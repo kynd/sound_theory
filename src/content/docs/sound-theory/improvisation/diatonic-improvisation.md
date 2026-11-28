@@ -16,9 +16,9 @@ A simple way to make a line follow the chords is to place the chord tones on the
 # Hearing It
 # 聞いてみる
 
-Choose an **Example** and press **Play**. Each phrase uses only the white keys, with a chord tone on every beat. **I–vi–ii–V** and **iii–vi–ii–V–I** stay in C major; **i–♭VI–♭III–♭VII** is in A minor, with the same notes; and the **Dorian vamp** rocks between Dm7 and G7, the white keys heard from D, the sound of Miles Davis's "So What" (1959). Watch how each line turns toward the new chord at the bar line.
+Choose an **Example** and press **Play**. Each phrase uses only the white keys, with a chord tone on every beat. **I–vi–ii–V** and **iii–vi–ii–V–I** stay in C major; **i–♭VI–♭III–♭VII** is in A minor, with the same notes; and the **Dorian vamp** rocks between Dm7 and G7, the white keys heard from D, the sound of Miles Davis's "[So What](https://www.youtube.com/watch?v=zqNTltOGh5c)" (1959). Watch how each line turns toward the new chord at the bar line.
 
-**Example**を選んで**Play**を押してみましょう。どのフレーズも白鍵だけを使い、拍ごとに和音の音を置いています。**I–vi–ii–V**と**iii–vi–ii–V–I**はCメジャーにとどまり、**i–♭VI–♭III–♭VII**は同じ音でAマイナーです。**Dorian vamp**はDm7とG7のあいだを行き来する、Dから聞いた白鍵、マイルス・デイヴィスの「ソー・ホワット」（1959年）の響きです。小節線で、旋律が新しい和音のほうへ向きを変える様子を見てみましょう。
+**Example**を選んで**Play**を押してみましょう。どのフレーズも白鍵だけを使い、拍ごとに和音の音を置いています。**I–vi–ii–V**と**iii–vi–ii–V–I**はCメジャーにとどまり、**i–♭VI–♭III–♭VII**は同じ音でAマイナーです。**Dorian vamp**はDm7とG7のあいだを行き来する、Dから聞いた白鍵、マイルス・デイヴィスの「[ソー・ホワット](https://www.youtube.com/watch?v=zqNTltOGh5c)」（1959年）の響きです。小節線で、旋律が新しい和音のほうへ向きを変える様子を見てみましょう。
 
 Then turn off **Phrase** and play along with the mouse or the keys from A to ; on your computer keyboard. Start by landing on a chord tone at the start of each bar, then fill the space between. The demo plays in C (A minor for **i–♭VI–♭III–♭VII**), as in the text; choose a **Key** to play in another key.
 

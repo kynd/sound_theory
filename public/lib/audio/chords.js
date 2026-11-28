@@ -702,13 +702,12 @@ export const FUNCTIONAL_PROGRESSIONS = [
         ['Cmaj7', 'I', 'T'], ['Em7', 'iii', 'T'], ['Dm7', 'ii', 'SD'], ['Bm7♭5', 'viiø', 'D'], ['Am7', 'vi', 'T'],
     ]) },
     { id: 'pop', label: 'I–V–vi–IV', tempo: 135, loop: true, chords: chords(4, [
-        ['C', 'I', 'T'], ['G', 'V', 'D'], ['Am', 'vi', 'T'], ['F', 'IV', 'SD'],
+        ['Cmaj7', 'I', 'T'], ['G7', 'V', 'D'], ['Am7', 'vi', 'T'], ['Fmaj7', 'IV', 'SD'],
     ]) },
 ];
 
 /**
- * Dominant motion: V and V7 to I, V7 to a minor i, secondary dominants, and a chain of
- * dominants each resolving a fifth down to the next.
+ * Dominant motion: V and V7 to I, and V7 to a minor i.
  */
 export const DOMINANT_MOTION_PROGRESSIONS = [
     { id: 'v-i', label: 'V–I', tempo: 120, chords: chords(4, [
@@ -720,17 +719,11 @@ export const DOMINANT_MOTION_PROGRESSIONS = [
     { id: 'v7-i-minor', label: 'V7–i', tempo: 120, chords: chords(4, [
         ['Cm', 'i'], ['G7', 'V7'], ['Cm', 'i'],
     ]) },
-    { id: 'secondary-dominants', label: 'Secondary dominants', tempo: 135, chords: chords(4, [
-        ['Cmaj7', 'I'], ['A7', 'V7/ii'], ['Dm7', 'ii'], ['D7', 'V7/V'], ['G7', 'V7'], ['Cmaj7', 'I'],
-    ]) },
-    { id: 'dominant-chain', label: 'Chain of dominants', tempo: 135, chords: chords(4, [
-        ['E7', 'V7/vi'], ['A7', 'V7/ii'], ['D7', 'V7/V'], ['G7', 'V7'], ['C', 'I'],
-    ]) },
 ];
 
 /**
- * The ii–V: to I in major and to i in minor, a ii–V to each chord in turn, and ii–Vs
- * stepping down by whole steps through keys.
+ * The ii–V: to I in major and to i in minor, and ii–Vs stepping down by whole steps
+ * through keys.
  */
 export const TWO_FIVE_PROGRESSIONS = [
     { id: 'ii-v-i', label: 'ii–V–I', tempo: 135, chords: chords(4, [
@@ -739,10 +732,6 @@ export const TWO_FIVE_PROGRESSIONS = [
     { id: 'minor-ii-v-i', label: 'Minor ii–V–i', tempo: 135, chords: chords(4, [
         ['Dm7♭5', 'iiø7'], ['G7', 'V7'], ['Cm6', 'i6'], ['Cm6', 'i6'],
     ]) },
-    { id: 'ii-v-chain', label: 'ii–V to ii–V', tempo: 120, chords: [
-        ...chords(2, [['Em7', 'ii7/ii'], ['A7', 'V7/ii'], ['Dm7', 'ii7'], ['G7', 'V7']]),
-        ...chords(8, [['Cmaj7', 'Imaj7']]),
-    ] },
     { id: 'descending-ii-v', label: 'Descending ii–Vs', tempo: 120, chords: [
         ...chords(2, [['Dm7', 'ii7'], ['G7', 'V7']]),
         ...chords(4, [['Cmaj7', 'Imaj7']]),
@@ -759,7 +748,7 @@ export const RESOLUTION_PROGRESSIONS = [
         ['Cmaj7', 'I'], ['D♭maj7', '♭IImaj7'], ['Cmaj7', 'I'],
     ]) },
     { id: 'chromatic-mediants', label: 'Chromatic mediants', tempo: 120, chords: chords(4, [
-        ['Cmaj7', 'I'], ['A♭maj7', '♭VImaj7'], ['Cmaj7', 'I'], ['Emaj7', 'IIImaj7'], ['Cmaj7', 'I'],
+        ['C', 'I'], ['A♭', '♭VI'], ['C', 'I'], ['E', 'III'], ['C', 'I'],
     ]) },
     { id: 'plagal', label: 'Plagal', tempo: 120, chords: chords(4, [
         ['C', 'I'], ['F', 'IV'], ['C', 'I'], ['Fm', 'iv'], ['C', 'I'],
@@ -793,6 +782,119 @@ export const SUBDOMINANT_MINOR_PROGRESSIONS = [
     ]) },
     { id: 'neapolitan', label: 'Neapolitan', tempo: 120, chords: chords(4, [
         ['Cm', 'i', 'T'], ['D♭/F', '♭II6', 'SDm'], ['G7', 'V7', 'D'], ['Cm', 'i', 'T'],
+    ]) },    // Borrowed from the other modes on C: Mixolydian's ♭VII, Lydian's major II, and
+    // Phrygian's ♭II.
+    { id: 'mixolydian', label: 'I–♭VII–IV–I', tempo: 120, chords: chords(4, [
+        ['C', 'I', 'T'], ['B♭', '♭VII', ''], ['F', 'IV', 'SD'], ['C', 'I', 'T'],
+    ]) },
+    { id: 'lydian', label: 'I–II', tempo: 100, loop: true, chords: chords(4, [
+        ['Cmaj7', 'Imaj7', 'T'], ['D/C', 'II/I', ''],
+    ]) },
+    { id: 'phrygian', label: '♭IImaj7–I', tempo: 100, chords: chords(4, [
+        ['Cmaj7', 'Imaj7', 'T'], ['D♭maj7', '♭IImaj7', ''], ['Cmaj7', 'Imaj7', 'T'],
+    ]) },
+];
+
+/** Hand-voiced chords: `[symbol, roman, notes]`, the notes bass first. */
+const handVoiced = (beats, list) => list.map(([symbol, roman, notes]) => ({ symbol, roman, beats, notes }));
+
+/**
+ * Secondary dominants: the V7 of each diatonic chord before it, I–VI7–ii–V, a secondary
+ * ii–V, and dominants chained down in fifths, alone and with their own ii chords.
+ */
+export const SECONDARY_DOMINANT_PROGRESSIONS = [
+    { id: 'each-chord', label: 'V7 of each chord', tempo: 120, chords: [
+        ...chords(2, [
+            ['A7', 'V7/ii'], ['Dm7', 'ii7'], ['B7', 'V7/iii'], ['Em7', 'iii7'], ['C7', 'V7/IV'], ['Fmaj7', 'IVmaj7'],
+            ['D7', 'V7/V'], ['G7', 'V7'], ['E7', 'V7/vi'], ['Am7', 'vi7'], ['G7', 'V7'],
+        ]),
+        ...chords(4, [['Cmaj7', 'Imaj7']]),
+    ] },
+    { id: 'i-vi-ii-v', label: 'I–VI7–ii–V', tempo: 135, loop: true, chords: chords(4, [
+        ['Cmaj7', 'Imaj7'], ['A7', 'V7/ii'], ['Dm7', 'ii7'], ['G7', 'V7'],
+    ]) },
+    { id: 'secondary-ii-v', label: 'Secondary ii–V', tempo: 120, chords: [
+        ...chords(4, [['Cmaj7', 'Imaj7']]),
+        ...chords(2, [['Em7♭5', 'iiø7/ii'], ['A7', 'V7/ii'], ['Dm7', 'ii7'], ['G7', 'V7']]),
+        ...chords(4, [['Cmaj7', 'Imaj7']]),
+    ] },
+    { id: 'extended-dominants', label: 'Extended dominants', tempo: 120, chords: chords(4, [
+        ['E7', 'V7/vi'], ['A7', 'V7/ii'], ['D7', 'V7/V'], ['G7', 'V7'], ['Cmaj7', 'Imaj7'],
+    ]) },
+    { id: 'extended-ii-vs', label: 'Extended ii–Vs', tempo: 120, chords: [
+        ...chords(2, [
+            ['Bm7', ''], ['E7', 'V7/vi'], ['Em7', ''], ['A7', 'V7/ii'],
+            ['Am7', ''], ['D7', 'V7/V'], ['Dm7', 'ii7'], ['G7', 'V7'],
+        ]),
+        ...chords(4, [['Cmaj7', 'Imaj7']]),
+    ] },
+];
+
+/**
+ * Tritone substitution, every chord with its root, 5th, 3rd, and 7th, the 5th just
+ * above the root so the 3rd and 7th stay on top and the shared tritone shows: G7 and
+ * D♭7 over the same B and F, ii–V–I against ii–subV–I, and two ii–Vs in a row,
+ * Em7–A7–Dm7–G7, against Em7–E♭7–Dm7–D♭7, whose bass falls by half steps under the same
+ * guide tones. Every chord is struck twice, on beats 1 and 3, at 144 BPM.
+ */
+export const TRITONE_SUB_PROGRESSIONS = [
+    { id: 'same-tritone', label: 'G7 and D♭7', chords: handVoiced(4, [
+        ['G7', 'V7', [43, 50, 53, 59]], ['D♭7', 'subV7', [37, 44, 53, 59]],
+        ['G7', 'V7', [43, 50, 53, 59]], ['D♭7', 'subV7', [37, 44, 53, 59]], ['Cmaj7', 'Imaj7', [36, 43, 52, 59]],
+    ]) },
+    { id: 'ii-v-i', label: 'ii–V–I', chords: handVoiced(4, [
+        ['Dm7', 'ii7', [38, 45, 53, 60]], ['G7', 'V7', [43, 50, 53, 59]], ['Cmaj7', 'Imaj7', [36, 43, 52, 59]],
+    ]) },
+    { id: 'ii-subv-i', label: 'ii–subV–I', chords: handVoiced(4, [
+        ['Dm7', 'ii7', [38, 45, 53, 60]], ['D♭7', 'subV7', [37, 44, 53, 59]], ['Cmaj7', 'Imaj7', [36, 43, 52, 59]],
+    ]) },
+    { id: 'ii-vs', label: 'ii–Vs', chords: handVoiced(4, [
+        ['Em7', 'ii7/ii', [40, 47, 50, 55]], ['A7', 'V7/ii', [45, 49, 52, 55]], ['Dm7', 'ii7', [38, 45, 48, 53]],
+        ['G7', 'V7', [43, 47, 50, 53]], ['Cmaj7', 'Imaj7', [36, 43, 47, 52]],
+    ]) },
+    { id: 'ii-vs-sub', label: 'With tritone substitutes', chords: handVoiced(4, [
+        ['Em7', 'ii7/ii', [40, 47, 50, 55]], ['E♭7', 'subV7/ii', [39, 46, 49, 55]], ['Dm7', 'ii7', [38, 45, 48, 53]],
+        ['D♭7', 'subV7', [37, 44, 47, 53]], ['Cmaj7', 'Imaj7', [36, 43, 47, 52]],
+    ]) },
+].map(p => ({ ...p, tempo: 144, comp: [['all', 2]] }));
+
+/**
+ * Diminished seventh chords: one chord under four names, vii°7 beside V7(♭9), passing
+ * diminished chords between diatonic chords (and C♯°7 beside the A7(♭9) it stands for),
+ * and the common-tone diminished, C°7 over a held C resolving to C6.
+ */
+export const DIMINISHED_PROGRESSIONS = [
+    // The three diminished sevenths, each played under its four names, every name an
+    // inversion of the same four notes.
+    { id: 'symmetry', label: 'B, D, F, A♭', tempo: 90, chords: handVoiced(2, [
+        ['Bdim7', '', [47, 50, 53, 56]], ['Ddim7', '', [50, 53, 56, 59]],
+        ['Fdim7', '', [53, 56, 59, 62]], ['A♭dim7', '', [56, 59, 62, 65]],
+    ]) },
+    { id: 'symmetry-c', label: 'C, E♭, G♭, A', tempo: 90, chords: handVoiced(2, [
+        ['Cdim7', '', [48, 51, 54, 57]], ['E♭dim7', '', [51, 54, 57, 60]],
+        ['G♭dim7', '', [54, 57, 60, 63]], ['Adim7', '', [57, 60, 63, 66]],
+    ]) },
+    { id: 'symmetry-c-sharp', label: 'C♯, E, G, B♭', tempo: 90, chords: handVoiced(2, [
+        ['C♯dim7', '', [49, 52, 55, 58]], ['Edim7', '', [52, 55, 58, 61]],
+        ['Gdim7', '', [55, 58, 61, 64]], ['B♭dim7', '', [58, 61, 64, 67]],
+    ]) },
+    { id: 'dominant', label: 'V7(♭9) and vii°7', tempo: 100, chords: handVoiced(4, [
+        ['G7(♭9)', 'V7(♭9)', [43, 53, 56, 59, 62]], ['C', 'I', [48, 52, 55, 60]],
+        ['Bdim7', 'vii°7', [47, 53, 56, 59, 62]], ['C', 'I', [48, 52, 55, 60]],
+    ]) },
+    { id: 'passing', label: 'Passing diminished', tempo: 120, chords: [
+        ...chords(2, [['Cmaj7', 'Imaj7'], ['C♯dim7', '♯i°7'], ['Dm7', 'ii7'], ['D♯dim7', '♯ii°7']]),
+        ...chords(4, [['Em7', 'iii7']]),
+    ] },
+    { id: 'passing-dominant', label: 'V7(♭9)/ii and ♯i°7', tempo: 120, chords: [
+        ...chords(2, [['Cmaj7', 'Imaj7'], ['A7(♭9)', 'V7/ii']]),
+        ...chords(4, [['Dm7', 'ii7']]),
+        ...chords(2, [['Cmaj7', 'Imaj7'], ['C♯dim7', '♯i°7']]),
+        ...chords(4, [['Dm7', 'ii7']]),
+    ] },
+    { id: 'common-tone', label: 'Common-tone diminished', tempo: 100, chords: handVoiced(4, [
+        ['C6', 'I6', [48, 52, 55, 57]], ['Cdim7', 'I°7', [48, 51, 54, 57]],
+        ['C6', 'I6', [48, 52, 55, 57]], ['Cdim7', 'I°7', [48, 51, 54, 57]], ['C6', 'I6', [48, 52, 55, 57]],
     ]) },
 ];
 
@@ -864,9 +966,9 @@ export const REHARMONIZATION_PROGRESSIONS = [
 ];
 
 /**
- * Well-known progressions, one per section of the Chord Progressions page, in C (or A
- * minor) so they can be compared: one chord a bar unless the progression moves faster,
- * each struck on every beat, with the bass from C3.
+ * Well-known progressions that use only the chords of the key, one per section of the
+ * Diatonic Progression Examples page, in C so they can be compared: one chord a bar
+ * unless the progression moves faster, each struck on every beat, with the bass from C3.
  */
 export const COMMON_PROGRESSIONS = [
     { id: 'i-iv-v-i', label: 'I–IV–V–I', tempo: 168, chords: chords(4, [
@@ -893,11 +995,12 @@ export const COMMON_PROGRESSIONS = [
     { id: 'i-vi-ii-v', label: 'I–vi–ii–V', tempo: 120, chords: chords(2, [
         ['C', 'I'], ['Am', 'vi'], ['Dm', 'ii'], ['G', 'V'],
     ]) },
-    { id: 'i-bvii-iv-i', label: 'I–♭VII–IV–I', tempo: 168, chords: chords(4, [
-        ['C', 'I'], ['B♭', '♭VII'], ['F', 'IV'], ['C', 'I'],
+    { id: 'vi-iv-v-i', label: 'vi–IV–V–I', tempo: 144, chords: chords(4, [
+        ['Am', 'vi'], ['F', 'IV'], ['G', 'V'], ['C', 'I'],
     ]) },
-    { id: 'andalusian', label: 'i–♭VII–♭VI–V', tempo: 150, key: 'A', chords: chords(4, [
-        ['Am', 'i'], ['G', '♭VII'], ['F', '♭VI'], ['E', 'V'],
+    { id: 'circle', label: 'Circle of fifths', tempo: 144, chords: chords(4, [
+        ['Am7', 'vi7'], ['Dm7', 'ii7'], ['G7', 'V7'], ['Cmaj7', 'Imaj7'],
+        ['Fmaj7', 'IVmaj7'], ['Bm7♭5', 'viiø7'], ['E7', 'V7/vi'], ['Am7', 'vi7'],
     ]) },
 ].map(p => ({ ...p, loop: true, bassLow: C - 12, comp: EVERY_BEAT }));
 
@@ -2358,45 +2461,50 @@ export const STYLE_PROGRESSIONS = [
         ]) },
 ].map(p => ({ loop: true, drumEffects: LOFI_DRUMS, chordEffects: LOFI_CHORDS, ...p }));
 
-// ── J-pop progressions ──
+// ── Non-diatonic progressions ──
 
 /**
- * Progressions common in Japanese pop, with their Japanese names: the royal road
- * (王道進行, IVmaj7–V7–iii7–vi7) and its longer form with a secondary dominant; the
- * Komuro progression (小室進行, vi–IV–V–I); the Canon progression (カノン進行); the
- * Marusa progression (丸サ進行, IVmaj7–III7–vi7–v7–I7); a line cliché (a minor chord
- * whose top or bass voice falls by half steps); borrowed chords (IV–iv–I and ♭VI–♭VII–I);
- * a dense, chromatic progression in the spirit of aiko; and a last chorus a whole step
- * up. Struck on every eighth note with the bass on the beat, over an eighth-note beat.
+ * Well-known progressions that reach outside the key, one per section of the
+ * Non-Diatonic Progression Examples page, in C (the Andalusian in A minor; labels are
+ * plain English and Roman numerals, for every reader):
+ *   - chords from other scales: I–♭VII–IV–I (♭VII from Mixolydian) and the Andalusian
+ *     i–♭VII–♭VI–V (V from the harmonic minor);
+ *   - secondary dominants: vi reached through its own ii–V, I–ii7/vi–V7/vi–vi (as in
+ *     "Yesterday"), and IVmaj7–III7–vi7–v7–I7, the "Just the Two of Us" progression;
+ *   - chromatic motion: a line inside the chord, I–Imaj7–I7–IV with the top voice
+ *     falling C, B, B♭, A (as in "Something") and a bass falling A, G, F♯, F under A
+ *     minor (as in "While My Guitar Gently Weeps"), hand-voiced so the moving voice is
+ *     easy to hear; and a dense, chromatic progression gathering secondary dominants, a
+ *     passing diminished chord, a minor ii–V, and chords borrowed from C minor;
+ *   - a last chorus a half step up, entered through the new key's dominant.
+ * Struck on every eighth note with the bass on the beat, over an eighth-note beat.
  */
 const POP_COMP = [['all', 1], ['upper', 0.5], ['upper', 0.5], ['bass', 0.5], ['upper', 0.5], ['upper', 1]];
-export const JPOP_PROGRESSIONS = [
-    { id: 'royal-road', label: '王道進行', chords: chords(4, [
-        ['Fmaj7', 'IVmaj7'], ['G7', 'V7'], ['Em7', 'iii7'], ['Am7', 'vi7'],
+export const MORE_PROGRESSIONS = [
+    { id: 'i-bvii-iv-i', label: 'I–♭VII–IV–I', chords: chords(4, [
+        ['C', 'I'], ['B♭', '♭VII'], ['F', 'IV'], ['C', 'I'],
     ]) },
-    { id: 'royal-road-long', label: '王道進行, longer', chords: [
-        ...chords(4, [['Fmaj7', 'IVmaj7'], ['G7', 'V7'], ['Em7', 'iii7'], ['A7', 'V7/ii']]),
-        ...chords(4, [['Dm7', 'ii7'], ['G7', 'V7']]), ...chords(8, [['C', 'I']]),
-    ] },
-    { id: 'komuro', label: '小室進行', chords: chords(4, [
-        ['Am', 'vi'], ['F', 'IV'], ['G', 'V'], ['C', 'I'],
+    { id: 'andalusian', label: 'i–♭VII–♭VI–V', key: 'A', chords: chords(4, [
+        ['Am', 'i'], ['G', '♭VII'], ['F', '♭VI'], ['E', 'V'],
     ]) },
-    { id: 'canon', label: 'カノン進行', chords: chords(2, [
-        ['C', 'I'], ['G/B', 'V⁶'], ['Am', 'vi'], ['Em/G', 'iii⁶'], ['F', 'IV'], ['C/E', 'I⁶'], ['F', 'IV'], ['G', 'V'],
-    ]) },
-    { id: 'marusa', label: '丸サ進行', chords: [
+    { id: 'two-of-us', label: 'Just the Two of Us', chords: [
         ...chords(4, [['Fmaj7', 'IVmaj7'], ['E7', 'V7/vi'], ['Am7', 'vi7']]),
         ...chords(2, [['Gm7', 'v7'], ['C7', 'I7']]),
     ] },
-    { id: 'cliche', label: 'Line cliché', chords: [
-        ...chords(4, [['Am', 'vi'], ['AmMaj7/G♯', 'vi(maj7)'], ['Am7/G', 'vi7'], ['Am6/F♯', 'vi6']]),
-        ...chords(4, [['Fmaj7', 'IVmaj7'], ['Fm6', 'iv6'], ['C/E', 'I⁶'], ['G7sus4', 'V7sus4']]),
+    { id: 'line-top', label: 'A falling top line', chords: [
+        hv('C', 'I', [36, 55, 64, 72]), hv('Cmaj7', 'Imaj7', [36, 55, 64, 71]),
+        hv('C7', 'I7', [36, 55, 64, 70]), hv('F', 'IV', [41, 60, 65, 69]),
     ] },
-    { id: 'borrowed', label: 'Borrowed chords', chords: [
-        ...chords(4, [['F', 'IV'], ['Fm', 'iv'], ['C', 'I'], ['C', 'I']]),
-        ...chords(4, [['A♭', '♭VI'], ['B♭', '♭VII'], ['C', 'I'], ['C', 'I']]),
+    { id: 'line-bass', label: 'A falling bass', chords: [
+        hv('Am', 'vi', [45, 60, 64, 69]), hv('Am/G', 'vi⁴₂', [43, 60, 64, 69]),
+        hv('D/F♯', 'II⁶', [42, 62, 66, 69]), hv('Fmaj7', 'IVmaj7', [41, 60, 64, 69]),
     ] },
-    { id: 'chromatic', label: 'Chromatic, in the spirit of aiko', chords: [
+    { id: 'into-vi', label: 'Into vi with its ii–V', chords: [
+        ...chords(4, [['C', 'I']]),
+        ...chords(2, [['Bm7', 'ii7/vi'], ['E7', 'V7/vi'], ['Am', 'vi'], ['Am/G', 'vi⁴₂'], ['F', 'IV'], ['G7', 'V7']]),
+        ...chords(4, [['C', 'I']]),
+    ] },
+    { id: 'chromatic', label: 'Chromatic', chords: [
         ...chords(4, [['Fmaj7', 'IVmaj7']]),
         ...chords(2, [['E7', 'V7/vi'], ['E♭dim7', '♭iii°7']]),
         ...chords(4, [['Dm7', 'ii7']]),
@@ -2406,10 +2514,10 @@ export const JPOP_PROGRESSIONS = [
         ...chords(2, [['Dm7', 'ii7'], ['G7sus4', 'V7sus4']]), ...chords(4, [['Cmaj7', 'Imaj7']]),
     ] },
     { id: 'key-change', label: 'Last chorus up a step', chords: [
-        ...chords(4, [['Fmaj7', 'IVmaj7'], ['G7', 'V7'], ['Em7', 'iii7'], ['Am7', 'vi7']]),
-        ...chords(4, [['Fmaj7', 'IVmaj7'], ['G7', 'V7'], ['C', 'I']]), ...chords(4, [['A7', 'V7/II']]),
-        ...chords(4, [['Gmaj7', 'IVmaj7'], ['A7', 'V7'], ['F♯m7', 'iii7'], ['Bm7', 'vi7']]),
-        ...chords(4, [['Gmaj7', 'IVmaj7'], ['A7', 'V7'], ['D', 'I'], ['D', 'I']]),
+        ...chords(4, [['C', 'I'], ['G', 'V'], ['Am', 'vi'], ['F', 'IV']]),
+        ...chords(4, [['C', 'I'], ['G', 'V'], ['C', 'I'], ['A♭7', 'V7/♭II']]),
+        ...chords(4, [['D♭', 'I'], ['A♭', 'V'], ['B♭m', 'vi'], ['G♭', 'IV']]),
+        ...chords(4, [['D♭', 'I'], ['A♭', 'V'], ['D♭', 'I'], ['D♭', 'I']]),
     ] },
 ].map(p => ({ tempo: 132, loop: true, comp: POP_COMP, drums: FEEL('eighths'), ...p }));
 
@@ -2899,6 +3007,17 @@ export const VOICING_PROGRESSIONS = [
         ['C', 'I', [48, 60, 64, 67]], ['Am', 'vi', [45, 60, 64, 69]],
         ['F', 'IV', [41, 60, 65, 69]], ['G', 'V', [43, 59, 62, 67]],
     ]) },
+    // Guide tones: Em7–A7–Dm7–G7–Cmaj7 as root-position seventh chords (every note
+    // jumping with the root), against shells of root, 3rd, and 7th, where the 7th of each
+    // chord falls a half step to the 3rd of the next or stays.
+    { id: 'guide-root', label: 'Root position', tempo: 90, loop: true, chords: voiced(4, [
+        ['Em7', 'iii7', [40, 52, 55, 59, 62]], ['A7', 'V7/ii', [45, 57, 61, 64, 67]],
+        ['Dm7', 'ii7', [38, 50, 53, 57, 60]], ['G7', 'V7', [43, 55, 59, 62, 65]], ['Cmaj7', 'Imaj7', [36, 48, 52, 55, 59]],
+    ]) },
+    { id: 'guide-tones', label: 'Guide tones', tempo: 90, loop: true, chords: voiced(4, [
+        ['Em7', 'iii7', [40, 55, 62]], ['A7', 'V7/ii', [45, 55, 61]],
+        ['Dm7', 'ii7', [38, 53, 60]], ['G7', 'V7', [43, 53, 59]], ['Cmaj7', 'Imaj7', [36, 52, 59]],
+    ]) },
     // Pachelbel's Canon (in C, as elsewhere on the site), the same voice-led triads above
     // two bass lines: the roots, leaping down a fourth and up a step as in the original,
     // and the line walking down by step through inversions (G/B, Em/G, C/E).
@@ -2992,6 +3111,9 @@ export const PROGRESSION_SETS = {
     'two-five': TWO_FIVE_PROGRESSIONS,
     resolution: RESOLUTION_PROGRESSIONS,
     'subdominant-minor': SUBDOMINANT_MINOR_PROGRESSIONS,
+    'secondary-dominants': SECONDARY_DOMINANT_PROGRESSIONS,
+    'tritone-substitution': TRITONE_SUB_PROGRESSIONS,
+    diminished: DIMINISHED_PROGRESSIONS,
     'non-functional': NON_FUNCTIONAL_PROGRESSIONS,
     reharmonization: REHARMONIZATION_PROGRESSIONS,
     'work-song': WORK_SONG_PROGRESSIONS,
@@ -3001,7 +3123,7 @@ export const PROGRESSION_SETS = {
     minimal: MINIMAL_PROGRESSIONS,
     polymeter: POLYMETER_PROGRESSIONS,
     polyrhythm: POLYRHYTHM_PROGRESSIONS,
-    jpop: JPOP_PROGRESSIONS,
+    more: MORE_PROGRESSIONS,
     styles: STYLE_PROGRESSIONS,
     blues: BLUES_PROGRESSIONS.map(p => ({ ...p, sounds: { chords: 'piano', melody: 'piano', bass: 'bass' } })),
     'jazz-blues': JAZZ_BLUES_PROGRESSIONS,
