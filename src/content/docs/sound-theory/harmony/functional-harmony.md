@@ -34,9 +34,9 @@ The examples below show a few common ways chords can move between functions. The
 
 **T–SD–D–T：** Cmaj7–Fmaj7–G7–Cmaj7は、一巡りする進行です。Cmaj7がトニックを定め、Fmaj7でそこから離れ、G7で緊張を生み、Cmaj7に戻ることで落ち着きます。
 
-**ii–V–I:** Dm7–G7–Cmaj7 is a common cadence in jazz and pop. Dm7 takes a subdominant role like Fmaj7: it prepares the dominant G7, which then resolves to Cmaj7. The roots move down by fifths from D to G to C.
+**ii–V–I:** Dm7–G7–Cmaj7 is a common cadence in many styles. Dm7 takes a subdominant role like Fmaj7: it prepares the dominant G7, which then resolves to Cmaj7. The roots move down by fifths from D to G to C.
 
-**ii–V–I：** Dm7–G7–Cmaj7は、ジャズやポップスでよく使われる終止形です。Dm7はFmaj7と同じようにサブドミナントの役割を担い、ドミナントのG7へ導きます。G7はCmaj7に解決します。ルートはDからG、Cへと5度ずつ下がります。
+**ii–V–I：** Dm7–G7–Cmaj7は、さまざまなスタイルでよく使われる終止形です。Dm7はFmaj7と同じようにサブドミナントの役割を担い、ドミナントのG7へ導きます。G7はCmaj7に解決します。ルートはDからG、Cへと5度ずつ下がります。
 
 **I–vi–ii–V:** Cmaj7–Am7–Dm7–G7 is a turnaround: after starting on the tonic, it moves through vi and the subdominant ii to the dominant V. Ending on G7 creates a pull back to Cmaj7 when the progression repeats.
 

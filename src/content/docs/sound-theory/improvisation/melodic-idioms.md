@@ -1,10 +1,10 @@
 ---
-title: "Jazz Idioms ジャズのイディオム"
-slug: jazz-idioms
+title: "Melodic Idioms 旋律のイディオム"
+slug: melodic-idioms
 ---
-Every genre has its own vocabulary: small melodic and rhythmic habits that players share and that make music sound like that genre. Knowing the scales and chords is like knowing a language's grammar; the idioms are its phrases, the turns that native speakers use without thinking. Musicians learn them mostly by listening and copying, and then use them freely, combining and varying them. This page collects a few of the most common idioms of jazz, particularly of bebop.
+Every genre has its own vocabulary: small melodic and rhythmic habits that players share and that make music sound like that genre. Knowing the scales and chords is like knowing a language's grammar; the idioms are its phrases, the turns that native speakers use without thinking. Musicians learn them mostly by listening and copying, and then use them freely, combining and varying them. This page collects a few common idioms, many of them from bebop and now heard well beyond it.
 
-どのジャンルにも、独自の語彙があります。ミュージシャンが共有し、音楽をそのジャンルらしく聞こえさせる、旋律やリズムの小さな習慣です。音階や和音を知ることが言語の文法を知ることだとすれば、イディオムはその言い回し、母語話者が考えずに使う表現にあたります。ミュージシャンは、主に聞いてまねることでそれを身につけ、組み合わせたり変えたりしながら、自由に使います。このページでは、ジャズ、特にビバップで最もよく使われるイディオムのいくつかを集めました。
+どのジャンルにも、独自の語彙があります。ミュージシャンが共有し、音楽をそのジャンルらしく聞こえさせる、旋律やリズムの小さな習慣です。音階や和音を知ることが言語の文法を知ることだとすれば、イディオムはその言い回し、母語話者が考えずに使う表現にあたります。ミュージシャンは、主に聞いてまねることでそれを身につけ、組み合わせたり変えたりしながら、自由に使います。このページでは、よく使われるイディオムのいくつかを集めました。その多くはビバップから生まれ、いまではそれを越えて広く聞かれます。
 
 # Enclosures
 # エンクロージャー

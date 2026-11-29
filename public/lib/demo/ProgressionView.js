@@ -1,6 +1,6 @@
 import { Viewport } from './viewport.js';
 import { COLORS } from './colors.js';
-import { compHits, riffNotes } from '../audio/chords.js';
+import { compHits, riffNotes, chordKeys, outsideKey, keyName } from '../audio/chords.js';
 
 const GRID = 16;           // the demos' base grid
 const INSET = 2 * GRID;    // space around the drawing
@@ -44,8 +44,11 @@ const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
  */
 export class ProgressionView {
     /** @param {HTMLCanvasElement} canvas  inside a `.canvas-wrap`. */
-    constructor(canvas, { onPress = () => {}, onRelease = () => {}, pageBeats = null, position = () => null } = {}) {
+    constructor(canvas, { onPress = () => {}, onRelease = () => {}, pageBeats = null, position = () => null, showKeys = false } = {}) {
         this.canvas = canvas;
+        this.showKeys = showKeys;
+        this.keys = null;
+        this.outside = [];
         this.position = position;
         this._running = false;
         this.ctx = canvas.getContext('2d');
@@ -73,6 +76,9 @@ export class ProgressionView {
         this.progression = progression;
         this.voicings = voicings;
         this.hits = compHits(progression, voicings);
+        // With `showKeys`, the key of each chord and whether it steps outside that key.
+        this.keys = this.showKeys ? chordKeys(progression) : null;
+        this.outside = this.keys ? progression.chords.map((c, i) => outsideKey(voicings[i]?.notes ?? [], this.keys[i])) : [];
         // A progression may keep its bass riff off the roll (`hideBass`); it still plays.
         this.riff = progression.hideBass ? [] : riffNotes(progression, voicings);
         // A bass on its own instrument (`sounds.bass`, no riff) is struck once and held
@@ -213,7 +219,9 @@ export class ProgressionView {
         const stagger = crowded('symbol'), romanStagger = hasRoman && crowded('roman');
         const romanLines = hasRoman ? (romanStagger ? 2 : 1) : 0;
         const top = INSET + (stagger ? 2 : 1) * LINE + GRID;
-        const bottom = h - INSET - romanLines * LINE - (hasFn ? LINE : 0) - (hasRoman || hasFn ? GRID : 0);
+        // The key line, only for a progression that changes key.
+        const hasKeys = !!this.keys && new Set(this.keys).size > 1;
+        const bottom = h - INSET - romanLines * LINE - (hasFn ? LINE : 0) - (hasKeys ? LINE : 0) - (hasRoman || hasFn || hasKeys ? GRID : 0);
         const row = (bottom - top) / (high - low + 1);
         const yOf = midi => top + (high - midi) * row;
         const barH = Math.max(2, Math.min(row - 1, 8));
@@ -270,7 +278,7 @@ export class ProgressionView {
                 const red = pos === null ? pressed && (!progression.comp || k === this.hit) : sounding(at + hit.at, hit.beats);
                 const h1 = hit.at ? xOf(at + hit.at) + GAP / 2 : x1;
                 const h2 = hit.at + hit.beats < chord.beats - 1e-6 ? xOf(at + hit.at + hit.beats) - GAP / 2 : x2;
-                for (const midi of hit.notes) bar(h1, h2, midi, red ? COLORS.red : COLORS.yellow);
+                for (const midi of hit.notes) bar(h1, h2, midi, red ? COLORS.red : this.outside[i] ? COLORS.darkGreen : COLORS.yellow);
             });
             const shown = Math.min(at + chord.beats, p1) - Math.max(at, p0);
             if (shown <= 0.5) { at += chord.beats; return; }
@@ -286,6 +294,20 @@ export class ProgressionView {
             this._columns.push({ x: x1, w: x2 - x1, index: i });
             at += chord.beats;
         });
+
+        // The key, on a line below the numerals: one label per stretch of chords in a key.
+        if (hasKeys) {
+            const yKey = bottom + GRID + romanLines * LINE + (hasFn ? LINE : 0) + LINE / 2;
+            ctx.fillStyle = COLORS.ink;
+            let areaStart = 0, end = 0;
+            chords.forEach((chord, i) => {
+                if (i && this.keys[i] !== this.keys[i - 1]) areaStart = end;
+                end += chord.beats;
+                if (i < chords.length - 1 && this.keys[i + 1] === this.keys[i]) return;
+                const a = Math.max(areaStart, p0), b = Math.min(end, p1);
+                if (b - a > 0.5) ctx.fillText(keyName(this.keys[i]), (xOf(a) + xOf(b)) / 2, yKey);
+            });
+        }
 
         this.heldBass.forEach(note => {
             bar(xOf(note.at) + GAP / 2, xOf(note.at + note.beats) - GAP / 2, note.midi,

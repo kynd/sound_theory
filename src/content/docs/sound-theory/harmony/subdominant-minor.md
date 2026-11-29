@@ -13,9 +13,9 @@ What they share is A♭, the minor sixth of the key. In C major it is a half ste
 # The Backdoor Dominant
 # バックドア・ドミナント
 
-B♭7, the ♭VII7, works as a gentler dominant. It approaches the tonic from a whole step below rather than a fifth above, and its 7th, A♭, falls a half step to G. Preceded by Fm7, it makes the backdoor ii–V, Fm7–B♭7–Cmaj7, so called because it reaches the tonic through the back door rather than through G7. Jazz musicians often use it where a ii–V would go, for a softer arrival.
+B♭7, the ♭VII7, works as a gentler dominant. It approaches the tonic from a whole step below rather than a fifth above, and its 7th, A♭, falls a half step to G. Preceded by Fm7, it makes the backdoor ii–V, Fm7–B♭7–Cmaj7, so called because it reaches the tonic through the back door rather than through G7. Musicians often use it where a ii–V would go, for a softer arrival.
 
-B♭7、つまり♭VII7は、穏やかなドミナントとして働きます。5度上からではなく全音下からトニックへ近づき、7度のA♭は半音下がってGになります。前にFm7を置くと、Fm7–B♭7–Cmaj7というバックドア・ツー・ファイブになります。G7という表玄関ではなく、裏口（バックドア）からトニックへ入るので、こう呼ばれます。ジャズでは、より柔らかな着地のために、ツー・ファイブの代わりによく使われます。
+B♭7、つまり♭VII7は、穏やかなドミナントとして働きます。5度上からではなく全音下からトニックへ近づき、7度のA♭は半音下がってGになります。前にFm7を置くと、Fm7–B♭7–Cmaj7というバックドア・ツー・ファイブになります。G7という表玄関ではなく、裏口（バックドア）からトニックへ入るので、こう呼ばれます。より柔らかな着地のために、ツー・ファイブの代わりによく使われます。
 
 # Examples
 # 例
@@ -36,9 +36,9 @@ The major IV can turn minor on its way home. In **IV–iv–I** (C, F, Fm, C), A
 ## Approaching the Tonic
 ## トニックへの近づき方
 
-Borrowed chords can also change how the music approaches the tonic. In **Backdoor** (Cmaj7, Fm7, B♭7, Cmaj7), B♭7 resolves to C from a whole step below, a softer arrival than G7, and Fm7–B♭7 works as a ii–V that enters through the back door; many jazz standards and pop songs use it. **iiø–V–I** keeps G7 but puts Dm7♭5 in place of Dm7 before it, so the borrowed A♭ darkens the approach to a major tonic.
+Borrowed chords can also change how the music approaches the tonic. In **Backdoor** (Cmaj7, Fm7, B♭7, Cmaj7), B♭7 resolves to C from a whole step below, a softer arrival than G7, and Fm7–B♭7 works as a ii–V that enters through the back door; many standards and pop songs use it. **iiø–V–I** keeps G7 but puts Dm7♭5 in place of Dm7 before it, so the borrowed A♭ darkens the approach to a major tonic.
 
-借りた和音は、トニックへの近づき方を変えることもできます。**Backdoor**（Cmaj7、Fm7、B♭7、Cmaj7）では、B♭7が全音下からCへ解決し、G7より柔らかく到着します。Fm7–B♭7は、裏口（バックドア）から入るii–Vとして働き、多くのジャズ・スタンダードやポップスで使われています。**iiø–V–I**はG7を残したまま、その前のDm7をDm7♭5に替えるので、借りたA♭が長調のトニックへの近づき方に陰りを加えます。
+借りた和音は、トニックへの近づき方を変えることもできます。**Backdoor**（Cmaj7、Fm7、B♭7、Cmaj7）では、B♭7が全音下からCへ解決し、G7より柔らかく到着します。Fm7–B♭7は、裏口（バックドア）から入るii–Vとして働き、多くのスタンダードやポップスで使われています。**iiø–V–I**はG7を残したまま、その前のDm7をDm7♭5に替えるので、借りたA♭が長調のトニックへの近づき方に陰りを加えます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=subdominant-minor&example=backdoor,half-diminished&key" title="Approaching the tonic" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

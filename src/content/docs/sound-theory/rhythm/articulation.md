@@ -19,16 +19,16 @@ Legato links notes smoothly, without gaps; staccato shortens them, leaving space
 
 Choose an **Example** and press **Play** to hear the first four bars of Beethoven's "[Ode to Joy](https://www.youtube.com/watch?v=fzyO3fLV5O0)" (1824) performed four ways, with the same notes each time. **Legato** sustains each note to the next at an even volume; **Staccato** cuts each note short; **Accents** emphasizes beats 1 and 3, playing those notes loudly and the others softly; and **Swell** builds toward the middle of the phrase, then fades. In the piano roll, each note is drawn to reflect its duration and volume. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
 
-**Example**を選んで**Play**を押すと、ベートーヴェンの「[歓喜の歌](https://www.youtube.com/watch?v=fzyO3fLV5O0)」（1824年）の最初の4小節を、同じ音で4通りに聴けます。**Legato**はそれぞれの音を同じ音量で次の音まで伸ばし、**Staccato**はそれぞれの音を短く切ります。**Accents**は1拍目と3拍目を強調し、その音を大きく、ほかの音を小さく演奏します。**Swell**はフレーズの中ほどに向かって大きくなり、その後小さくなります。ピアノロールでは、音符の長さと太さが、それぞれ実際の音の長さと音量を表します。デモは本文と同じくCで鳴りますが、**Key**を選ぶと別の調で聴けます。
+**Example**を選んで**Play**を押すと、ベートーヴェンの「[Ode to Joy](https://www.youtube.com/watch?v=fzyO3fLV5O0)」（1824年）の最初の4小節を、同じ音で4通りに聴けます。**Legato**はそれぞれの音を同じ音量で次の音まで伸ばし、**Staccato**はそれぞれの音を短く切ります。**Accents**は1拍目と3拍目を強調し、その音を大きく、ほかの音を小さく演奏します。**Swell**はフレーズの中ほどに向かって大きくなり、その後小さくなります。ピアノロールでは、音符の長さと太さが、それぞれ実際の音の長さと音量を表します。デモは本文と同じくCで鳴りますが、**Key**を選ぶと別の調で聴けます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=articulation&example=ode-legato,ode-staccato,ode-accents,ode-swell&key" title="Length and loudness" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Swing
 # スウィング
 
-In jazz, the way eighth notes are articulated is central to the style. In a shuffle, each pair divides a beat into a long note lasting roughly two-thirds of the beat and a short note lasting one-third (see [Rhythm and Feel](/rhythm-and-feel)). Jazz players, however, adjust the timing more freely.
+In jazz and other swing-based styles, the way eighth notes are articulated is central to the sound. In a shuffle, each pair divides a beat into a long note lasting roughly two-thirds of the beat and a short note lasting one-third (see [Rhythm and Feel](/rhythm-and-feel)). Jazz players, however, adjust the timing more freely.
 
-ジャズでは、8分音符のアーティキュレーションがスタイルを形づくる重要な要素です。シャッフルでは、1拍をおよそ3分の2の長さの音と3分の1の長さの音に分けて演奏します（[リズムとフィール](/rhythm-and-feel)を参照）が、ジャズでは演奏者がタイミングをより自由に調整します。
+ジャズなどスウィングを基本とするスタイルでは、8分音符のアーティキュレーションが響きを形づくる重要な要素です。シャッフルでは、1拍をおよそ3分の2の長さの音と3分の1の長さの音に分けて演奏します（[リズムとフィール](/rhythm-and-feel)を参照）が、ジャズでは演奏者がタイミングをより自由に調整します。
 
 The proportions vary with tempo and performer, making swing one of the qualities notation cannot fully capture. At fast tempos, eighth notes are often played more evenly; at slower tempos, performers adjust the ratio freely to create the feel they want. They may also place the first note of a pair slightly late, just behind the beat, so the line leans back against the rhythm section.
 

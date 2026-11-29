@@ -207,11 +207,20 @@ button, select, input { font: inherit; color: inherit; }
   width: calc(3 * var(--grid)); text-align: right; flex-shrink: 0;
 }
 
-/* Select: a white well, one row tall */
+/* Select: a white well, one row tall. The browser's own arrow hugs the right edge,
+   so it is replaced by a chevron drawn in ink (two diagonal strokes, 10 x 5 px), one
+   grid unit in from the right, as the text is from the left. */
 .dp-select {
   border: none; border-radius: var(--radius);
-  background: var(--demo-white);
-  height: var(--row); padding: 0 var(--grid); width: 100%; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  background-color: var(--demo-white);
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 0.6px), var(--demo-fg) calc(50% - 0.6px), var(--demo-fg) calc(50% + 0.6px), transparent calc(50% + 0.6px)),
+    linear-gradient(135deg, transparent calc(50% - 0.6px), var(--demo-fg) calc(50% - 0.6px), var(--demo-fg) calc(50% + 0.6px), transparent calc(50% + 0.6px));
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  background-position: right calc(var(--grid) + 5px) center, right var(--grid) center;
+  height: var(--row); padding: 0 calc(2 * var(--grid)) 0 var(--grid); width: 100%; cursor: pointer;
 }
 .dp-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 /* Two selects in a row would touch, two white wells merging into one; one grid unit

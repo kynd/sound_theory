@@ -1,21 +1,21 @@
 ---
-title: "Improvising on Jazz Chords ジャズの和音で即興する"
-slug: jazz-chord-improvisation
+title: "Improvising on Other Chords ほかの和音で即興する"
+slug: improvising-on-other-chords
 ---
-Not every dominant seventh in jazz resolves down a fifth, and not every chord is a ii, V, or I. Chords that move in other ways, and chords built differently, call for their own scales. This page looks at three common cases: dominants that do not resolve down a fifth, augmented dominants, and diminished chords.
+Not every dominant seventh resolves down a fifth, and not every chord is a ii, V, or I. Chords that move in other ways, and chords built differently, call for their own scales. This page looks at three common cases: dominants that do not resolve down a fifth, augmented dominants, and diminished chords.
 
-ジャズのドミナント・セブンスがすべて5度下へ解決するわけではなく、すべての和音がii、V、Iのどれかであるわけでもありません。ほかの動き方をする和音や、違う形の和音には、それぞれに合った音階があります。このページでは、よくある3つの場合、つまり5度下へ解決しないドミナント、増5度のドミナント、そしてディミニッシュ・セブンスを見ていきます。
+ドミナント・セブンスがすべて5度下へ解決するわけではなく、すべての和音がii、V、Iのどれかであるわけでもありません。ほかの動き方をする和音や、違う形の和音には、それぞれに合った音階があります。このページでは、よくある3つの場合、つまり5度下へ解決しないドミナント、増5度のドミナント、そしてディミニッシュ・セブンスを見ていきます。
 
 # Lydian Dominant
 # リディアン・ドミナント
 
 A dominant seventh that does not resolve down a fifth is often played with the Lydian dominant scale (the Lydian 7th, see [Other Scales](/other-scales)): Mixolydian with a raised 4th, the ♯11. The raised 4th avoids the natural 11th, which clashes with the chord's 3rd, and gives the chord a bright, floating color instead of a strong pull. Two common cases: the II7 that moves to ii instead of to V, as D7 does in bars 3 and 4 of "[Take the 'A' Train](https://www.youtube.com/watch?v=r2G1fKYFgVU)" (Billy Strayhorn, 1939), and the backdoor ♭VII7, B♭7 resolving to C (see [Subdominant Minor](/subdominant-minor)). Tritone substitutes and static dominant vamps often take it too.
 
-5度下へ解決しないドミナント・セブンスには、リディアン・ドミナント・スケール（リディアン7th、[その他の音階](/other-scales)を参照）がよく使われます。ミクソリディアンの4番目の音を上げた♯11を持つ音階です。上げた4番目の音は、和音の3度とぶつかるナチュラル11度を避け、強い引力の代わりに、明るく浮遊するような色を和音に与えます。よくある例は2つです。Vではなくiiへ進むII7、たとえば「[A列車で行こう](https://www.youtube.com/watch?v=r2G1fKYFgVU)」（ビリー・ストレイホーン、1939年）の3〜4小節目のD7と、Cへ解決するバックドアの♭VII7、B♭7です（[サブドミナント・マイナー](/subdominant-minor)を参照）。裏コードや、動かないドミナントのヴァンプにもよく使われます。
+5度下へ解決しないドミナント・セブンスには、リディアン・ドミナント・スケール（リディアン7th、[その他の音階](/other-scales)を参照）がよく使われます。ミクソリディアンの4番目の音を上げた♯11を持つ音階です。上げた4番目の音は、和音の3度とぶつかるナチュラル11度を避け、強い引力の代わりに、明るく浮遊するような色を和音に与えます。よくある例は2つです。Vではなくiiへ進むII7、たとえば「[Take the 'A' Train](https://www.youtube.com/watch?v=r2G1fKYFgVU)」（ビリー・ストレイホーン、1939年）の3〜4小節目のD7と、Cへ解決するバックドアの♭VII7、B♭7です（[サブドミナント・マイナー](/subdominant-minor)を参照）。裏コードや、動かないドミナントのヴァンプにもよく使われます。
 
 Choose an **Example** and press **Play**. **II7, scale** and **♭VII7, scale** hold each chord of Cmaj7–D7(♯11)–Dm7–G7–Cmaj7 and Cmaj7–Fm7–B♭7(♯11)–Cmaj7 while its scale runs up over it, and **Scale** names the scale. **II7, phrase** plays a line through the first progression: over D7 it falls from A through the ♯11, G♯, which leans up into A, the 5th of Dm7, the way the II7 of "Take the 'A' Train" pulls toward ii. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
 
-**Example**を選んで**Play**を押してみましょう。**II7, scale**と<strong>♭VII7, scale</strong>は、Cmaj7–D7(♯11)–Dm7–G7–Cmaj7とCmaj7–Fm7–B♭7(♯11)–Cmaj7のそれぞれの和音を鳴らしたまま、その上で音階を上らせ、**Scale**に音階の名前を表示します。**II7, phrase**は最初の進行の上で旋律を弾きます。D7の上ではAから♯11のG♯を通って下り、G♯がDm7の5度であるAへ寄りかかります。「A列車で行こう」のII7がiiへ引かれるのと同じです。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+**Example**を選んで**Play**を押してみましょう。**II7, scale**と<strong>♭VII7, scale</strong>は、Cmaj7–D7(♯11)–Dm7–G7–Cmaj7とCmaj7–Fm7–B♭7(♯11)–Cmaj7のそれぞれの和音を鳴らしたまま、その上で音階を上らせ、**Scale**に音階の名前を表示します。**II7, phrase**は最初の進行の上で旋律を弾きます。D7の上ではAから♯11のG♯を通って下り、G♯がDm7の5度であるAへ寄りかかります。「Take the 'A' Train」のII7がiiへ引かれるのと同じです。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=ii7-lydian-dominant,backdoor-lydian-dominant,ii7-phrase&key" title="Lydian dominant" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

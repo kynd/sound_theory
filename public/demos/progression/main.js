@@ -160,6 +160,7 @@ const player = new ProgressionPlayer(instrument({ id: 'piano' }), {
 // ?bars=4 shows four bars (of 4/4) at a time in the piano roll, turning the page as it plays.
 const view = new View(document.getElementById('canvas'), {
     pageBeats: params.has('bars') ? 4 * Number(params.get('bars')) : null,
+    showKeys: params.has('keys'),
     // For a view that follows playback itself (?view=groove).
     position: () => player.position(),
     onPress: i => {

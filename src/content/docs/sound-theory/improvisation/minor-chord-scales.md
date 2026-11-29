@@ -9,9 +9,9 @@ The major scale gives seven chords and seven modes, one on each of its notes (se
 # The Melodic Minor System
 # メロディック・マイナーの体系
 
-In jazz, the melodic minor is played the same way up and down: C, D, E♭, F, G, A, B, a major scale with a flat third (see [Minor Scales](/minor-scales)). It has no augmented second, the awkward gap between the 6th and 7th of harmonic minor, and its modes have few notes that clash with their chords, so it is the most used parent scale for rich minor, dominant, and altered sounds.
+As a source of chord scales, the melodic minor is played the same way up and down: C, D, E♭, F, G, A, B, a major scale with a flat third (see [Minor Scales](/minor-scales)). It has no augmented second, the awkward gap between the 6th and 7th of harmonic minor, and its modes have few notes that clash with their chords, so it is the most used parent scale for rich minor, dominant, and altered sounds.
 
-ジャズでは、メロディック・マイナーを上行も下行も同じ形で弾きます。C、D、E♭、F、G、A、B、つまり3度を下げた長音階です（[短音階](/minor-scales)を参照）。ハーモニック・マイナーの6番目と7番目の音のあいだにある、ぎこちない増2度がなく、モードの中に和音とぶつかる音がほとんどないため、豊かなマイナー、ドミナント、オルタードの響きのための親の音階として、最もよく使われます。
+コード・スケールのもとになる音階としては、メロディック・マイナーを上行も下行も同じ形で弾きます。C、D、E♭、F、G、A、B、つまり3度を下げた長音階です（[短音階](/minor-scales)を参照）。ハーモニック・マイナーの6番目と7番目の音のあいだにある、ぎこちない増2度がなく、モードの中に和音とぶつかる音がほとんどないため、豊かなマイナー、ドミナント、オルタードの響きのための親の音階として、最もよく使われます。
 
 | Degree 度数 | Mode モード | Notes 音 | Chord 和音 |
 |---|---|---|---|
@@ -44,9 +44,9 @@ Harmonic minor is C, D, E♭, F, G, A♭, B. The augmented second between A♭ a
 | VI | Lydian ♯2 リディアン♯2 | A♭ B C D E♭ F G | A♭maj7(♯9) |
 | VII | Ultralocrian ウルトラ・ロクリアン | B C D E♭ F G A♭ | Bdim7 |
 
-The harmonic minor scale itself suits a dark minor tonic, CmMaj7, especially in classical-influenced jazz and over line clichés (see [Chords in Minor Keys](/minor-key-chords)). Locrian ♮6 fits the minor iiø7, though its flat 9th makes it more brittle than Locrian ♮2. Ionian ♯5 has a 4th that clashes with its chord, so it is rarely used on its own. Dorian ♯4 adds a sharp 11th to a minor seventh chord, a sound heard in minor blues and Gypsy jazz. Phrygian dominant is the most important: the traditional V7 in minor, with a flat 9th and flat 13th resolving to i, the Spanish sound of G7(♭9) to Cm. Lydian ♯2 is an exotic color over ♭VImaj7, A♭maj7 in C minor. And the Ultralocrian goes with the diminished seventh on the 7th degree, which acts as a dominant without its root: Bdim7 is G7(♭9) over B.
+The harmonic minor scale itself suits a dark minor tonic, CmMaj7, especially in music with a classical flavor and over line clichés (see [Chords in Minor Keys](/minor-key-chords)). Locrian ♮6 fits the minor iiø7, though its flat 9th makes it more brittle than Locrian ♮2. Ionian ♯5 has a 4th that clashes with its chord, so it is rarely used on its own. Dorian ♯4 adds a sharp 11th to a minor seventh chord, a sound heard in minor blues and Gypsy jazz. Phrygian dominant is the most important: the traditional V7 in minor, with a flat 9th and flat 13th resolving to i, the Spanish sound of G7(♭9) to Cm. Lydian ♯2 is an exotic color over ♭VImaj7, A♭maj7 in C minor. And the Ultralocrian goes with the diminished seventh on the 7th degree, which acts as a dominant without its root: Bdim7 is G7(♭9) over B.
 
-ハーモニック・マイナーそのものは、暗いマイナーのトニックCmMaj7に合い、特にクラシックの影響を受けたジャズや、ライン・クリシェで使われます（[短調の和音](/minor-key-chords)を参照）。ロクリアン♮6は短調のiiø7に合いますが、フラット9度のため、ロクリアン♮2より硬い響きになります。イオニアン♯5は4番目の音が和音とぶつかるので、単独で使われることはまれです。ドリアン♯4はマイナー・セブンスの和音にシャープ11度を加え、マイナー・ブルースやジプシー・ジャズで聞かれる響きになります。最も重要なのはフリジアン・ドミナントです。短調の伝統的なV7で、フラット9度とフラット13度を持ってiへ解決します。G7(♭9)からCmへ進む、スペイン風の響きです。リディアン♯2は、♭VImaj7（CマイナーではA♭maj7）の上のエキゾチックな色です。そしてウルトラ・ロクリアンは、7番目の音の上のディミニッシュ・セブンスに合います。この和音はルートのないドミナントとして働き、Bdim7はBを最低音にしたG7(♭9)です。
+ハーモニック・マイナーそのものは、暗いマイナーのトニックCmMaj7に合い、特にクラシックの色合いを持つ音楽や、ライン・クリシェで使われます（[短調の和音](/minor-key-chords)を参照）。ロクリアン♮6は短調のiiø7に合いますが、フラット9度のため、ロクリアン♮2より硬い響きになります。イオニアン♯5は4番目の音が和音とぶつかるので、単独で使われることはまれです。ドリアン♯4はマイナー・セブンスの和音にシャープ11度を加え、マイナー・ブルースやジプシー・ジャズで聞かれる響きになります。最も重要なのはフリジアン・ドミナントです。短調の伝統的なV7で、フラット9度とフラット13度を持ってiへ解決します。G7(♭9)からCmへ進む、スペイン風の響きです。リディアン♯2は、♭VImaj7（CマイナーではA♭maj7）の上のエキゾチックな色です。そしてウルトラ・ロクリアンは、7番目の音の上のディミニッシュ・セブンスに合います。この和音はルートのないドミナントとして働き、Bdim7はBを最低音にしたG7(♭9)です。
 
 In Japan, the Phrygian dominant is widely taught as Hmp5↓ (harmonic minor perfect fifth below). The name compresses a common tip into shorthand: over G7 resolving to C minor, play the harmonic minor scale a perfect fifth below G, that is, C harmonic minor. It is not used in English, where the scale is called Phrygian dominant, Mixolydian ♭9 ♭13, or the fifth mode of harmonic minor.
 

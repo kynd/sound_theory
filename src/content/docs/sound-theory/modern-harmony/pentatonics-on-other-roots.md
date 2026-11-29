@@ -1,6 +1,6 @@
 ---
-title: "Pentatonics in Modern Jazz モダン・ジャズのペンタトニック"
-slug: modern-pentatonics
+title: "Pentatonics on Other Roots ほかの根音のペンタトニック"
+slug: pentatonics-on-other-roots
 ---
 From the 1960s on, players such as McCoy Tyner, and later Michael Brecker and many others, used pentatonic scales in a new way: not only the pentatonic on the chord's root, but pentatonics on other roots, chosen for the notes they add. A pentatonic has no half steps and a strong, simple shape, so even when its notes are tensions over the chord (9ths, 11ths, 13ths), a line built from it sounds clear rather than muddy. Its shapes are also easy to move around, which makes it a tool for playing outside the harmony and back in.
 

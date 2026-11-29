@@ -31,7 +31,7 @@ Choose a **Pattern** and press **Play**. In **Sixteenths**, the hi-hat plays on 
 
 The same principle applies beyond drums. A waltz, for example, is in 3/4, but its rhythm can be felt without playing all three beats. The melody of "[Edelweiss](https://www.youtube.com/watch?v=8bL2BCiFkTk)" consists mostly of a half note followed by a quarter note, or a note sustained for a full bar, so there is rarely a note on every beat. Yet it unmistakably sounds like a waltz.
 
-この原則はドラム以外にも当てはまります。たとえばワルツは3/4拍子ですが、3拍すべてを鳴らさなくてもリズムは感じられます。「[エーデルワイス](https://www.youtube.com/watch?v=8bL2BCiFkTk)」の旋律は、2分音符のあとに4分音符が続く形や、1小節にわたって伸ばす音が中心なので、全ての拍に音があることはほとんどありません。それでも、まぎれもなくワルツに聞こえます。
+この原則はドラム以外にも当てはまります。たとえばワルツは3/4拍子ですが、3拍すべてを鳴らさなくてもリズムは感じられます。「[Edelweiss](https://www.youtube.com/watch?v=8bL2BCiFkTk)」の旋律は、2分音符のあとに4分音符が続く形や、1小節にわたって伸ばす音が中心なので、全ての拍に音があることはほとんどありません。それでも、まぎれもなくワルツに聞こえます。
 
 Press **Play** to hear the first eight bars in C at 108 BPM. Choose **Melody alone** to hear only the melody; listen for its three beats. Then choose another **Example**. **Chord on 1** adds a chord on the first beat of each bar and sustains it for the rest of the bar, while **Oom-pah-pah** plays all three beats in the accompaniment. The accompaniment makes the beats explicit, but they are already present in the melody.
 

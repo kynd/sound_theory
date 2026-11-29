@@ -84,16 +84,16 @@ In the demo below, the I–vi–IV–V progression is played with each chord's r
 
 The bass line can be smoothed in the same way. The demo below uses a progression based on the I–V–vi–iii–IV–I–IV–V sequence in Johann Pachelbel's [Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0) (see [Diatonic Progression Examples](/diatonic-progressions)). In **Before**, the bass plays each chord's root; in **After**, it follows a smooth descending line.
 
-ベースラインも同様になめらかにできます。下のデモは、ヨハン・パッヘルベルの「[カノン ニ長調](https://www.youtube.com/watch?v=lgh68Swuak0)」に見られるI–V–vi–iii–IV–I–IV–Vの進行をもとにしています（[ダイアトニックなコード進行の例](/diatonic-progressions)を参照）。**Before**ではそれぞれのコードのルート音をベースで弾き、**After**ではベースがなめらかに下降します。
+ベースラインも同様になめらかにできます。下のデモは、ヨハン・パッヘルベルの「[Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0)」に見られるI–V–vi–iii–IV–I–IV–Vの進行をもとにしています（[ダイアトニックなコード進行の例](/diatonic-progressions)を参照）。**Before**ではそれぞれのコードのルート音をベースで弾き、**After**ではベースがなめらかに下降します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=voicing&example=canon-before,canon-after&key" title="Canon bass lines" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Guide Tones
 # ガイド・トーン
 
-The 3rd and 7th of a seventh chord, its guide tones, carry most of its identity: the 3rd tells major from minor, and the 7th tells the type. When the roots fall by fifths, they also form two smooth lines. The 7th of each chord falls a step to the 3rd of the next, and the 3rd stays or falls a half step to become the next 7th. Arrangers and jazz pianists often hear harmony this way, as voices moving rather than blocks of chords, and a shell voicing plays just these lines over the bass (see [Outlining the Changes](/outlining-changes) for guide tones in improvised lines).
+The 3rd and 7th of a seventh chord, its guide tones, carry most of its identity: the 3rd tells major from minor, and the 7th tells the type. When the roots fall by fifths, they also form two smooth lines. The 7th of each chord falls a step to the 3rd of the next, and the 3rd stays or falls a half step to become the next 7th. Musicians often hear harmony this way, as voices moving rather than blocks of chords, and a shell voicing plays just these lines over the bass (see [Outlining the Changes](/outlining-changes) for guide tones in improvised lines).
 
-7の和音の3度と7度はガイド・トーンと呼ばれ、和音の性格の大部分を担っています。3度はメジャーとマイナーを、7度は和音の種類を決めます。ルートが5度ずつ下がるとき、ガイド・トーンは2本のなめらかな線にもなります。それぞれの和音の7度は2度下がって次の和音の3度になり、3度はそのままか半音下がって次の7度になります。アレンジャーやジャズ・ピアニストは、和音をかたまりの連続ではなく、声部の動きとして聞くことがよくあります。シェル・ボイシングは、ベースの上でこの線だけを弾くものです（即興の旋律の中のガイド・トーンについては、[コード進行を描き出す](/outlining-changes)を参照してください）。
+7の和音の3度と7度はガイド・トーンと呼ばれ、和音の性格の大部分を担っています。3度はメジャーとマイナーを、7度は和音の種類を決めます。ルートが5度ずつ下がるとき、ガイド・トーンは2本のなめらかな線にもなります。それぞれの和音の7度は2度下がって次の和音の3度になり、3度はそのままか半音下がって次の7度になります。ミュージシャンは、和音をかたまりの連続ではなく、声部の動きとして聞くことがよくあります。シェル・ボイシングは、ベースの上でこの線だけを弾くものです（即興の旋律の中のガイド・トーンについては、[コード進行を描き出す](/outlining-changes)を参照してください）。
 
 In the demo below, **Root position** plays Em7–A7–Dm7–G7–Cmaj7 with every chord stacked on its root, and **Guide tones** plays only the 3rd and 7th above the root in the bass.
 
@@ -120,9 +120,9 @@ A diminished triad can also suggest a dominant chord. Cdim (C, E♭, G♭) conta
 
 ディミニッシュ・トライアドは、ドミナント・コードを示すこともあります。Cdim（C、E♭、G♭）はA♭7の3度、5度、7度を含み、ルートを省いたドミナント・コードを形作ります。ディミニッシュの7度を加えたCdim7（C、E♭、G♭、およびB♭♭と綴るA）は、ルートを省いたB7(♭9)として機能します。また、同じ音をD7、F7、A♭7の♭9として捉えることもできます（[ディミニッシュ・セブンスの使い方](/using-diminished-sevenths)を参照）。
 
-In modal and modern harmony, composers such as Wayne Shorter and Herbie Hancock sometimes write a triad over a different bass note, as in D/C or E♭/F. These voicings can resemble dominant chords, but the notation presents the triad and bass as separate layers. Depending on the context, they may be used for their color rather than to create a dominant pull toward another chord (see [Modal Jazz](/modal-jazz) and [Triads Inside Scales](/triads-in-scales)).
+In modal and modern harmony, composers such as Wayne Shorter and Herbie Hancock sometimes write a triad over a different bass note, as in D/C or E♭/F. These voicings can resemble dominant chords, but the notation presents the triad and bass as separate layers. Depending on the context, they may be used for their color rather than to create a dominant pull toward another chord (see [Modal Harmony](/modal-harmony) and [Triads Inside Scales](/triads-in-scales)).
 
-モーダルな和声やモダンな和声では、ウェイン・ショーターやハービー・ハンコックのような作曲家が、D/CやE♭/Fのように、異なるベース音の上にトライアドを書くことがあります。こうしたボイシングはドミナント・コードに似ることもありますが、この表記ではトライアドとベースが別々の層として示されます。前後の文脈によっては、別のコードへ向かうドミナントの機能ではなく、その響きの色を生かすために使われます（[モード・ジャズ](/modal-jazz)と[スケールの中のトライアド](/triads-in-scales)を参照）。
+モーダルな和声やモダンな和声では、ウェイン・ショーターやハービー・ハンコックのような作曲家が、D/CやE♭/Fのように、異なるベース音の上にトライアドを書くことがあります。こうしたボイシングはドミナント・コードに似ることもありますが、この表記ではトライアドとベースが別々の層として示されます。前後の文脈によっては、別のコードへ向かうドミナントの機能ではなく、その響きの色を生かすために使われます（[モーダル・ハーモニー](/modal-harmony)と[スケールの中のトライアド](/triads-in-scales)を参照）。
 
 In blues, gospel, and early swing, a sixth chord (C6 or C6/9) can be a useful way to voice a plain C instead of Cmaj7. The major 7th, B, may clash with the B♭ in a bluesy melody (see [Blues](/blues)).
 

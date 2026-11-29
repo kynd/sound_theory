@@ -19,28 +19,28 @@ Almost every convention on the earlier pages has been questioned at some point: 
 
 -   **微分音：** 12の音のあいだにある音高です。ハリー・パーチは、1オクターブを43の音に分ける音階のために自分で楽器をつくり、多くの作曲家が4分音や純正律を使ってきました（[音律](/tuning-systems)を参照）。
 
--   **スペクトル楽派：** 1970年代、ジェラール・グリゼーとトリスタン・ミュライユは、音のスペクトル、つまり音色をつくる周波数成分から和声を導きました（[音の波](/sound-waves)を参照）。グリゼーの《[パルシエル](https://www.youtube.com/watch?v=Mmw8M_e2x_8)》（1975年）は、トロンボーンの低い音のスペクトルから始まり、それをアンサンブルが奏でます。
+-   **スペクトル楽派：** 1970年代、ジェラール・グリゼーとトリスタン・ミュライユは、音のスペクトル、つまり音色をつくる周波数成分から和声を導きました（[音の波](/sound-waves)を参照）。グリゼーの《[Partiels](https://www.youtube.com/watch?v=Mmw8M_e2x_8)》（1975年）は、トロンボーンの低い音のスペクトルから始まり、それをアンサンブルが奏でます。
 
 # Noise and Recorded Sound
 # ノイズと録音された音
 
 In 1913 the Futurist Luigi Russolo wrote *The Art of Noises*, arguing that the sounds of machines and cities belonged in music, and built noise-making instruments to play them. Edgard Varèse called music "organized sound". In 1948 Pierre Schaeffer began composing with recordings of trains and everyday sounds, cut and looped on disc and later on tape: musique concrète. In Cologne, Karlheinz Stockhausen and others built music from electronic tones. Later, noise music, from Merzbow in Japan and elsewhere, made pure noise its whole material.
 
-1913年、未来派のルイージ・ルッソロは『騒音芸術』を書き、機械や都市の音は音楽に属すると主張して、それを奏でるための騒音楽器をつくりました。エドガー・ヴァレーズは音楽を「組織された音」と呼びました。1948年、ピエール・シェフェールは、列車や日常の音の録音をディスク、のちにはテープの上で切り、ループさせて作曲を始めました。ミュジーク・コンクレートです。ケルンでは、カールハインツ・シュトックハウゼンらが電子的な音から音楽をつくりました。のちに、日本のメルツバウなどのノイズ・ミュージックは、純粋なノイズをその素材のすべてにしました。
+1913年、未来派のルイージ・ルッソロは『The Art of Noises』を書き、機械や都市の音は音楽に属すると主張して、それを奏でるための騒音楽器をつくりました。エドガー・ヴァレーズは音楽を「組織された音」と呼びました。1948年、ピエール・シェフェールは、列車や日常の音の録音をディスク、のちにはテープの上で切り、ループさせて作曲を始めました。ミュジーク・コンクレートです。ケルンでは、カールハインツ・シュトックハウゼンらが電子的な音から音楽をつくりました。のちに、日本のメルツバウなどのノイズ・ミュージックは、純粋なノイズをその素材のすべてにしました。
 
 # Chance and Silence
 # 偶然と沈黙
 
 John Cage put screws, bolts, and rubber between the strings of a piano (the prepared piano), turning it into a percussion orchestra. He composed with chance operations, tossing coins to consult the *I Ching*, to keep his own taste out of the choices. In *[4′33″](https://www.youtube.com/watch?v=AWVUp12XPpU)* (1952) the performer plays nothing for three movements; the music is whatever sounds the room and the audience make. The shift was from making sounds to listening to them.
 
-ジョン・ケージは、ピアノの弦のあいだにねじやボルト、ゴムを挟み（プリペアド・ピアノ）、ピアノを打楽器のオーケストラに変えました。自分の好みを選択から外すために、硬貨を投げて『易経』を引くという偶然性の手法で作曲しました。《[4分33秒](https://www.youtube.com/watch?v=AWVUp12XPpU)》（1952年）では、演奏者は3つの楽章のあいだ何も弾きません。音楽は、その場の部屋や聴衆が立てる音そのものです。音を出すことから、音を聞くことへの転換でした。
+ジョン・ケージは、ピアノの弦のあいだにねじやボルト、ゴムを挟み（プリペアド・ピアノ）、ピアノを打楽器のオーケストラに変えました。自分の好みを選択から外すために、硬貨を投げて『易経』を引くという偶然性の手法で作曲しました。《[4′33″](https://www.youtube.com/watch?v=AWVUp12XPpU)》（1952年）では、演奏者は3つの楽章のあいだ何も弾きません。音楽は、その場の部屋や聴衆が立てる音そのものです。音を出すことから、音を聞くことへの転換でした。
 
 # Repetition and Process
 # 反復とプロセス
 
 Minimalism in the 1960s went the other way from complexity. La Monte Young held drones for hours. Terry Riley's *[In C](https://www.youtube.com/watch?v=aX96z7AuICs)* (1964) gives a group of players 53 short phrases, each repeated as many times as a player likes. Steve Reich discovered phasing with two tape loops of the same recording that drifted apart (*[It's Gonna Rain](https://www.youtube.com/watch?v=X1zuX6nRHNk)*, 1965), and then asked live players to do the same: two pianists play the same pattern, and one slowly speeds up until it is one note ahead, then the next. The music is a process that, once set going, unfolds by itself.
 
-1960年代のミニマリズムは、複雑さとは逆の方向へ進みました。ラ・モンテ・ヤングは、何時間もドローンを保ち続けました。テリー・ライリーの《[In C](https://www.youtube.com/watch?v=aX96z7AuICs)》（1964年）は、ミュージシャンたちに53の短いフレーズを与え、それぞれが好きなだけ繰り返します。スティーヴ・ライヒは、同じ録音の2つのテープ・ループがずれていくことからフェイズ（位相のずれ）を発見し（《[イッツ・ゴナ・レイン](https://www.youtube.com/watch?v=X1zuX6nRHNk)》、1965年）、それを生身のミュージシャンにも求めました。2人のピアニストが同じパターンを弾き、一方がゆっくり速くなって1音先に進み、さらに次の音へと進みます。音楽は、いったん動き出せば自ら展開していくプロセスなのです。
+1960年代のミニマリズムは、複雑さとは逆の方向へ進みました。ラ・モンテ・ヤングは、何時間もドローンを保ち続けました。テリー・ライリーの《[In C](https://www.youtube.com/watch?v=aX96z7AuICs)》（1964年）は、ミュージシャンたちに53の短いフレーズを与え、それぞれが好きなだけ繰り返します。スティーヴ・ライヒは、同じ録音の2つのテープ・ループがずれていくことからフェイズ（位相のずれ）を発見し（《[It's Gonna Rain](https://www.youtube.com/watch?v=X1zuX6nRHNk)》、1965年）、それを生身のミュージシャンにも求めました。2人のピアニストが同じパターンを弾き、一方がゆっくり速くなって1音先に進み、さらに次の音へと進みます。音楽は、いったん動き出せば自ら展開していくプロセスなのです。
 
 Press **Play** to hear phasing: two pianos, one on each side, play the same twelve-note loop. **Drift** sets how much faster the second piano is, in percent; at 0 they play in unison. As the second pulls ahead, the two lines interlock into new patterns, blur, and line up again one note apart. The rings show the loop for each piano, the first outside and the second inside.
 
@@ -57,7 +57,7 @@ Press **Play** to hear phasing: two pianos, one on each side, play the same twel
 
 -   **Glitch:** in the 1990s, Oval and others built music from the clicks and skips of damaged CDs and software errors, the sounds technology was supposed to hide.
 
--   **フリー・ジャズと即興演奏：** オーネット・コールマンの『フリー・ジャズ』（1960年）は、決まったコード進行を捨てました。イギリスでは、デレク・ベイリーやグループAMMが、共有するイディオムをまったく持たずに即興しました。
+-   **フリー・ジャズと即興演奏：** オーネット・コールマンの『Free Jazz』（1960年）は、決まったコード進行を捨てました。イギリスでは、デレク・ベイリーやグループAMMが、共有するイディオムをまったく持たずに即興しました。
 
 -   **サンプリングとターンテーブル：** ヒップホップはレコードを楽器に変え、ブレイクをループさせ、スクラッチしました。サンプリングは、どんな録音でも音源にしました。
 

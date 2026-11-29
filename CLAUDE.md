@@ -44,6 +44,8 @@ Follow `documentation.md`. In short:
 - Frontmatter: `title: "English Title 日本語タイトル"` and `slug: short-slug`.
 - English paragraph, then its Japanese paragraph. Headings: the English heading, then
   the Japanese heading at the same level (`# Sine Wave` / `# サイン波`).
+  When the Japanese heading would read the same (`# 12/8`, a progression with a song
+  title in parentheses), keep only the English one.
 - In Japanese, avoid 「各」: write 「それぞれの〜」 (or rephrase: 「どの〜も」, 「〜ごと」)
   instead of 「各和音」, 「各小節」, and so on. This also covers set words like 「世界各地」
   (「世界中」).
@@ -59,6 +61,15 @@ Follow `documentation.md`. In short:
 - In Japanese, a tritone is 「トライトーン」. Only its first appearance on the site, on
   Sevenths and Tensions, gives 「トライトーン（三全音）」; everywhere else, never 「三全音」.
   For a distance ("a tritone away"), write 「全音3つ離れた」, not 「トライトーン離れた」.
+- In Japanese, titles keep their original language, written as in the English text: songs
+  and pieces inside 「」 (「Let It Be」, 「Autumn Leaves」, 「Fontana Mix」), albums, films,
+  and books inside 『』 (『Kind of Blue』, 『West Side Story』, 『The Real Book』), never a
+  katakana or translated title (「レット・イット・ビー」, 「枯葉」, 『カインド・オブ・ブルー』).
+  Titles that are Japanese, or written in kanji, to begin with stay so (「さくら」,
+  「丸の内サディスティック」, 『易経』).
+- Every song link must play. Check new YouTube links with the oEmbed endpoint for the uploader
+  and the watch page's `playabilityStatus` (`OK`, not `UNPLAYABLE`); prefer the label's own
+  upload (a "Topic" or VEVO channel) when it plays.
 - Chord symbols write diminished and half-diminished chords as `dim`, `dim7`, and `m7♭5`
   (Bdim, C♯dim7, Dm7♭5), in the text and in demo labels alike. Roman numerals keep `°`
   and `ø` (vii°, ♯i°7, iiø7). The other forms (C°, C°7, Cø7) are introduced once, on
@@ -264,14 +275,14 @@ src/content/docs/
       tension-and-resolution.md  secondary-dominants.md  tritone-substitution.md
       subdominant-minor.md  using-diminished-sevenths.md  diatonic-progressions.md
       non-diatonic-progressions.md  non-functional-harmony.md  reharmonization.md
-    improvisation/               category; index.md has slug: jazz-improvisation
+    improvisation/               category; index.md has slug: improvisation
       pentatonic-improvisation.md  diatonic-improvisation.md  outlining-changes.md
-      walking-bass.md  jazz-idioms.md  bebop-scale.md
-      minor-chord-scales.md  two-five-improvisation.md  jazz-chord-improvisation.md
+      walking-bass.md  melodic-idioms.md  bebop-scale.md
+      minor-chord-scales.md  two-five-improvisation.md  improvising-on-other-chords.md
       stella-by-starlight.md
-    modern-jazz/                 category; index.md has slug: modern-jazz-language
-      modal-jazz.md  upper-structure-triads.md  triads-in-scales.md
-      modern-pentatonics.md  playing-outside.md  fourths.md
+    modern-harmony/              category; index.md has slug: modern-harmony
+      modal-harmony.md  upper-structure-triads.md  triads-in-scales.md
+      pentatonics-on-other-roots.md  playing-outside.md  fourths.md
       coltrane-changes.md
     history/                     category; index.md has slug: music-and-history
       non-western-music.md  blues.md  jazz-history.md

@@ -394,6 +394,7 @@ export function transposeProgression(progression, root) {
             ...chord,
             symbol: transposeSymbol(chord.symbol, from, root),
             ...(chord.scaleRoot ? { scaleRoot: transposeName(chord.scaleRoot, from, root) } : {}),
+            ...(chord.key ? { key: transposeSymbol(chord.key, from, root) } : {}),
             ...(chord.bass !== undefined ? { bass: chord.bass + semitones } : {}),
             ...(chord.notes ? { notes: chord.notes.map(n => n + semitones) } : {}),
             ...(chord.alt ? { alt: chord.alt.map(n => n + semitones) } : {}),
@@ -403,6 +404,35 @@ export function transposeProgression(progression, root) {
         } : {}),
         ...(progression.playScale ? { playScale: progression.playScale.map(n => transposeName(n, from, root)) } : {}),
     };
+}
+
+/**
+ * Key areas, for showing which chords step outside the key. A key is written like a
+ * chord symbol: 'C' for C major, 'Am' for A (natural) minor. A chord's `key` starts a new
+ * area, and the chords after it stay in it (C until one says otherwise).
+ */
+export function keyPitchClasses(key) {
+    const m = key.match(/^([A-G][♭♯]?)(m?)$/);
+    const root = parseNote(m[1]).semitones;
+    const steps = m[2] ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11];
+    return steps.map(step => (((root + step) % 12) + 12) % 12);
+}
+
+/** The key of each chord of a progression (see keyPitchClasses). */
+export function chordKeys(progression) {
+    let key = 'C';
+    return progression.chords.map(chord => (key = chord.key ?? key));
+}
+
+/** Whether any of `notes` (MIDI) falls outside `key`'s scale. */
+export function outsideKey(notes, key) {
+    const pcs = keyPitchClasses(key);
+    return notes.some(n => !pcs.includes(((n % 12) + 12) % 12));
+}
+
+/** A key's name for a label: 'C' as "C major", 'Am' as "A minor". */
+export function keyName(key) {
+    return key.endsWith('m') ? `${key.slice(0, -1)} minor` : `${key} major`;
 }
 
 /** The progression with its seventh chords in place of its triads, when it has them. */
@@ -435,6 +465,8 @@ const C = 60;   // C4, for hand-voiced chords and bass ranges
 
 /** A comp that strikes the chord on every beat, so the chords keep time. */
 const EVERY_BEAT = [['all', 1]];
+/** A comp that strikes the chord twice a bar, on beats 1 and 3 (once for a two-beat chord). */
+const TWICE_A_BAR = [['all', 2]];
 
 export const DIATONIC_PROGRESSIONS = [
     // Each triad as it is built, three notes in root position with no doubled bass,
@@ -968,7 +1000,8 @@ export const REHARMONIZATION_PROGRESSIONS = [
 /**
  * Well-known progressions that use only the chords of the key, one per section of the
  * Diatonic Progression Examples page, in C so they can be compared: one chord a bar
- * unless the progression moves faster, each struck on every beat, with the bass from C3.
+ * unless the progression moves faster, each struck twice a bar (on beats 1 and 3), with
+ * the bass from C3.
  */
 export const COMMON_PROGRESSIONS = [
     { id: 'i-iv-v-i', label: 'I–IV–V–I', tempo: 168, chords: chords(4, [
@@ -1002,7 +1035,7 @@ export const COMMON_PROGRESSIONS = [
         ['Am7', 'vi7'], ['Dm7', 'ii7'], ['G7', 'V7'], ['Cmaj7', 'Imaj7'],
         ['Fmaj7', 'IVmaj7'], ['Bm7♭5', 'viiø7'], ['E7', 'V7/vi'], ['Am7', 'vi7'],
     ]) },
-].map(p => ({ ...p, loop: true, bassLow: C - 12, comp: EVERY_BEAT }));
+].map(p => ({ ...p, loop: true, bassLow: C - 12, comp: TWICE_A_BAR }));
 
 /**
  * A work song's call and response over a hammer falling on every downbeat: a leader
@@ -2471,22 +2504,23 @@ export const STYLE_PROGRESSIONS = [
  *     i–♭VII–♭VI–V (V from the harmonic minor);
  *   - secondary dominants: vi reached through its own ii–V, I–ii7/vi–V7/vi–vi (as in
  *     "Yesterday"), and IVmaj7–III7–vi7–v7–I7, the "Just the Two of Us" progression;
- *   - chromatic motion: a line inside the chord, I–Imaj7–I7–IV with the top voice
- *     falling C, B, B♭, A (as in "Something") and a bass falling A, G, F♯, F under A
- *     minor (as in "While My Guitar Gently Weeps"), hand-voiced so the moving voice is
- *     easy to hear; and a dense, chromatic progression gathering secondary dominants, a
- *     passing diminished chord, a minor ii–V, and chords borrowed from C minor;
- *   - a last chorus a half step up, entered through the new key's dominant.
- * Struck on every eighth note with the bass on the beat, over an eighth-note beat.
+ *   - a line cliché, I–Imaj7–I7–IV with the top voice falling C, B, B♭, A (as in
+ *     "Something") and a bass falling A, G, F♯, F under A minor (as in "While My Guitar
+ *     Gently Weeps"), hand-voiced so the moving voice is easy to hear;
+ *   - changing key in four ways: through a pivot chord, directly after the tonic,
+ *     through the new key's dominant, and through a common tone;
+ *   - a showcase mixing a secondary dominant, a falling bass, the borrowed iv, and
+ *     tritone substitutes.
+ * Like the diatonic examples: one chord a bar unless faster, each struck twice a bar,
+ * with the bass from C3 and no drums.
  */
-const POP_COMP = [['all', 1], ['upper', 0.5], ['upper', 0.5], ['bass', 0.5], ['upper', 0.5], ['upper', 1]];
 export const MORE_PROGRESSIONS = [
     { id: 'i-bvii-iv-i', label: 'I–♭VII–IV–I', chords: chords(4, [
         ['C', 'I'], ['B♭', '♭VII'], ['F', 'IV'], ['C', 'I'],
     ]) },
     { id: 'andalusian', label: 'i–♭VII–♭VI–V', key: 'A', chords: chords(4, [
         ['Am', 'i'], ['G', '♭VII'], ['F', '♭VI'], ['E', 'V'],
-    ]) },
+    ]).map((c, i) => (i ? c : { ...c, key: 'Am' })) },
     { id: 'two-of-us', label: 'Just the Two of Us', chords: [
         ...chords(4, [['Fmaj7', 'IVmaj7'], ['E7', 'V7/vi'], ['Am7', 'vi7']]),
         ...chords(2, [['Gm7', 'v7'], ['C7', 'I7']]),
@@ -2504,22 +2538,51 @@ export const MORE_PROGRESSIONS = [
         ...chords(2, [['Bm7', 'ii7/vi'], ['E7', 'V7/vi'], ['Am', 'vi'], ['Am/G', 'vi⁴₂'], ['F', 'IV'], ['G7', 'V7']]),
         ...chords(4, [['C', 'I']]),
     ] },
-    { id: 'chromatic', label: 'Chromatic', chords: [
-        ...chords(4, [['Fmaj7', 'IVmaj7']]),
-        ...chords(2, [['E7', 'V7/vi'], ['E♭dim7', '♭iii°7']]),
-        ...chords(4, [['Dm7', 'ii7']]),
-        ...chords(2, [['F♯m7♭5', '♯ivø7'], ['B7', 'V7/iii']]),
-        ...chords(2, [['Em7', 'iii7'], ['A7', 'V7/ii']]),
-        ...chords(2, [['E♭maj7', '♭IIImaj7'], ['A♭7', '♭VI7']]),
-        ...chords(2, [['Dm7', 'ii7'], ['G7sus4', 'V7sus4']]), ...chords(4, [['Cmaj7', 'Imaj7']]),
+    // Ways to change key, each after I–vi–ii–V7–I in C: through a pivot chord (Am, vi in C
+    // and ii in G); directly after the tonic (straight into E♭); through the new key's own
+    // dominant (A7 into D); and through a common tone (C, shared by C and A♭).
+    // Four ways to change key, eight bars each: four in C, then four in the new key. The
+    // chord that starts the new key carries it (`key`), for the view's key line.
+    ...(() => {
+        const home = (last = [['C', 'I']], beats = 4) => [
+            ...chords(4, [['C', 'I']]), ...chords(2, [['Am', 'vi'], ['Dm', 'ii']]), ...chords(4, [['G7', 'V7']]),
+            ...chords(beats, last),
+        ];
+        const inKey = (key, list) => list.map((c, i) => (i ? c : { ...c, key }));
+        return [
+            { id: 'pivot', label: 'Pivot chord', chords: [
+                ...home([['C', 'I'], ['Am', 'vi = ii']], 2),
+                ...inKey('G', [...chords(4, [['D7', 'V7']]), ...chords(2, [['G', 'I'], ['Em', 'vi'], ['Am', 'ii'], ['D7', 'V7']]), ...chords(4, [['G', 'I']])]),
+            ] },
+            { id: 'after-tonic', label: 'After the tonic', chords: [
+                ...home(),
+                ...inKey('E♭', [...chords(4, [['E♭', 'I']]), ...chords(2, [['Cm', 'vi'], ['Fm', 'ii']]), ...chords(4, [['B♭7', 'V7'], ['E♭', 'I']])]),
+            ] },
+            { id: 'new-dominant', label: 'Through the new dominant', chords: [
+                ...home([['C', 'I'], ['A7', 'V7/II']], 2),
+                ...inKey('D', [...chords(4, [['D', 'I']]), ...chords(2, [['Bm', 'vi'], ['Em', 'ii']]), ...chords(4, [['A7', 'V7'], ['D', 'I']])]),
+            ] },
+            { id: 'common-tone', label: 'Common tone', chords: [
+                ...home(),
+                ...inKey('A♭', [...chords(4, [['A♭', '♭VI = I']]), ...chords(2, [['Fm', 'vi'], ['B♭m', 'ii']]), ...chords(4, [['E♭7', 'V7'], ['A♭', 'I']])]),
+            ] },
+        ];
+    })(),
+    // A showcase mixing several ideas: a secondary dominant (E7 to Am), a falling bass under
+    // Am (Am, Am/G, D/F♯ to Fmaj7), the borrowed iv (Fm6), and tritone substitutes on the way
+    // home (Em7–E♭7–Dm7–D♭7–Cmaj7).
+    { id: 'together', label: 'Putting it together', chords: [
+        ...chords(4, [['Cmaj7', 'Imaj7'], ['E7', 'V7/vi']]),
+        ...chords(2, [['Am', 'vi'], ['Am/G', 'vi⁴₂'], ['D/F♯', 'II⁶'], ['Fmaj7', 'IVmaj7']]),
+        ...chords(4, [['Fm6', 'iv6']]),
+        ...chords(2, [['Em7', 'iii7'], ['E♭7', 'subV7/ii'], ['Dm7', 'ii7'], ['D♭7', 'subV7']]),
+        ...chords(4, [['Cmaj7', 'Imaj7']]),
     ] },
-    { id: 'key-change', label: 'Last chorus up a step', chords: [
-        ...chords(4, [['C', 'I'], ['G', 'V'], ['Am', 'vi'], ['F', 'IV']]),
-        ...chords(4, [['C', 'I'], ['G', 'V'], ['C', 'I'], ['A♭7', 'V7/♭II']]),
-        ...chords(4, [['D♭', 'I'], ['A♭', 'V'], ['B♭m', 'vi'], ['G♭', 'IV']]),
-        ...chords(4, [['D♭', 'I'], ['A♭', 'V'], ['D♭', 'I'], ['D♭', 'I']]),
-    ] },
-].map(p => ({ tempo: 132, loop: true, comp: POP_COMP, drums: FEEL('eighths'), ...p }));
+].map(p => ({
+    tempo: 132, ...p, loop: true, bassLow: C - 12, comp: TWICE_A_BAR,
+    // Every progression names its starting key on its first chord (C unless it says).
+    chords: p.chords.map((c, i) => (i || c.key ? c : { ...c, key: 'C' })),
+}));
 
 // ── Music beyond the West, minimal music ──
 
@@ -2886,7 +2949,7 @@ const ODE = [
 const ODE_CHORDS = chords(4, [['C', 'I'], ['G', 'V'], ['C', 'I'], ['G', 'V']]);
 /**
  * A bebop line in eighth notes over iii–VI–ii–V in C (Em7, A7alt, Dm7, G7alt), built
- * from the idioms on Jazz Idioms and Minor Chord Scales, mixing steps with leaps:
+ * from the idioms on Melodic Idioms and Minor Chord Scales, mixing steps with leaps:
  *   1. Em7: the lick in E (E, F♯, G, A, F♯, D, E), then a leap up to B, a half step
  *      above the B♭ that starts the next bar.
  *   2. A7alt: a climb from the ♭9 through the ♯9 to the 3rd, a leap to the ♭13 and the

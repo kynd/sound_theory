@@ -9,9 +9,9 @@ From the 1960s on, players in the line of John Coltrane, and later saxophonists 
 # Side-Stepping
 # サイド・ステップ
 
-The simplest way out is to take a line that fits and move it a half step up or down. Over a long Dm7, play a D Dorian phrase, repeat it a half step higher in E♭ Dorian, then bring it back to D. Because the shape stays the same, the ear follows it as one idea and hears the shift as tension rather than as wrong notes. The same works with pentatonic shapes (see [Pentatonics in Modern Jazz](/modern-pentatonics)).
+The simplest way out is to take a line that fits and move it a half step up or down. Over a long Dm7, play a D Dorian phrase, repeat it a half step higher in E♭ Dorian, then bring it back to D. Because the shape stays the same, the ear follows it as one idea and hears the shift as tension rather than as wrong notes. The same works with pentatonic shapes (see [Pentatonics on Other Roots](/pentatonics-on-other-roots)).
 
-外へ出る最も簡単な方法は、合っている旋律を半音上か下へ動かすことです。長く続くDm7の上で、Dドリアンのフレーズを弾き、それを半音上のE♭ドリアンで繰り返し、またDに戻します。形が同じままなので、耳はそれをひとつのアイデアとして追い、その移動を間違った音ではなく緊張として聞きます。ペンタトニックの形でも同じことができます（[モダン・ジャズのペンタトニック](/modern-pentatonics)を参照）。
+外へ出る最も簡単な方法は、合っている旋律を半音上か下へ動かすことです。長く続くDm7の上で、Dドリアンのフレーズを弾き、それを半音上のE♭ドリアンで繰り返し、またDに戻します。形が同じままなので、耳はそれをひとつのアイデアとして追い、その移動を間違った音ではなく緊張として聞きます。ペンタトニックの形でも同じことができます（[ほかの根音のペンタトニック](/pentatonics-on-other-roots)を参照）。
 
 Press **Play** to hear a D Dorian phrase over Dm7, the same phrase a half step higher, and the phrase back in D. The backing strikes Dm7 every two beats, so the chord stays in your ear while the line goes out, and the labels under the chord mark where the line is in and out. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
 
@@ -35,9 +35,9 @@ Press **Play** to hear a Dorian line over Dm7, then arpeggios of A♭m7 and D♭
 # Sequences
 # シーケンス
 
-A line can also leave the key by following a pattern instead of a scale. Take a short cell of three or four notes, defined by its intervals, for example up a minor 3rd, down a half step, and up a fourth, and repeat it at new pitches by a fixed step, such as up by whole steps or down by minor thirds. The notes soon fall outside the chord, but because the cell keeps its exact shape, the ear follows the pattern and accepts the clash until the sequence lands back on a chord tone. Other ways of superimposing outside material are on other pages: pentatonics on other roots on [Pentatonics in Modern Jazz](/modern-pentatonics), triad pairs on [Triads Inside Scales](/triads-in-scales), and cycles of major thirds on [Coltrane Changes](/coltrane-changes).
+A line can also leave the key by following a pattern instead of a scale. Take a short cell of three or four notes, defined by its intervals, for example up a minor 3rd, down a half step, and up a fourth, and repeat it at new pitches by a fixed step, such as up by whole steps or down by minor thirds. The notes soon fall outside the chord, but because the cell keeps its exact shape, the ear follows the pattern and accepts the clash until the sequence lands back on a chord tone. Other ways of superimposing outside material are on other pages: pentatonics on other roots on [Pentatonics on Other Roots](/pentatonics-on-other-roots), triad pairs on [Triads Inside Scales](/triads-in-scales), and cycles of major thirds on [Coltrane Changes](/coltrane-changes).
 
-旋律は、音階ではなくパターンにしたがうことでも調を離れられます。たとえば短3度上、半音下、4度上というように、音程で決めた3つか4つの音の短いセルをつくり、それを全音ずつ上へ、あるいは短3度ずつ下へといった決まった間隔で、新しい音高で繰り返します。音はすぐに和音の外へ出ますが、セルが正確に形を保つので、耳はパターンを追い、シーケンスが和音の音に戻って着地するまで、ぶつかりを受け入れます。外の素材を重ねるほかの方法は、別のページにあります。ほかのルートのペンタトニックは[モダン・ジャズのペンタトニック](/modern-pentatonics)、トライアド・ペアは[スケールの中のトライアド](/triads-in-scales)、長3度の周期は[コルトレーン・チェンジ](/coltrane-changes)です。
+旋律は、音階ではなくパターンにしたがうことでも調を離れられます。たとえば短3度上、半音下、4度上というように、音程で決めた3つか4つの音の短いセルをつくり、それを全音ずつ上へ、あるいは短3度ずつ下へといった決まった間隔で、新しい音高で繰り返します。音はすぐに和音の外へ出ますが、セルが正確に形を保つので、耳はパターンを追い、シーケンスが和音の音に戻って着地するまで、ぶつかりを受け入れます。外の素材を重ねるほかの方法は、別のページにあります。ほかのルートのペンタトニックは[ほかの根音のペンタトニック](/pentatonics-on-other-roots)、トライアド・ペアは[スケールの中のトライアド](/triads-in-scales)、長3度の周期は[コルトレーン・チェンジ](/coltrane-changes)です。
 
 Press **Play** to hear the cell D, F, E, A over Dm7, moved up a whole step at a time (starting on D, E, F♯, and G♯, the last far outside), then down by a minor third to F and to D, back inside, landing on F, the 3rd of Dm7. The labels under the chord name the note each cell starts on. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
 

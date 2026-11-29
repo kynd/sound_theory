@@ -18,14 +18,14 @@ La Monte Young began with sustained tones, held for minutes or hours, often in j
 
 Steve Reich found his process by accident in *[It's Gonna Rain](https://www.youtube.com/watch?v=X1zuX6nRHNk)* (1965): two tape loops of the same speech, played on two machines running at slightly different speeds, slid out of step and back. He then had players do the same by hand in *[Piano Phase](https://www.youtube.com/watch?v=6MArl7T-_As)* (1967), one pianist gradually pulling ahead of the other playing the same pattern. A demo of phasing is on [Breaking Conventions](/breaking-conventions). His later works, such as *[Music for 18 Musicians](https://www.youtube.com/watch?v=A1HuEungk8Q)* (1976), build long, shimmering forms from interlocking pulses learned partly from Ewe drumming and gamelan.
 
-スティーヴ・ライヒは、『[It's Gonna Rain](https://www.youtube.com/watch?v=X1zuX6nRHNk)』（1965年）で、偶然にそのプロセスを見つけました。同じ話し声の2本のテープ・ループを、わずかに違う速さで回る2台の機械で鳴らすと、ずれていき、また戻ってくるのです。そして『[ピアノ・フェイズ](https://www.youtube.com/watch?v=6MArl7T-_As)』（1967年）では、演奏者に同じことを手で行わせました。同じパターンを弾く2人のピアニストのうち、1人が少しずつ先へ進むのです。フェイズのデモは[慣習を破る](/breaking-conventions)にあります。『[18人の音楽家のための音楽](https://www.youtube.com/watch?v=A1HuEungk8Q)』（1976年）のような後の作品は、一部をエウェの太鼓やガムランから学んだ、かみ合う拍から、長くきらめく形を組み立てます。
+スティーヴ・ライヒは、『[It's Gonna Rain](https://www.youtube.com/watch?v=X1zuX6nRHNk)』（1965年）で、偶然にそのプロセスを見つけました。同じ話し声の2本のテープ・ループを、わずかに違う速さで回る2台の機械で鳴らすと、ずれていき、また戻ってくるのです。そして『[Piano Phase](https://www.youtube.com/watch?v=6MArl7T-_As)』（1967年）では、演奏者に同じことを手で行わせました。同じパターンを弾く2人のピアニストのうち、1人が少しずつ先へ進むのです。フェイズのデモは[慣習を破る](/breaking-conventions)にあります。『[Music for 18 Musicians](https://www.youtube.com/watch?v=A1HuEungk8Q)』（1976年）のような後の作品は、一部をエウェの太鼓やガムランから学んだ、かみ合う拍から、長くきらめく形を組み立てます。
 
 # Additive Process
 # 加算的プロセス
 
 Philip Glass, after working with Ravi Shankar in 1965, built music by adding and removing notes from short figures. A group of notes is repeated, then repeated with one more note added, then with another, so the figure grows and the meter keeps shifting; then it shrinks again. Played fast on organs and saxophones in pieces such as *[Music in Fifths](https://www.youtube.com/watch?v=uS591kZtkGE)* (1969) and *[Einstein on the Beach](https://www.youtube.com/watch?v=FowSeDVoV48)* (1976), the slow process becomes hypnotic: the ear follows each small change as an event.
 
-フィリップ・グラスは、1965年にラヴィ・シャンカルと仕事をしたあと、短い音型に音を足したり取ったりして音楽を組み立てました。音のまとまりを繰り返し、次にひとつ音を足して繰り返し、さらにもうひとつ足して、と音型が育ち、拍子は動き続けます。そのあとまた縮んでいくのです。『[5度の音楽](https://www.youtube.com/watch?v=uS591kZtkGE)』（1969年）や『[浜辺のアインシュタイン](https://www.youtube.com/watch?v=FowSeDVoV48)』（1976年）のような作品で、オルガンやサクソフォンにより速く演奏されると、このゆっくりしたプロセスは催眠的になります。耳は小さな変化のひとつひとつを出来事として追うのです。
+フィリップ・グラスは、1965年にラヴィ・シャンカルと仕事をしたあと、短い音型に音を足したり取ったりして音楽を組み立てました。音のまとまりを繰り返し、次にひとつ音を足して繰り返し、さらにもうひとつ足して、と音型が育ち、拍子は動き続けます。そのあとまた縮んでいくのです。『[Music in Fifths](https://www.youtube.com/watch?v=uS591kZtkGE)』（1969年）や『[Einstein on the Beach](https://www.youtube.com/watch?v=FowSeDVoV48)』（1976年）のような作品で、オルガンやサクソフォンにより速く演奏されると、このゆっくりしたプロセスは催眠的になります。耳は小さな変化のひとつひとつを出来事として追うのです。
 
 Press **Play** to hear an additive process on five notes, C, D, E, F, and G, in fast eighth notes on a synthesized organ over a held C and G. The figure is played twice at each length: first C alone, then C–D, C–D–E, up to all five, and then back down. The piano roll shows the figure growing and shrinking. The demo plays in C; choose a **Key** to hear it in another key.
 
@@ -38,7 +38,7 @@ Press **Play** to hear an additive process on five notes, C, D, E, F, and G, in 
 
 The techniques spread widely. Brian Eno's ambient records, beginning with *Music for Airports* (1978), used tape loops of different lengths that never line up the same way twice. Composers such as John Adams and Arvo Pärt took repetition and simple harmony in their own directions. Techno and house build tracks from repeating patterns that change by small additions and removals, much like an additive process, and film composers use minimalist pulses to create tension and momentum.
 
-その手法は広く広がりました。ブライアン・イーノのアンビエントのレコードは、『ミュージック・フォー・エアポーツ』（1978年）に始まり、長さの違うテープ・ループを使い、二度と同じようにそろわないようにしました。ジョン・アダムズやアルヴォ・ペルトのような作曲家は、反復と単純な和声をそれぞれの方向へ進めました。テクノやハウスは、小さな追加と削除で変わっていく繰り返しのパターンから、加算的プロセスのようにトラックを組み立て、映画音楽の作曲家は、ミニマリズムの拍を使って緊張と推進力をつくります。
+その手法は広く広がりました。ブライアン・イーノのアンビエントのレコードは、『Music for Airports』（1978年）に始まり、長さの違うテープ・ループを使い、二度と同じようにそろわないようにしました。ジョン・アダムズやアルヴォ・ペルトのような作曲家は、反復と単純な和声をそれぞれの方向へ進めました。テクノやハウスは、小さな追加と削除で変わっていく繰り返しのパターンから、加算的プロセスのようにトラックを組み立て、映画音楽の作曲家は、ミニマリズムの拍を使って緊張と推進力をつくります。
 
 <aside>
   <div class="aside-body">

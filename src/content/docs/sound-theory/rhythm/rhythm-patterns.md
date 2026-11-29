@@ -95,7 +95,6 @@ Reggaeton, which emerged in Puerto Rico and Panama in the 1990s, often draws on 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=styles&example=reggaeton&key&view=groove" title="Reggaeton" allow="autoplay" loading="lazy" style="height: 448px"></iframe></div>
 
 # 12/8
-# 12/8
 
 Some music from West Africa and the African diaspora, including Ewe drumming, Afro-Cuban 6/8, and some blues and soul ballads, uses rhythms that can be felt as four beats, each divided into three, as in 12/8. These traditions encompass many meters and rhythmic patterns. In some, a bell plays a standard seven-stroke pattern across twelve subdivisions, which can be heard as grouping the pulse in fours or threes. Here, the chords also cross the beat, landing on beat 1, the fifth eighth note (between beats 2 and 3), and beat 3 (see [Polyrhythm](/polyrhythm)).
 

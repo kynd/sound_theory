@@ -25,14 +25,14 @@ Press **Play** to hear a phrase in the scale of Raga Bhairav (C, D♭, E, F, G, 
 
 Indian music reached Western audiences widely in the 1960s, above all through the sitarist Ravi Shankar. George Harrison of the Beatles played sitar on "[Norwegian Wood](https://www.youtube.com/watch?v=hqDgdRrh9Pk)" (1965), then studied with Shankar and wrote "[Within You Without You](https://www.youtube.com/watch?v=HsffxGyY4ck)" (1967) in an Indian style. John Coltrane admired Shankar's music, named his son Ravi after him, and recorded "[India](https://www.youtube.com/watch?v=lK9qYISTzLw)" (1961), modal jazz over a drone. Minimalist composers learned from it too: La Monte Young and Terry Riley studied with the singer Pandit Pran Nath, and Philip Glass's sense of additive rhythm began while working with Shankar in 1965.
 
-インドの音楽は、1960年代、何よりもシタール奏者ラヴィ・シャンカルを通じて、西洋の聴衆に広く届きました。ビートルズのジョージ・ハリスンは「[ノルウェーの森](https://www.youtube.com/watch?v=hqDgdRrh9Pk)」（1965年）でシタールを弾き、そのあとシャンカルに学んで、インドふうの「[ウィズイン・ユー・ウィズアウト・ユー](https://www.youtube.com/watch?v=HsffxGyY4ck)」（1967年）を書きました。ジョン・コルトレーンはシャンカルの音楽を敬愛し、息子をラヴィと名づけ、保続音の上のモード・ジャズ「[インディア](https://www.youtube.com/watch?v=lK9qYISTzLw)」（1961年）を録音しました。ミニマル・ミュージックの作曲家たちもそこから学びました。ラ・モンテ・ヤングとテリー・ライリーは歌手パンディット・プラン・ナートに師事し、フィリップ・グラスの加算的なリズムの感覚は、1965年にシャンカルと仕事をしたときに始まりました。
+インドの音楽は、1960年代、何よりもシタール奏者ラヴィ・シャンカルを通じて、西洋の聴衆に広く届きました。ビートルズのジョージ・ハリスンは「[Norwegian Wood](https://www.youtube.com/watch?v=hqDgdRrh9Pk)」（1965年）でシタールを弾き、そのあとシャンカルに学んで、インドふうの「[Within You Without You](https://www.youtube.com/watch?v=HsffxGyY4ck)」（1967年）を書きました。ジョン・コルトレーンはシャンカルの音楽を敬愛し、息子をラヴィと名づけ、保続音の上のモード・ジャズ「[India](https://www.youtube.com/watch?v=lK9qYISTzLw)」（1961年）を録音しました。ミニマル・ミュージックの作曲家たちもそこから学びました。ラ・モンテ・ヤングとテリー・ライリーは歌手パンディット・プラン・ナートに師事し、フィリップ・グラスの加算的なリズムの感覚は、1965年にシャンカルと仕事をしたときに始まりました。
 
 # The Middle East: Maqam
 # 中東：マカーム
 
 Arabic, Turkish, and Persian music are organized by modes called maqam (makam in Turkish, dastgah in Persian), each with its characteristic intervals and melodic paths. Many use intervals between a semitone and a whole tone, such as the neutral second, about three-quarters of a tone (see [Tuning Systems](/tuning-systems)), which a piano cannot play. Maqam Hijaz, with its augmented second between the second and third notes (D♭ to E over C), is one of the few that fit twelve-tone tuning closely, and its sound traveled far: through flamenco and klezmer, and into surf rock with Dick Dale's 1962 recording of "[Misirlou](https://www.youtube.com/watch?v=sYjo__4COIo)", a Greek and Middle Eastern tune.
 
-アラブ、トルコ、ペルシャの音楽は、マカーム（トルコ語ではマカム、ペルシャ語ではダストガー）と呼ばれるモードで組み立てられ、それぞれに特徴的な音程と旋律の道筋があります。多くは、半音と全音のあいだの音程、たとえばおよそ4分の3音の中立2度（[音律](/tuning-systems)を参照）を使い、ピアノでは弾けません。2番目と3番目の音のあいだに増2度（Cの上でD♭からE）を持つマカーム・ヒジャーズは、12音の音律にほぼ収まる数少ないもののひとつで、その響きは遠くまで旅をしました。フラメンコやクレズマーを通り、ギリシャと中東の曲をディック・デイルが1962年に録音した「[ミザルー](https://www.youtube.com/watch?v=sYjo__4COIo)」で、サーフ・ロックにまで届いたのです。
+アラブ、トルコ、ペルシャの音楽は、マカーム（トルコ語ではマカム、ペルシャ語ではダストガー）と呼ばれるモードで組み立てられ、それぞれに特徴的な音程と旋律の道筋があります。多くは、半音と全音のあいだの音程、たとえばおよそ4分の3音の中立2度（[音律](/tuning-systems)を参照）を使い、ピアノでは弾けません。2番目と3番目の音のあいだに増2度（Cの上でD♭からE）を持つマカーム・ヒジャーズは、12音の音律にほぼ収まる数少ないもののひとつで、その響きは遠くまで旅をしました。フラメンコやクレズマーを通り、ギリシャと中東の曲をディック・デイルが1962年に録音した「[Misirlou](https://www.youtube.com/watch?v=sYjo__4COIo)」で、サーフ・ロックにまで届いたのです。
 
 Press **Play** to hear a phrase in Hijaz on a nylon-string guitar over a low drone on C, leaning on the augmented second as it descends to the tonic. The demo plays in C; choose a **Key** to hear it in another key.
 
@@ -55,7 +55,7 @@ Press **Play** to hear a fast interlocking line on a xylophone over a slow, low 
 
 Claude Debussy heard a Javanese gamelan at the Paris Exposition of 1889, and its layered textures and pentatonic and whole-tone sounds echo in his piano piece "[Pagodes](https://www.youtube.com/watch?v=lswHSnJ0Rlw)" (1903). Later, Colin McPhee, Benjamin Britten, Lou Harrison, and Steve Reich studied gamelan, and its interlocking parts and layered cycles shaped minimal music (see [Minimal Music](/minimal-music)).
 
-クロード・ドビュッシーは1889年のパリ万国博覧会でジャワのガムランを聴き、その層になった響きとペンタトニックや全音音階の響きは、ピアノ曲「[パゴダ](https://www.youtube.com/watch?v=lswHSnJ0Rlw)」（1903年）にこだましています。のちにコリン・マクフィー、ベンジャミン・ブリテン、ルー・ハリソン、スティーヴ・ライヒがガムランを学び、そのかみ合うパートと重なる周期は、ミニマル・ミュージックを形づくりました（[ミニマル・ミュージック](/minimal-music)を参照）。
+クロード・ドビュッシーは1889年のパリ万国博覧会でジャワのガムランを聴き、その層になった響きとペンタトニックや全音音階の響きは、ピアノ曲「[Pagodes](https://www.youtube.com/watch?v=lswHSnJ0Rlw)」（1903年）にこだましています。のちにコリン・マクフィー、ベンジャミン・ブリテン、ルー・ハリソン、スティーヴ・ライヒがガムランを学び、そのかみ合うパートと重なる周期は、ミニマル・ミュージックを形づくりました（[ミニマル・ミュージック](/minimal-music)を参照）。
 
 # Africa and the Americas
 # アフリカとアメリカ大陸
@@ -69,7 +69,7 @@ Much music of sub-Saharan Africa layers several rhythmic patterns of different l
 
 Japanese traditional music values ma (間), the charged space between sounds, and the color and noise within a sound: the breath in a shakuhachi, the buzz of the biwa, the slow, wide pitch bends of gagaku court music. Its scales include the In scale, a pentatonic with two half steps (see [Scales](/scales)). These ideas drew John Cage and others to Japanese aesthetics and Zen, and Tōru Takemitsu brought the biwa and shakuhachi into the orchestra in *[November Steps](https://www.youtube.com/watch?v=wjYMz0vVXpA)* (1967), letting the instruments keep their own sound rather than adapting them to Western harmony.
 
-日本の伝統音楽は、間、つまり音と音のあいだの張りつめた空白と、音の中の色合いや雑音を大切にします。尺八の息、琵琶のさわり、雅楽のゆっくりとした大きな音高の揺れ。その音階には、2つの半音を含むペンタトニックである都節（陰）音階があります（[音階](/scales)を参照）。こうした考え方は、ジョン・ケージらを日本の美学や禅へと引き寄せ、武満徹は『[ノヴェンバー・ステップス](https://www.youtube.com/watch?v=wjYMz0vVXpA)』（1967年）で、琵琶と尺八を、西洋の和声に合わせるのではなく、それぞれの音を保ったまま、オーケストラの中に迎え入れました。
+日本の伝統音楽は、間、つまり音と音のあいだの張りつめた空白と、音の中の色合いや雑音を大切にします。尺八の息、琵琶のさわり、雅楽のゆっくりとした大きな音高の揺れ。その音階には、2つの半音を含むペンタトニックである都節（陰）音階があります（[音階](/scales)を参照）。こうした考え方は、ジョン・ケージらを日本の美学や禅へと引き寄せ、武満徹は『[November Steps](https://www.youtube.com/watch?v=wjYMz0vVXpA)』（1967年）で、琵琶と尺八を、西洋の和声に合わせるのではなく、それぞれの音を保ったまま、オーケストラの中に迎え入れました。
 
 <aside>
   <div class="aside-body">
