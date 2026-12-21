@@ -45,9 +45,9 @@ I以外の和音に向かうドミナントは、調外の音を持ち込むこ�
 ## ii–V Leading to vi
 ## viへ向かうii–V
 
-Any chord in the key can be approached with its own ii–V. The Beatles' "[Yesterday](https://www.youtube.com/watch?v=NrgmdOz227I)" (Paul McCartney, 1965) uses this almost immediately: in F, the progression moves F–Em7–A7–Dm, with Em7–A7 forming a ii–V that leads to the minor vi chord. It then descends through Dm/C to B♭ and C7 before returning home. The demo plays the same moves in C: C–Bm7–E7–Am–Am/G–F–G7–C.
+Any chord in the key can be approached with its own ii–V. The Beatles' "[Yesterday](https://www.youtube.com/watch?v=NrgmdOz227I)" (Paul McCartney, 1965) uses this almost immediately: in F, the progression moves F–Em7–A7–Dm, with Em7–A7 forming a ii–V that leads to the minor vi chord. It then descends through Dm/C to B♭ and C7 before returning home, and Dm–G7–B♭–F closes the seven-bar verse, with G7 as another secondary dominant (V7/V). The demo plays the whole verse in C: C–Bm7–E7–Am–Am/G–F–G7–C–Am–D7–F–C.
 
-調内のどの和音にも、その和音自身のii–Vで近づけます。ビートルズの「[Yesterday](https://www.youtube.com/watch?v=NrgmdOz227I)」（ポール・マッカートニー、1965年）は、ほぼ冒頭からこの手法を使っています。Fの調では、F–Em7–A7–Dmと進み、Em7–A7のii–Vでマイナーのviの和音へ進みます。その後、Dm/CからB♭、C7へと下降し、主調へ戻ります。デモは同じ動きをCで鳴らします。C–Bm7–E7–Am–Am/G–F–G7–Cです。
+調内のどの和音にも、その和音自身のii–Vで近づけます。ビートルズの「[Yesterday](https://www.youtube.com/watch?v=NrgmdOz227I)」（ポール・マッカートニー、1965年）は、ほぼ冒頭からこの手法を使っています。Fの調では、F–Em7–A7–Dmと進み、Em7–A7のii–Vでマイナーのviの和音へ進みます。その後、Dm/CからB♭、C7へと下降して主調へ戻り、Dm–G7–B♭–Fで7小節のヴァースを締めくくります。G7もセカンダリー・ドミナント（V7/V）です。デモはこのヴァース全体をCで鳴らします。C–Bm7–E7–Am–Am/G–F–G7–C–Am–D7–F–Cです。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=more&example=into-vi&key&keys" title="ii–V leading to vi" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -71,24 +71,43 @@ A line cliché is a stepwise line that moves through a progression while the oth
 # Changing Key
 # 転調
 
-A song can move from one key to another, a modulation, and there are several common ways in. Each example in the demo is eight bars: four in C (I–vi–ii–V7–I), then four in the new key, reached in a different way each time. The piano roll shows four bars at a time and turns the page as it plays; the line under the numerals names the key, so you can watch it change.
+A song can move from one key to another. The sound of the change depends in part on how the music reaches the new key and how far that key is from the original.
 
-曲は、ある調から別の調へ移ることがあります。これを転調といい、よく使われる入り方がいくつかあります。デモのどの例も8小節で、Cで4小節（I–vi–ii–V7–I）鳴らしたあと、例ごとに違う方法で移った新しい調で4小節鳴らします。ピアノロールは4小節ずつ表示し、再生に合わせてページをめくります。ローマ数字の下の行には調が表示されるので、調が変わるところに注目してみましょう。
+曲は別の調へ移ることがあります。転調の響きは、新しい調への移り方や、元の調からどれほど離れているかによって変わります。
 
-**Pivot chord** reaches a chord that belongs to both keys and hears it anew: Am is vi in C and ii in G, so the music turns at Am (labeled vi = ii) and continues with D7–G, a ii–V–I in G. Keys a fifth apart share all but one note, so the move is smooth. **After the tonic** needs no preparation at all: once a phrase ends on I, the next one simply starts in the new key, here E♭. Songs often change key this way between sections, and many raise the final chorus like this, as in Michael Jackson's "[Man in the Mirror](https://www.youtube.com/watch?v=PivWY9wn5ps)" (1987) or Beyoncé's "[Love on Top](https://www.youtube.com/watch?v=Ob7vObnFUJc)" (2011), which climbs a half step four times in a row. **Through the new dominant** sets up the new key with its own V7: after C, A7 leads into D. **Common tone** keeps one note and changes everything around it: C and A♭ share the note C, so the music slides from C straight into A♭ major (♭VI = I), a sudden, bright shift often heard in film music.
+<aside>
+  <div class="aside-body">
+    <p>There are several terms for describing key changes. English and Japanese terms don’t always correspond one-to-one: both “key change” and “modulation” can be translated as 転調, depending on context. “Key change” is a broad term. “Modulation” often implies that the new key is established for a while, though it can also describe an abrupt change. A brief emphasis on another chord as a temporary tonic is often called <strong>tonicization</strong>. <strong>Transposition</strong> means shifting music to a different pitch level; transposing an entire piece doesn’t necessarily involve a key change within it.</p>
+    <p>転調を表す言葉はいくつかあります。英語と日本語の言葉は必ずしも一対一に対応するわけではありません。“Key change”と“modulation”は、文脈に応じてどちらも「転調」と訳せます。“Key change”は、調の変化を広く指す言葉です。“Modulation”（転調）は、新しい調がしばらく定着することを含意する場合が多いものの、突然の転調を指すこともあります。別の和音を一時的に主和音のように強調することは、一般に<strong>tonicization</strong>（一時的な主音化）と呼ばれます。<strong>Transposition</strong>（移調）は、音楽全体の音高を変えることです。曲全体を移調しても、曲中で調が変わるとは限りません。</p>
+  </div>
+</aside>
 
-**Pivot chord**は、2つの調の両方に属する和音に着き、それを新しく聞き直す方法です。AmはCではvi、Gではiiなので、音楽はAm（vi = iiと表示）で向きを変え、Gのii–V–IであるD7–Gへ続きます。5度離れた調は1つの音を除いてすべての音を共有するので、なめらかに移れます。**After the tonic**は、準備をまったく必要としません。フレーズがIで終わったら、次のフレーズを新しい調、ここではE♭でそのまま始めるのです。曲のセクションのあいだでよく使われる転調で、マイケル・ジャクソンの「[Man in the Mirror](https://www.youtube.com/watch?v=PivWY9wn5ps)」（1987年）や、半音ずつ4回続けて上がるビヨンセの「[Love on Top](https://www.youtube.com/watch?v=Ob7vObnFUJc)」（2011年）のように、最後のサビを上げるのにもよく使われます。**Through the new dominant**は、新しい調をその調のV7で準備します。Cのあと、A7がDへ導きます。**Common tone**は、1つの音を残して、まわりのすべてを変えます。CとA♭はCの音を共有するので、音楽はCからA♭メジャーへ（♭VI = I）いきなり移ります。映画音楽でよく聞かれる、突然で明るい転換です。
+There are several ways to modulate. For example, a chord shared by both keys can serve as a pivot: Am is vi in C and ii in G, so a piece in C can pass through Am on its way to G. Another way is to approach the new key through its dominant or a ii–V. For example, to move from C to G, we can use D7–G or Am7–D7–G (ii–V–I in G). A gentler approach can use IV–I instead of V–I to arrive in the new key, such as C–G when moving to G. Music can also move directly to a new key without preparation—for example, by ending a phrase on I and starting the next in the new key. This often happens between sections or to lift the final chorus. A shared note can also connect the keys: the tonic chords of C and A♭ both contain C, for example. Holding that note across the change can make the connection easier to hear.
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=more&example=pivot,after-tonic,new-dominant,common-tone&key&keys&bars=4" title="Changing key" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+転調の方法はいくつもあります。たとえば、両方の調に共通する和音をピボット・コードとして使えます。AmはCのviでありGのiiでもあるため、Cの曲はAmを経由してGへ移ることができます。新しい調のドミナントやii–Vを使って、その調に近づく方法もあります。たとえばCからGへ移るなら、D7–GやAm7–D7–G（Gの調でのii–V–I）を使えます。V–Iの代わりにIV–Iで新しい調に着地すると、より穏やかな響きになることもあります。たとえばGへ移るときのC–Gです。また、準備なしに直接新しい調へ移ることもできます。たとえば、フレーズをIで終え、次のフレーズを新しい調で始める方法です。こうした転調は、曲のセクション間や最後のサビを盛り上げるときによく使われます。共通する音で調をつなぐ方法もあります。たとえば、CとA♭の主和音にはどちらもCの音が含まれます。転調の前後でその音を保つと、つながりが聞き取りやすくなります。
 
-# Putting It Together
-# 組み合わせる
+Next, let's look at where the music can go. Keys a fifth apart—V and IV (G and F from C)—share all but one note, making the move smooth and a pivot chord easy to find. More distant keys, such as ♭III, III, or ♭VI (E♭, E, or A♭ from C), share fewer notes and sound more striking. Moving up a half step (♭II, D♭ from C) is a classic way to lift a final chorus. Michael Jackson's "[Man in the Mirror](https://www.youtube.com/watch?v=PivWY9wn5ps)" (1987) rises from G to A♭, while Beyoncé's "[Love on Top](https://www.youtube.com/watch?v=Ob7vObnFUJc)" (2011) rises by a half step four times in a row. We can also move between major and minor keys with the same tonic, such as C major and C minor. The tonal center stays the same, but the change in mode gives it a different color.
 
-Real progressions often combine several of these ideas. The demo mixes them in eight bars: Cmaj7 moves to E7, a secondary dominant of Am; a falling bass under Am (A, G, F♯, F) leads to Fmaj7, which turns into the borrowed Fm6 (see [Subdominant Minor](/subdominant-minor)); and Em7–E♭7–Dm7–D♭7–Cmaj7 brings it home with tritone substitutes, the bass sliding down by half steps (see [Tritone Substitution](/tritone-substitution)). The progression is not from any song. The piano roll shows four bars at a time; the chords in dark green are the ones that step outside C.
+次に、どの調へ移ることができるか見てみましょう。5度離れた調、つまりCから見たVとIV（GとF）は、1つを除いてすべての音を共有します。そのため、なめらかに移れ、ピボット・コードも見つけやすくなります。♭III、III、♭VI（Cから見たE♭、E、A♭）のように離れた調は、共有する音が少なく、より印象的に響きます。半音上の調（♭II、Cから見たD♭）への転調は、最後のサビを盛り上げる定番の方法です。マイケル・ジャクソンの「[Man in the Mirror](https://www.youtube.com/watch?v=PivWY9wn5ps)」（1987年）はGからA♭へ上がり、ビヨンセの「[Love on Top](https://www.youtube.com/watch?v=Ob7vObnFUJc)」（2011年）は半音ずつ4回続けて上がります。CメジャーとCマイナーのように、同じ主音を持つ長調と短調の間で移ることもできます。調の中心は変わりませんが、長調と短調の違いによって色合いが変わります。
 
-実際の進行では、こうした考え方がいくつも組み合わされることがよくあります。デモは8小節にそれらを混ぜています。Cmaj7はAmのセカンダリー・ドミナントであるE7へ進み、Amの下で下がるベース（A、G、F♯、F）がFmaj7へ導きます。Fmaj7は借用和音のFm6に変わり（[サブドミナント・マイナー](/subdominant-minor)を参照）、Em7–E♭7–Dm7–D♭7–Cmaj7が、ベースを半音ずつ下げる裏コードで家へ戻します（[裏コード](/tritone-substitution)を参照）。この進行は、どの曲から取ったものでもありません。ピアノロールは4小節ずつ表示し、Cの外へ踏み出す和音は深緑で描かれます。
+Listen to the demos for examples of different techniques. Each example is named for the technique it uses and the new key, indicated by a Roman numeral. Follow the chords as you listen, and see if you can work out what happens.
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=more&example=together&key&keys&bars=4" title="Putting it together" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+デモを聴いて、さまざまな手法の例を確認しましょう。例の名前は、使われている手法と、ローマ数字で表された移行先の調を示しています。音を聴きながら和音を追い、何が起きているか考えてみましょう。
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=more&example=pivot,pivot-plagal,new-dominant,new-dominant-up,new-two-five,after-tonic,after-tonic-up,same-tonic,common-tone,common-tone-held,common-tone-up&key&keys&bars=4" title="Changing key" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+
+# Evolving a Progression
+# コード進行を発展させる
+
+In composition and arranging, progressions often take shape through experimentation and revision. This demo begins with a simple progression and gradually adds color and complexity until it reaches its final form. Choose an **Example** from **Step 1** to **Step 5**, and listen for the ideas introduced at each stage. Compare the chord names and numerals with those in the sections above. The dark green chords, which fall outside the original key, are a good place to start.
+
+作曲や編曲では、試行錯誤を重ねながらコード進行を形にしていきます。このデモでは、シンプルな進行から始め、段階的に色合いと複雑さを加えて完成形へと導きます。**Example**で**Step 1**から**Step 5**を選び、それぞれの段階で加わるアイデアに耳を傾けてみましょう。コード名やローマ数字を上のセクションと見比べるのもおすすめです。まずは、元の調に含まれない深緑の和音に注目してみましょう。
+
+Adding complexity is not inherently better or worse. Which version do you like best? Your choice might depend on whether you're imagining a rock song, city pop, or something else. Try changing the chords or adding your own ideas; a melody or other parts can also change how the progression sounds (see [Reharmonization](/reharmonization)).
+
+複雑にすればよいというわけでも、悪いというわけでもありません。どのバージョンがいちばん好きか考えてみましょう。ロックを作りたいのか、シティポップを作りたいのかなど、思い描く音楽によって選び方も変わるかもしれません。和音を変えたり、自分なりのアイデアを加えたりしてみましょう。メロディーやほかのパートによっても、進行の響きは変わります（[リハーモナイズ](/reharmonization)を参照）。
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=more&example=together-1,together-2,together-3,together-4,together-5&key&keys&bars=4" title="Evolving a progression" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 <aside>
   <div class="aside-body">

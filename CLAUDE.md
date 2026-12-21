@@ -18,12 +18,13 @@ Keep everything mergeable by copying, with no rewriting:
 - Slugs must be unique across the whole writing collection. Writing already has
   `wave`, `about-wave`, `sine-waves-and-additive-synthesis`, and `sound-visualization`;
   check before adding a slug.
-- `DocLayout.astro` is writing's file with four additions, all to be carried over:
+- `DocLayout.astro` is writing's file with five additions, all to be carried over:
   `'sound-theory'` in `SECTION_ORDER`, the `SOUND_THEORY_ORDER` map and its sort
   (recursive, so the category folders and the pages in each are ordered), the
-  `.demo-wrap` and `.demo-record` styles, and the `<script>` at the end of `<body>`
-  that loads `public/lib/page/demoRecorder.js`. Add every new page to
-  `SOUND_THEORY_ORDER`.
+  `.demo-wrap` and `.demo-record` styles, the `<script>` at the end of `<body>`
+  that loads `public/lib/page/demoRecorder.js`, and space between the paragraphs of a
+  callout (`aside`), except after a title line (`<p class="aside-title">`). Add every
+  new page to `SOUND_THEORY_ORDER`.
 - Pages are grouped into categories, one folder each under `sound-theory/`, with an
   `index.md` that introduces the category and then lists its pages as plain bullets of
   full titles (`-   [Sound Waves 音の波](/sound-waves)`), with no descriptions. The series
@@ -125,7 +126,7 @@ Follow `documentation.md`. In short:
   `FifthsRing.js`, `ScaleView.js`, `CycleView.js`, `PulseView.js`, `StepGrid.js`,
   `ProgressionView.js`, `ChordChart.js`, `XYPad.js`, `DrawPad.js`, `SampleView.js`,
   `PaintGrid.js`, `EnvelopeView.js`, `TetrachordView.js`, `LoopView.js`, `GrooveView.js`,
-  `ChordCircle.js`, `PolyGrid.js`.
+  `ChordCircle.js`, `PolyGrid.js`, `ScalePads.js`.
 - Every structural change updates `docs/audio-library.md` in the same change. When a
   group of classes shares behavior, write it once as a "common" section.
 - Demo chrome comes from the `dp-*` classes in `public/styles/demo-ui.css`. A new
@@ -223,7 +224,9 @@ canvas alike.
   settings are left out.
 - **Input shaped to the sound:** pitched instruments get piano keys (octave names on
   the Cs); sounds without pitch get pads from the instrument's `pads`: one pad per
-  drum, a single pad for noise. Played keys and pads turn yellow.
+  drum, a single pad for noise. Played keys and pads turn yellow, except where a keyboard
+  also shows a backing's chord (the scale pads, `ScalePads`): the chord is yellow and the
+  notes the user plays are pink, on the pads and the keyboard alike.
 
 ## Audio rules
 
@@ -273,8 +276,11 @@ src/content/docs/
       diatonic-chords.md  chord-types.md  seventh-chords.md
       minor-key-chords.md  chord-voicing.md  functional-harmony.md
       tension-and-resolution.md  secondary-dominants.md  tritone-substitution.md
-      subdominant-minor.md  using-diminished-sevenths.md  diatonic-progressions.md
-      non-diatonic-progressions.md  non-functional-harmony.md  reharmonization.md
+      subdominant-minor.md  using-diminished-sevenths.md  reharmonization.md
+      diatonic-progressions.md  non-diatonic-progressions.md  non-functional-harmony.md
+    interlude/                   category; index.md has slug: interlude
+      choice-and-possibility.md  non-western-music.md  blues.md
+      jazz-history.md  chord-notation.md  breaking-conventions.md  minimal-music.md
     improvisation/               category; index.md has slug: improvisation
       pentatonic-improvisation.md  diatonic-improvisation.md  outlining-changes.md
       walking-bass.md  melodic-idioms.md  bebop-scale.md
@@ -284,9 +290,6 @@ src/content/docs/
       modal-harmony.md  upper-structure-triads.md  triads-in-scales.md
       pentatonics-on-other-roots.md  playing-outside.md  fourths.md
       coltrane-changes.md
-    history/                     category; index.md has slug: music-and-history
-      non-western-music.md  blues.md  jazz-history.md
-      chord-notation.md  breaking-conventions.md  minimal-music.md
     sound-sources.md             not in a category: a record of the instruments and
                                  effects, listed after every category
 src/layouts/DocLayout.astro      writing's layout + sound-theory additions
@@ -300,7 +303,7 @@ public/lib/demo/                 viewport.js  panel.js  controls.js  colors.js
                                  StepGrid.js  ProgressionView.js  ChordChart.js
                                  XYPad.js  DrawPad.js  SampleView.js  PaintGrid.js
                                  EnvelopeView.js  TetrachordView.js  LoopView.js
-                                 GrooveView.js  ChordCircle.js  PolyGrid.js
+                                 GrooveView.js  ChordCircle.js  PolyGrid.js  ScalePads.js
 public/demos/<name>/             index.html + main.js per demo
 public/styles/demo-ui.css        demo chrome
 public/lib/page/demoRecorder.js  record button under each embedded demo (page-level)

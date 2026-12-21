@@ -616,6 +616,15 @@ export const INSTRUMENTS = [
         envelope: { attack: 0.005, decay: 0.4, sustain: 0.7, release: 0.25 },
         filterEnvelope: { attack: 0.005, decay: 0.5, sustain: 0.5, release: 0.3, baseFrequency: 400, octaves: 3 },
     }, { volume: -12 }) },
+    // A music box: a sine modulated by a sine seven times its frequency, the modulation
+    // gone within a fraction of a second, so each note starts with a small metallic
+    // ping and rings out without sustaining, like a plucked steel tine.
+    { id: 'music-box', label: 'Music box', group: 'Synths', create: () => new PolyInstrument(Tone.FMSynth, {
+        harmonicity: 7, modulationIndex: 3,
+        oscillator: { type: 'sine' }, modulation: { type: 'sine' },
+        envelope: { attack: 0.001, decay: 1.4, sustain: 0, release: 1.4 },
+        modulationEnvelope: { attack: 0.001, decay: 0.12, sustain: 0, release: 0.2 },
+    }, { volume: -6 }) },
     // The 808 of trap: a deep sine on one voice, so it can glide (bend) between notes.
     { id: 'sub-808', label: '808 bass', group: 'Synths', create: () => new BendSynth({
         oscillator: { type: 'sine' },

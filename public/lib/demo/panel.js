@@ -12,11 +12,33 @@ export function wireCollapsibles(root = document) {
     });
 }
 
+const PLAY_MESSAGE = 'demo-play';
+
+/**
+ * Tells the other demos on the page that this one starts playing, so they stop (see
+ * onOtherPlay). Each demo is a frame of its own, so the message goes to every other frame
+ * of the page. `wirePlayButton` calls it; a play button wired by hand calls it itself.
+ */
+export function stopOtherDemos() {
+    const page = window.parent;
+    for (let i = 0; i < page.length; i++) {
+        if (page[i] !== window) page[i].postMessage(PLAY_MESSAGE, '*');
+    }
+}
+
+/** Runs `callback` when another demo on the page starts playing. */
+export function onOtherPlay(callback) {
+    window.addEventListener('message', e => {
+        if (e.origin === window.location.origin && e.data === PLAY_MESSAGE) callback();
+    });
+}
+
 /**
  * Wires a button that starts and stops a continuous source (anything with `start()`,
  * `stop()`, and `playing`). The button reads Play, green, or, while the source plays,
  * Stop, white with black text. `startAudio` is called first, since the click is the
- * user gesture that unlocks audio, but not awaited (see startAudio).
+ * user gesture that unlocks audio, but not awaited (see startAudio). Only one demo on a
+ * page plays at a time: Play stops the others, and Play in another stops this one.
  */
 export function wirePlayButton(button, source, startAudio) {
     // While playing, the button reads Stop and turns white (`.playing` in demo-ui.css).
@@ -26,7 +48,11 @@ export function wirePlayButton(button, source, startAudio) {
     };
     button.addEventListener('click', () => {
         if (source.playing) source.stop();
-        else { startAudio(); source.start(); }
+        else { stopOtherDemos(); startAudio(); source.start(); }
+        sync();
+    });
+    onOtherPlay(() => {
+        if (source.playing) source.stop();
         sync();
     });
     sync();

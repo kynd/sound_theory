@@ -11,7 +11,7 @@ import { parseNote, transposeNote, PITCH_CLASS_NAMES, FLAT_PITCH_CLASS_NAMES } f
  * may be written ♭/♯ or b/#. `parseChord` turns a symbol into pitch classes;
  * `voiceProgression` turns a list of chords into MIDI notes that move smoothly.
  *
- * A progression is `{ id, label, tempo, key?, loop?, chords, sevenths?, melody?, playScale?, riff?, comp?, voicing?, bassLow?, drums?, sounds? }`:
+ * A progression is `{ id, label, tempo, key?, loop?, chords, sevenths?, melody?, playScales?, riff?, comp?, voicing?, bassLow?, drums?, sounds? }`:
  *   - `chords`: `[{ symbol, beats, roman?, fn?, bass?, notes?, tied? }]`. `roman` is the Roman
  *     numeral shown under the chord, `fn` its function (T, SD, D, SDm). `bass` (MIDI)
  *     places the bass note itself, outside the usual range (see bassLow). `notes`
@@ -30,8 +30,9 @@ import { parseNote, transposeNote, PITCH_CLASS_NAMES, FLAT_PITCH_CLASS_NAMES } f
  *     above it, `'all'` both, and `null` rests (see compHits).
  *   - `sevenths`: the same progression with seventh chords, in the form of `chords`,
  *     for a demo that offers both (see withSevenths).
- *   - `playScale`: note names (in `key`) a player can improvise with over it; a
- *     play-along demo shows only these on its keyboard, the first as the root.
+ *   - `playScales`: `[{ label, notes }]`, scales a player can improvise with over it,
+ *     each its kind ('major pentatonic') and note names (in `key`), the first the root;
+ *     a play-along demo lays them all out on pads (see ScalePads).
  *   - `key`: the root it is written on, for moving it to another key (default C).
  *   - `voicing`: `'open'` spreads each chord's notes at their own intervals above the
  *     root, so tensions sit above the chord tones; `'rootless'` uses jazz piano's
@@ -402,7 +403,9 @@ export function transposeProgression(progression, root) {
         ...(progression.melody ? {
             melody: progression.melody.map(n => ({ ...n, midi: n.midi === null ? null : n.midi + semitones })),
         } : {}),
-        ...(progression.playScale ? { playScale: progression.playScale.map(n => transposeName(n, from, root)) } : {}),
+        ...(progression.playScales ? {
+            playScales: progression.playScales.map(sc => ({ ...sc, notes: sc.notes.map(n => transposeName(n, from, root)) })),
+        } : {}),
     };
 }
 
@@ -930,41 +933,145 @@ export const DIMINISHED_PROGRESSIONS = [
     ]) },
 ];
 
-/** Stacked fourths with a third on top, as in modal jazz, from a bass note. */
-const quartal = bass => [bass - 12, bass, bass + 5, bass + 10, bass + 15, bass + 19];
+/** Four notes a perfect fourth apart, from the lowest (`low`, MIDI), as in modal jazz. */
+const fourths = low => [low, low + 5, low + 10, low + 15];
 
-// A twelve-tone row (every pitch class once) and its four three-note groups as chords.
+/** A bass line written as the melody for the synth bass, from `[midi, beats]` pairs or MIDI numbers (a beat each). */
+const bassLine = list => list.map(n => Array.isArray(n)
+    ? { midi: n[0], beats: n[1], gate: 0.9 } : { midi: n, beats: 1, gate: 0.9 });
+
+/**
+ * A four-bar walking bass in D Dorian: chord tones with a chromatic approach on beat 4
+ * into each bar's first note (E♭ and C♯ to D, G♯ to A). It keeps D under the vamp and
+ * passes through the B natural that makes the mode Dorian.
+ */
+const DORIAN_WALK = bassLine([38, 45, 43, 39, 38, 41, 43, 44, 45, 47, 48, 37, 38, 40, 41, 39]);
+
+/** A four-bar walking bass in F Lydian, passing through the raised fourth (B) and ending on E, a half step under F. */
+const LYDIAN_WALK = bassLine([41, 43, 45, 47, 48, 47, 45, 43, 41, 45, 48, 50, 47, 45, 43, 40]);
+const WALKING_SOUNDS = { chords: 'piano', melody: 'synth-bass' };
+/**
+ * Comping for a four-bar vamp, with room between the strokes: short stabs on 1 and the
+ * "and" of 2, one on the "and" of 3, the stabs again, and a bar of rest.
+ */
+const VAMP_COMPS = [
+    [['all', 1], [null, 0.5], ['all', 0.5], [null, 2]],
+    [[null, 2.5], ['all', 0.5], [null, 1]],
+    [['all', 1], [null, 0.5], ['all', 0.5], [null, 2]],
+    [[null, 4]],
+];
+/** Four bars of one chord (`[symbol, roman, notes]`), comped with VAMP_COMPS. */
+const modalVamp = (symbol, roman, notes) => VAMP_COMPS.map(comp => ({ symbol, roman, beats: 4, notes, comp }));
+
+/** A minor seventh over the root a whole step above its own (Am7/D), as in "Maiden Voyage". */
+const sus = (symbol, roman, bass) => ({ symbol, roman, beats: 4, notes: [bass, bass + 19, bass + 22, bass + 26, bass + 29] });
+
+/**
+ * Chords moved as one block: each stacked straight up from its root (`[symbol, roman,
+ * root]`, the root in MIDI) over that root an octave lower, so every voice moves in
+ * parallel instead of being led to the nearest note.
+ */
+const blocks = (beats, list) => list.map(([symbol, roman, root]) => ({
+    symbol, roman, beats, notes: [root - 12, ...parseChord(symbol).intervals.map(i => root + i)],
+}));
+
+// A twelve-tone row (every pitch class once), its retrograde (backward), and its
+// inversion (every interval turned upside down, from the same first note).
 const ROW = [0, 11, 7, 8, 3, 1, 2, 10, 6, 5, 4, 9];
+const RETROGRADE = [...ROW].reverse();
+const INVERSION = ROW.map(pc => (12 - pc) % 12);
 
+/** A row as a line, then its four groups of three as chords. */
+const toneRow = (id, label, row) => ({ id, label, tempo: 100, chords: [
+    { symbol: '', beats: 12, notes: [] },
+    ...[0, 3, 6, 9].map(i => ({
+        symbol: '', beats: 3, notes: [C - 12 + row[i], C + row[i + 1], C + row[i + 2]],
+    })),
+], melody: [...row.map(pc => ({ midi: C + 12 + pc, beats: 1 })), { midi: null, beats: 12 }] });
+
+/** Hand-voiced chords (`[label, notes]`, the bass first, the label shown as the numeral), with no symbol. */
+const shapes = (beats, list) => list.map(([roman, notes]) => ({ symbol: '', roman, beats, notes }));
+
+/**
+ * Harmony without functional logic, one group per section of Beyond Functional Harmony:
+ * modes and pedals (Dorian and Lydian vamps over walking basses, fourth voicings over
+ * the Dorian walk, major and minor pedals); parallel motion (planing, a constant structure of suspended chords); moving
+ * by common tones (chromatic mediants, triads changing one note at a time, a two-chord
+ * loop); harmony from the melody (parallel chords under a line, one held note under
+ * changing chords); chords not built in thirds (quintal, polychords, clusters); and symmetry and systems (the whole-tone scale, a three-note cell, a
+ * twelve-tone row with its retrograde and inversion).
+ */
 export const NON_FUNCTIONAL_PROGRESSIONS = [
-    { id: 'dorian-vamp', label: 'Dorian vamp', tempo: 150, loop: true, chords: chords(4, [
-        ['Dm9', 'i'], ['G13', 'IV'], ['Dm9', 'i'], ['G13', 'IV'],
-    ]) },
-    { id: 'quartal', label: 'Quartal chords', tempo: 100, loop: true, chords: [
-        { symbol: 'Dm11', beats: 6, roman: 'D', notes: quartal(50) },
-        { symbol: 'Em11', beats: 2, roman: 'E', notes: quartal(52) },
-        { symbol: 'Dm11', beats: 6, roman: 'D', notes: quartal(50) },
-        { symbol: 'C♯m11', beats: 2, roman: 'C♯', notes: quartal(49) },
+    // One chord for four bars, open (the 3rd, 7th, 9th, and 13th, the B natural on top),
+    // comped with rests over the walking bass.
+    { id: 'dorian-vamp', label: 'Dorian vamp', tempo: 144, loop: true, sounds: WALKING_SOUNDS,
+        comp: VAMP_COMPS[0], melody: DORIAN_WALK, chords: modalVamp('Dm13', 'i', [53, 60, 64, 71]) },
+    // The same in F Lydian: Fmaj9(♯11) open, the ♯11 (B) on top.
+    { id: 'lydian-vamp', label: 'Lydian vamp', tempo: 144, loop: true, sounds: WALKING_SOUNDS,
+        comp: VAMP_COMPS[0], melody: LYDIAN_WALK, chords: modalVamp('Fmaj7(9,♯11)', 'I', [57, 64, 67, 71]) },
+    // Stacks of fourths over the same walking line, with no chord names: a stack of
+    // fourths fits none, so each is labeled by its lowest note.
+    { id: 'quartal', label: 'Quartal chords', tempo: 144, loop: true, sounds: WALKING_SOUNDS, melody: DORIAN_WALK, chords: [
+        { symbol: '', beats: 6, roman: 'D', notes: fourths(50) },
+        { symbol: '', beats: 2, roman: 'E', notes: fourths(52) },
+        { symbol: '', beats: 6, roman: 'D', notes: fourths(50) },
+        { symbol: '', beats: 2, roman: 'C♯', notes: fourths(49) },
     ] },
-    { id: 'planing', label: 'Planing', tempo: 80, chords: chords(2, [
-        ['C', 'C'], ['D', 'D'], ['E', 'E'], ['F♯', 'F♯'], ['E', 'E'], ['D', 'D'], ['C', 'C'],
+    { id: 'planing', label: 'Planing', tempo: 80, chords: blocks(2, [
+        ['C', 'C', 60], ['D', 'D', 62], ['E', 'E', 64], ['F♯', 'F♯', 66], ['E', 'E', 64], ['D', 'D', 62], ['C', 'C', 60],
     ]) },
-    { id: 'constant-structure', label: 'Constant structure', tempo: 120, chords: chords(4, [
-        ['Cmaj7', 'C'], ['A♭maj7', 'A♭'], ['Emaj7', 'E'], ['Cmaj7', 'C'],
-    ]) },
+    { id: 'constant-structure', label: 'Constant structure', tempo: 100, loop: true, chords: [
+        sus('Am7/D', 'D', 38), sus('Cm7/F', 'F', 41), sus('Am7/D', 'D', 38), sus('B♭m7/E♭', 'E♭', 39),
+    ] },
     { id: 'pedal', label: 'Pedal point', tempo: 120, loop: true, chords: chords(4, [
         ['C', 'C'], ['D/C', 'D/C'], ['B♭/C', 'B♭/C'], ['C', 'C'],
     ]) },
-    { id: 'parallel-melody', label: 'Following the melody', tempo: 70, chords: chords(4, [
-        ['Cmaj7', '3rd'], ['B♭maj7', '3rd'], ['A♭maj7', '3rd'], ['Gmaj7', '3rd'],
+    { id: 'minor-pedal', label: 'Minor pedal', tempo: 120, loop: true, chords: chords(4, [
+        ['Cm', 'Cm'], ['B♭/C', 'B♭/C'], ['A♭/C', 'A♭/C'], ['B♭/C', 'B♭/C'],
+    ]) },
+    { id: 'mediants', label: 'Chromatic mediants', tempo: 90, loop: true, chords: chords(4, [
+        ['Cm', 'i'], ['A♭m', '♭vi'], ['Cm', 'i'], ['Em', 'iii'],
+    ]) },
+    // The hexatonic cycle: P (C to Cm) and L (Cm to A♭) in turn, one note moving a
+    // half step each time, back round to C. The numerals name the move.
+    { id: 'one-note-moves', label: 'One note at a time', tempo: 90, loop: true, chords: chords(4, [
+        ['C', 'C'], ['Cm', 'P'], ['A♭', 'L'], ['A♭m', 'P'], ['E', 'L'], ['Em', 'P'],
+    ]) },
+    { id: 'two-chord-loop', label: 'Two-chord loop', tempo: 84, loop: true, voicing: 'open', chords: chords(4, [
+        ['Fmaj7', 'IVmaj7'], ['Em7', 'iii7'], ['Fmaj7', 'IVmaj7'], ['Em7', 'iii7'],
+    ]) },
+    { id: 'parallel-melody', label: 'Following the melody', tempo: 70, chords: blocks(4, [
+        ['Cmaj7', '3rd', 60], ['B♭maj7', '3rd', 58], ['A♭maj7', '3rd', 56], ['Gmaj7', '3rd', 55],
     ]), melody: melody([['E5', 4], ['D5', 4], ['C5', 4], ['B4', 4]]) },
-    // The row as a line, then its four groups of three as chords.
-    { id: 'tone-row', label: 'Twelve-tone row', tempo: 100, chords: [
-        { symbol: '', beats: 12, notes: [] },
-        ...[0, 3, 6, 9].map(i => ({
-            symbol: '', beats: 3, notes: [C - 12 + ROW[i], C + ROW[i + 1], C + ROW[i + 2]],
-        })),
-    ], melody: [...ROW.map(pc => ({ midi: C + 12 + pc, beats: 1 })), { midi: null, beats: 12 }] },
+    { id: 'one-note', label: 'One note, many chords', tempo: 70, chords: chords(4, [
+        ['Cmaj7', '5th'], ['E♭maj7', '3rd'], ['A♭maj7', '7th'], ['Fmaj7', '9th'], ['Cmaj7', '5th'],
+    ]), melody: melody([['G5', 4], ['G5', 4], ['G5', 4], ['G5', 4], ['G5', 4]]) },
+    // Stacked fifths, moved as blocks: C–G–D–A–E, then from D and B♭.
+    { id: 'quintal', label: 'Quintal chords', tempo: 80, loop: true, chords: shapes(4, [
+        ['C', [36, 43, 50, 57, 64]], ['D', [38, 45, 52, 59, 66]], ['B♭', [34, 41, 48, 55, 62]], ['C', [36, 43, 50, 57, 64]],
+    ]) },
+    // C major alone, D major over it (C Lydian), C again, and F♯ major over it (the
+    // Petrushka chord).
+    { id: 'polychords', label: 'Polychords', tempo: 80, chords: shapes(4, [
+        ['C', [36, 48, 52, 55]], ['D over C', [36, 48, 52, 55, 62, 66, 69]],
+        ['C', [36, 48, 52, 55]], ['F♯ over C', [36, 48, 52, 55, 66, 70, 73]],
+    ]) },
+    // Neighboring notes struck together: C to G in the scale, then C, C♯, D, D♯.
+    { id: 'clusters', label: 'Clusters', tempo: 80, chords: shapes(4, [
+        ['C–G', [48, 50, 52, 53, 55]], ['C–D♯', [48, 49, 50, 51]], ['C–G', [48, 50, 52, 53, 55]],
+    ]) },
+    // Two augmented triads from one whole-tone scale, the scale run up and down above.
+    { id: 'whole-tone', label: 'Whole-tone', tempo: 100, loop: true, chords: chords(8, [
+        ['Caug', ''], ['Daug', ''],
+    ]), melody: [72, 74, 76, 78, 80, 82, 84, 82, 80, 78, 76, 74, 72, 74, 76, 74].map(midi => ({ midi, beats: 1 })) },
+    // A three-note cell, a half step and a major third ([0, 1, 4]), moved up a major
+    // third, turned upside down, and moved again, as Webern built rows from it.
+    { id: 'cell', label: 'Three-note cell', tempo: 80, chords: shapes(4, [
+        ['C', [60, 61, 64]], ['E', [64, 65, 68]], ['G, inverted', [63, 66, 67]], ['A♭', [68, 69, 72]],
+    ]) },
+    toneRow('tone-row', 'Twelve-tone row', ROW),
+    toneRow('retrograde', 'Retrograde', RETROGRADE),
+    toneRow('inversion', 'Inversion', INVERSION),
 ];
 
 /** "Twinkle, Twinkle, Little Star" (a traditional melody), for reharmonization. */
@@ -980,7 +1087,7 @@ export const REHARMONIZATION_PROGRESSIONS = [
     { id: 'diatonic-substitutes', label: 'Diatonic substitutes', tempo: 96, melody: TWINKLE, chords: chords(2, [
         ['C', 'I'], ['Am', 'vi'], ['F', 'IV'], ['Em', 'iii'], ['Dm', 'ii'], ['Am', 'vi'], ['G', 'V'], ['C', 'I'],
     ]) },
-    { id: 'secondary-dominants', label: 'Secondary dominants', tempo: 96, melody: TWINKLE, chords: [
+    { id: 'secondary-dominants', label: 'Secondary dominants and ii–V', tempo: 96, melody: TWINKLE, chords: [
         ...chords(2, [
             ['Cmaj7', 'I'], ['C7', 'V7/IV'], ['Fmaj7', 'IV'], ['Em7', 'iii'], ['Dm7', 'ii'], ['A7', 'V7/ii'],
         ]),
@@ -991,9 +1098,15 @@ export const REHARMONIZATION_PROGRESSIONS = [
         ['Cmaj7', 'I'], ['C7', 'V7/IV'], ['Fmaj7', 'IV'], ['E♭7', '♭III7'],
         ['Dm7', 'ii'], ['A♭7', '♭VI7'], ['G7', 'V7'], ['Cmaj7', 'I'],
     ]) },
-    { id: 'subdominant-minor', label: 'Subdominant minor', tempo: 96, melody: TWINKLE, chords: chords(2, [
+    { id: 'modal-interchange', label: 'Modal interchange', tempo: 96, melody: TWINKLE, chords: chords(2, [
         ['Cmaj7', 'I'], ['Am7', 'vi'], ['Fmaj7', 'IV'], ['Fm7', 'iv'],
         ['Dm7♭5', 'iiø'], ['Cmaj7/E', 'I'], ['B♭7', '♭VII7'], ['Cmaj7', 'I'],
+    ]) },
+    // C♯dim7 and Edim7 stand for A7(♭9) and C7(♭9), leading to Dm7 and Fmaj7; Bdim7
+    // stands for G7(♭9). Every melody note is a chord tone.
+    { id: 'diminished-sevenths', label: 'Diminished sevenths', tempo: 96, melody: TWINKLE, chords: chords(2, [
+        ['C6', 'I6'], ['C♯dim7', '♯i°7'], ['Dm7', 'ii7'], ['Edim7', 'iii°7'],
+        ['Fmaj7', 'IVmaj7'], ['Em7', 'iii7'], ['Bdim7', 'vii°7'], ['C6', 'I6'],
     ]) },
 ];
 
@@ -1069,11 +1182,40 @@ const TWELVE_BAR = [
 const SHUFFLE = FEEL_PATTERNS.find(p => p.id === 'shuffle');
 const third = 1 / 3;
 
+/**
+ * The work song's call and response (see WORK_SONG_PROGRESSIONS) sung as an AAB blues
+ * verse in shuffled eighths: each line is a two-bar call and a two-bar answer, played
+ * softer as an instrument would fill. The first call is repeated over IV, and the third
+ * line answers with a new call over V and IV, landing on C in bar 11. The verse is
+ * syncopated so it stays clear of the chords struck on each downbeat: it enters on the
+ * shuffled "and" after a beat, and a note pushed onto the "and" of 4 ties over the bar
+ * line.
+ */
+const thirds = n => n * third;
+const soft = list => list.map(([name, beats]) => [name, beats, { velocity: 0.65 }]);
+const BLUES_CALL = [
+    [null, thirds(2)], ['G4', thirds(1)], ['Bb4', thirds(2)], ['C5', thirds(4)], [null, thirds(2)], ['Bb4', thirds(3)],
+    ['G4', thirds(1)], ['Eb4', thirds(2)], ['C4', thirds(4)], [null, thirds(3)],
+];
+const BLUES_ANSWER = soft([
+    [null, thirds(2)], ['C5', thirds(1)], ['Bb4', thirds(2)], ['G4', thirds(1)], ['Bb4', thirds(2)], ['G4', thirds(3)], ['Eb4', thirds(3)],
+    ['C4', thirds(7)], [null, thirds(3)],
+]);
+const BLUES_VERSE = melody([
+    ...BLUES_CALL, ...BLUES_ANSWER,
+    ...BLUES_CALL, ...BLUES_ANSWER,
+    [null, thirds(2)], ['G4', thirds(1)], ['Bb4', thirds(2)], ['D5', thirds(4)], [null, thirds(2)], ['C5', thirds(3)],
+    ['Bb4', thirds(1)], ['G4', thirds(2)], ['F4', thirds(4)], [null, thirds(3)],
+    ...soft([[null, thirds(2)], ['C5', thirds(1)], ['Bb4', thirds(2)], ['G4', thirds(1)], ['Eb4', thirds(2)], ['C4', thirds(4)]]),
+    [null, 4],
+]);
+
 export const BLUES_PROGRESSIONS = [
     { id: 'twelve-bar', label: 'Twelve-bar blues', tempo: 112, loop: true, drums: SHUFFLE,
         // The boogie bass: up the chord to the sixth and flat seventh and back, in
         // shuffled eighths (long, short).
         riff: [[0, 2 * third], [4, third], [7, 2 * third], [9, third], [10, 2 * third], [9, third], [7, 2 * third], [4, third]],
+        melody: BLUES_VERSE,
         chords: chords(4, TWELVE_BAR) },
 ];
 
@@ -1234,65 +1376,36 @@ export const BEBOP_II_V_PROGRESSIONS = [
 
 // ── Improvisation ──
 
-/** A melody from `[name, beats]` pairs, with `third` for swung eighths (long, short). */
-const T = 1 / 3;
-
 /**
- * Pentatonic phrases over simple progressions and the blues, each with the scale a
- * player can use (`playScale`) for playing along.
+ * Backing for improvising with pentatonics over the blues: the shuffle, with no written
+ * melody and a slower bass (two long notes a bar, then short ones leading to the next root), and the two pentatonics a player can use over it (`playScales`). The
+ * pentatonic set adds the Motown and disco grooves (see PENTATONIC_GROOVES).
  */
 const SHUFFLE_BLUES = BLUES_PROGRESSIONS[0];
+
+/**
+ * A bass line bar by bar, as a riff for each chord: the root for two beats, a second long
+ * note, then one or two very short notes (a third of a beat each) at the end of the bar
+ * that lead into the next root. Each bar is `[root, second, ...approach]` in MIDI.
+ */
+const approachBass = bars => bars.map(([root, second, ...approach]) => [[0, 2],
+    [second - root, 2 - approach.length * third], ...approach.map(midi => [midi - root, third])]);
+// C3, F2, and G2 for the roots; the approach is by half steps, from below or above.
+const BLUES_BASS = approachBass([
+    [48, 43, 46, 47], [48, 43, 47], [48, 43, 46, 47], [48, 43, 42],
+    [41, 48, 39, 40], [41, 45, 46, 47], [48, 43, 46, 47], [48, 40, 41, 42],
+    [43, 38, 39, 40], [41, 45, 46, 47], [48, 40, 41, 42], [43, 50, 49],
+]);
+// Rootless voicings (3rd, 7th, 9th, 13th) opened up, so no two notes are closer than a
+// third and each stands apart on the keyboard; the voices move by a step or two at most.
+const BLUES_VOICINGS = { C7: [48, 58, 64, 69, 74], F7: [41, 57, 63, 67, 74], G7: [43, 59, 65, 69, 76] };
 export const PENTATONIC_PROGRESSIONS = [
-    { id: 'major-pentatonic', label: 'I–vi–IV–V', tempo: 100, loop: true, bassLow: C - 12,
-        playScale: ['C', 'D', 'E', 'G', 'A'],
-        chords: chords(4, [['C', 'I'], ['Am', 'vi'], ['F', 'IV'], ['G', 'V']]),
-        melody: melody([
-            ['E5', 0.5], ['G5', 0.5], ['A5', 1], ['G5', 1], ['E5', 1],
-            ['D5', 0.5], ['E5', 0.5], ['C5', 1], ['A4', 2],
-            ['C5', 0.5], ['D5', 0.5], ['E5', 1], ['G5', 0.5], ['E5', 0.5], ['D5', 1],
-            ['D5', 1], ['C5', 0.5], ['A4', 0.5], ['G4', 2],
-        ]) },
-    { id: 'minor-pentatonic', label: 'vi–IV–I–V', tempo: 100, loop: true, bassLow: C - 12, key: 'A',
-        playScale: ['A', 'C', 'D', 'E', 'G'],
-        chords: chords(4, [['Am', 'i'], ['F', '♭VI'], ['C', '♭III'], ['G', '♭VII']]),
-        melody: melody([
-            ['A4', 0.5], ['C5', 0.5], ['D5', 0.5], ['E5', 1.5], ['D5', 0.5], ['C5', 0.5],
-            ['A4', 1], ['C5', 1], ['A4', 0.5], ['G4', 0.5], ['A4', 1],
-            ['E5', 0.5], ['G5', 0.5], ['E5', 0.5], ['D5', 0.5], ['C5', 2],
-            ['D5', 1], ['C5', 0.5], ['A4', 0.5], ['G4', 1], ['A4', 1],
-        ]) },
-    { ...SHUFFLE_BLUES, id: 'blues-minor', label: 'Blues, minor pentatonic',
-        playScale: ['C', 'E♭', 'F', 'G', 'B♭'],
-        melody: melody([
-            ['G4', 2 * T], ['Bb4', T], ['C5', 1], ['Bb4', 2 * T], ['G4', T], ['Eb4', 1],
-            ['C4', 2], [null, 2],
-            ['G4', 2 * T], ['Bb4', T], ['C5', 2 * T], ['Eb5', T], ['C5', 1], ['Bb4', 1],
-            ['G4', 3], [null, 1],
-            ['G4', 2 * T], ['Bb4', T], ['C5', 1], ['Bb4', 2 * T], ['G4', T], ['Eb4', 1],
-            ['C4', 2], [null, 2],
-            ['G4', 2 * T], ['Bb4', T], ['C5', 2 * T], ['Eb5', T], ['C5', 1], ['Bb4', 1],
-            ['G4', 3], [null, 1],
-            ['F5', 2 * T], ['Eb5', T], ['C5', 1], ['Bb4', 2 * T], ['G4', T], ['F4', 1],
-            ['Eb4', 2 * T], ['F4', T], ['G4', 2], [null, 1],
-            ['Bb4', 2 * T], ['G4', T], ['C5', 3],
-            [null, 4],
-        ]) },
-    { ...SHUFFLE_BLUES, id: 'blues-major', label: 'Blues, major pentatonic',
-        playScale: ['C', 'D', 'E', 'G', 'A'],
-        melody: melody([
-            ['E4', 2 * T], ['G4', T], ['A4', 2 * T], ['C5', T], ['A4', 1], ['G4', 1],
-            ['E4', 2], [null, 2],
-            ['D5', 2 * T], ['C5', T], ['A4', 2 * T], ['G4', T], ['E4', 1], ['D4', 1],
-            ['C4', 3], [null, 1],
-            ['A4', 2 * T], ['C5', T], ['D5', 2 * T], ['C5', T], ['A4', 1], ['G4', 1],
-            ['A4', 2], [null, 2],
-            ['E4', 2 * T], ['G4', T], ['A4', 2 * T], ['C5', T], ['A4', 1], ['G4', 1],
-            ['C4', 3], [null, 1],
-            ['D5', 2 * T], ['C5', T], ['A4', 2 * T], ['G4', T], ['D5', 2],
-            ['C5', 2 * T], ['A4', T], ['G4', 2 * T], ['A4', T], ['C5', 2],
-            ['E5', 1], ['D5', 2 * T], ['C5', T], ['C5', 2],
-            [null, 4],
-        ]) },
+    { ...SHUFFLE_BLUES, id: 'blues', label: 'Blues', melody: [],
+        chords: SHUFFLE_BLUES.chords.map((chord, i) => ({ ...chord, riff: BLUES_BASS[i], notes: BLUES_VOICINGS[chord.symbol] })),
+        playScales: [
+            { label: 'major pentatonic', notes: ['C', 'D', 'E', 'G', 'A'] },
+            { label: 'minor pentatonic', notes: ['C', 'E♭', 'F', 'G', 'B♭'] },
+        ] },
 ];
 
 /**
@@ -2534,50 +2647,127 @@ export const MORE_PROGRESSIONS = [
         hv('D/F♯', 'II⁶', [42, 62, 66, 69]), hv('Fmaj7', 'IVmaj7', [41, 60, 64, 69]),
     ] },
     { id: 'into-vi', label: 'Into vi with its ii–V', chords: [
+        // The seven-bar verse of "Yesterday", moved to C, with its uneven splits: Am for
+        // three beats and Am/G for one, and F for one beat and C for three at the end. A
+        // three-beat chord is struck once and held.
         ...chords(4, [['C', 'I']]),
-        ...chords(2, [['Bm7', 'ii7/vi'], ['E7', 'V7/vi'], ['Am', 'vi'], ['Am/G', 'vi⁴₂'], ['F', 'IV'], ['G7', 'V7']]),
+        ...chords(2, [['Bm7', 'ii7/vi'], ['E7', 'V7/vi']]),
+        { ...chords(3, [['Am', 'vi']])[0], comp: [['all', 3]] }, ...chords(1, [['Am/G', 'vi⁴₂']]),
+        ...chords(2, [['F', 'IV'], ['G7', 'V7']]),
         ...chords(4, [['C', 'I']]),
+        ...chords(2, [['Am', 'vi'], ['D7', 'V7/V']]),
+        ...chords(1, [['F', 'IV']]), { ...chords(3, [['C', 'I']])[0], comp: [['all', 3]] },
     ] },
-    // Ways to change key, each after I–vi–ii–V7–I in C: through a pivot chord (Am, vi in C
-    // and ii in G); directly after the tonic (straight into E♭); through the new key's own
-    // dominant (A7 into D); and through a common tone (C, shared by C and A♭).
-    // Four ways to change key, eight bars each: four in C, then four in the new key. The
-    // chord that starts the new key carries it (`key`), for the view's key line.
+    // Changing key, eight bars each: four in C, then four in the new key, its I arriving at
+    // the fifth bar. The home key is I | vi | ii V7 | I (ii and V7 in one bar), and the new
+    // key mostly repeats it; its I carries the key (`key`), for the view's key line, so the
+    // chords leading there show as outside C. The routes: a pivot chord (Am, vi in C and ii
+    // in G), the new key's V7 or ii–V, IV–I, a direct change after the tonic, and a common
+    // tone (C, shared by C and A♭), held or not.
     ...(() => {
-        const home = (last = [['C', 'I']], beats = 4) => [
-            ...chords(4, [['C', 'I']]), ...chords(2, [['Am', 'vi'], ['Dm', 'ii']]), ...chords(4, [['G7', 'V7']]),
-            ...chords(beats, last),
-        ];
         const inKey = (key, list) => list.map((c, i) => (i ? c : { ...c, key }));
+        // I | vi | ii V7 | I in any key, from its chord symbols.
+        const cadence = (I, vi, ii, V7, last = [[I, 'I']]) => [
+            ...chords(4, [[I, 'I'], [vi, 'vi']]), ...chords(2, [[ii, 'ii'], [V7, 'V7']]),
+            ...chords(4 / last.length, last),
+        ];
         return [
-            { id: 'pivot', label: 'Pivot chord', chords: [
-                ...home([['C', 'I'], ['Am', 'vi = ii']], 2),
-                ...inKey('G', [...chords(4, [['D7', 'V7']]), ...chords(2, [['G', 'I'], ['Em', 'vi'], ['Am', 'ii'], ['D7', 'V7']]), ...chords(4, [['G', 'I']])]),
+            { id: 'pivot', label: 'Pivot, V7 → V', chords: [
+                ...chords(4, [['C', 'I']]), ...chords(2, [['Dm', 'ii'], ['G7', 'V7']]), ...chords(4, [['C', 'I']]),
+                ...chords(2, [['Am', 'vi = ii'], ['D7', 'V7/V']]),
+                ...inKey('G', cadence('G', 'Em', 'Am', 'D7')),
             ] },
-            { id: 'after-tonic', label: 'After the tonic', chords: [
-                ...home(),
-                ...inKey('E♭', [...chords(4, [['E♭', 'I']]), ...chords(2, [['Cm', 'vi'], ['Fm', 'ii']]), ...chords(4, [['B♭7', 'V7'], ['E♭', 'I']])]),
+            { id: 'after-tonic', label: 'Direct → ♭III', chords: [
+                ...cadence('C', 'Am', 'Dm', 'G7'),
+                ...inKey('E♭', cadence('E♭', 'Cm', 'Fm', 'B♭7')),
             ] },
-            { id: 'new-dominant', label: 'Through the new dominant', chords: [
-                ...home([['C', 'I'], ['A7', 'V7/II']], 2),
-                ...inKey('D', [...chords(4, [['D', 'I']]), ...chords(2, [['Bm', 'vi'], ['Em', 'ii']]), ...chords(4, [['A7', 'V7'], ['D', 'I']])]),
+            { id: 'new-dominant', label: 'V7 → II', chords: [
+                ...cadence('C', 'Am', 'Dm', 'G7', [['C', 'I'], ['A7', 'V7/II']]),
+                ...inKey('D', cadence('D', 'Bm', 'Em', 'A7')),
             ] },
-            { id: 'common-tone', label: 'Common tone', chords: [
-                ...home(),
-                ...inKey('A♭', [...chords(4, [['A♭', '♭VI = I']]), ...chords(2, [['Fm', 'vi'], ['B♭m', 'ii']]), ...chords(4, [['E♭7', 'V7'], ['A♭', 'I']])]),
+            { id: 'common-tone', label: 'Common → ♭VI', chords: [
+                ...cadence('C', 'Am', 'Dm', 'G7'),
+                ...inKey('A♭', [{ ...chords(4, [['A♭', '♭VI = I']])[0] }, ...cadence('A♭', 'Fm', 'B♭m', 'E♭7').slice(1)]),
+            ] },
+
+            // More routes and targets. Labels are short enough for the menu: the route
+            // (Pivot, V7, ii–V, IV for IV–I, Direct, Common for a common tone, Held for one
+            // held), an arrow, and where it goes as a Roman numeral from C.
+            // A pivot with no new dominant: Am (vi in C, iii in F) and B♭ arrive at F as
+            // iii–IV–I.
+            { id: 'pivot-plagal', label: 'Pivot, IV → IV', chords: [
+                ...chords(4, [['C', 'I'], ['Am', 'vi']]), ...chords(2, [['Dm', 'ii'], ['G7', 'V7'], ['Am', 'vi = iii'], ['B♭', 'IV/IV']]),
+                ...inKey('F', cadence('F', 'Dm', 'Gm', 'C7')),
+            ] },
+            // The new key's dominant straight after the tonic, a half step up: A♭7 has two
+            // notes outside C, so the turn is heard at once.
+            { id: 'new-dominant-up', label: 'V7 → ♭II', chords: [
+                ...cadence('C', 'Am', 'Dm', 'G7', [['C', 'I'], ['A♭7', 'V7/♭II']]),
+                ...inKey('D♭', cadence('D♭', 'B♭m', 'E♭m', 'A♭7')),
+            ] },
+            // The new key's ii–V in place of the expected I: G7 goes to F♯m7–B7 and on to E.
+            { id: 'new-two-five', label: 'ii–V → III', chords: [
+                ...chords(4, [['C', 'I'], ['Am', 'vi']]), ...chords(2, [['Dm', 'ii'], ['G7', 'V7'], ['F♯m7', 'ii7/III'], ['B7', 'V7/III']]),
+                ...inKey('E', cadence('E', 'C♯m', 'F♯m', 'B7')),
+            ] },
+            // Straight after the tonic, up a half step, the familiar lift of a last chorus.
+            { id: 'after-tonic-up', label: 'Direct → ♭II', chords: [
+                ...cadence('C', 'Am', 'Dm', 'G7'),
+                ...inKey('D♭', cadence('D♭', 'B♭m', 'E♭m', 'A♭7')),
+            ] },
+            // The same tonic, now minor (the parallel minor): C stays home, the mode changes.
+            { id: 'same-tonic', label: 'Direct → i', chords: [
+                ...cadence('C', 'Am', 'Dm', 'G7'),
+                ...inKey('Cm', [...chords(4, [['Cm', 'i'], ['A♭', '♭VI']]), ...chords(2, [['Dm7♭5', 'iiø7'], ['G7', 'V7']]), ...chords(4, [['Cm', 'i']])]),
+            ] },
+            // The common tone held on its own line (violin) across the change, so it is heard
+            // and seen carrying over: C into A♭, and E into E major (a major third up).
+            { id: 'common-tone-held', label: 'Held → ♭VI', sounds: { melody: 'violin' },
+              melody: melody([[null, 12], ['C5', 8], [null, 12]]), chords: [
+                ...cadence('C', 'Am', 'Dm', 'G7'),
+                ...inKey('A♭', [{ ...chords(4, [['A♭', '♭VI = I']])[0] }, ...cadence('A♭', 'Fm', 'B♭m', 'E♭7').slice(1)]),
+            ] },
+            { id: 'common-tone-up', label: 'Held → III', sounds: { melody: 'violin' },
+              melody: melody([[null, 12], ['E5', 8], [null, 12]]), chords: [
+                ...cadence('C', 'Am', 'Dm', 'G7'),
+                ...inKey('E', [{ ...chords(4, [['E', 'III = I']])[0] }, ...cadence('E', 'C♯m', 'F♯m', 'B7').slice(1)]),
             ] },
         ];
     })(),
-    // A showcase mixing several ideas: a secondary dominant (E7 to Am), a falling bass under
-    // Am (Am, Am/G, D/F♯ to Fmaj7), the borrowed iv (Fm6), and tritone substitutes on the way
-    // home (Em7–E♭7–Dm7–D♭7–Cmaj7).
-    { id: 'together', label: 'Putting it together', chords: [
-        ...chords(4, [['Cmaj7', 'Imaj7'], ['E7', 'V7/vi']]),
-        ...chords(2, [['Am', 'vi'], ['Am/G', 'vi⁴₂'], ['D/F♯', 'II⁶'], ['Fmaj7', 'IVmaj7']]),
-        ...chords(4, [['Fm6', 'iv6']]),
-        ...chords(2, [['Em7', 'iii7'], ['E♭7', 'subV7/ii'], ['Dm7', 'ii7'], ['D♭7', 'subV7']]),
-        ...chords(4, [['Cmaj7', 'Imaj7']]),
-    ] },
+    // Evolving a progression, in steps: from plain diatonic triads to a progression mixing
+    // several ideas, eight bars each, the last chord struck once and held. Step 2 adds
+    // sevenths and a secondary dominant (E7 to Am); step 3 a falling bass under Am (Am,
+    // Am/G, D/F♯ to Fmaj7) and the borrowed iv (Fm6); step 4 a ii–V into vi (Bm7–E7) and
+    // tritone substitutes on the way home (Em7–E♭7–Dm7–D♭7); step 5 a side-slip (Cmaj7
+    // down to Bmaj7), D♭maj7 (♭IImaj7) after Fm6, and the substitute's own ii (A♭m7–D♭7).
+    ...(() => {
+        const end = (symbol = 'Cmaj7', roman = 'Imaj7') => ({ ...chords(4, [[symbol, roman]])[0], comp: [['all', 4]] });
+        const fallingBass = chords(2, [['Am', 'vi'], ['Am/G', 'vi⁴₂'], ['D/F♯', 'II⁶'], ['Fmaj7', 'IVmaj7']]);
+        return [
+            { id: 'together-1', label: 'Step 1', chords: [
+                ...chords(8, [['C', 'I']]), ...chords(4, [['Am', 'vi']]), ...chords(8, [['F', 'IV']]),
+                ...chords(4, [['Em', 'iii']]), ...chords(2, [['Dm', 'ii'], ['G', 'V']]), end('C', 'I'),
+            ] },
+            { id: 'together-2', label: 'Step 2', chords: [
+                ...chords(4, [['Cmaj7', 'Imaj7'], ['E7', 'V7/vi'], ['Am7', 'vi7']]), ...chords(8, [['Fmaj7', 'IVmaj7']]),
+                ...chords(4, [['Em7', 'iii7']]), ...chords(2, [['Dm7', 'ii7'], ['G7', 'V7']]), end(),
+            ] },
+            { id: 'together-3', label: 'Step 3', chords: [
+                ...chords(4, [['Cmaj7', 'Imaj7'], ['E7', 'V7/vi']]), ...fallingBass,
+                ...chords(4, [['Fm6', 'iv6'], ['Em7', 'iii7']]), ...chords(2, [['Dm7', 'ii7'], ['G7', 'V7']]), end(),
+            ] },
+            { id: 'together-4', label: 'Step 4', chords: [
+                ...chords(4, [['Cmaj7', 'Imaj7']]), ...chords(2, [['Bm7', 'ii7/vi'], ['E7', 'V7/vi']]), ...fallingBass,
+                ...chords(4, [['Fm6', 'iv6']]),
+                ...chords(2, [['Em7', 'iii7'], ['E♭7', 'subV7/ii'], ['Dm7', 'ii7'], ['D♭7', 'subV7']]), end(),
+            ] },
+            { id: 'together-5', label: 'Step 5', chords: [
+                ...chords(2, [['Cmaj7', 'Imaj7'], ['Bmaj7', 'VIImaj7'], ['Bm7', 'ii7/vi'], ['E7', 'V7/vi']]), ...fallingBass,
+                ...chords(2, [['Fm6', 'iv6'], ['D♭maj7', '♭IImaj7']]),
+                ...chords(2, [['Em7', 'iii7'], ['E♭7', 'subV7/ii'], ['A♭m7', '♭vi7'], ['D♭7', 'subV7']]), end(),
+            ] },
+        ];
+    })(),
 ].map(p => ({
     tempo: 132, ...p, loop: true, bassLow: C - 12, comp: TWICE_A_BAR,
     // Every progression names its starting key on its first chord (C unless it says).
@@ -3097,24 +3287,192 @@ export const VOICING_PROGRESSIONS = [
 // ── Upper structure triads ──
 
 /**
- * A major triad over the shell of G7 (G, F, B: the root, 7th, and 3rd), named by the
- * triad's root counted from G, then resolved to Cmaj9. Each triad adds a different set
- * of tensions: II the 9th, ♯11, and 13th; ♭III the ♯9; ♭V the ♭9 and ♯11; VI the 13th
- * and ♭9; ♭VI the ♭13 and ♯9.
+ * Triads over the basic tones of a chord (its shell), each heard after the shell alone:
+ * `[symbol, label, notes]`, the label the triad's root counted from the chord's root, so it
+ * stays right in another key. First the shell of G7
+ * (G, F, B: the root, 7th, and 3rd), the triad, and the two together; then the five
+ * common triads over it, each led to a chord that suits it (II down a half step, VI to
+ * major, ♭V and ♭VI to minor, ♭III to a bluesy C9); then triads over other chords on C.
+ * Every one is written on the root of its chord (`key`), for the demo's Root select.
  */
 const G7_SHELL = [43, 53, 59];
-const CMAJ9 = [48, 52, 59, 62, 67];
-const ust = (id, label, symbol, roman, triad) => ({
-    id, label, tempo: 90, loop: true, chords: voiced(4, [
-        ['G7', 'shell', G7_SHELL], [symbol, roman, [...G7_SHELL, ...triad]], ['Cmaj9', 'Imaj9', CMAJ9],
-    ]),
-});
+const CMAJ7_SHELL = [48, 52, 59];
+const CM7_SHELL = [48, 51, 58];
+const C7SUS4_SHELL = [48, 55, 58];
+const CM7B5_TONES = [48, 51, 54, 58];
+const CDIM7_TONES = [48, 51, 54, 57];
+const OPEN_FIFTH = [36, 43, 48];
+const upperStructure = (id, label, key, list) => ({ id, label, key, tempo: 90, loop: true, chords: voiced(4, list) });
 export const UPPER_STRUCTURE_PROGRESSIONS = [
-    ust('ii', 'II: A/G7', 'G13(♯11)', 'A/G7', [69, 73, 76]),
-    ust('biii', '♭III: B♭/G7', 'G7(♯9)', 'B♭/G7', [70, 74, 77]),
-    ust('bv', '♭V: D♭/G7', 'G7(♭9, ♯11)', 'D♭/G7', [61, 65, 68]),
-    ust('vi', 'VI: E/G7', 'G13(♭9)', 'E/G7', [64, 68, 71]),
-    ust('bvi', '♭VI: E♭/G7', 'G7(♯5, ♯9)', 'E♭/G7', [63, 67, 70]),
+    upperStructure('layers', 'Shell and triad', 'G', [
+        ['G7', 'shell', G7_SHELL], ['A', 'triad', [69, 73, 76]], ['G13(♯11)', 'both', [...G7_SHELL, 69, 73, 76]],
+    ]),
+    upperStructure('ii', 'II', 'G', [
+        ['G7', 'shell', G7_SHELL], ['G13(♯11)', 'II', [...G7_SHELL, 69, 73, 76]], ['F♯maj9', '', [42, 53, 58, 68, 73]],
+    ]),
+    upperStructure('vi', 'VI', 'G', [
+        ['G7', 'shell', G7_SHELL], ['G13(♭9)', 'VI', [...G7_SHELL, 64, 68, 71]], ['Cmaj9', '', [48, 52, 59, 62, 67]],
+    ]),
+    upperStructure('altered', '♭V and ♭VI', 'G', [
+        ['G7', 'shell', G7_SHELL], ['G7(♭9, ♯11)', '♭V', [...G7_SHELL, 61, 65, 68]],
+        ['G7(♯5, ♯9)', '♭VI', [...G7_SHELL, 63, 67, 70]], ['Cm9', '', [48, 51, 58, 62, 67]],
+    ]),
+    upperStructure('biii', '♭III', 'G', [
+        ['G7', 'shell', G7_SHELL], ['G7(♯9)', '♭III', [...G7_SHELL, 70, 74, 77]], ['C9', '', [48, 52, 58, 62, 67]],
+    ]),
+    upperStructure('major', 'Major', 'C', [
+        ['Cmaj7', 'shell', CMAJ7_SHELL], ['Cmaj9', 'V', [...CMAJ7_SHELL, 62, 67, 71]],
+        ['Cmaj13(♯11)', 'II', [...CMAJ7_SHELL, 62, 66, 69]],
+    ]),
+    // The two triads share two notes; only B♭ moves, to A, the note that makes it Dorian.
+    upperStructure('minor', 'Minor', 'C', [
+        ['Cm7', 'shell', CM7_SHELL], ['Cm11', '♭VII', [...CM7_SHELL, 62, 65, 70]], ['Cm13', 'ii', [...CM7_SHELL, 62, 65, 69]],
+    ]),
+    upperStructure('sus', 'Sus4', 'C', [
+        ['', 'shell', C7SUS4_SHELL], ['C9sus4', '♭VII', [...C7SUS4_SHELL, 62, 65, 70]],
+        ['C13sus4', 'ii', [...C7SUS4_SHELL, 62, 65, 69]],
+    ]),
+    upperStructure('half-diminished', 'Half-diminished', 'C', [
+        ['Cm7♭5', 'chord', CM7B5_TONES], ['Cm11(♭5)', '♭VII', [...CM7B5_TONES, 62, 65, 70]],
+    ]),
+    // Every note of the B triad climbs a half step into the C triad.
+    upperStructure('diminished', 'Diminished', 'C', [
+        ['Cdim7', 'chord', CDIM7_TONES], ['Cdim7(maj7)', 'VII', [...CDIM7_TONES, 63, 66, 71]], ['C', '', [48, 52, 55, 64, 67, 72]],
+    ]),
+    upperStructure('open-fifth', 'Open fifth', 'C', [
+        ['C', 'I', [...OPEN_FIFTH, 60, 64, 67]], ['D/C', 'II', [...OPEN_FIFTH, 62, 66, 69]],
+        ['A♭/C', '♭VI', [...OPEN_FIFTH, 60, 63, 68]], ['B♭/C', '♭VII', [...OPEN_FIFTH, 62, 65, 70]],
+    ]),
+];
+
+// ── Notations ──
+
+/**
+ * One line of figured bass realized in several ways: `[bass note, figures, chord symbol,
+ * bass, close upper notes, open upper notes]`. The bass note's name and its figures go
+ * under the roll, where the figures stand in a score; a stack of two is written 6/4.
+ */
+const FIGURED_LINE = [
+    ['C', '', 'C', 48, [60, 64, 67], [55, 64, 72]],
+    ['B', '6', 'G/B', 47, [55, 62, 67], [55, 67, 74]],
+    ['C', '', 'C', 48, [60, 64, 67], [55, 67, 76]],
+    ['E', '6', 'C/E', 52, [60, 64, 67], [60, 67, 72]],
+    ['F', '6/5', 'Dm7/F', 53, [60, 62, 69], [60, 69, 74]],
+    ['G', '6/4', 'C/G', 55, [60, 64, 67], [60, 67, 76]],
+    ['G', '7', 'G7', 43, [59, 62, 65], [59, 65, 74]],
+    ['C', '', 'C', 48, [55, 60, 64], [60, 64, 72]],
+];
+const figured = (symbols, notes) => FIGURED_LINE.map(([name, figures, symbol, bass, close, open]) =>
+    ({ symbol: symbols ? symbol : '', roman: name, fn: figures, beats: 2, notes: [bass, ...notes(close, open)] }));
+
+/**
+ * "Villan de Spaña" in alfabeto, from a songbook dated 1599 (the Cancionero de Bezon):
+ * C A C, C I C, each letter a shape on the five-course guitar (C is D major, A is G
+ * major, I is A major), its chord struck the number of times written above it.
+ */
+const ALFABETO_SHAPES = { C: ['D', [45, 50, 57, 62, 66]], A: ['G', [47, 50, 55, 59, 67]], I: ['A', [45, 52, 57, 61, 64]] };
+const villano = comp => [['C', 4], ['A', 2], ['C', 2], ['C', 4], ['I', 2], ['C', 2]].map(([letter, beats], i) => {
+    const [symbol, notes] = ALFABETO_SHAPES[letter];
+    return { symbol, roman: letter, beats, notes, comp: i % 3 === 2 ? [['all', 2]] : comp };
+});
+
+/** ii–V–I with the same three symbols and different notes (the last chord for two bars). */
+const symbolsVoiced = (dm7, g7, cmaj7) => [
+    { symbol: 'Dm7', roman: 'ii7', beats: 4, notes: dm7 }, { symbol: 'G7', roman: 'V7', beats: 4, notes: g7 },
+    { symbol: 'Cmaj7', roman: 'Imaj7', beats: 8, notes: cmaj7 },
+];
+const WITH_TENSIONS = symbolsVoiced([38, 53, 57, 60, 64], [43, 53, 57, 59, 64], [36, 52, 55, 59, 62]);
+
+/**
+ * A Nashville number chart in G on guitar, eight bars: 1 1 4 1, 5/7 6- 4 5 1, the 4 and 5
+ * sharing a bar (underlined in a chart) and the last 1 held (written in a diamond).
+ */
+const NASHVILLE_CHART = [
+    ['G', '1', 4, [43, 47, 50, 55, 59, 67]], ['G', '1', 4, [43, 47, 50, 55, 59, 67]],
+    ['C', '4', 4, [48, 52, 55, 60, 64]], ['G', '1', 4, [43, 47, 50, 55, 59, 67]],
+    ['D/F♯', '5/7', 4, [42, 50, 57, 62, 66]], ['Em', '6-', 4, [40, 47, 52, 55, 59, 64]],
+    ['C', '4', 2, [48, 52, 55, 60, 64]], ['D', '5', 2, [50, 57, 62, 66]], ['G', '◇ 1', 4, [43, 47, 50, 55, 59, 67]],
+].map(([symbol, roman, beats, notes]) => ({ symbol, roman, beats, notes }));
+const NASHVILLE = { key: 'G', tempo: 112, bar: 4, loop: true, sounds: { chords: 'guitar' } };
+/** The chart with its last chord held, as its diamond asks, whatever the rest plays. */
+const lastHeld = extra => NASHVILLE_CHART.map((chord, i) => (i === NASHVILLE_CHART.length - 1 ? { ...chord, ...extra } : chord));
+
+/** "Frère Jacques" (a traditional round), one bar to a line. */
+const FRERE_JACQUES = [
+    [['C5', 1], ['D5', 1], ['E5', 1], ['C5', 1]], [['C5', 1], ['D5', 1], ['E5', 1], ['C5', 1]],
+    [['E5', 1], ['F5', 1], ['G5', 2]], [['E5', 1], ['F5', 1], ['G5', 2]],
+    [['G5', 0.5], ['A5', 0.5], ['G5', 0.5], ['F5', 0.5], ['E5', 1], ['C5', 1]],
+    [['G5', 0.5], ['A5', 0.5], ['G5', 0.5], ['F5', 0.5], ['E5', 1], ['C5', 1]],
+    [['C5', 1], ['G4', 1], ['C5', 2]], [['C5', 1], ['G4', 1], ['C5', 2]],
+];
+/** Its second voice, two bars behind and an octave below, as a riff from C4 in each bar. */
+const SECOND_VOICE = [[[null, 4]], [[null, 4]],
+    ...FRERE_JACQUES.map(bar => melody(bar).map(({ midi, beats }) => [midi - 12 - C, beats]))];
+
+/**
+ * The notations on Writing Chords, each with the same writing played in different ways:
+ * figured bass, alfabeto, Roman numerals, functions, chord symbols, and Nashville
+ * numbers; then a round, which a chord symbol says little about. The chord symbols stand
+ * above the roll and the notation below it.
+ */
+export const NOTATION_PROGRESSIONS = [
+    { id: 'figured-bass', label: 'Written bass', tempo: 66, loop: true, chords: figured(false, () => []) },
+    { id: 'figured-close', label: 'Close chords', tempo: 66, loop: true, chords: figured(true, close => close) },
+    { id: 'figured-open', label: 'Open chords', tempo: 66, loop: true, chords: figured(true, (_, open) => open) },
+    // The close chords broken into eighth notes over the bass, the last one struck whole.
+    { id: 'figured-broken', label: 'Broken chords', tempo: 66, loop: true, comp: [['bass', 2]],
+        chords: figured(true, close => close).map((chord, i, all) => (i === all.length - 1 ? { ...chord, comp: [['all', 2]] } : chord)),
+        melody: FIGURED_LINE.flatMap(([, , , , [low, mid, high]], i, all) => (i === all.length - 1
+            ? [{ midi: null, beats: 2 }]
+            : [low, mid, high, mid].map(midi => ({ midi, beats: 0.5, velocity: 0.5 })))) },
+    // A bass line down from A to E, with a 7–6 suspension and a raised third.
+    { id: 'figured-minor', label: 'In A minor', tempo: 66, loop: true, chords: [
+        ['Am', 'A', '', 4, [45, 57, 60, 64]], ['Em/G', 'G', '6', 4, [43, 59, 64, 67]],
+        ['Fmaj7', 'F', '7', 2, [41, 57, 64, 69]], ['Dm/F', 'F', '6', 2, [41, 57, 62, 69]],
+        ['E', 'E', '♯', 4, [40, 59, 64, 68]],
+    ].map(([symbol, roman, fn, beats, notes]) => ({ symbol, roman, fn, beats, notes })) },
+
+    { id: 'villano', label: 'Villan de Spaña', tempo: 120, loop: true, comp: EVERY_BEAT, sounds: { chords: 'guitar-nylon' },
+        chords: villano([['all', 1]]) },
+    { id: 'villano-strum', label: 'Another strum', tempo: 120, loop: true, comp: EVERY_BEAT, sounds: { chords: 'guitar-nylon' },
+        chords: villano([['all', 1], ['all', 0.5], ['all', 0.5]]) },
+
+    { id: 'numerals-inversions', label: 'With inversions', tempo: 84, loop: true, chords: chords(2, [
+        ['C', 'I'], ['G/B', 'V⁶'], ['Am', 'vi'], ['G', 'V'], ['F', 'IV'], ['C/E', 'I⁶'], ['Dm7', 'ii7'], ['G7', 'V7'],
+    ]).map((chord, i) => ({ ...chord, bass: [48, 47, 45, 43, 41, 40, 38, 43][i] })) },
+    { id: 'numerals-applied', label: 'With V7/V', tempo: 100, loop: true, chords: chords(4, [['C', 'I'], ['D7', 'V7/V'], ['G7', 'V7'], ['C', 'I']]) },
+    { id: 'numerals-minor', label: 'In a minor key', key: 'A', tempo: 100, loop: true, chords: chords(4, [['Am', 'i'], ['Dm', 'iv'], ['E7', 'V7'], ['Am', 'i']]) },
+
+    { id: 'functions-iv', label: 'I–IV–V–I', tempo: 100, loop: true, chords: chords(4, [['C', 'I', 'T'], ['F', 'IV', 'SD'], ['G', 'V', 'D'], ['C', 'I', 'T']]) },
+    { id: 'functions-ii', label: 'I–ii7–V7–I', tempo: 100, loop: true, chords: chords(4, [['C', 'I', 'T'], ['Dm7', 'ii7', 'SD'], ['G7', 'V7', 'D'], ['C', 'I', 'T']]) },
+    { id: 'functions-vi', label: 'vi–ii–vii°–I', tempo: 100, loop: true, chords: chords(4, [['Am', 'vi', 'T'], ['Dm', 'ii', 'SD'], ['Bdim', 'vii°', 'D'], ['C', 'I', 'T']]) },
+
+    // Eight symbols on C, each in root position from C4 with its notes named below.
+    { id: 'symbols', label: 'Symbols', tempo: 60, chords: [
+        ['C', 'C E G', [60, 64, 67]], ['Cm', 'C E♭ G', [60, 63, 67]], ['Csus4', 'C F G', [60, 65, 67]],
+        ['C7', 'C E G B♭', [60, 64, 67, 70]], ['Cmaj7', 'C E G B', [60, 64, 67, 71]], ['Cm7', 'C E♭ G B♭', [60, 63, 67, 70]],
+        ['C7(♭9)', 'C E G B♭ D♭', [60, 64, 67, 70, 73]], ['C/E', 'E G C', [52, 55, 60]],
+    ].map(([symbol, roman, notes]) => ({ symbol, roman, beats: 2, notes })) },
+    { id: 'symbols-root', label: 'Root position', tempo: 112, loop: true, chords: symbolsVoiced([50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59]) },
+    { id: 'symbols-shells', label: 'Shells', tempo: 112, loop: true, chords: symbolsVoiced([38, 53, 60], [43, 53, 59], [36, 52, 59]) },
+    { id: 'symbols-open', label: 'Open', tempo: 112, loop: true, chords: symbolsVoiced([38, 57, 65, 72], [43, 59, 65, 74], [36, 55, 64, 71]) },
+    { id: 'symbols-tensions', label: 'With tensions', tempo: 112, loop: true, chords: WITH_TENSIONS },
+    { id: 'symbols-bossa', label: 'Bossa nova', tempo: 132, loop: true, riff: BOSSA_RIFF, comp: BOSSA_COMP,
+        chords: WITH_TENSIONS.map((chord, i) => ({ ...chord, comp: [BOSSA_BAR_1, BOSSA_BAR_2, BOSSA_COMP][i] })) },
+
+    { id: 'nashville-held', label: 'Held', ...NASHVILLE, chords: NASHVILLE_CHART },
+    // The bass on beats 1 and 3 (the chord's root, then its fifth, below),
+    // the chord on 2 and 4.
+    { id: 'nashville-boom-chick', label: 'Boom-chick', ...NASHVILLE, sounds: { chords: 'guitar', bass: 'contrabass' },
+        riff: [[0, 1], [null, 1], [-5, 1], [null, 1]], comp: [[null, 1], ['upper', 1]],
+        chords: lastHeld({ riff: [[0, 4]], comp: [['upper', 4]] })
+            .map(chord => (chord.symbol === 'D/F♯' ? { ...chord, riff: [[0, 1], [null, 1]] } : chord)) },
+    { id: 'nashville-strummed', label: 'Strummed', ...NASHVILLE,
+        comp: [['all', 1], ['all', 0.5], ['all', 1], ['all', 0.5], ['all', 0.5], ['all', 0.5]], chords: lastHeld({ comp: [['all', 4]] }) },
+
+    { id: 'round-chords', label: 'Chord symbols', tempo: 120, bar: 4, chords: SECOND_VOICE.map(() => ({ symbol: 'C', beats: 4, notes: [48, 60, 64, 67] })) },
+    { id: 'round', label: 'Round', tempo: 120, bar: 4, sounds: { chords: 'piano', melody: 'flute', bass: 'clarinet' },
+        melody: melody(FRERE_JACQUES.flat()), chords: SECOND_VOICE.map(riff => ({ symbol: 'C', beats: 4, notes: [C], riff })) },
 ];
 
 /** Named sets of progressions, for a demo that takes the set as a URL parameter. */
@@ -3138,6 +3496,25 @@ export function progressionSounds(progression) {
 }
 const rootless = list => band(list).map(p => ({ ...p, voicing: 'rootless' }));
 
+/**
+ * The Motown and disco grooves of Rhythm Patterns as backing for the pentatonic pads:
+ * Motown (Cmaj7–Am7–Dm7–G7) with the C major pentatonic, and disco (Am9–D9) with the A
+ * minor pentatonic, looping, with the lead on the band's melody sound. Each chord has
+ * a voicing of its own here (`[bass, ...upper]`), opened up so no two of its upper notes
+ * are closer than a third and each stands apart on the keyboard.
+ */
+const PENTATONIC_GROOVES = [
+    ['motown', 'major pentatonic', ['C', 'D', 'E', 'G', 'A'],
+        { Cmaj7: [36, 52, 59, 67], Am7: [45, 52, 60, 67], Dm7: [38, 53, 60, 69], G7: [43, 53, 59, 67] }],
+    ['disco', 'minor pentatonic', ['A', 'C', 'D', 'E', 'G'],
+        { Am9: [33, 55, 60, 64, 71], D9: [38, 54, 60, 64, 69] }],
+].map(([id, label, notes, voicings]) => {
+    const groove = STYLE_PROGRESSIONS.find(p => p.id === id);
+    return { ...groove, loop: true, chords: groove.chords.map(c => ({ ...c, notes: voicings[c.symbol] })), playScales: [{ label, notes }],
+        sounds: { ...groove.sounds, melody: BAND_SOUNDS.melody,
+            levels: { ...groove.sounds.levels, melody: BAND_SOUNDS.levels.melody } } };
+});
+
 export const PROGRESSION_SETS = {
     diatonic: DIATONIC_PROGRESSIONS,
     'diatonic-minor': DIATONIC_MINOR_PROGRESSIONS,
@@ -3148,7 +3525,7 @@ export const PROGRESSION_SETS = {
     'sixth-diminished': SIXTH_DIMINISHED_PROGRESSIONS,
     'bebop-lines': band(BEBOP_LINE_PROGRESSIONS),
     'bebop-ii-v': band(BEBOP_II_V_PROGRESSIONS),
-    pentatonic: rootless(PENTATONIC_PROGRESSIONS),
+    pentatonic: [...PENTATONIC_GROOVES, ...rootless(PENTATONIC_PROGRESSIONS)],
     'diatonic-improv': rootless(DIATONIC_IMPROV_PROGRESSIONS),
     'two-five-scales': rootless(TWO_FIVE_SCALE_PROGRESSIONS),
     'two-five-phrases': rootless(TWO_FIVE_PHRASE_PROGRESSIONS),
@@ -3167,6 +3544,7 @@ export const PROGRESSION_SETS = {
     articulation: ARTICULATION_PROGRESSIONS,
     voicing: VOICING_PROGRESSIONS,
     'upper-structures': UPPER_STRUCTURE_PROGRESSIONS,
+    notation: NOTATION_PROGRESSIONS,
     types: CHORD_TYPE_PROGRESSIONS,
     sevenths: [...SEVENTH_PROGRESSIONS, ...SEVENTH_GROOVES, ...TENSION_BALLADS],
     functional: FUNCTIONAL_PROGRESSIONS,
@@ -3188,8 +3566,10 @@ export const PROGRESSION_SETS = {
     polyrhythm: POLYRHYTHM_PROGRESSIONS,
     more: MORE_PROGRESSIONS,
     styles: STYLE_PROGRESSIONS,
-    blues: BLUES_PROGRESSIONS.map(p => ({ ...p, sounds: { chords: 'piano', melody: 'piano', bass: 'bass' } })),
-    'jazz-blues': JAZZ_BLUES_PROGRESSIONS,
+    // Slower than the shuffle the improvisation pages reuse, without its boogie bass or
+    // drums, so the verse stands out over the chords.
+    blues: BLUES_PROGRESSIONS.map(({ riff, drums, ...p }) => ({ ...p, tempo: 92, sounds: { chords: 'piano', melody: 'piano', levels: { melody: 8 } } })),
+    'jazz-blues': JAZZ_BLUES_PROGRESSIONS.map(p => ({ ...p, comp: TWICE_A_BAR })),
     'blue-notes': BLUE_NOTE_PROGRESSIONS.map(p => ({ ...p, sounds: { chords: 'piano', melody: 'synth-lead' } })),
     waltz: WALTZ_PROGRESSIONS,
     common: COMMON_PROGRESSIONS,

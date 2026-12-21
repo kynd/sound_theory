@@ -35,7 +35,8 @@ const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
  * plays it through `onPress(i)` / `onRelease(i)`.
  *
  * With `pageBeats`, the roll shows that many beats at a time (16: four bars of 4/4)
- * and turns the page as the sounding chord or melody note moves on; a chord or note
+ * and turns the page when playback reaches the next page (a chord held across the
+ * boundary included) or as the sounding chord or melody note moves on; a chord or note
  * that comes up to half a beat early (an anticipation) counts with the page it leads
  * into. Only chords that show for more than half a beat are labeled.
  *
@@ -141,11 +142,26 @@ export class ProgressionView {
         if (this._running || this.position() === null) return;
         this._running = true;
         const frame = () => {
+            this._turnWithPosition();
             this.draw();
             if (this.position() === null) { this._running = false; return; }
             requestAnimationFrame(frame);
         };
         requestAnimationFrame(frame);
+    }
+
+    /**
+     * With pages, moves on to the page playback has reached, so a chord held across a page
+     * boundary still turns it there. Only forward: an anticipation may already have turned
+     * it, and the loop back to the start turns it with the first chord.
+     */
+    _turnWithPosition() {
+        const pos = this.position();
+        if (!this.pageBeats || pos === null || !this.progression) return;
+        const total = this.progression.chords.reduce((s, c) => s + c.beats, 0);
+        const last = Math.max(0, Math.ceil(total / this.pageBeats) - 1);
+        const page = Math.min(last, Math.floor(pos / this.pageBeats + 1e-9));
+        if (page > this.page) this.page = page;
     }
 
     _resize() {
@@ -221,7 +237,7 @@ export class ProgressionView {
         const top = INSET + (stagger ? 2 : 1) * LINE + GRID;
         // The key line, only for a progression that changes key.
         const hasKeys = !!this.keys && new Set(this.keys).size > 1;
-        const bottom = h - INSET - romanLines * LINE - (hasFn ? LINE : 0) - (hasKeys ? LINE : 0) - (hasRoman || hasFn || hasKeys ? GRID : 0);
+        const bottom = h - INSET - romanLines * LINE - (hasFn ? LINE : 0) - (hasKeys ? GRID + LINE : 0) - (hasRoman || hasFn || hasKeys ? GRID : 0);
         const row = (bottom - top) / (high - low + 1);
         const yOf = midi => top + (high - midi) * row;
         const barH = Math.max(2, Math.min(row - 1, 8));
@@ -255,7 +271,14 @@ export class ProgressionView {
         // Bars are clipped to the page; labels go only on chords that show on it.
         ctx.save();
         ctx.beginPath();
-        ctx.rect(x0 - GAP, 0, rollWidth + 2 * GAP, h);
+        // With pages, exactly the page, so no bar from the page before or after peeks in
+        // (on the first page, a little room on the left for a note moved ahead of the start).
+        if (this.pageBeats) {
+            const left = p0 === 0 ? x0 - GAP : x0;
+            ctx.rect(left, 0, x0 + rollWidth - left, h);
+        } else {
+            ctx.rect(x0 - GAP, 0, rollWidth + 2 * GAP, h);
+        }
         ctx.clip();
         // Bar lines, thin, pale, and see-through, behind everything: at every bar,
         // the start and end of the progression included.
@@ -295,9 +318,11 @@ export class ProgressionView {
             at += chord.beats;
         });
 
-        // The key, on a line below the numerals: one label per stretch of chords in a key.
+        // The key, on a line below the numerals ("Current key: C major"): one label per
+        // stretch of chords in a key.
         if (hasKeys) {
-            const yKey = bottom + GRID + romanLines * LINE + (hasFn ? LINE : 0) + LINE / 2;
+            // One grid unit below the numerals, set apart from them.
+            const yKey = bottom + GRID + romanLines * LINE + (hasFn ? LINE : 0) + GRID + LINE / 2;
             ctx.fillStyle = COLORS.ink;
             let areaStart = 0, end = 0;
             chords.forEach((chord, i) => {
@@ -305,7 +330,7 @@ export class ProgressionView {
                 end += chord.beats;
                 if (i < chords.length - 1 && this.keys[i + 1] === this.keys[i]) return;
                 const a = Math.max(areaStart, p0), b = Math.min(end, p1);
-                if (b - a > 0.5) ctx.fillText(keyName(this.keys[i]), (xOf(a) + xOf(b)) / 2, yKey);
+                if (b - a > 0.5) ctx.fillText(`Current key: ${keyName(this.keys[i])}`, (xOf(a) + xOf(b)) / 2, yKey);
             });
         }
 

@@ -68,12 +68,17 @@ export class StepGrid {
         this.step = -1;
         this._cells = [];
         this.viewport.onResize(() => this._resize());
-        // Dragging on the grid edits it instead of scrolling the page.
-        canvas.style.touchAction = 'none';
+        // A finger moving up or down scrolls the page, except from a hit, where it changes
+        // the volume; sideways it edits the grid.
+        canvas.style.touchAction = 'pan-y';
+        canvas.addEventListener('touchstart', e => {
+            const cell = this._cellAt(e.touches[0]);
+            if (cell && this.pattern.tracks[cell.track].steps[cell.step] > 0) e.preventDefault();
+        }, { passive: false });
         canvas.addEventListener('pointerdown', e => this._press(e));
         canvas.addEventListener('pointermove', e => this._move(e));
         canvas.addEventListener('pointerup', () => this._release());
-        canvas.addEventListener('pointercancel', () => { this._drag = null; this.draw(); });
+        canvas.addEventListener('pointercancel', () => this._cancel());
         this._resize();
         // Labels are measured to size their column; measure again once the font is in.
         document.fonts?.ready.then(() => this.draw());
@@ -115,6 +120,7 @@ export class StepGrid {
     _set(cell, velocity) {
         const track = this.pattern.tracks[cell.track];
         if (track.steps[cell.step] === velocity || (velocity > 0 && track.steps[cell.step] > 0)) return;
+        this._drag?.painted?.push({ cell, velocity: track.steps[cell.step] });
         track.steps[cell.step] = velocity;
         this.onEdit(cell.track, cell.step, velocity);
     }
@@ -127,7 +133,7 @@ export class StepGrid {
         this.canvas.setPointerCapture(e.pointerId);
         // Painting: an empty cell turns on now, and so does every cell the drag passes.
         if (this.paint && track.steps[cell.step] <= 0) {
-            this._drag = { cell, paint: FULL };
+            this._drag = { cell, paint: FULL, painted: [] };
             this._set(cell, FULL);
             this.draw();
             return;
@@ -181,6 +187,17 @@ export class StepGrid {
         this._drag = null;
         if (drag.axis || drag.paint !== undefined) this.draw();
         else this._toggle(drag.cell);
+    }
+
+    /** The press became a scroll: puts back the cells it had painted. */
+    _cancel() {
+        const painted = this._drag?.painted ?? [];
+        this._drag = null;
+        for (const { cell, velocity } of painted) {
+            this.pattern.tracks[cell.track].steps[cell.step] = velocity;
+            this.onEdit(cell.track, cell.step, velocity);
+        }
+        this.draw();
     }
 
     /** Turns a cell on as a full hit, or off. */

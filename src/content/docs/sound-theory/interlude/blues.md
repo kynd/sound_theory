@@ -46,9 +46,9 @@ A blues is often driven by a riff, a short figure repeated over and over and mov
 
 ブルースは、リフに引っぱられて進むことがよくあります。リフとは、何度も繰り返し、和音ごとに移して弾く短い音型です。代表的なものがブギのベースラインで、和音のルート、3度、5度、6度、短7度と上がって下りてきます。リズムは、長い8分音符と短い8分音符を交互に弾くシャッフルです（[リズムとフィール](/rhythm-and-feel)を参照）。F7の上では同じ形がFから、G7の上ではGから始まります。
 
-Press **Play** to hear the twelve bars with the boogie bass and a shuffle beat, in C at 112 BPM. The chart shows the form four bars to a line. Press a chord in the chart to hear it on its own. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+Press **Play** to hear the twelve bars in C at 92 BPM. The melody turns the work song's call and response above into an AAB verse: each line is a two-bar call and a softer two-bar answer, as an instrument would fill. The first call is repeated over IV, and the third line answers with a new call over V and IV. The melody is syncopated: it comes in just after the beat and pushes notes ahead of the bar line, so it rarely lands together with the chords (see [Syncopation and Anticipation](/syncopation)). The chart shows the form four bars to a line. Press a chord in the chart to hear it on its own. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
 
-**Play**を押すと、ブギのベースとシャッフルのビートで、12小節がC、112 BPMで鳴ります。表は1行に4小節ずつ形式を示します。表の和音を押すと、その和音だけを鳴らせます。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+**Play**を押すと、12小節がC、92 BPMで鳴ります。旋律は、上の労働歌のコール・アンド・レスポンスをAABの1節にしたものです。どの行も2小節のコールと、楽器が間を埋めるような少し弱い2小節の答えからなります。最初のコールはIVの上で繰り返され、3行目はVとIVの上の新しいコールで答えます。旋律はシンコペーションしていて、拍のすぐあとから入ったり、小節線より前に音を食い込ませたりするので、和音と同時に鳴ることはほとんどありません（[シンコペーションとアンティシペーション](/syncopation)を参照）。表は1行に4小節ずつ形式を示します。表の和音を押すと、その和音だけを鳴らせます。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=blues&view=chart&key" title="Twelve-bar blues" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

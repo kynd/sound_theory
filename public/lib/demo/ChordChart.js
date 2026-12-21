@@ -9,6 +9,7 @@ const BAR_GAP = GRID;      // space between bars
 const GAP = 4;             // space between chords within a bar
 const BEATS_PER_BAR = 4;
 const BARS_PER_LINE = 4;
+const GROUP_GAP = 2 * GRID;   // extra space after every four bars of a plain chart
 const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
 
 /**
@@ -17,17 +18,20 @@ const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
  * and its Roman numeral (where the progression has them) on a line below. The sounding
  * chord is red with white text. A chord longer than a bar fills each of its bars, with
  * the symbol in the first. Pressing a chord plays it through `onPress(i)` /
- * `onRelease(i)`.
+ * `onRelease(i)`. With `plain` it shows the chord names alone, straight on the paper and
+ * all on one line, with extra space after every four bars, the sounding one underlined
+ * in red.
  *
  * Same interface as ProgressionView (`update`, `setChord`, `setNote`, `setHit`), so a demo can
  * use either; the melody is not drawn.
  */
 export class ChordChart {
     /** @param {HTMLCanvasElement} canvas  inside a `.canvas-wrap`. */
-    constructor(canvas, { onPress = () => {}, onRelease = () => {} } = {}) {
+    constructor(canvas, { plain = false, onPress = () => {}, onRelease = () => {} } = {}) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
         this.viewport = new Viewport(canvas);
+        this.plain = plain;
         this.onPress = onPress;
         this.onRelease = onRelease;
         this.progression = null;
@@ -89,14 +93,18 @@ export class ChordChart {
         if (!progression) return;
 
         const { chords } = progression;
-        const hasRoman = chords.some(c => c.roman);
+        const hasRoman = !this.plain && chords.some(c => c.roman);
         // A line: the chords, then a grid unit and the Roman numerals; lines are two
-        // grid units apart.
+        // grid units apart. A plain chart is a single line of every bar.
         const lineHeight = CELL + (hasRoman ? GRID + LINE : 0) + 2 * GRID;
-        const barWidth = (w - 2 * INSET - (BARS_PER_LINE - 1) * BAR_GAP) / BARS_PER_LINE;
+        const bars = Math.ceil(chords.reduce((sum, c) => sum + c.beats, 0) / BEATS_PER_BAR - 1e-6);
+        const perLine = this.plain ? Math.max(1, bars) : BARS_PER_LINE;
+        const groupGap = this.plain ? GROUP_GAP : 0;
+        const groupsBefore = bar => Math.floor((bar % perLine) / BARS_PER_LINE);
+        const barWidth = (w - 2 * INSET - (perLine - 1) * BAR_GAP - groupsBefore(perLine - 1) * groupGap) / perLine;
         const xOf = beat => {
             const bar = Math.floor(beat / BEATS_PER_BAR + 1e-6);
-            return INSET + (bar % BARS_PER_LINE) * (barWidth + BAR_GAP) + ((beat - bar * BEATS_PER_BAR) / BEATS_PER_BAR) * barWidth;
+            return INSET + (bar % perLine) * (barWidth + BAR_GAP) + groupsBefore(bar) * groupGap + ((beat - bar * BEATS_PER_BAR) / BEATS_PER_BAR) * barWidth;
         };
 
         ctx.font = FONT;
@@ -111,14 +119,21 @@ export class ChordChart {
                 const end = Math.min(at + chord.beats, (bar + 1) * BEATS_PER_BAR);
                 const x1 = xOf(start) + (start > bar * BEATS_PER_BAR + 1e-6 ? GAP / 2 : 0);
                 const x2 = end >= (bar + 1) * BEATS_PER_BAR - 1e-6 ? xOf(bar * BEATS_PER_BAR) + barWidth : xOf(end) - GAP / 2;
-                const y = INSET + Math.floor(bar / BARS_PER_LINE) * lineHeight;
-                ctx.fillStyle = sounding ? COLORS.red : COLORS.white;
-                ctx.beginPath();
-                ctx.roundRect(x1, y, x2 - x1, CELL, 6);
-                ctx.fill();
+                const y = INSET + Math.floor(bar / perLine) * lineHeight;
+                if (!this.plain) {
+                    ctx.fillStyle = sounding ? COLORS.red : COLORS.white;
+                    ctx.beginPath();
+                    ctx.roundRect(x1, y, x2 - x1, CELL, 6);
+                    ctx.fill();
+                }
                 if (first) {
                     const cx = (x1 + x2) / 2;
-                    ctx.fillStyle = sounding ? COLORS.white : COLORS.ink;
+                    if (this.plain && sounding) {
+                        const wide = ctx.measureText(chord.symbol).width;
+                        ctx.fillStyle = COLORS.red;
+                        ctx.fillRect(cx - wide / 2, y + CELL / 2 + LINE / 2 + 2, wide, 2);
+                    }
+                    ctx.fillStyle = sounding && !this.plain ? COLORS.white : COLORS.ink;
                     ctx.fillText(chord.symbol, cx, y + CELL / 2);
                     ctx.fillStyle = COLORS.ink;
                     if (hasRoman) ctx.fillText(chord.roman ?? '', cx, y + CELL + GRID + LINE / 2);

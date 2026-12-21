@@ -29,8 +29,10 @@ export class Keyboard {
      * @param {boolean} [opts.whiteOnly]  white keys only, each labeled with its letter
      *                  (for music on the white keys, such as the church modes). The
      *                  home row plays them from the lowest: A = C, S = D, ….
+     * @param {boolean} [opts.computerKeys]  false when another input on the page (such
+     *                  as ScalePads) has the computer keyboard.
      */
-    constructor(container, { low = 60, octaves = 2, whiteOnly = false, onNoteOn = () => {}, onNoteOff = () => {} } = {}) {
+    constructor(container, { low = 60, octaves = 2, whiteOnly = false, computerKeys = true, onNoteOn = () => {}, onNoteOff = () => {} } = {}) {
         this.el = container;
         this.low = low;
         this.octaves = octaves;
@@ -46,7 +48,7 @@ export class Keyboard {
         this._counts = new Map();  // midi → number of sources holding it
         this._build();
         this._wirePointer();
-        this._wireKeys();
+        if (computerKeys) this._wireKeys();
     }
 
     get high() { return this.low + this.octaves * 12; }
@@ -91,6 +93,15 @@ export class Keyboard {
     setLit(midis) {
         this._lit = new Set(midis);
         this._keys.forEach((key, midi) => key.classList.toggle('lit', this._lit.has(midi)));
+    }
+
+    /**
+     * Marks keys for notes the user is playing, here or on another input (ScalePads), in
+     * pink, so they stand apart from the yellow of a backing's chord (setLit).
+     */
+    setPlayed(midis) {
+        this._played = new Set(midis);
+        this._keys.forEach((key, midi) => key.classList.toggle('played', this._played.has(midi)));
     }
 
     shiftOctave(delta) {
@@ -152,6 +163,7 @@ export class Keyboard {
             if (this.rootPc !== null && pc === this.rootPc) key.classList.add('root');
             if (this._counts.get(m)) key.classList.add('active');
             if (this._lit?.has(m)) key.classList.add('lit');
+            if (this._played?.has(m)) key.classList.add('played');
             this.el.append(key);
             this._keys.set(m, key);
         }

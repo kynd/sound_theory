@@ -42,9 +42,9 @@ A bar free at both ends, such as a xylophone or glockenspiel bar, does not vibra
 <aside>
   <span class="aside-icon">💡</span>
   <div class="aside-body">
-    <p><strong>Overtones, harmonics, and the harmonic series</strong></p>
+    <p class="aside-title"><strong>Overtones, harmonics, and the harmonic series</strong></p>
     <p>An <strong>overtone</strong> is any component above the fundamental frequency. A <strong>harmonic</strong> is a component at a whole-number multiple of the fundamental; the fundamental itself is the first harmonic. Overtones can be harmonic or inharmonic, so the first overtone is not necessarily the second harmonic. The <strong>harmonic series</strong> is the sequence of whole-number multiples: 1, 2, 3, 4, … times the fundamental.</p>
-    <p><strong>上音・倍音・倍音列の違い</strong></p>
+    <p class="aside-title"><strong>上音・倍音・倍音列の違い</strong></p>
     <p><strong>上音</strong>は、基音より高い周波数の成分を指します。<strong>倍音</strong>は、厳密には基音の整数倍の周波数を持つ成分で、基音自体が第1倍音です。上音には、基音の整数倍になるものと、ならないものがあるため、最初の上音が必ず第2倍音になるわけではありません。<strong>倍音列</strong>は、基音の1倍、2倍、3倍、4倍……という周波数の並びです。日本語では「倍音」を上音全般の意味で使うこともありますが、この違いを説明するときは「上音」と「基音の整数倍」を使い分けると明確になります。</p>
   </div>
 </aside>

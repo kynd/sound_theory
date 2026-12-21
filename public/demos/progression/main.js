@@ -2,8 +2,9 @@ import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
 import { createInstrument } from '../../lib/audio/instruments.js';
 import { EffectChain, EFFECTS } from '../../lib/audio/effects.js';
 import { PROGRESSION_SETS, ProgressionPlayer, progressionSounds, transposeProgression, transposeSymbol, withSevenths, withoutTensions, withSwing } from '../../lib/audio/chords.js';
-import { ROOTS, MINOR_ROOTS, parseNote } from '../../lib/audio/scales.js';
+import { ROOTS, MINOR_ROOTS } from '../../lib/audio/scales.js';
 import { Keyboard } from '../../lib/demo/Keyboard.js';
+import { ScalePads } from '../../lib/demo/ScalePads.js';
 import { ProgressionView } from '../../lib/demo/ProgressionView.js';
 import { ChordChart } from '../../lib/demo/ChordChart.js';
 import { GrooveView } from '../../lib/demo/GrooveView.js';
@@ -23,9 +24,12 @@ import { wirePlayButton } from '../../lib/demo/panel.js';
 // progressions are written in even eighths (`swing`) gets a Swing control for the timing
 // of each pair. ?tempo adds a Tempo slider (BPM), which also changes the tempo while
 // playing and keeps its value when another example is chosen.
-// ?play is for playing along: the keyboard sits higher, a Phrase toggle turns the
-// written melody off to leave a backing track, and a progression with a `playScale`
-// shows only that scale's notes on the keyboard.
+// ?play is for playing along: the keyboard sits higher, and a Phrase toggle turns the
+// written melody off to leave a backing track. ?pads is for improvising over a
+// backing track, in a layout of its own: the chord names across the top, a full-width
+// keyboard showing the sounding chord (without its bass) in yellow and the notes being
+// played in pink, and square pads (ScalePads) with the panel beside them. The pads hold
+// every scale of the progression's `playScales`, stacked.
 const params = new URLSearchParams(location.search);
 const SET = PROGRESSION_SETS[params.get('set')] ?? PROGRESSION_SETS.diatonic;
 const ONLY = (params.get('example')?.split(',') ?? []).map(id => SET.find(p => p.id === id)).filter(Boolean);
@@ -39,7 +43,8 @@ let swing = PROGRESSIONS[0].swing ?? null;
 // The Tempo slider's value (?tempo), or null to play each progression at its own tempo.
 let tempo = params.has('tempo') ? PROGRESSIONS[0].tempo : null;
 const playAlong = params.has('play');
-const View = { chart: ChordChart, groove: GrooveView }[params.get('view')] ?? ProgressionView;
+const usePads = params.has('pads');
+const View = usePads ? ChordChart : { chart: ChordChart, groove: GrooveView }[params.get('view')] ?? ProgressionView;
 
 const master = new MasterBus();
 
@@ -69,8 +74,9 @@ const setChain = (chain, ids, settings = {}) => {
 const CHORD_FX_IDS = ['autowah', 'distortion', 'bitcrush', 'filter', 'chorus', 'vibrato', 'delay', 'reverb'];
 const chordFx = PROGRESSIONS.some(p => p.chordEffects) ? new EffectChain(CHORD_FX_IDS) : null;
 chordFx?.output.connect(destination);
-// And `melodyEffects` for the melody instrument alone, with a delay for echoes.
-const MELODY_FX_IDS = ['bitcrush', 'filter', 'chorus', 'vibrato', 'delay', 'reverb'];
+// And `melodyEffects` for the melody instrument alone: distorted, crushed, filtered,
+// widened, wobbled, echoed, and given some room.
+const MELODY_FX_IDS = ['distortion', 'bitcrush', 'filter', 'chorus', 'vibrato', 'delay', 'reverb'];
 const melodyFx = PROGRESSIONS.some(p => p.melodyEffects) ? new EffectChain(MELODY_FX_IDS) : null;
 melodyFx?.output.connect(destination);
 function useEffects(progression) {
@@ -112,7 +118,7 @@ let syncPlay = null;
 
 // What the keyboard shows: the sounding chord, melody note, and riff note.
 let chordNotes = [], melodyNote = null, bassNote = null, chord = -1;
-const light = () => keyboard.setLit([...chordNotes, melodyNote, bassNote].filter(n => n !== null));
+const light = () => keyboard.setLit(usePads ? chordNotes : [...chordNotes, melodyNote, bassNote].filter(n => n !== null));
 
 const player = new ProgressionPlayer(instrument({ id: 'piano' }), {
     drums: PROGRESSIONS.some(p => p.drums) ? instrument({ id: 'drums' }) : null,
@@ -120,7 +126,8 @@ const player = new ProgressionPlayer(instrument({ id: 'piano' }), {
         chord = i;
         showScale(i);
         view.setChord(i);
-        chordNotes = i < 0 ? [] : player.chordNotes(i);
+        // With pads the keyboard shows the chord for as long as it lasts, whatever its rhythm.
+        chordNotes = i < 0 ? [] : usePads ? player.voicings[i].upper : player.chordNotes(i);
         light();
     },
     // The notes come with each event, so they stay right across a swap (`vary`).
@@ -131,6 +138,7 @@ const player = new ProgressionPlayer(instrument({ id: 'piano' }), {
     },
     onHit: (k, notes) => {
         view.setHit(k);
+        if (usePads) return;
         chordNotes = k < 0 || chord < 0 ? [] : notes;
         light();
     },
@@ -161,12 +169,14 @@ const player = new ProgressionPlayer(instrument({ id: 'piano' }), {
 const view = new View(document.getElementById('canvas'), {
     pageBeats: params.has('bars') ? 4 * Number(params.get('bars')) : null,
     showKeys: params.has('keys'),
+    plain: usePads,
     // For a view that follows playback itself (?view=groove).
     position: () => player.position(),
     onPress: i => {
         startAudio();
-        chordNotes = player.voicings[i].notes;
-        chordNotes.forEach(midi => player.instrument.noteOn(midi, 0.5));
+        const { notes, upper } = player.voicings[i];
+        chordNotes = usePads ? upper : notes;
+        notes.forEach(midi => player.instrument.noteOn(midi, 0.5));
         showScale(i);
         view.setChord(i);
         light();
@@ -180,22 +190,32 @@ const view = new View(document.getElementById('canvas'), {
     },
 });
 
-const keyboard = new Keyboard(document.getElementById('keyboard'), {
-    low: playAlong ? 48 : 36, octaves: playAlong ? 3 : 4,
-    onNoteOn: midi => { startAudio(); player.melodyInstrument.noteOn(midi); },
-    onNoteOff: midi => player.melodyInstrument.noteOff(midi),
+const keyEl = document.getElementById('keyboard');
+const high = playAlong || usePads;
+/** Handlers for one input (keyboard or pads); with pads, the keyboard shows both's notes. */
+const held = [];
+const input = () => {
+    const notes = new Set();
+    held.push(notes);
+    const show = () => { if (usePads) keyboard.setPlayed(held.flatMap(set => [...set])); };
+    return {
+        onNoteOn: midi => { startAudio(); player.melodyInstrument.noteOn(midi); notes.add(midi); show(); },
+        onNoteOff: midi => { player.melodyInstrument.noteOff(midi); notes.delete(midi); show(); },
+    };
+};
+const keyboard = new Keyboard(keyEl, {
+    low: high ? 48 : 36, octaves: high ? 3 : 4, computerKeys: !usePads, ...input(),
 });
-
-/** Shows only a progression's `playScale` on the keyboard, its first note as the root. */
-function useKeyboardScale(scale) {
-    if (!scale) { keyboard.setScale(null); keyboard.setRoot(null); return; }
-    const pcOf = name => ((parseNote(name).semitones % 12) + 12) % 12;
-    const names = {};
-    for (const name of scale) names[pcOf(name)] = name;
-    keyboard.setScale(Object.keys(names).map(Number), names);
-    keyboard.setRoot(pcOf(scale[0]));
+let pads = null;
+if (usePads) {
+    // Chords, keyboard, then the pads with the panel beside them.
+    const row = document.createElement('div'), padEl = document.createElement('div');
+    row.className = 'dp-pad-row';
+    row.append(padEl, document.querySelector('.dp-panel'));
+    document.querySelector('.stage-row').replaceWith(document.querySelector('.canvas-wrap'));
+    keyEl.after(row);
+    pads = new ScalePads(padEl, input());
 }
-
 /** The chosen progression, in the chosen key, with sevenths and melody as toggled. */
 function currentProgression() {
     const base = PROGRESSIONS.find(p => p.id === progressionId);
@@ -206,7 +226,6 @@ function currentProgression() {
     const swung = base.swing ? withSwing(base, swing ?? base.swing) : base;
     const colored = tensions ? swung : withoutTensions(swung);
     const moved = transposeProgression(sevenths ? withSevenths(colored) : colored, target);
-    if (playAlong) useKeyboardScale(moved.playScale);
     const timed = tempo ? { ...moved, tempo } : moved;
     return phrase ? timed : { ...timed, melody: [] };
 }
@@ -220,6 +239,7 @@ function useProgression() {
     useEffects(progression);
     player.setProgression(progression);
     view.update(player.progression, player.voicings);
+    pads?.setScales(player.progression.playScales ?? []);
     chordNotes = []; melodyNote = null; bassNote = null;
     light();
     syncPlay?.();

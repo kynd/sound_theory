@@ -28,7 +28,7 @@ Over a mode that lasts many bars, pianists move voicings within it rather than c
 
 Suspended chords suit modal music for a related reason: with the 4th in place of the 3rd, a 7sus4 chord is neither major nor minor and does not pull strongly anywhere. A string of sus chords moving by unusual intervals floats from one color to another without resolving, a sound associated with Herbie Hancock's "[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)" (1965).
 
-サスペンデッド・コードがモードの音楽に合うのも、似た理由からです。3度の代わりに4度を持つ7sus4の和音は、長でも短でもなく、どこへも強く引かれません。めずらしい音程で動くサス・コードの連なりは、解決せずに色から色へ漂います。ハービー・ハンコックの「[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)」（1965年）を思わせる響きです。
+サスペンデッド・コードがモードの音楽に合うのも、似た理由からです。3度の代わりに4度を持つ7sus4の和音は、長でも短でもなく、どこへも強く引かれません。めずらしい音程で動くサスペンデッド・コードの連なりは、解決せずに色から色へ漂います。ハービー・ハンコックの「[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)」（1965年）を思わせる響きです。
 
 Choose an **Example** and press **Play**. **Fourths over a pedal** moves three-note fourth shapes up and down through D Dorian over D in the bass, two beats each, the shapes named under each chord. **Suspended chords** plays D7sus4, F7sus4, D7sus4, and B♭7sus4, struck every two beats. The demo plays in C (on D), as in the text; choose a **Key** to hear it in another key.
 

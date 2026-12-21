@@ -35,11 +35,12 @@ export class PolyGrid {
         this._cells = [];
         this._drag = null;
         this.viewport.onResize(() => this._resize());
-        canvas.style.touchAction = 'none';
+        // A finger moving up or down scrolls the page; sideways it paints.
+        canvas.style.touchAction = 'pan-y';
         canvas.addEventListener('pointerdown', e => this._press(e));
         canvas.addEventListener('pointermove', e => this._move(e));
         canvas.addEventListener('pointerup', () => { this._drag = null; });
-        canvas.addEventListener('pointercancel', () => { this._drag = null; });
+        canvas.addEventListener('pointercancel', () => this._cancel());
         this._resize();
         // Labels are measured to size their column; measure again once the font is in.
         document.fonts?.ready.then(() => this.draw());
@@ -74,6 +75,7 @@ export class PolyGrid {
     _set(cell, value) {
         const row = this.parts[cell.part].cells[cell.row];
         if (row[cell.col] === value) return;
+        this._drag?.painted.push({ cell, value: row[cell.col] });
         row[cell.col] = value;
         this.onEdit(cell.part, cell.row, cell.col, value);
         this.draw();
@@ -85,8 +87,15 @@ export class PolyGrid {
         e.preventDefault();
         this.canvas.setPointerCapture(e.pointerId);
         const value = this.parts[cell.part].cells[cell.row][cell.col] ? 0 : 1;
-        this._drag = { part: cell.part, value };
+        this._drag = { part: cell.part, value, painted: [] };
         this._set(cell, value);
+    }
+
+    /** The press became a scroll: puts back the cells it had painted. */
+    _cancel() {
+        const painted = this._drag?.painted ?? [];
+        this._drag = null;
+        for (const { cell, value } of painted) this._set(cell, value);
     }
 
     _move(e) {
