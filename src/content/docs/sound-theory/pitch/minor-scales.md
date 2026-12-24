@@ -6,10 +6,6 @@ In Western classical theory, the minor scale has three standard forms: natural, 
 
 西洋音楽理論では、短音階にはナチュラル・マイナー（自然短音階）、ハーモニック・マイナー（和声的短音階）、メロディック・マイナー（旋律的短音階）の3つの基本形があります。同じ主音から始めると、最初の5音は共通し、第6音と第7音が異なります。ナチュラル・マイナーが基本形で、ハーモニック・マイナーとメロディック・マイナーでは、和声や旋律上の目的に応じて、第6音、第7音、またはその両方を半音上げます。
 
-In each demo below, press **Play** to hear the scale ascend from the root to the octave above, then descend. You can also click a square to play its note. The squares show the 13 chromatic pitches within that octave, with scale notes highlighted in yellow; the staff shows the scale in notation. Use **Key** to change the root. The demos start in C minor.
-
-以下のデモでは、**Play**を押すと、主音から1オクターブ上まで上行してから下行する音階を聴けます。四角をクリックして、その音を鳴らすこともできます。四角には、そのオクターブ内の13の半音が並び、音階に含まれる音は黄色で示されています。五線譜には音階が記譜されています。**Key**を使うと、主音を変えられます。デモはハ短調（Cマイナー）から始まります。
-
 # Natural Minor
 # ナチュラル・マイナー
 

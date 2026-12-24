@@ -18,19 +18,22 @@ Keep everything mergeable by copying, with no rewriting:
 - Slugs must be unique across the whole writing collection. Writing already has
   `wave`, `about-wave`, `sine-waves-and-additive-synthesis`, and `sound-visualization`;
   check before adding a slug.
-- `DocLayout.astro` is writing's file with five additions, all to be carried over:
+- `DocLayout.astro` is writing's file with eight additions, all to be carried over:
   `'sound-theory'` in `SECTION_ORDER`, the `SOUND_THEORY_ORDER` map and its sort
   (recursive, so the category folders and the pages in each are ordered), the
-  `.demo-wrap` and `.demo-record` styles, the `<script>` at the end of `<body>`
-  that loads `public/lib/page/demoRecorder.js`, and space between the paragraphs of a
+  `.demo-wrap`, `.demo-record`, and `.demo-open` styles (with the phone thumbnail's media
+  query), the two `<script>`s at the end of `<body>` that load
+  `public/lib/page/demoRecorder.js` and `demoLink.js`, the header's see-through white bar
+  and its search box that fits between the buttons on a phone, the `scroll-padding-top` that
+  keeps a linked section's heading out from under that bar, and space between the paragraphs of a
   callout (`aside`), except after a title line (`<p class="aside-title">`). Add every
   new page to `SOUND_THEORY_ORDER`.
 - Pages are grouped into categories, one folder each under `sound-theory/`, with an
   `index.md` that introduces the category and then lists its pages as plain bullets of
   full titles (`-   [Sound Waves 音の波](/sound-waves)`), with no descriptions. The series
   index lists every category the same way, its pages nested under it, then
-  `sound-sources` last (the style of writing's own section pages). A new page goes in its
-  category's folder, both lists, and `SOUND_THEORY_ORDER`. Slugs stay short and flat
+  `sound-sources`, then the Working Draft category (pages still to be placed) last (the
+  style of writing's own section pages). A new page goes in its category's folder, both lists, and `SOUND_THEORY_ORDER`. Slugs stay short and flat
   (`/syncopation`), whatever the folder.
 - `astro.config.mjs` adds two plugins, to be carried over: `remarkExternalLinksNewTab`
   and `rehypeExternalRawLinks`. Links to other sites (http/https) open in a new tab on
@@ -62,6 +65,10 @@ Follow `documentation.md`. In short:
 - In Japanese, a tritone is 「トライトーン」. Only its first appearance on the site, on
   Sevenths and Tensions, gives 「トライトーン（三全音）」; everywhere else, never 「三全音」.
   For a distance ("a tritone away"), write 「全音3つ離れた」, not 「トライトーン離れた」.
+- In Japanese, the melody of a song, or one the reader makes up, is 「メロディ」 (no final 「ー」):
+  「曲のメロディ」, 「メロディを作ってみましょう」. 「旋律」 is for theory and for melody in general:
+  improvised lines, counterpoint (「旋律線」), modes and ragas, and set names (「旋律のイディオム」,
+  「旋律的短音階」).
 - In Japanese, titles keep their original language, written as in the English text: songs
   and pieces inside 「」 (「Let It Be」, 「Autumn Leaves」, 「Fontana Mix」), albums, films,
   and books inside 『』 (『Kind of Blue』, 『West Side Story』, 『The Real Book』), never a
@@ -92,7 +99,9 @@ Follow `documentation.md`. In short:
   interleave.
 - Block math goes between `$$` lines of their own. `$$…$$` on one line renders inline,
   despite what `documentation.md` shows. Use `\dfrac`, not `\frac`.
-- Internal markdown links use the short slug (`[Sound Waves](/sound-waves)`). Raw HTML
+- Internal markdown links use the short slug (`[Sound Waves](/sound-waves)`). A link to a
+  section adds the English heading's id, in Japanese too (`/syncopation#anticipation`): the
+  page renames the Japanese headings' ids to `section`, `section-2`, and so on. Raw HTML
   `href`/`src` need the full prefix (`/writing/...`).
 - Embed a demo with:
 
@@ -100,15 +109,40 @@ Follow `documentation.md`. In short:
   <div class="demo-wrap"><iframe src="/writing/demos/<name>/index.html" title="…" allow="autoplay" loading="lazy"></iframe></div>
   ```
 
-  No "Open full size" link (or any other link to the demo) goes with it. Demos are not
+  No "Open full size" link (or any other link to the demo) is written with it: on a phone
+  the page adds its own (see "Phones" in the demo style rules). Demos are not
   given `?embedded`: they fill the iframe. A small "record ●" button appears under every
   embedded demo by itself (`demoRecorder.js`); do not add one by hand. The frame is 620px tall by default; a demo
   whose controls need less sets its height inline to just fit them (a multiple of
   16px: the panel's 32px padding top and bottom plus its rows), e.g.
   `style="height: 176px"` for a Play button and two sliders.
-- The body text carries every explanation a demo needs: what to do (press Play, choose
-  a Preset, the A to ; keys), what the controls mean, and what the plot shows. The demo
-  itself adds no titles or explanations (see the demo style rules).
+- **Explaining demos:** the body text says what a demo shows about the subject and what to
+  listen for, and leaves out the rest. (The demo itself adds no titles or explanations;
+  see the demo style rules.)
+  - Leave out:
+    - Common controls: Play, Example, Key, Root, Tempo, clicking a chord or key. Explain
+      each once, on the first page that uses it. No "The demo plays in C, as in the text;
+      choose a Key…" sentence.
+    - What the demo already shows: chord names, Roman numerals, key, tempo, instruments,
+      number of bars, menu items.
+    - Colors and layout that work as on other pages (the piano roll, yellow chords, pink
+      melody).
+    - Small behaviors found by trying: a menu changing to Custom, a control's limits,
+      looping.
+    - Anything the section has already said. An example the text above covers is not
+      described again.
+  - Keep:
+    - What makes each example different, when that is the point of the section.
+    - What to listen for, compare, or try.
+    - A control or display new to the series, or one that means something different here.
+      A less obvious one (dragging a hit up or down in a drum grid) keeps a few words on
+      each page.
+    - Anything needed to avoid a misunderstanding (waves drawn at a lower pitch than they
+      sound, a simplified arrangement).
+    - Song, composer, and recording credits.
+  - Form: name an example in bold only when saying something about it; never list the
+    whole menu. One short paragraph, or none if the section already prepares the reader.
+    Cut the English and the Japanese together.
 - After adding or changing pages, run `npm run build:index` to refresh
   `public/search-index.json`.
 
@@ -119,14 +153,19 @@ Follow `documentation.md`. In short:
   the library. The library never imports from a demo.
 - `public/lib/audio/` makes and shapes sound: `AudioEngine.js`, `instruments.js`,
   `effects.js`, `additive.js` (with `Chord`), `tuning.js`, `scales.js`, `sequence.js`, `rhythm.js`,
-  `chords.js`, `granular.js`, `gesture.js`, `sampler.js`, `spectral.js`.
+  `chords.js`, `granular.js`, `gesture.js`, `sampler.js`, `spectral.js`, `vibration.js`,
+  `strings.js`, `roughness.js`, `waves.js`, `rooms.js`, `grains.js`, `fm.js`, `player.js`,
+  `improvise.js`.
   No DOM.
 - `public/lib/demo/` is shared demo support: `viewport.js`, `panel.js`, `controls.js`,
   `colors.js`, `Keyboard.js`, `Scope.js`, `PartialsView.js`, `BeatView.js`,
   `FifthsRing.js`, `ScaleView.js`, `CycleView.js`, `PulseView.js`, `StepGrid.js`,
   `ProgressionView.js`, `ChordChart.js`, `XYPad.js`, `DrawPad.js`, `SampleView.js`,
   `PaintGrid.js`, `EnvelopeView.js`, `TetrachordView.js`, `LoopView.js`, `GrooveView.js`,
-  `ChordCircle.js`, `PolyGrid.js`, `ScalePads.js`.
+  `ChordCircle.js`, `PolyGrid.js`, `ScalePads.js`, and the pictures of vibration and waves
+  built on `CanvasView.js`: `PlateView.js`, `DrumheadView.js`, `StringView.js`,
+  `RoughnessView.js`, `LissajousView.js`, `RippleTankView.js`, `RoomView.js`,
+  `GrainView.js`, `PhasorView.js`, and `ScoreView.js` (a melody on a staff).
 - Every structural change updates `docs/audio-library.md` in the same change. When a
   group of classes shares behavior, write it once as a "common" section.
 - Demo chrome comes from the `dp-*` classes in `public/styles/demo-ui.css`. A new
@@ -151,7 +190,16 @@ canvas alike.
   panel or on the canvas. A status line (such as "Loading samples…") is allowed while
   it has something to report; it is empty otherwise.
 - **No "Open full size" links:** a demo is only embedded on its page; never add a
-  separate link to it.
+  separate link to it. Phones are the exception, and the page handles it.
+- **Phones:** on a page, every demo is a faded 2:1 thumbnail that cannot be used in place,
+  with a centered "Demo ↗" button; a tap anywhere on it opens the demo in a new tab
+  (`demoLink.js`, `DocLayout.astro`, windows up to 645px wide). There it is one scrolling
+  column, never squeezed: the picture, the keyboard right below it (64px tall, without
+  octave names), then the panel (the Phones section of `demo-ui.css`, frames up to 600px;
+  keep the two widths in step). A picture that fills its frame is `--stage` tall, 240px by
+  default; set `--stage` on the demo's `.demo-layout` when that does not suit it. Check
+  every new demo at 375px. Heights set on the iframe are for wider windows only.
+- **Rounded frames:** an embedded demo has 16px corners at every width.
 - **No readouts the controls already give:** no stats or derived values (period,
   nearest note) beside the controls, and no axis labels for things the page explains
   (the waveform's time span). A slider's readout is the exact value applied (log
@@ -205,7 +253,7 @@ canvas alike.
   quality's color, with the name in black inside.
 - **No borders or rules:** separate areas with space and a change of fill. `.dp-divider`
   is space only. No grid lines on plots. The one exception is music notation: a staff's
-  five lines and ledger lines are drawn, thin and black, because they are the notation. Bar lines in a piano roll are the other
+  five lines, bar lines, stems, and ledger lines are drawn, thin and black, because they are the notation. Bar lines in a piano roll are the other
   exception (a progression's `bar`): thin, and pale (ink at 15% opacity), so a note held
   across one shows it.
 - **No unnecessary boxes:** no nested containers, visual or structural. Nothing gets
@@ -280,23 +328,30 @@ src/content/docs/
       diatonic-progressions.md  non-diatonic-progressions.md  non-functional-harmony.md
     interlude/                   category; index.md has slug: interlude
       choice-and-possibility.md  non-western-music.md  blues.md
-      jazz-history.md  chord-notation.md  breaking-conventions.md  minimal-music.md
+      jazz-history.md  chord-notation.md  idioms.md  breaking-conventions.md
+      minimal-music.md
     improvisation/               category; index.md has slug: improvisation
       pentatonic-improvisation.md  diatonic-improvisation.md  outlining-changes.md
-      walking-bass.md  melodic-idioms.md  bebop-scale.md
-      minor-chord-scales.md  two-five-improvisation.md  improvising-on-other-chords.md
-      stella-by-starlight.md
+      bass-lines.md  walking-bass.md  bebop-scale.md  minor-chord-scales.md
+      two-five-improvisation.md  improvising-on-other-chords.md  stella-by-starlight.md
     modern-harmony/              category; index.md has slug: modern-harmony
       modal-harmony.md  upper-structure-triads.md  triads-in-scales.md
       pentatonics-on-other-roots.md  playing-outside.md  fourths.md
       coltrane-changes.md
     sound-sources.md             not in a category: a record of the instruments and
-                                 effects, listed after every category
+                                 effects, listed after every category but working-draft
+    working-draft/               category, last in every list; index.md has slug: working-draft.
+                                 Pages in progress, to be moved to other categories
+      chladni-plates.md  plucked-string.md  consonance-map.md  lissajous.md
+      ripple-tank.md  rays-in-a-room.md  grains-in-time-and-frequency.md  fm-arrows.md
+      melodic-idioms.md
 src/layouts/DocLayout.astro      writing's layout + sound-theory additions
 src/components/                  writing's Sidebar and Breadcrumbs
 public/lib/audio/                AudioEngine.js  instruments.js  effects.js  additive.js
                                  tuning.js  scales.js  sequence.js  rhythm.js
                                  chords.js  granular.js  gesture.js  sampler.js  spectral.js
+                                 vibration.js  strings.js  roughness.js  waves.js
+                                 rooms.js  grains.js  fm.js  player.js  improvise.js
 public/lib/demo/                 viewport.js  panel.js  controls.js  colors.js
                                  Keyboard.js  Scope.js  PartialsView.js  BeatView.js
                                  FifthsRing.js  ScaleView.js  CycleView.js  PulseView.js
@@ -304,9 +359,13 @@ public/lib/demo/                 viewport.js  panel.js  controls.js  colors.js
                                  XYPad.js  DrawPad.js  SampleView.js  PaintGrid.js
                                  EnvelopeView.js  TetrachordView.js  LoopView.js
                                  GrooveView.js  ChordCircle.js  PolyGrid.js  ScalePads.js
+                                 CanvasView.js  PlateView.js  DrumheadView.js  StringView.js
+                                 RoughnessView.js  LissajousView.js  RippleTankView.js
+                                 RoomView.js  GrainView.js  PhasorView.js  ScoreView.js
 public/demos/<name>/             index.html + main.js per demo
 public/styles/demo-ui.css        demo chrome
-public/lib/page/demoRecorder.js  record button under each embedded demo (page-level)
+public/lib/page/                 demoRecorder.js  record button under each embedded demo
+                                 demoLink.js      link that opens a demo, shown on phones
 docs/audio-library.md            library reference (not published)
 documentation.md                 site conventions (from writing)
 scripts/build-index.mjs          search index builder (from writing)

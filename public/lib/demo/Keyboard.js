@@ -121,6 +121,7 @@ export class Keyboard {
         this.el.replaceChildren();
         this._keys = new Map();
         this.el.classList.toggle('pads', !!this.pads);
+        this.el.classList.toggle('named', !this.pads && !!this.only);
         if (this.pads) {
             for (const { label, midi } of this.pads) {
                 const pad = document.createElement('div');

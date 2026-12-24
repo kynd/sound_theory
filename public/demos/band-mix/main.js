@@ -10,12 +10,17 @@ import { addSelect, addRange, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
 const EXAMPLES = [
-    ['two-five-phrases', 'mixolydian', 'ii–V–I phrase'],
+    ['two-five-line', 'mixolydian', 'ii–V–I phrase'],
     ['chord-tones', 'enclosures', 'Turnaround, enclosures'],
-    ['pentatonic', 'blues-minor', 'Blues, minor pentatonic'],
+    ['blues', 'twelve-bar', 'Twelve-bar blues'],
     ['modal', 'so-what', 'So What'],
     ['walking-bass', 'chord-tones', 'Walking bass'],
-].map(([set, id, label]) => ({ ...PROGRESSION_SETS[set].find(p => p.id === id), label, key: id + set }));
+].map(([set, id, label]) => {
+    const progression = PROGRESSION_SETS[set].find(p => p.id === id);
+    // The turnaround is voiced for a pianist's left hand, bass included; a band with a bassist voices it itself.
+    const chords = set === 'chord-tones' ? progression.chords.map(({ notes, ...chord }) => chord) : progression.chords;
+    return { ...progression, chords, label, key: id + set };
+});
 
 const PITCHED = INSTRUMENTS.filter(d => !['Drums', 'Noise'].includes(d.group));
 const master = new MasterBus();

@@ -28,9 +28,9 @@ Where the idea came from is debated. Writers often point to the bridge of Rodger
 
 このアイデアがどこから来たのかについては、議論があります。よく挙げられるのは、長3度離れた調を通るロジャース＆ハートの「[Have You Met Miss Jones?](https://www.youtube.com/watch?v=CJv3ILHXlXM)」（1937年）のブリッジと、コルトレーンが学んでいたことで知られる、オクターブをさまざまに等分するニコラス・スロニムスキーの『Thesaurus of Scales and Melodic Patterns』（1947年）です。コルトレーン自身も、こうした対称的な分割を書き込んだ5度圏の図を描いていました。
 
-Choose an **Example** and press **Play** to hear the three steps, each chord spelled with the 1-2-3-5 pattern (described below): **Three tonics** alone, **With dominants** (the first half's cycle), and **With ii–Vs** (the second half's). The demo plays on B, as in the text; choose a **Key** to hear it on another root.
+The demo plays the three steps, each chord spelled with the 1-2-3-5 pattern (described below).
 
-**Example**を選んで**Play**を押すと、3つの段階が、それぞれの和音を1-2-3-5のパターン（下で説明します）でなぞりながら鳴ります。**Three tonics**はトニックだけ、**With dominants**は前半のめぐり方、**With ii–Vs**は後半のめぐり方です。デモは本文と同じくBの上で鳴りますが、**Key**を選ぶとほかのルートの上で聞けます。
+デモでは、3つの段階が、それぞれの和音を1-2-3-5のパターン（下で説明します）でなぞりながら鳴ります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=coltrane&example=three-tonics,three-keys,ii-v-cycle&key" title="How Giant Steps is built" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -41,9 +41,9 @@ Coltrane also used the cycle in place of an ordinary ii–V–I. Instead of Dm7�
 
 コルトレーンはこのめぐり方を、ふつうのii–V–Iの代わりにも使いました。Dm7–G7–Cmaj7の代わりに、長3度離れたほかの2つの調を通ってから着きます。Dm7、E♭7、A♭maj7、B7、Emaj7、G7、Cmaj7です。ii–V–Iと同じ場所で始まり、同じ場所で終わるので、スタンダード曲の中でii–V–Iと置き換えられます。彼は「[Tune Up](https://www.youtube.com/watch?v=_qg38SZtaDI)」のコード進行の上に書いた「[Countdown](https://www.youtube.com/watch?v=RPS9nDFBeIE)」（1959年）や、「[But Not for Me](https://www.youtube.com/watch?v=Ll3NK0usuQ0)」のようなスタンダードのリハーモナイズで、このように使いました。
 
-Choose an **Example** and press **Play**, each chord with the 1-2-3-5 pattern. **ii–V–I** is the plain progression, one chord a bar. **Coltrane substitution** passes through E♭7–A♭maj7 and B7–Emaj7 between Dm7 and G7, two beats a chord. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+In the demo, **ii–V–I** is the plain progression, one chord a bar. **Coltrane substitution** moves at two beats a chord.
 
-**Example**を選んで**Play**を押してみましょう。どの和音にも1-2-3-5のパターンを弾きます。**ii–V–I**はふつうの進行で、1小節にひとつの和音です。**Coltrane substitution**は、Dm7とG7のあいだでE♭7–A♭maj7とB7–Emaj7を通り、2拍にひとつの和音で進みます。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモの**ii–V–I**はふつうの進行で、1小節にひとつの和音です。**Coltrane substitution**は、2拍にひとつの和音で進みます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=coltrane&example=ii-v-i,coltrane-substitution&key" title="The Coltrane substitution" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

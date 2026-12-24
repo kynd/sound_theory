@@ -321,7 +321,7 @@ button, select, input { font: inherit; color: inherit; }
    grid of white square pads, one octave per row, 4px apart like the cells of a step
    grid; two rows are ten grid units tall. Played pads light up pink. */
 .dp-pads {
-  flex: 0 1 auto; min-width: 0;
+  flex: 1000 1 288px; min-width: 0; max-width: max-content;
   user-select: none; -webkit-user-select: none;
   touch-action: none;  /* a finger drags across the pads in every direction */
 }
@@ -337,15 +337,24 @@ button, select, input { font: inherit; color: inherit; }
   background-color: var(--demo-white); border-radius: 6px; cursor: pointer;
   transition: background-color 0.06s;
 }
+.dp-pad.lit { background-color: var(--accent-yellow); }
 .dp-pad.active { background-color: var(--accent-pink); }
-/* The bottom row of a pad layout: the pads, and the panel filling the space beside them. */
+/*
+ * The bottom row of a pad layout: the pads, and the panel filling the space beside them.
+ * The pads shrink to leave the panel 176px; where even that is too narrow (a phone), the
+ * panel goes below them.
+ */
 .dp-pad-row {
-  display: flex; flex: none; align-items: flex-start; gap: calc(2 * var(--grid));
+  display: flex; flex-wrap: wrap; flex: none; align-items: flex-start; gap: calc(2 * var(--grid));
   margin: 0 calc(2 * var(--grid)) calc(2 * var(--grid));
 }
-.dp-pad-row > .dp-panel { width: auto; flex: 1 1 0; min-width: 0; padding: 0; }
+.dp-pad-row > .dp-panel { width: auto; flex: 1 1 176px; min-width: 0; padding: 0; }
 /* Labels as wide as their text, leaving the narrow panel's menus room for theirs. */
 .dp-pad-row .dp-label { width: auto; }
+/* A menu too wide to fit beside its label goes on a line of its own below it. */
+.dp-pad-row .dp-row:has(> .dp-select) { flex-wrap: wrap; height: auto; row-gap: 0; }
+.dp-pad-row .dp-row > .dp-select { width: auto; flex: 1 0 auto; max-width: 100%; }
+.dp-pad-row .dp-row:has(> .dp-select) > .dp-label { line-height: var(--row); }
 
 /* ── Spacing ─────────────────────────────────────────────────────────────── */
 
@@ -372,3 +381,48 @@ button, select, input { font: inherit; color: inherit; }
 .dp-section-body > :first-child { margin-top: 0; }
 .dp-panel > :last-child, .dp-panel > .dp-group:last-child > :last-child,
 .dp-section-body > :last-child { margin-bottom: 0; }
+
+/* ── Wide pictures ───────────────────────────────────────────────────────── */
+
+/* A picture as wide as the frame (a score), with its few controls on one row under it. */
+.demo-layout.under { flex-direction: column; }
+.demo-layout.under > .canvas-wrap { flex: 1 1 0; min-height: 0; }
+.demo-layout.under > .dp-panel {
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: calc(2 * var(--grid));
+  width: 100%; padding: 0 calc(2 * var(--grid)) calc(2 * var(--grid));
+}
+.demo-layout.under > .dp-panel > * { margin: 0; }
+.demo-layout.under > .dp-panel > .dp-btn { flex: 1 1 0; max-width: calc(16 * var(--grid)); width: auto; }
+.demo-layout.under > .dp-panel > .dp-note:empty { display: none; }
+
+/* ── Phones ──────────────────────────────────────────────────────────────── */
+
+/*
+ * On a phone-wide window every demo is one column as tall as it needs, and the window
+ * scrolls: the picture, the keyboard right below it, then the panel. (On a page, the
+ * demo is a thumbnail that opens in a tab of its own; see DocLayout.) A picture that
+ * fills its frame elsewhere is `--stage` tall here, set on the `.demo-layout` where the
+ * default does not suit it; plots and step grids keep their own heights.
+ */
+@media (max-width: 600px) {
+  html { height: auto; overflow: hidden auto; }
+  body { height: auto; overflow: visible; }
+  .demo-layout, .demo-layout.stacked { flex-direction: column; width: 100%; height: auto; }
+  .stage-row, .stage-col { display: contents; }
+  .canvas-wrap { height: var(--stage, 240px); }
+  .demo-layout .canvas-wrap, .demo-layout.under > .canvas-wrap { flex: none; }
+  /* A picture that needs the width is square. */
+  .demo-layout.fold { --stage: 100vw; }
+  .demo-layout.under { --stage: 304px; }
+  .demo-layout:has(.dp-pad-row) { --stage: 96px; }
+  /* A keyboard in the proportions of a real one, too narrow for its octave names. */
+  .dp-keyboard { order: 1; height: calc(4 * var(--grid)); }
+  .dp-keyboard:not(.pads, .named) .dp-key { padding: 0; font-size: 0; }
+  .dp-keyboard:not(.pads, .named) .dp-key.white { border-inline-width: 1px; border-radius: 0 0 4px 4px; }
+  .dp-keyboard:not(.pads, .named) .dp-key.black { border-radius: 0 0 2px 2px; }
+  .dp-pad-row { order: 2; }
+  .demo-layout > .dp-panel, .stage-row > .dp-panel {
+    order: 2; width: 100%; overflow: visible;
+    padding: 0 calc(2 * var(--grid)) calc(2 * var(--grid));
+  }
+}

@@ -53,9 +53,9 @@ A note outside the key needs an accidental next to its figure. In C major, a ♭
 
 調の外の音には、数字の横に臨時記号をつけます。Cの長音階で、Cの上に♭7とあれば、B♭を加えてC7になります。
 
-The examples in the demo start with a written bass line alone, followed by three ways to fill it in: close chords, open chords, and broken chords. The bass notes and figures, shown at the bottom, never change. The last example is a different line in A minor, with a 7–6 and a raised 3rd.
+The examples in the demo start with a written bass line alone, followed by three ways to fill it in. The bass notes and figures, shown at the bottom, never change. The last example is a different line in A minor, with a 7–6 and a raised 3rd.
 
-デモの例は、書かれたベースラインだけのものから始まり、それを埋める3つの弾き方が続きます。クローズ、オープン、そして和音を分散させたものです。下に示したベース音と数字は、どれも変わりません。最後の例はイ短調の別のラインで、7–6と、半音上げた3度が出てきます。
+デモの例は、書かれたベースラインだけのものから始まり、それを埋める3つの弾き方が続きます。下に示したベース音と数字は、どれも変わりません。最後の例はイ短調の別のラインで、7–6と、半音上げた3度が出てきます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&example=figured-bass,figured-close,figured-open,figured-broken,figured-minor" title="Figured bass" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -134,7 +134,7 @@ Functions are written with the letters T, SD (or S), and D. In a major key, T is
 
 The familiar system grew out of American popular music in the early twentieth century. Song sheets printed chord names—often with small diagrams—above the melody for ukulele and guitar players, especially during the ukulele boom of the 1920s. For dance-band and jazz musicians, a melody and its chord changes could be enough. The **lead sheet**, with chord symbols above a melody, became a practical working score. From the 1940s onward, fake books collected hundreds of songs in shorthand form.
 
-なじみのあるこの表記法は、20世紀初めのアメリカのポピュラー音楽の中で発展しました。歌の楽譜には、ウクレレやギターを弾く人のために、旋律の上にコード名が印刷され、しばしば小さなコード・ダイアグラムも添えられました。1920年代のウクレレ・ブームのころには、特にそうした楽譜が広まりました。ダンス・バンドやジャズのミュージシャンには、旋律とコード進行だけで十分なこともありました。旋律の上にコード・シンボルを記した**リード・シート**は、実用的な演奏用楽譜となりました。1940年代以降、フェイク・ブックには数百曲が簡略な形で収録されました。
+なじみのあるこの表記法は、20世紀初めのアメリカのポピュラー音楽の中で発展しました。歌の楽譜には、ウクレレやギターを弾く人のために、メロディの上にコード名が印刷され、しばしば小さなコード・ダイアグラムも添えられました。1920年代のウクレレ・ブームのころには、特にそうした楽譜が広まりました。ダンス・バンドやジャズのミュージシャンには、メロディとコード進行だけで十分なこともありました。メロディの上にコード・シンボルを記した**リード・シート**は、実用的な演奏用楽譜となりました。1940年代以降、フェイク・ブックには数百曲が簡略な形で収録されました。
 
 Jazz education helped turn these practices into a system. Berklee College of Music in Boston, founded in 1945, taught chord symbols, Roman numerals for analysis, and chord–scale theory, which pairs chords with scales that can fit over them (see [Other Scales](/other-scales)). In the 1970s, Berklee students compiled *The Real Book*, an unofficial collection of jazz standards that became widely used. Spellings still vary: Cm7, C−7, and Cmi7 can name the same chord, as can Cmaj7 and CΔ7. In Japan, this approach is often called the Berklee method (バークリー・メソッド), or simply chord theory.
 
@@ -161,9 +161,9 @@ For more symbols, see [Other Chords](/chord-types) and [Sevenths and Tensions](/
 
 そのほかのシンボルについては、[その他の和音](/chord-types)と[7の和音とテンション](/seventh-chords)を参照してください。
 
-A symbol names the notes, but the player arranges them (see [Voicing](/chord-voicing)). The demo plays Dm7–G7–Cmaj7 in five ways: in root position, as shells of the root, 3rd, and 7th, spread open, with 9ths and 13ths that the symbols do not mention, and in a bossa nova rhythm.
+A symbol names the notes, but the player arranges them (see [Voicing](/chord-voicing)). The demo plays Dm7–G7–Cmaj7 in five ways. **With tensions** adds 9ths and 13ths that the symbols do not mention.
 
-シンボルは音の名前を示しますが、それを並べるのは奏者です（[ボイシング](/chord-voicing)を参照）。デモでは、Dm7–G7–Cmaj7を5通りに弾きます。基本形、ルートと3度と7度だけのシェル、広げたオープン、シンボルにはない9thや13thを加えたもの、そしてボサノヴァのリズムです。
+シンボルは音の名前を示しますが、それを並べるのは奏者です（[ボイシング](/chord-voicing)を参照）。デモでは、Dm7–G7–Cmaj7を5通りに弾きます。**With tensions**は、シンボルにはない9thや13thを加えたものです。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&example=symbols-root,symbols-shells,symbols-open,symbols-tensions,symbols-bossa&key" title="One set of chord symbols, five ways" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -201,9 +201,9 @@ An eight-bar chart could look like this, with the last 1 in a diamond:
   </tbody>
 </table>
 
-The demo plays this chart in G in three ways: with every chord held, as a boom-chick of alternating bass notes and chords, and strummed.
+The demo plays this chart in three ways. **Boom-chick** alternates bass notes and chords.
 
-デモでは、この譜面をGで3通りに弾きます。すべての和音を伸ばすもの、ベース音と和音を交互に鳴らす「ブンチャッ」のリズム、そしてストロークです。
+デモでは、この譜面を3通りに弾きます。**Boom-chick**は、ベース音と和音を交互に鳴らす「ブンチャッ」のリズムです。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&example=nashville-held,nashville-boom-chick,nashville-strummed&key&bars=4" title="Nashville numbers" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -232,6 +232,6 @@ But this is only one way of hearing music. Counterpoint, in which the independen
 
 The round "Frère Jacques" is a small example. One chord, C, can accompany the whole song, so a chart of it is a row of Cs. What makes it a round, the second voice entering two bars after the first with the same melody, does not appear in the symbols at all.
 
-輪唱の「Frère Jacques」は、その小さな例です。伴奏はCの和音1つで最後まで通せるので、コード譜にするとCが並ぶだけになります。2番目の声部が同じ旋律で2小節遅れて入るという、輪唱を輪唱にしている部分は、シンボルにはまったく表れません。
+輪唱の「Frère Jacques」は、その小さな例です。伴奏はCの和音1つで最後まで通せるので、コード譜にするとCが並ぶだけになります。2番目の声部が同じメロディで2小節遅れて入るという、輪唱を輪唱にしている部分は、シンボルにはまったく表れません。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&example=round-chords,round&bars=5" title="Frère Jacques as chord symbols and as a round" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>

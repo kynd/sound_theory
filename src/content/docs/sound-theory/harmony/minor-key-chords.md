@@ -13,9 +13,9 @@ In C natural minor, the diatonic chords are Cm, Ddim, E♭, Fm, Gm, A♭, and B�
 
 Cナチュラル・マイナーのダイアトニック・コードは、Cm、Ddim、E♭、Fm、Gm、A♭、B♭（i、ii°、♭III、iv、v、♭VI、♭VII）です。これらは、Cの平行調であるE♭メジャーの和音を、Cから並べ直したものです。
 
-Let's listen to the chords in the demo. Check **7th** to add a seventh to each chord (see [Sevenths and Tensions](/seventh-chords)).
+Check **7th** to add a seventh to each chord (see [Sevenths and Tensions](/seventh-chords)).
 
-デモでコードを聞いてみましょう。**7th**にチェックを入れると、それぞれの和音に7度が加わります（[7の和音とテンション](/seventh-chords)を参照）。
+**7th**にチェックを入れると、それぞれの和音に7度が加わります（[7の和音とテンション](/seventh-chords)を参照）。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diatonic-minor&example=natural-minor-triads&key=minor" title="Diatonic chords in natural minor" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

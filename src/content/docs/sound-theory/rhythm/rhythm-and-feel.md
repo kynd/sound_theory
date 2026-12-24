@@ -9,9 +9,9 @@ Two beats in the same time signature and at the same tempo can feel completely d
 # Subdivisions and Styles
 # 分割とスタイル
 
-Choose a **Pattern** and press **Play**. **Tempo** sets the beats per minute. Click a cell to turn a hit on or off, or drag a hit up or down to change its loudness. All the patterns are in 4/4. The first three keep the kick and snare the same and vary only the hi-hat. The grid columns represent sixteenth notes in the straight patterns, eighth-note triplets (three per beat) in the shuffle, and eighth notes across two bars in the bossa nova.
+All the patterns below are in 4/4. The first three keep the kick and snare the same and vary only the hi-hat. The grid columns represent sixteenth notes in the straight patterns, eighth-note triplets (three per beat) in the shuffle, and eighth notes across two bars in the bossa nova. Click a cell to turn a hit on or off, or drag a hit up or down to change its loudness.
 
-**Pattern**を選んで**Play**を押してみましょう。**Tempo**では1分あたりの拍数を設定します。セルをクリックすると打音のオン・オフが切り替わり、打音を上下にドラッグすると音量が変わります。どのパターンも4/4拍子です。最初の3つはキックとスネアを変えず、ハイハットだけを変えています。グリッドの列は、ストレートなパターンでは16分音符、シャッフルでは8分音符の3連符（1拍に3つ）、ボサノヴァでは2小節分の8分音符を表します。
+下のパターンはどれも4/4拍子です。最初の3つはキックとスネアを変えず、ハイハットだけを変えています。グリッドの列は、ストレートなパターンでは16分音符、シャッフルでは8分音符の3連符（1拍に3つ）、ボサノヴァでは2小節分の8分音符を表します。セルをクリックすると打音のオン・オフが切り替わり、打音を上下にドラッグすると音量が変わります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/drum-pattern/index.html?set=feels" title="Drum patterns with different feels" allow="autoplay" loading="lazy" style="height: 240px"></iframe></div>
 
@@ -23,32 +23,32 @@ We don't need to hear every subdivision to feel the pulse. A few notes placed on
 
 細かな音符をすべて聴かなくても、リズムは感じ取れます。拍の直前に置かれたキックや小節の終わりのゴーストノートなど、いくつかの音だけでパターン全体を示せば、聞き手が残りを補ってくれます。グリッドの大半を空けたままでもリズムの感覚が保たれることが、グルーヴに余白を生む大きな要因です。
 
-Choose a **Pattern** and press **Play**. In **Sixteenths**, the hi-hat plays on every sixteenth-note slot. **Sixteenths, implied** keeps the kick and snare pattern unchanged but plays the hi-hat only on the beats; one kick and one snare fall on sixteenth-note slots. **Shuffle** and **Shuffle, implied** create the same contrast, with three notes per beat. Compare the two implied patterns: their hi-hats are identical, and only a few kick and snare notes shift position, yet one feels straight while the other feels shuffled.
+In **Sixteenths**, the hi-hat plays on every sixteenth-note slot. **Sixteenths, implied** keeps the kick and snare pattern unchanged but plays the hi-hat only on the beats; one kick and one snare fall on sixteenth-note slots. **Shuffle** and **Shuffle, implied** create the same contrast, with three notes per beat. Compare the two implied patterns: their hi-hats are identical, and only a few kick and snare notes shift position, yet one feels straight while the other feels shuffled.
 
-**Pattern**を選んで**Play**を押してみましょう。**Sixteenths**では、ハイハットが16分音符のどの位置でも鳴ります。**Sixteenths, implied**では、キックとスネアのパターンはそのままに、ハイハットを拍の位置だけで鳴らします。キックとスネアは、それぞれ1打ずつ16分音符の位置に置かれています。**Shuffle**と**Shuffle, implied**も、1拍を3つに分けて同じ違いを示します。2つのimpliedパターンを比べてみましょう。ハイハットは同じで、キックとスネアの位置が少し違うだけなのに、一方はストレートに、もう一方はシャッフルに聞こえます。
+**Sixteenths**では、ハイハットが16分音符のどの位置でも鳴ります。**Sixteenths, implied**では、キックとスネアのパターンはそのままに、ハイハットを拍の位置だけで鳴らします。キックとスネアは、それぞれ1打ずつ16分音符の位置に置かれています。**Shuffle**と**Shuffle, implied**も、1拍を3つに分けて同じ違いを示します。2つのimpliedパターンを比べてみましょう。ハイハットは同じで、キックとスネアの位置が少し違うだけなのに、一方はストレートに、もう一方はシャッフルに聞こえます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/drum-pattern/index.html?set=implied" title="Subdivisions played and implied" allow="autoplay" loading="lazy" style="height: 240px"></iframe></div>
 
 The same principle applies beyond drums. A waltz, for example, is in 3/4, but its rhythm can be felt without playing all three beats. The melody of "[Edelweiss](https://www.youtube.com/watch?v=8bL2BCiFkTk)" consists mostly of a half note followed by a quarter note, or a note sustained for a full bar, so there is rarely a note on every beat. Yet it unmistakably sounds like a waltz.
 
-この原則はドラム以外にも当てはまります。たとえばワルツは3/4拍子ですが、3拍すべてを鳴らさなくてもリズムは感じられます。「[Edelweiss](https://www.youtube.com/watch?v=8bL2BCiFkTk)」の旋律は、2分音符のあとに4分音符が続く形や、1小節にわたって伸ばす音が中心なので、全ての拍に音があることはほとんどありません。それでも、まぎれもなくワルツに聞こえます。
+この原則はドラム以外にも当てはまります。たとえばワルツは3/4拍子ですが、3拍すべてを鳴らさなくてもリズムは感じられます。「[Edelweiss](https://www.youtube.com/watch?v=8bL2BCiFkTk)」のメロディは、2分音符のあとに4分音符が続く形や、1小節にわたって伸ばす音が中心なので、全ての拍に音があることはほとんどありません。それでも、まぎれもなくワルツに聞こえます。
 
-Press **Play** to hear the first eight bars in C at 108 BPM. Choose **Melody alone** to hear only the melody; listen for its three beats. Then choose another **Example**. **Chord on 1** adds a chord on the first beat of each bar and sustains it for the rest of the bar, while **Oom-pah-pah** plays all three beats in the accompaniment. The accompaniment makes the beats explicit, but they are already present in the melody.
+Choose an **Example** to hear the melody with or without accompaniment, and a **Key** to move it to another key. In **Melody alone**, listen for the three beats. **Chord on 1** adds a chord on the first beat of each bar and sustains it for the rest of the bar, while **Oom-pah-pah** plays all three beats in the accompaniment. The accompaniment makes the beats explicit, but they are already present in the melody.
 
-**Play**を押すと、C、108 BPMで最初の8小節が聞けます。**Melody alone**を選ぶと旋律だけが鳴るので、その中にある3拍を聞き取ってみましょう。次に、別の**Example**を選んでみましょう。**Chord on 1**ではそれぞれの小節の1拍目に和音を加え、小節の残りの間、伸ばします。一方、**Oom-pah-pah**では伴奏が3拍すべてを鳴らします。伴奏によって拍がはっきりしますが、拍はすでに旋律の中にあります。
+**Example**ではメロディだけの演奏か伴奏つきの演奏かを選べ、**Key**では別の調に移せます。**Melody alone**では、メロディの中にある3拍を聞き取ってみましょう。**Chord on 1**ではそれぞれの小節の1拍目に和音を加え、小節の残りの間、伸ばします。一方、**Oom-pah-pah**では伴奏が3拍すべてを鳴らします。伴奏によって拍がはっきりしますが、拍はすでにメロディの中にあります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=waltz&key" title="A waltz with and without its beats" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Timing and Loudness
 # タイミングと音量
 
-The grid is only a guide. Human musicians rarely place every note exactly on it. They may play slightly ahead of the beat, pushing it forward, or slightly behind, laying back. Differences of a few tens of milliseconds don't sound like mistakes; they give the music character. A note's loudness and tone matter just as much (a harder-hit drum sounds brighter, not just louder).
+The grid is only a guide. Human musicians rarely place every note exactly on it. They may play slightly ahead of the beat, pushing it forward, or slightly behind, laying back. Differences of a few tens of milliseconds don't sound like mistakes; they give the music character. These small shifts are called **microtiming**. A note's loudness and tone matter just as much (a harder-hit drum sounds brighter, not just louder).
 
-グリッドはあくまで目安です。人間の演奏者がすべての音をぴったりグリッドに合わせることは、めったにありません。意図的に、あるいは無意識に、拍より少し前に演奏してビートを前へ押し出したり、少し後ろにずらしてゆったりとした感じを出したりします。数十ミリ秒のずれは、間違いではなく、その音楽らしさとして感じられます。音の大きさだけでなく音色も同じくらい重要です（ドラムは強く叩くと、音量が増すだけでなく音色も明るくなります）。
+グリッドはあくまで目安です。人間の演奏者がすべての音をぴったりグリッドに合わせることは、めったにありません。意図的に、あるいは無意識に、拍より少し前に演奏してビートを前へ押し出したり、少し後ろにずらしてゆったりとした感じを出したりします。数十ミリ秒のずれは、間違いではなく、その音楽らしさとして感じられます。こうした小さなずれを**マイクロタイミング**といいます。音の大きさだけでなく音色も同じくらい重要です（ドラムは強く叩くと、音量が増すだけでなく音色も明るくなります）。
 
-To hear the difference, try the demo below. It plays a simple, steady beat at 92 BPM, with the kick on beats 1 and 3 and the snare on beats 2 and 4. Press **Play**, then drag a hit left or right to shift it up to 40 ms ahead of or behind the beat. Drag it up or down to make it louder or softer. Click a cell without dragging to turn a hit on or off. A hit's height shows its loudness, and the numbers above show the beat count.
+To hear the difference, try the demo below. Drag a hit left or right to shift it ahead of or behind the beat. Drag it up or down to make it louder or softer.
 
-違いを聞くには、下のデモを試してみましょう。キックが1拍目と3拍目、スネアが2拍目と4拍目に鳴る、92 BPMのシンプルで一定したビートです。**Play**を押してから、打音を左右にドラッグすると、拍より前または後ろに最大40ミリ秒ずらせます。上下にドラッグすると音量を変えられます。ドラッグせずにセルをクリックすると、打音のオン・オフが切り替わります。打音の高さは音量を表し、上の数字は拍数を示します。
+違いを聞くには、下のデモを試してみましょう。打音を左右にドラッグすると、拍より前または後ろにずらせます。上下にドラッグすると音量を変えられます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/groove-timing/index.html" title="Timing and loudness of the backbeat" allow="autoplay" loading="lazy" style="height: 176px"></iframe></div>
 
@@ -56,9 +56,30 @@ Try dragging both snare hits about 20 ms early, then about 20 ms late. When they
 
 2つのスネアをどちらも20ミリ秒ほど前にずらし、次に20ミリ秒ほど後ろにずらしてみましょう。前にずらすと、ビートは急いでいるように、まるで速くなりそうな勢いで聞こえます。後ろにずらすと、テンポは変わっていないのに、重くゆったりと聞こえます。次にスネアを下にドラッグして音を弱めると、ビートも軽く感じられます。ここでのドラムは合成音なので、本物のドラムのように音量によって音色が変わることはありません。それでも、タイミングと音量だけで生まれる効果ははっきりわかります。
 
-**Randomize** applies a random timing offset of up to 30 ms in either direction to every hit and assigns each one a random loudness. Press it a few times. Some results sound sloppy, while others have a feel of their own.
+**Randomize** applies a random timing offset to every hit and assigns each one a random loudness. Press it a few times. Some results sound sloppy, while others have a feel of their own.
 
-**Randomize**を押すと、すべての打音が前後それぞれ最大30ミリ秒の範囲でランダムにずれ、音量もランダムに設定されます。何度か押してみましょう。だらしなく聞こえる場合もあれば、独自のノリが生まれる場合もあります。
+**Randomize**を押すと、すべての打音のタイミングがランダムにずれ、音量もランダムに設定されます。何度か押してみましょう。だらしなく聞こえる場合もあれば、独自のノリが生まれる場合もあります。
+
+# Timing in a Melody
+# 旋律のタイミング
+
+Timing also shapes the feel of a melody. For example, in a shuffle, each pair of eighth notes divides a beat into a long note lasting roughly two-thirds of the beat and a short note lasting one-third. Jazz players, however, adjust the timing more freely.
+
+タイミングも旋律のフィールを形づくります。たとえばシャッフルでは、1拍をおよそ3分の2の長さの音と3分の1の長さの音に分けますが、ジャズの演奏者はタイミングをより自由に調整します。
+
+The proportions vary with the tempo and the performer, making this feel difficult to capture fully in notation. At fast tempos, eighth notes are often played more evenly; at slower tempos, performers adjust the ratio freely to create the feel they want.
+
+この比率はテンポや演奏者によって異なるため、楽譜だけでこのフィールを十分に表すのは難しいものです。速いテンポでは8分音符をより均等に演奏することが多く、遅いテンポでは、求めるフィールに合わせて比率を自由に調整します。
+
+Select an example from the demo. **Even** plays evenly spaced eighth notes at a constant volume. **Shuffle** plays them in a long–short pattern, with each note lasting two-thirds or one-third of the beat. It accents the off-beats and shortens the notes slightly. **Laid back** keeps the eighth notes evenly spaced but plays them slightly behind the beat. Often heard in jazz, blues, and related styles, it creates a relaxed, heavy feel. (Some people use the term more narrowly, but I don't like policing how people use words.)
+
+デモから例を選んでみましょう。**Even**は、8分音符を均等な間隔で、一定の音量で演奏します。**Shuffle**は、それぞれの音を1拍の3分の2または3分の1の長さにした長短のリズムで演奏します。裏拍を強調し、音を少し短くします。**Laid back**は、8分音符を均等な間隔で保ちながら、拍より少し遅らせて演奏します。ジャズやブルースなどでよく聴かれ、ゆったりとした重みのあるフィールを生みます。（この言葉をもっと限定的な意味で使う人もいますが、言葉の使い方を取り締まるのは好きではありません。）
+
+The **Timing** bar below the key lets you adjust the timing yourself. It represents one beat divided into four sixteenth notes; its two handles mark when the two eighth notes in each beat are played. Move them and listen carefully to hear how the feel changes.
+
+キーの下にある**Timing**のバーで、タイミングを調整できます。バーは1拍を4つの16分音符に分けたもので、2つのハンドルはそれぞれの拍の2つの8分音符を鳴らすタイミングを示します。ハンドルを動かし、フィールがどう変わるか聴いてみましょう。
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=articulation&example=line-straight,line-swing,line-laid-back&key&tempo" title="Timing in a melody" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Tempo That Breathes
 # 揺れるテンポ

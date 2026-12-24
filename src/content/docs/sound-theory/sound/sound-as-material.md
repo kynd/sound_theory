@@ -25,9 +25,9 @@ In sound design, a single sound often combines several layers, each contributing
 
 サウンドデザインでは、ひとつの音に複数のレイヤーを重ね、それぞれにほかのレイヤーにはない要素を加えることがよくあります。できあがった音は、具体的な物や出来事を表す必要はありません。抽象的な質感や、聞き慣れない響きとして、その音自体を楽しむこともできます。
 
-Each layer here is a small synthesizer patch built from the components introduced in [Synthesizers and Effects](/synthesis). Press the **Mix** pad (or A or the space bar) to hear an impact made of four layers, each with its own level. **Thump** is a sine wave whose pitch drops quickly—an envelope is applied to its pitch rather than its loudness—so you feel it more than hear it. **Crack** is white noise passed through a high-pass filter and shaped by a very short envelope, giving the hit a hard edge. **Ring** uses FM synthesis with a non-integer ratio to create a short metallic clang that gives the sound body. **Tail** is noise passed through a low-pass filter and long reverb, giving the sound a sense of space. The pads after **Mix** (or S, D, F, and G) play one layer alone. The plot shows the waveform of what is sounding.
+Each layer here is a small synthesizer patch built from the components introduced in [Synthesizers and Effects](/synthesis). Press the **Mix** pad to hear an impact made of four layers. **Thump** is a sine wave whose pitch drops quickly—an envelope is applied to its pitch rather than its loudness—so you feel it more than hear it. **Crack** is white noise passed through a high-pass filter and shaped by a very short envelope, giving the hit a hard edge. **Ring** uses FM synthesis with a non-integer ratio to create a short metallic clang that gives the sound body. **Tail** is noise passed through a low-pass filter and long reverb, giving the sound a sense of space. The pads after **Mix** play one layer alone.
 
-ここでのそれぞれのレイヤーは、[シンセサイザーとエフェクト](/synthesis)で紹介した部品からつくった、小さなシンセサイザーの音色です。**Mix**のパッド（またはA、スペースキー）を押すと、4つのレイヤーからなる衝撃音が鳴ります。レイヤーの音量はそれぞれ個別に調整できます。**Thump**は音高が急速に下がるサイン波です。音量ではなく音高にエンベロープをかけているため、耳で聴くというより体で感じられます。**Crack**は、ハイパス・フィルターを通したホワイトノイズにごく短いエンベロープをかけ、打撃に硬い響きを加えます。**Ring**は、整数比でないFM合成で短い金属音をつくり、音に厚みを加えます。**Tail**は、ローパス・フィルターを通したノイズに長いリバーブをかけ、空間の広がりを感じさせます。**Mix**の右にあるパッド（またはS、D、F、G）は、レイヤーをひとつだけ鳴らします。図は鳴っている音の波形です。
+ここでのそれぞれのレイヤーは、[シンセサイザーとエフェクト](/synthesis)で紹介した部品からつくった、小さなシンセサイザーの音色です。**Mix**のパッドを押すと、4つのレイヤーからなる衝撃音が鳴ります。**Thump**は音高が急速に下がるサイン波です。音量ではなく音高にエンベロープをかけているため、耳で聴くというより体で感じられます。**Crack**は、ハイパス・フィルターを通したホワイトノイズにごく短いエンベロープをかけ、打撃に硬い響きを加えます。**Ring**は、整数比でないFM合成で短い金属音をつくり、音に厚みを加えます。**Tail**は、ローパス・フィルターを通したノイズに長いリバーブをかけ、空間の広がりを感じさせます。**Mix**の右にあるパッドは、レイヤーをひとつだけ鳴らします。
 
 <div class="demo-wrap"><iframe src="/writing/demos/layers/index.html" title="Layering" allow="autoplay" loading="lazy" style="height: 384px"></iframe></div>
 
@@ -54,13 +54,9 @@ Recordings can retain their identity or reveal the quirks of their playback medi
 
 録音は、元の音だとわかる形で使うことも、再生媒体ならではの癖を際立たせることもできます。**[プランダーフォニックス](https://ja.wikipedia.org/wiki/プランダーフォニックス)とコラージュ**は、1980年代の[ジョン・オズワルド](https://en.wikipedia.org/wiki/John_Oswald_%28composer%29)のように、聞き覚えのある録音から作品を組み立て、作者性を問いかけます。一方、**グリッチ**は、CDの音飛びやデジタルのエラーといった再生の不具合を素材にします。1990年代の[Oval](https://ja.wikipedia.org/wiki/オヴァル)がその例です（[音のおもちゃ](/sound-toys)を参照）。
 
-Try these techniques in the demo. Choose a **Sound** and press **Play** to loop it, or press **Record** to record a sound with the microphone. Press **Record** again to stop; otherwise, recording stops automatically after ten seconds. Your recording appears in the menu as **Recording**.
+Try these techniques in the demo. Choose a **Sound**, or press **Record** to record a sound with the microphone, up to ten seconds. **Slices** divides the recording into equal sections and plays them in order; **Shuffle** plays them in a random order. **Reverse** plays each slice backward, while **Attack** and **Release** fade each slice in and out.
 
-デモでこれらの手法を試してみましょう。**Sound**を選んで**Play**を押すと、ループ再生できます。**Record**を押すと、マイクで音を録音できます。もう一度**Record**を押すと停止します。押さなければ、10秒後に録音が自動で止まります。録音はメニューに**Recording**として表示されます。
-
-The **Speed** control plays the recording faster or slower, shifting its pitch as well. **Slices** divides the recording into equal sections and plays them in order; **Shuffle** plays them in a random order. **Reverse** plays each slice backward, while **Attack** and **Release** fade each slice in and out. The sections below add distortion, a filter, delay, and reverb. The plot shows the recording's waveform, with the sounding slice marked in yellow (butter when it plays backward).
-
-**Speed**は録音の再生速度を変え、それに応じて音高も変化させます。**Slices**は録音を同じ長さの区間に分割して順に再生し、**Shuffle**はランダムな順番で再生します。**Reverse**はそれぞれのスライスを逆再生し、**Attack**と**Release**はスライスごとにフェードイン、フェードアウトさせます。下のセクションでは、ディストーション、フィルター、ディレイ、リバーブを加えられます。図は録音の波形で、鳴っているスライスは黄色（逆再生のときはバター色）で示されます。
+デモでこれらの手法を試してみましょう。**Sound**を選ぶか、**Record**を押してマイクで音を録音します（最長10秒）。**Slices**は録音を同じ長さの区間に分割して順に再生し、**Shuffle**はランダムな順番で再生します。**Reverse**はそれぞれのスライスを逆再生し、**Attack**と**Release**はスライスごとにフェードイン、フェードアウトさせます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/sampler/index.html" title="Sampler" allow="autoplay; microphone" loading="lazy" style="height: 640px"></iframe></div>
 
@@ -71,9 +67,9 @@ Granular synthesis, one of the other methods mentioned at the end of [Synthesize
 
 グラニュラー合成は、[シンセサイザーとエフェクト](/synthesis)の最後で触れた手法のひとつで、シンセサイズとサンプリングの中間にあります。サンプラーのように録音から始まりますが、シンセサイザーのように小さな断片から音をつくり直します。録音を数ミリ秒から数百ミリ秒の粒（グレイン）に切り分け、多数の粒を重ねて再生します。この考え方は1950年代後半の[ヤニス・クセナキス](https://ja.wikipedia.org/wiki/ヤニス・クセナキス)にさかのぼり、[カーティス・ローズ](https://en.wikipedia.org/wiki/Curtis_Roads)らがソフトウェアで発展させました。それぞれの粒が音高を保つため、録音を進む速さと音高を別々に変えられます。ひとつの音を静止した雲のように引き伸ばしたり、再生速度を変えずに音高だけを変えたりできます。
 
-Choose a **Sound**, a recorded note, and press **Play** to loop it as grains, or press **Record** to record your own voice with the microphone. Press **Record** again to stop; otherwise, recording stops automatically after ten seconds. Your recording appears in the menu as **Recording** and loops as a whole. **Rate** controls how quickly playback moves through the recording: 1 is the original speed, and lower values stretch it over time without changing its pitch. **Pitch** shifts the sound up or down in cents (100 cents make a semitone) without changing its speed. **Grain** sets the length of each grain: short grains sound buzzy and rough, while long ones sound smooth. **Overlap** controls the crossfade between grains. **Reverse** plays each grain backward. The plot shows the waveform above and the spectrum below.
+**Rate** controls how quickly playback moves through the recording: 1 is the original speed, and lower values stretch it over time without changing its pitch. **Pitch** shifts the sound up or down in cents (100 cents make a semitone) without changing its speed. **Grain** sets the length of each grain: short grains sound buzzy and rough, while long ones sound smooth. **Overlap** controls the crossfade between grains. **Reverse** plays each grain backward.
 
-**Sound**で録音された音を選び、**Play**を押すと、粒に分かれてループ再生されます。**Record**を押すと、マイクで自分の声を録音できます。もう一度**Record**を押すと停止します。押さなければ、10秒後に録音が自動で止まります。録音はメニューに**Recording**として表示され、全体がループ再生されます。**Rate**は録音の中を進む速さです。1は録音どおりの速さで、それより小さくすると音高を変えずに時間を引き伸ばします。**Pitch**は、速さを変えずに音高をセント単位で上下させます（100セントで半音です）。**Grain**は粒の長さを決めます。短い粒はざらついたブザーのように、長い粒はなめらかに聞こえます。**Overlap**は粒どうしのクロスフェードを調整します。**Reverse**はそれぞれの粒を逆再生します。図では、上に波形、下にスペクトルを表示します。
+**Rate**は録音の中を進む速さです。1は録音どおりの速さで、それより小さくすると音高を変えずに時間を引き伸ばします。**Pitch**は、速さを変えずに音高をセント単位で上下させます（100セントで半音です）。**Grain**は粒の長さを決めます。短い粒はざらついたブザーのように、長い粒はなめらかに聞こえます。**Overlap**は粒どうしのクロスフェードを調整します。**Reverse**はそれぞれの粒を逆再生します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/granular/index.html" title="Granular synthesis" allow="autoplay; microphone" loading="lazy" style="height: 384px"></iframe></div>
 

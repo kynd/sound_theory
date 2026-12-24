@@ -156,6 +156,7 @@ class DemoRecorder {
 
     _render() {
         const recording = !!this.recorder;
+        this.button.parentElement.classList.toggle('recording', recording);
         this.button.replaceChildren(
             document.createTextNode(recording ? 'stop' : 'record'),
             Object.assign(document.createElement('span'), {

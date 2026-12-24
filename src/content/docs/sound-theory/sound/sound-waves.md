@@ -34,9 +34,9 @@ A sine wave sounds plain, and few instruments produce one on its own. A plucked 
 
 サイン波は単調な音で、それだけを出す楽器はほとんどありません。弦をはじくと、弦全体だけでなく、半分、3分の1、4分の1……の長さでも振動します。その結果、最も低い周波数の整数倍の周波数を持つサイン波が重なり合います。最も低い成分が基音で、ほかの成分が倍音です。
 
-Adding harmonics changes the waveform and the sound's character (timbre) without changing the pitch, because their sum still repeats at the fundamental's period. The demo starts with a 220 Hz fundamental. Press **Play** and raise the sliders one at a time. Each slider sets the amplitude of the sine wave at the frequency shown beside it—a whole-number multiple of 220 Hz.
+Adding harmonics changes the waveform and the sound's character (timbre) without changing the pitch, because their sum still repeats at the fundamental's period. The demo starts with a 220 Hz fundamental. Raise the sliders one at a time. Each slider sets the amplitude of the sine wave at the frequency shown beside it.
 
-倍音を加えると、波形と音色は変わりますが、音高は変わりません。合成した波も基音の周期で繰り返すためです。デモは220 Hzの基音から始まります。**Play**を押し、スライダーをひとつずつ上げてみましょう。それぞれのスライダーで、横に示された周波数（220 Hzの整数倍）のサイン波の振幅を調整できます。
+倍音を加えると、波形と音色は変わりますが、音高は変わりません。合成した波も基音の周期で繰り返すためです。デモは220 Hzの基音から始まります。スライダーをひとつずつ上げてみましょう。それぞれのスライダーで、横に示された周波数のサイン波の振幅を調整できます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/adding-sines/index.html" title="Adding sine waves" allow="autoplay" loading="lazy" style="height: 368px"></iframe></div>
 
@@ -62,9 +62,9 @@ A sound with a clear pitch is periodic, so its components sit at the harmonics o
 # Waveform and Spectrum
 # 波形とスペクトル
 
-Real sounds change over time, so a spectrum is measured over a short window of the signal with the FFT (fast Fourier transform). This demo shows the waveform (above) and the spectrum (below) of the same sound at once. Choose a **Preset** (a recorded instrument, the drum kit, or noise) and play a few notes with the mouse, or with the keys from A to ; on your computer keyboard (Z and X shift the octave).
+Real sounds change over time, so a spectrum is measured over a short window of the signal with the FFT (fast Fourier transform). This demo shows the waveform (above) and the spectrum (below) of the same sound at once. Choose a **Preset** and play a few notes with the mouse, or with the keys from A to ; on your computer keyboard (Z and X shift the octave).
 
-実際の音は時間とともに変化するため、スペクトルは、信号の短い区間に対してFFT（高速フーリエ変換）を使って求めます。このデモでは、同じ音の波形（上）とスペクトル（下）を同時に表示します。**Preset**（録音した楽器、ドラムキット、ノイズ）を選んで、マウスか、コンピューターのキーボードのAから;までのキーでいくつか音を弾いてみましょう（ZとXでオクターブを切り替えられます）。
+実際の音は時間とともに変化するため、スペクトルは、信号の短い区間に対してFFT（高速フーリエ変換）を使って求めます。このデモでは、同じ音の波形（上）とスペクトル（下）を同時に表示します。**Preset**を選んで、マウスか、コンピューターのキーボードのAから;までのキーでいくつか音を弾いてみましょう（ZとXでオクターブを切り替えられます）。
 
 <div class="demo-wrap"><iframe src="/writing/demos/waveform-spectrum/index.html" title="Waveform and spectrum" allow="autoplay" loading="lazy" style="height: 544px"></iframe></div>
 

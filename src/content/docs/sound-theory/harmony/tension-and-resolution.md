@@ -30,9 +30,9 @@ In minor keys, the ii chord in a ii–V progression is often half-diminished, as
 
 短調のii–V進行では、Dm7♭5–G7–Cmのように、iiコードにハーフ・ディミニッシュを用いることがよくあります（[短調の和音](/minor-key-chords)を参照）。
 
-In the demo, **ii–V–I** and **Minor ii–V–i** resolve to C major and C minor, respectively. **Descending ii–Vs** moves from C major to B♭ major. In a Roman numeral, a slash indicates the chord being approached: ii7/♭VII is the ii chord that leads to B♭maj7.
+In the demo, **Descending ii–Vs** moves from C major to B♭ major. In a Roman numeral, a slash indicates the chord being approached: ii7/♭VII is the ii chord that leads to B♭maj7.
 
-デモでは、**ii–V–I**と**Minor ii–V–i**が、それぞれCメジャーとCマイナーに解決します。**Descending ii–Vs**はCメジャーからB♭メジャーへ進みます。ローマ数字のスラッシュは、進行先のコードを示します。ii7/♭VIIは、B♭maj7へ向かうiiコードです。
+デモの**Descending ii–Vs**はCメジャーからB♭メジャーへ進みます。ローマ数字のスラッシュは、進行先のコードを示します。ii7/♭VIIは、B♭maj7へ向かうiiコードです。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=two-five&key" title="Two-five" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

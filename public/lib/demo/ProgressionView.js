@@ -1,6 +1,6 @@
 import { Viewport } from './viewport.js';
 import { COLORS } from './colors.js';
-import { compHits, riffNotes, chordKeys, outsideKey, keyName } from '../audio/chords.js';
+import { compHits, riffNotes, noteContour, chordKeys, outsideKey, keyName } from '../audio/chords.js';
 
 const GRID = 16;           // the demos' base grid
 const INSET = 2 * GRID;    // space around the drawing
@@ -249,19 +249,19 @@ export class ProgressionView {
             ctx.fill();
         };
 
-        // A bar that runs level at `midi`, climbs to `to` between bx1 and bx2, and runs on
-        // level: a band as thick as a bar, with round ends.
-        const bentBar = (x1, x2, bx1, bx2, midi, to, color, height) => {
+        // A bar that follows a pitch contour (`points` as [x, midi]), level before its
+        // first point and after its last: a band as thick as a bar, with round ends.
+        const bentBar = (x1, x2, points, color, height) => {
             const yAt = m => yOf(m) + row / 2;
             ctx.strokeStyle = color;
             ctx.lineWidth = height;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
             ctx.beginPath();
-            ctx.moveTo(x1 + height / 2, yAt(midi));
-            ctx.lineTo(Math.max(x1 + height / 2, bx1), yAt(midi));
-            ctx.lineTo(Math.min(x2 - height / 2, bx2), yAt(to));
-            ctx.lineTo(x2 - height / 2, yAt(to));
+            const left = x1 + height / 2, last = points.at(-1);
+            ctx.moveTo(left, yAt(points[0][1]));
+            for (const [x, midi] of points) ctx.lineTo(Math.max(left, x), yAt(midi));
+            ctx.lineTo(Math.max(last[0], x2 - height / 2), yAt(last[1]));
             ctx.stroke();
         };
 
@@ -349,16 +349,16 @@ export class ProgressionView {
             // A note's sounding length (`gate`) sets the bar's length, and its loudness
             // (`velocity`) the bar's thickness.
             // A marked note (`mark`, the blue third of a blues phrase) is dark green, and a
-            // bent one (`bend`) climbs from its pitch to the bent pitch where the bend is.
+            // one whose pitch moves (`bend`, `contour`) follows it.
             if (note.midi !== null) {
                 const height = Math.max(2, barH * (0.4 + 0.6 * (note.velocity ?? 0.8)) / 0.88);
                 const start = at + (note.offset ?? 0);
                 const x1 = xOf(start) + GAP / 2, x2 = xOf(start + note.beats * (note.gate ?? 1)) - GAP / 2;
                 const red = pos === null ? i === this.note : sounding(start, note.beats * (note.gate ?? 1));
                 const color = red ? COLORS.red : note.mark ? COLORS.darkGreen : COLORS.pink;
-                if (note.bend) {
-                    const bendAt = note.bendAt ?? 0, bendBeats = note.bendBeats ?? 1 / 3;
-                    bentBar(x1, x2, xOf(start + bendAt), xOf(start + bendAt + bendBeats), note.midi, note.midi + note.bend, color, height);
+                const contour = noteContour(note);
+                if (contour) {
+                    bentBar(x1, x2, contour.map(([t, semitones]) => [xOf(start + t), note.midi + semitones]), color, height);
                 } else {
                     bar(x1, x2, note.midi, color, height);
                 }

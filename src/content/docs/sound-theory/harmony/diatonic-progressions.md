@@ -2,17 +2,13 @@
 title: "Diatonic Progression Examples ダイアトニックなコード進行の例"
 slug: diatonic-progressions
 ---
-Some chord progressions recur across songs, eras, and styles. This page collects familiar examples built mostly from chords in a single key (see [Diatonic Chords](/diatonic-chords)). For more examples, see [Non-Diatonic Progression Examples](/non-diatonic-progressions). Roman numerals make each progression playable in any key; all demos are in C for easy comparison.
+Some chord progressions recur across songs, eras, and styles. This page collects familiar examples built mostly from chords in a single key (see [Diatonic Chords](/diatonic-chords)). For more examples, see [Non-Diatonic Progression Examples](/non-diatonic-progressions). Roman numerals make each progression playable in any key.
 
-時代やスタイルを超えて、多くの曲に繰り返し登場するコード進行があります。このページでは、主に1つの調の和音でできた、よく知られた進行を紹介します（[ダイアトニック・コード](/diatonic-chords)を参照）。ほかの例は[ノンダイアトニックなコード進行の例](/non-diatonic-progressions)をご覧ください。ローマ数字で表記しているため、どの調でも演奏できます。比較しやすいよう、デモはすべてC調にそろえています。
+時代やスタイルを超えて、多くの曲に繰り返し登場するコード進行があります。このページでは、主に1つの調の和音でできた、よく知られた進行を紹介します（[ダイアトニック・コード](/diatonic-chords)を参照）。ほかの例は[ノンダイアトニックなコード進行の例](/non-diatonic-progressions)をご覧ください。ローマ数字で表記しているため、どの調でも演奏できます。
 
 Sharing a progression doesn't necessarily mean that songs sound alike or that one copied the other. A chord progression is only a framework; the same progression can sound very different depending on its rhythm, voicing, or melody.
 
-進行が同じだからといって、曲が似て聞こえるとは限りませんし、一方がもう一方をまねたとも限りません。コード進行はあくまで枠組みです。同じ進行でも、リズムやボイシング、旋律によって、まったく違って聞こえることがあります。
-
-In every demo, press **Play** to loop the progression, or click a chord to hear it on its own; choose a **Key** to hear it in another key.
-
-どのデモでも、**Play**を押すと進行が繰り返し鳴り、和音をクリックするとその和音だけを鳴らせます。**Key**を選ぶと、ほかの調で聞けます。
+進行が同じだからといって、曲が似て聞こえるとは限りませんし、一方がもう一方をまねたとも限りません。コード進行はあくまで枠組みです。同じ進行でも、リズムやボイシング、メロディによって、まったく違って聞こえることがあります。
 
 # Primary Chords
 # 主要なトライアド
@@ -47,7 +43,7 @@ This progression is widely used in pop. It moves from the tonic to the dominant,
 
 This progression uses the same four chords as I–V–vi–IV, but begins on vi. Starting on the minor chord can give the loop a different feel, depending on the melody and arrangement. Reordering familiar chords is a common way to make them feel fresh. "[Zombie](https://www.youtube.com/watch?v=6Ejga4kJUts)" (the Cranberries) and "[Despacito](https://www.youtube.com/watch?v=kJQP7kiw5Fk)" (Luis Fonsi featuring Daddy Yankee) repeat this progression.
 
-I–V–vi–IVと同じ4つの和音を使い、viから始まる進行です。マイナー・コードから始めると、旋律やアレンジによって印象が変わります。和音の順番を変えることで、聞き慣れた和音を新鮮に感じさせることができます。「[Zombie](https://www.youtube.com/watch?v=6Ejga4kJUts)」（クランベリーズ）や「[Despacito](https://www.youtube.com/watch?v=kJQP7kiw5Fk)」（ルイス・フォンシ feat. ダディー・ヤンキー）では、この進行が繰り返されます。
+I–V–vi–IVと同じ4つの和音を使い、viから始まる進行です。マイナー・コードから始めると、メロディやアレンジによって印象が変わります。和音の順番を変えることで、聞き慣れた和音を新鮮に感じさせることができます。「[Zombie](https://www.youtube.com/watch?v=6Ejga4kJUts)」（クランベリーズ）や「[Despacito](https://www.youtube.com/watch?v=kJQP7kiw5Fk)」（ルイス・フォンシ feat. ダディー・ヤンキー）では、この進行が繰り返されます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=common&example=vi-iv-i-v&key" title="vi–IV–I–V" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -74,7 +70,7 @@ This is the fifties progression (I–vi–IV–V), reordered to start on vi. In 
 
 In Japan, this is known as the royal road progression (王道進行, ōdō shinkō) because it appears in many J-pop and anime songs. It often uses seventh chords (IVmaj7–V7–iiim7–vi). It begins away from the tonic on IV and rises to V, but instead of resolving to I, it moves to iii and vi. Both iii and vi share notes with I, yet neither quite reaches it. This can make the arrival feel delayed, though the effect depends on the melody and arrangement. The progression is far more common in Japanese pop than in Western pop.
 
-J-POPやアニメソングで頻繁に使われることから、日本では王道進行（ōdō shinkō）と呼ばれています。7の和音を加えた形（IVmaj7–V7–iiim7–vi）もよく使われます。トニックから離れたIVで始まり、Vへ上がりますが、Iに解決せず、iii、viへと進みます。iiiとviはいずれもIと共通音を持ちますが、Iに到達したとは言い切れません。そのため、到着が先送りされたように感じられることもありますが、その印象は旋律やアレンジによって異なります。西洋のポップスに比べ、日本のポップスでよく使われる進行です。
+J-POPやアニメソングで頻繁に使われることから、日本では王道進行（ōdō shinkō）と呼ばれています。7の和音を加えた形（IVmaj7–V7–iiim7–vi）もよく使われます。トニックから離れたIVで始まり、Vへ上がりますが、Iに解決せず、iii、viへと進みます。iiiとviはいずれもIと共通音を持ちますが、Iに到達したとは言い切れません。そのため、到着が先送りされたように感じられることもありますが、その印象はメロディやアレンジによって異なります。西洋のポップスに比べ、日本のポップスでよく使われる進行です。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=common&example=iv-v-iii-vi&key" title="IV–V–iii–vi" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -122,9 +118,9 @@ Known in Japan as the canon progression (カノン進行), this sequence moves t
 ## Around the Circle of Fifths
 ## 5度圏をめぐる
 
-Moving down by fifths (or up by fourths) through the roots of chords in a key creates a long chain, with each chord leading to the next: vi7–ii7–V7–Imaj7–IVmaj7–viiø7–V7/vi–vi7 (Am7–Dm7–G7–Cmaj7–Fmaj7–Bm7♭5–E7–Am7). The pattern breaks only once: from IV to vii, the roots move by a diminished fifth to keep the progression in the key. Only one chord falls outside C major: E7, the dominant of Am (see [Secondary Dominants](/secondary-dominants)). This progression underpins the standard "[Fly Me to the Moon](https://www.youtube.com/watch?v=JYuyWrkwpok)" (Bart Howard; Frank Sinatra), and almost the same chain drives the disco hit "[I Will Survive](https://www.youtube.com/watch?v=vVzA0-QeGnI)" (Gloria Gaynor).
+Moving down by fifths (or up by fourths) through the roots of chords in a key creates a long chain, with each chord leading to the next: vi7–ii7–V7–Imaj7–IVmaj7–viiø7–V7/vi–vi7. The pattern breaks only once: from IV to vii, the roots move by a diminished fifth to keep the progression in the key. Only one chord falls outside C major: E7, the dominant of Am (see [Secondary Dominants](/secondary-dominants)). This progression underpins the standard "[Fly Me to the Moon](https://www.youtube.com/watch?v=JYuyWrkwpok)" (Bart Howard; Frank Sinatra), and almost the same chain drives the disco hit "[I Will Survive](https://www.youtube.com/watch?v=vVzA0-QeGnI)" (Gloria Gaynor).
 
-調内の和音の根音を5度ずつ下げる（または4度ずつ上げる）と、和音が次々につながる長い鎖ができます。進行はvi7–ii7–V7–Imaj7–IVmaj7–viiø7–V7/vi–vi7（Am7–Dm7–G7–Cmaj7–Fmaj7–Bm7♭5–E7–Am7）です。型が崩れるのはIVからviiへの1か所だけです。調内に収めるため、根音はここで5度ではなく減5度進みます。Cメジャーの調外の和音は、AmのドミナントであるE7だけです（[セカンダリー・ドミナント](/secondary-dominants)を参照）。この進行はスタンダード曲「[Fly Me to the Moon](https://www.youtube.com/watch?v=JYuyWrkwpok)」（バート・ハワード、フランク・シナトラ）の和声です。ディスコのヒット曲「[I Will Survive](https://www.youtube.com/watch?v=vVzA0-QeGnI)」（グロリア・ゲイナー）も、ほぼ同じ鎖をたどります。
+調内の和音の根音を5度ずつ下げる（または4度ずつ上げる）と、和音が次々につながる長い鎖ができます。進行はvi7–ii7–V7–Imaj7–IVmaj7–viiø7–V7/vi–vi7です。型が崩れるのはIVからviiへの1か所だけです。調内に収めるため、根音はここで5度ではなく減5度進みます。Cメジャーの調外の和音は、AmのドミナントであるE7だけです（[セカンダリー・ドミナント](/secondary-dominants)を参照）。この進行はスタンダード曲「[Fly Me to the Moon](https://www.youtube.com/watch?v=JYuyWrkwpok)」（バート・ハワード、フランク・シナトラ）の和声です。ディスコのヒット曲「[I Will Survive](https://www.youtube.com/watch?v=vVzA0-QeGnI)」（グロリア・ゲイナー）も、ほぼ同じ鎖をたどります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=common&example=circle&key" title="Around the circle of fifths" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

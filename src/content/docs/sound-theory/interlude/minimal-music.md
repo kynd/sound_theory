@@ -27,9 +27,9 @@ Philip Glass, after working with Ravi Shankar in 1965, built music by adding and
 
 フィリップ・グラスは、1965年にラヴィ・シャンカルと仕事をしたあと、短い音型に音を足したり取ったりして音楽を組み立てました。音のまとまりを繰り返し、次にひとつ音を足して繰り返し、さらにもうひとつ足して、と音型が育ち、拍子は動き続けます。そのあとまた縮んでいくのです。『[Music in Fifths](https://www.youtube.com/watch?v=uS591kZtkGE)』（1969年）や『[Einstein on the Beach](https://www.youtube.com/watch?v=FowSeDVoV48)』（1976年）のような作品で、オルガンやサクソフォンにより速く演奏されると、このゆっくりしたプロセスは催眠的になります。耳は小さな変化のひとつひとつを出来事として追うのです。
 
-Press **Play** to hear an additive process on five notes, C, D, E, F, and G, in fast eighth notes on a synthesized organ over a held C and G. The figure is played twice at each length: first C alone, then C–D, C–D–E, up to all five, and then back down. The piano roll shows the figure growing and shrinking. The demo plays in C; choose a **Key** to hear it in another key.
+The demo plays the figure twice at each length: first C alone, then C–D, C–D–E, up to five notes, and then back down.
 
-**Play**を押すと、5つの音C、D、E、F、Gによる加算的プロセスが、保たれたCとGの上で、合成したオルガンの速い8分音符で鳴ります。音型はそれぞれの長さで2回ずつ弾かれます。まずCだけ、次にC–D、C–D–Eと、5つすべてまで増え、そしてまた減っていきます。ピアノロールには、音型が育ち、縮む様子が表示されます。デモはCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモでは、音型がそれぞれの長さで2回ずつ弾かれます。まずCだけ、次にC–D、C–D–Eと、5つの音まで増え、そしてまた減っていきます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=minimal&example=additive&key" title="Additive process" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

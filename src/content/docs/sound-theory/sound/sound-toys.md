@@ -17,40 +17,40 @@ Some inventors went further, making pictures themselves produce sound. [Evgeny M
 # Drag to Play
 # ドラッグで演奏する
 
-Drag across the canvas. Move left or right to change the pitch, and move from bottom to top to adjust the low-pass filter's cutoff, shifting the sound from dark to bright (see [Synthesizers and Effects](/synthesis)). Press to start the sound and release to stop it. **Pitch** determines which notes the pitch snaps to. With **Free**, the pitch glides continuously, like a theremin. **Wave** selects the oscillator, while **Delay** and **Reverb** add space.
+Drag across the canvas. Move left or right to change the pitch, and move from bottom to top to adjust the low-pass filter's cutoff, shifting the sound from dark to bright (see [Synthesizers and Effects](/synthesis)). **Pitch** determines which notes the pitch snaps to. With **Free**, the pitch glides continuously, like a theremin.
 
-キャンバス上をドラッグしてみましょう。左右に動かすと音高が変わり、下から上へ動かすとローパス・フィルターのカットオフが変わり、音が暗い音から明るい音へと変化します（[シンセサイザーとエフェクト](/synthesis)を参照）。押すと音が鳴り、離すと止まります。**Pitch**では、音高をどの音に合わせるかを選べます。**Free**にすると、テルミンのように音高が連続的に変化します。**Wave**ではオシレーターを選び、**Delay**と**Reverb**で音に空間的な広がりを加えます。
+キャンバス上をドラッグしてみましょう。左右に動かすと音高が変わり、下から上へ動かすとローパス・フィルターのカットオフが変わり、音が暗い音から明るい音へと変化します（[シンセサイザーとエフェクト](/synthesis)を参照）。**Pitch**では、音高をどの音に合わせるかを選べます。**Free**にすると、テルミンのように音高が連続的に変化します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/xy-pad/index.html" title="Drag to play" allow="autoplay" loading="lazy" style="height: 400px"></iframe></div>
 
 # Draw a Melody
-# 旋律を描く
+# メロディを描く
 
-Draw a line on the canvas, then press **Play**. The line loops from left to right, with its height determining the pitch. **Clear** erases the entire line. Use **Pitch** to set a scale and **Length** to set the duration of each pass in seconds.
+Draw a line on the canvas. The line loops from left to right, with its height determining the pitch. **Length** sets the duration of each pass.
 
-キャンバスに線を描き、**Play**を押してみましょう。線は左から右へループ再生され、高さが音高を決めます。**Clear**を押すと線全体が消えます。**Pitch**で音階を設定し、**Length**で1回の再生時間を秒単位で設定できます。
+キャンバスに線を描いてみましょう。線は左から右へループ再生され、高さが音高を決めます。**Length**で1回の再生時間を設定できます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/draw-melody/index.html" title="Draw a melody" allow="autoplay" loading="lazy" style="height: 400px"></iframe></div>
 
 # A Grid of Notes
 # 音の格子
 
-Each row represents a note in the scale selected in **Scale**, and each column represents an eighth note. Press **Play**, then click a cell or drag across cells to toggle notes on or off. Drag a note up or down to adjust its volume. Any pattern works with a pentatonic scale; other scales have their own character and may include a few clashing notes. Simple shapes, rising lines, chords, and repeated notes are easy to see and hear. **Random** fills the grid with a random pattern, **Clear** empties it, and **Tempo** sets the speed.
+Each row represents a note in the scale selected in **Scale**, and each column represents an eighth note. Click a cell or drag across cells to toggle notes on or off. Drag a note up or down to adjust its volume. Any pattern works with a pentatonic scale; other scales have their own character and may include a few clashing notes. Simple shapes, rising lines, chords, and repeated notes are easy to see and hear.
 
-それぞれの行は**Scale**で選んだ音階の音を、それぞれの列は8分音符を表します。**Play**を押してからセルをクリックするか、セル上をドラッグすると、音のオン・オフを切り替えられます。セルを上下にドラッグすると、音量を調整できます。ペンタトニック・スケールなら、どんなパターンでも合います。ほかの音階には独自の響きがあり、音がぶつかることもあります。単純な形や上昇する線、和音、繰り返しの音は、目でも耳でも楽しめます。**Random**はグリッドをランダムなパターンで埋め、**Clear**は空にし、**Tempo**は速さを設定します。
+それぞれの行は**Scale**で選んだ音階の音を、それぞれの列は8分音符を表します。セルをクリックするか、セル上をドラッグすると、音のオン・オフを切り替えられます。セルを上下にドラッグすると、音量を調整できます。ペンタトニック・スケールなら、どんなパターンでも合います。ほかの音階には独自の響きがあり、音がぶつかることもあります。単純な形や上昇する線、和音、繰り返しの音は、目でも耳でも楽しめます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/note-matrix/index.html" title="A grid of notes" allow="autoplay" loading="lazy" style="height: 416px"></iframe></div>
 
 # Paint a Spectrum
 # スペクトルを描く
 
-Here, the image represents the sound's spectrum. Each row corresponds to a sine wave at a different frequency, ranging from 60 Hz at the bottom to 6000 Hz at the top. The 32 rows are evenly spaced by pitch: each row's frequency is about 1.16 times that of the row below, or roughly 257 cents higher. Because 257 cents is not a whole number of semitones, the rows do not correspond to notes in any scale. Each column represents a moment in time, and the grid loops from left to right.
+Here, the image represents the sound's spectrum. Each row corresponds to a sine wave at a different frequency, ranging from 60 Hz at the bottom to 6000 Hz at the top. The 32 rows are evenly spaced by pitch: each row's frequency is about 1.16 times that of the row below, or roughly 257 cents higher. Because 257 cents is not a whole number of semitones, the rows do not correspond to notes in any scale. Each column represents a moment in time.
 
-ここでは、画像が音のスペクトルを表します。それぞれの行は異なる周波数のサイン波を表し、下端の60 Hzから上端の6000 Hzまで並んでいます。32行はHzではなく音高に基づいて等間隔に配置されています。それぞれの行の周波数は1つ下の行の約1.16倍、つまり約257セント高く、全音より少し広い間隔です。257セントは半音の整数倍ではないため、それぞれの行の音は、どの音階の音にも一致しません。それぞれの列は時間上の一点を表し、格子は左から右へループします。
+ここでは、画像が音のスペクトルを表します。それぞれの行は異なる周波数のサイン波を表し、下端の60 Hzから上端の6000 Hzまで並んでいます。32行はHzではなく音高に基づいて等間隔に配置されています。それぞれの行の周波数は1つ下の行の約1.16倍、つまり約257セント高く、全音より少し広い間隔です。257セントは半音の整数倍ではないため、それぞれの行の音は、どの音階の音にも一致しません。それぞれの列は時間上の一点を表します。
 
-Press and drag across cells to toggle them, then press **Play** to hear the result. A single painted cell produces a pure tone. A diagonal line creates a rising or falling sweep, while a thick block of neighboring rows forms a dense, beating band like Penderecki's clusters.
+A single painted cell produces a pure tone. A diagonal line creates a rising or falling sweep, while a thick block of neighboring rows forms a dense, beating band like Penderecki's clusters.
 
-セルを押したままドラッグしてオン・オフを切り替え、**Play**を押して結果を聴いてみましょう。ひとつのセルは純音を生み出します。斜めの線は音が上昇または下降するスイープを作り、隣り合う行に広がる太いかたまりは、ペンデレツキのクラスターのように密集してうなり合う帯を作ります。
+ひとつのセルは純音を生み出します。斜めの線は音が上昇または下降するスイープを作り、隣り合う行に広がる太いかたまりは、ペンデレツキのクラスターのように密集してうなり合う帯を作ります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/spectral-paint/index.html" title="Paint a spectrum" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -61,8 +61,8 @@ Many musicians and sound artists have deliberately turned glitches and playback 
 
 多くの音楽家やサウンドアーティストは、グリッチや再生エラーを意図的に音楽の素材として取り入れてきました。たとえば、ドイツのグループ[Oval](https://ja.wikipedia.org/wiki/オヴァル)（マーカス・ポップほか）は、CDの裏面にマーカーで線を描き、プレーヤーに音飛びや音の途切れを起こさせました。下のおもちゃは、音飛びするプレーヤーをまねたものです。録音を短いスライスに分割し、同じスライスを繰り返したり、別のスライスに飛んだり、逆再生したりして順番を崩します。また、それぞれのスライスを左右に少しずつ振り分けます。
 
-Choose a **Sound** and press **Play**, or press **Record** to record your own sound with the microphone. Press **Record** again to stop; otherwise, recording stops automatically after ten seconds. **Slices** sets how many pieces the recording is divided into. **Repeat** sets the probability that a slice will play again, **Jump** the probability that the next slice will be chosen at random, and **Reverse** the probability that a slice will play backward. **Speed** makes the slices play faster or slower, while **Spread** pans them across the left and right channels. **Filter**, **Delay**, and **Reverb** shape the sound.
+**Repeat** sets the probability that a slice will play again, **Jump** the probability that the next slice will be chosen at random, and **Reverse** the probability that a slice will play backward.
 
-**Sound**を選んで**Play**を押すか、**Record**を押してマイクで録音します。録音を止めるには、もう一度**Record**を押すか、操作しなければ10秒後に録音が自動で停止します。**Slices**では録音の分割数を設定します。**Repeat**ではスライスが繰り返し再生される確率、**Jump**では次のスライスがランダムに選ばれる確率、**Reverse**ではスライスが逆再生される確率を設定します。**Speed**でスライスの再生速度を調整し、**Spread**で左右のチャンネルへの振り分けを調整できます。**Filter**、**Delay**、**Reverb**で音を整えます。
+**Repeat**ではスライスが繰り返し再生される確率、**Jump**では次のスライスがランダムに選ばれる確率、**Reverse**ではスライスが逆再生される確率を設定します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/sampler/index.html?mode=skip" title="Skipping sounds" allow="autoplay; microphone" loading="lazy" style="height: 560px"></iframe></div>

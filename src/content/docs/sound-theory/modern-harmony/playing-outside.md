@@ -13,9 +13,9 @@ The simplest way out is to take a line that fits and move it a half step up or d
 
 外へ出る最も簡単な方法は、合っている旋律を半音上か下へ動かすことです。長く続くDm7の上で、Dドリアンのフレーズを弾き、それを半音上のE♭ドリアンで繰り返し、またDに戻します。形が同じままなので、耳はそれをひとつのアイデアとして追い、その移動を間違った音ではなく緊張として聞きます。ペンタトニックの形でも同じことができます（[ほかの根音のペンタトニック](/pentatonics-on-other-roots)を参照）。
 
-Press **Play** to hear a D Dorian phrase over Dm7, the same phrase a half step higher, and the phrase back in D. The backing strikes Dm7 every two beats, so the chord stays in your ear while the line goes out, and the labels under the chord mark where the line is in and out. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+In the demo, the backing keeps striking Dm7, so the chord stays in your ear while the line goes out.
 
-**Play**を押すと、Dm7の上でDドリアンのフレーズ、それを半音上げた同じフレーズ、そしてDに戻ったフレーズが鳴ります。伴奏は2拍ごとにDm7を鳴らすので、旋律が外へ出ているあいだも和音が耳に残り、和音の下のラベルが、旋律が内側か外側かを示します。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモでは、伴奏がDm7を鳴らし続けるので、旋律が外へ出ているあいだも和音が耳に残ります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=side-step&key" title="Side-stepping" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -26,9 +26,9 @@ Another way is to play a different progression over the one that is sounding. Ov
 
 もうひとつの方法は、鳴っている進行の上に別の進行を重ねることです。Cへ向かうG7の1小節の上で、和声がそこへ移ったかのように、全音3つ離れたii–V、A♭m7–D♭7を弾きます。D♭7はG7の裏コードで（[緊張と解決](/tension-and-resolution)を参照）、2つのアルペジオはオルタードの響きをもたらします。あわせるとA♭、B、D♭、E♭、F、G♭となり、G7に対しては♭9、3度、♭5、♭13、7度、そしてルートの半音下のG♭です。A♭m7–D♭7のもとになる音階はG♭メジャーで、これはGオルタード・スケール（[マイナーのコード・スケール](/minor-chord-scales)を参照）のGをG♭に置き換えたものです。そのため旋律はG7の上でオルタードの響きを持ち、半音でCへ解決します。リズム・セクションはG7を弾き続けていて、旋律と和音のぶつかりこそが狙いなのです。
 
-Press **Play** to hear a Dorian line over Dm7, then arpeggios of A♭m7 and D♭7 over the G7, named under the chord, landing on C. The backing keeps striking G7 every two beats underneath. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+In the demo, the arpeggios over G7 are named under the chord.
 
-**Play**を押すと、Dm7の上でドリアンの旋律が、G7の上でA♭m7とD♭7のアルペジオ（和音の下に名前を示します）が鳴り、Cに着地します。伴奏はその下で、2拍ごとにG7を鳴らし続けます。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモでは、G7の上で弾くアルペジオの名前を、和音の下に示します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=tritone-ii-v&key" title="ii–V a tritone away" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -39,9 +39,9 @@ A line can also leave the key by following a pattern instead of a scale. Take a 
 
 旋律は、音階ではなくパターンにしたがうことでも調を離れられます。たとえば短3度上、半音下、4度上というように、音程で決めた3つか4つの音の短いセルをつくり、それを全音ずつ上へ、あるいは短3度ずつ下へといった決まった間隔で、新しい音高で繰り返します。音はすぐに和音の外へ出ますが、セルが正確に形を保つので、耳はパターンを追い、シーケンスが和音の音に戻って着地するまで、ぶつかりを受け入れます。外の素材を重ねるほかの方法は、別のページにあります。ほかのルートのペンタトニックは[ほかの根音のペンタトニック](/pentatonics-on-other-roots)、トライアド・ペアは[スケールの中のトライアド](/triads-in-scales)、長3度の周期は[コルトレーン・チェンジ](/coltrane-changes)です。
 
-Press **Play** to hear the cell D, F, E, A over Dm7, moved up a whole step at a time (starting on D, E, F♯, and G♯, the last far outside), then down by a minor third to F and to D, back inside, landing on F, the 3rd of Dm7. The labels under the chord name the note each cell starts on. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+In the demo, the cell D, F, E, A over Dm7 moves up a whole step at a time (starting on D, E, F♯, and G♯, the last far outside), then down by a minor third to F and to D, back inside, landing on F, the 3rd of Dm7.
 
-**Play**を押すと、Dm7の上でD、F、E、Aというセルが鳴り、全音ずつ上へ移って（D、E、F♯、G♯から始まり、最後はかなり外側）、それから短3度下のFへ、そしてDへと内側に戻り、Dm7の3度であるFに着地します。和音の下のラベルは、それぞれのセルが始まる音を示します。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモでは、Dm7の上でD、F、E、Aというセルが鳴り、全音ずつ上へ移って（D、E、F♯、G♯から始まり、最後はかなり外側）、それから短3度下のFへ、そしてDへと内側に戻り、Dm7の3度であるFに着地します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=sequence&key" title="Motivic sequence" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -56,9 +56,9 @@ Dividing the octave evenly gives another kind of logic. Arpeggios moved by minor
 
 オクターブを均等に分けることも、別の種類の論理を与えます。短3度ずつ動くアルペジオ、C7、E♭7、F♯7、A7は、4つ進むと出発点に戻り、C7の上では、その音がすべて♭9、♯9、♯11を持つハーフ・ホール・ディミニッシュ・スケールに収まります。そのため、この周期は外に聞こえながらも和音につながっています。
 
-Choose an **Example** and press **Play**. **A turnaround over a vamp** plays the imagined F♯m7–B7–Em7–A7 over Dm7, named under each bar, landing on D in bar 5 and continuing in D Dorian. **A cycle of minor thirds** plays the four dominant arpeggios over C7, two to a bar, and resolves to Fmaj7. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+In the demo, the imagined chords and the arpeggios are named under the chord that is sounding.
 
-**Example**を選んで**Play**を押してみましょう。**A turnaround over a vamp**は、Dm7の上で想像上のF♯m7–B7–Em7–A7を弾き（それぞれの小節の下に名前を示します）、5小節目でDに着地して、Dドリアンで続けます。**A cycle of minor thirds**は、C7の上で4つのドミナントのアルペジオを1小節に2つずつ弾き、Fmaj7へ解決します。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモでは、想像上の和音とアルペジオの名前を、鳴っている和音の下に示します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=imposed-turnaround,minor-third-cycle&key" title="Imagined changes and symmetric cycles" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

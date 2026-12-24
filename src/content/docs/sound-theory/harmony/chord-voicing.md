@@ -25,10 +25,6 @@ Moving a chord's lowest note to the top creates an inversion (see [Diatonic Chor
   </div>
 </aside>
 
-In the demo below, compare C and Cmaj7 in different inversions. Choose a **Key** to hear them in another key.
-
-下のデモでは、CとCmaj7のさまざまな転回形を比べられます。**Key**を選ぶと、別の調でも聴けます。
-
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=voicing&example=inversions&key" title="Inversions" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Close and Open
@@ -41,10 +37,6 @@ The spacing between notes also shapes the impression a chord makes. In a close v
 Close voicings can sound compact, while open voicings spread the notes out and can sound clearer. Clusters, groups of closely spaced notes, can create a soft, rich sound or a more tense one. In the low register especially, closely spaced notes can sound muddy.
 
 クローズ・ボイシングはまとまりのある響きに、オープン・ボイシングは音が広がり、より澄んだ響きになります。狭い音程で隣り合う音を重ねたクラスターは、柔らかく豊かな、あるいは緊張感のある響きを生みます。ただし、特に低音域では、音を近づけると響きが濁ることがあります。
-
-Compare different voicings in the demo below.
-
-下のデモで、さまざまなボイシングを比べてみましょう。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=voicing&example=close-open,cluster-spread&key" title="Close and open voicings" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -63,10 +55,6 @@ A power chord works differently: it keeps the root and fifth but omits the third
 
 パワーコードは少し異なり、ルートと5度を残して3度を省きます。シンプルで力強く、強く歪ませても音が濁りにくいため、ロック・ギターでよく使われます。
 
-Compare these voicings in the demo below.
-
-下のデモで、これらのボイシングを比べてみましょう。
-
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=voicing&example=omitting&key" title="Leaving notes out" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Voice Leading
@@ -76,15 +64,15 @@ Voicing also shapes how chords connect. When every chord is played in root posit
 
 ボイシングは、和音同士のつながり方にも影響します。すべての和音を基本形で弾くと、和音が変わるたびにすべての音が一斉にジャンプします。一方、それぞれの音の動きをできるだけ小さく抑えるボイシングを選ぶと、進行がなめらかになります。それぞれの音が和音から次の和音へ移る動きを、ボイス・リーディングといいます。
 
-In the demo below, the I–vi–IV–V progression is played with each chord's root in the bass. In **Before**, each triad is in root position, an octave above the bass, so the upper notes move with it. In **After**, the triads are inverted so each note stays in place or moves only slightly.
+In the demo below, each chord is played with its root in the bass. In **Before**, each triad is in root position, an octave above the bass, so the upper notes move with it. In **After**, the triads are inverted so each note stays in place or moves only slightly.
 
-下のデモでは、I–vi–IV–Vの進行を、それぞれの和音のルート音をベースにして鳴らします。**Before**では、どのトライアドもベースの1オクターブ上の基本形なので、上の音もベースと一緒に動きます。**After**では、どの音もそのままか、わずかに動くだけになるようトライアドを転回しています。
+下のデモでは、それぞれの和音を、ベースがルート音を弾く形で鳴らします。**Before**では、どのトライアドもベースの1オクターブ上の基本形なので、上の音もベースと一緒に動きます。**After**では、どの音もそのままか、わずかに動くだけになるようトライアドを転回しています。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=voicing&example=leading-before,leading-after&key" title="Voice leading" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
-The bass line can be smoothed in the same way. The demo below uses a progression based on the I–V–vi–iii–IV–I–IV–V sequence in Johann Pachelbel's [Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0) (see [Diatonic Progression Examples](/diatonic-progressions)). In **Before**, the bass plays each chord's root; in **After**, it follows a smooth descending line.
+The bass line can be smoothed in the same way. The demo below uses a progression based on Johann Pachelbel's [Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0) (see [Diatonic Progression Examples](/diatonic-progressions)). In **Before**, the bass plays each chord's root; in **After**, it follows a smooth descending line.
 
-ベースラインも同様になめらかにできます。下のデモは、ヨハン・パッヘルベルの「[Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0)」に見られるI–V–vi–iii–IV–I–IV–Vの進行をもとにしています（[ダイアトニックなコード進行の例](/diatonic-progressions)を参照）。**Before**ではそれぞれのコードのルート音をベースで弾き、**After**ではベースがなめらかに下降します。
+ベースラインも同様になめらかにできます。下のデモは、ヨハン・パッヘルベルの「[Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0)」の進行をもとにしています（[ダイアトニックなコード進行の例](/diatonic-progressions)を参照）。**Before**ではそれぞれのコードのルート音をベースで弾き、**After**ではベースがなめらかに下降します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=voicing&example=canon-before,canon-after&key" title="Canon bass lines" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -95,9 +83,9 @@ The 3rd and 7th of a seventh chord, its guide tones, carry most of its identity:
 
 7の和音の3度と7度はガイド・トーンと呼ばれ、和音の性格の大部分を担っています。3度はメジャーとマイナーを、7度は和音の種類を決めます。ルートが5度ずつ下がるとき、ガイド・トーンは2本のなめらかな線にもなります。それぞれの和音の7度は2度下がって次の和音の3度になり、3度はそのままか半音下がって次の7度になります。ミュージシャンは、和音をかたまりの連続ではなく、声部の動きとして聞くことがよくあります。シェル・ボイシングは、ベースの上でこの線だけを弾くものです（即興の旋律の中のガイド・トーンについては、[コード進行を描き出す](/outlining-changes)を参照してください）。
 
-In the demo below, **Root position** plays Em7–A7–Dm7–G7–Cmaj7 with every chord stacked on its root, and **Guide tones** plays only the 3rd and 7th above the root in the bass.
+In the demo below, **Root position** plays every chord stacked on its root, and **Guide tones** plays only the 3rd and 7th above the root in the bass.
 
-下のデモでは、**Root position**がEm7–A7–Dm7–G7–Cmaj7のどの和音もルートの上に積んで鳴らし、**Guide tones**はベースのルートの上で3度と7度だけを鳴らします。
+下のデモでは、**Root position**がどの和音もルートの上に積んで鳴らし、**Guide tones**はベースのルートの上で3度と7度だけを鳴らします。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=voicing&example=guide-root,guide-tones&key" title="Guide tones" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -114,7 +102,7 @@ In the demo below, **Root position** plays Em7–A7–Dm7–G7–Cmaj7 with ever
 
 A chord symbol can specify a particular sound or serve as a starting point for improvisation. When only a triad is written, its function and the notes you might add depend on the melody, style, and surrounding harmony. For example, a plain C could function as a tonic, voiced as Cmaj7 or C6, or as a dominant, voiced as C7 and pulling toward F. Writing Cmaj7 or C7 specifies whether the 7th is B or B♭, helping clarify the intended function. Depending on the key and melody, a plain Cm could function as ii or vi (Cm7), iii, or a minor tonic (Cm6 or Cm(maj7)) (see [Minor Chord Scales](/minor-chord-scales)).
 
-コード・シンボルは、特定の響きを指定する場合も、即興演奏の出発点となる場合もあります。トライアドのみが記されている場合、その機能や加える音は、旋律やスタイル、前後の和声によって変わります。たとえば、CはトニックとしてCmaj7やC6の形で弾くことも、Fへ向かうドミナントとしてC7の形で弾くこともできます。Cmaj7やC7と記せば、7度がBかB♭かを指定でき、意図する機能も明確になります。Cmとだけ記されたコードは、調や旋律によって、iiやvi（Cm7）、iii、あるいはマイナー・トニック（Cm6やCm(maj7)）として機能します（[マイナーのコード・スケール](/minor-chord-scales)を参照）。
+コード・シンボルは、特定の響きを指定する場合も、即興演奏の出発点となる場合もあります。トライアドのみが記されている場合、その機能や加える音は、メロディやスタイル、前後の和声によって変わります。たとえば、CはトニックとしてCmaj7やC6の形で弾くことも、Fへ向かうドミナントとしてC7の形で弾くこともできます。Cmaj7やC7と記せば、7度がBかB♭かを指定でき、意図する機能も明確になります。Cmとだけ記されたコードは、調やメロディによって、iiやvi（Cm7）、iii、あるいはマイナー・トニック（Cm6やCm(maj7)）として機能します（[マイナーのコード・スケール](/minor-chord-scales)を参照）。
 
 A diminished triad can also suggest a dominant chord. Cdim (C, E♭, G♭) contains the 3rd, 5th, and 7th of A♭7, forming a rootless dominant chord. With the diminished 7th added, Cdim7 (C, E♭, G♭, and A, spelled B♭♭) functions as a rootless B7(♭9), or, equivalently, as D7, F7, or A♭7 with a ♭9 (see [Using Diminished Sevenths](/using-diminished-sevenths)).
 
@@ -126,7 +114,7 @@ In modal and modern harmony, composers such as Wayne Shorter and Herbie Hancock 
 
 In blues, gospel, and early swing, a sixth chord (C6 or C6/9) can be a useful way to voice a plain C instead of Cmaj7. The major 7th, B, may clash with the B♭ in a bluesy melody (see [Blues](/blues)).
 
-ブルースやゴスペル、初期のスウィングでは、Cとだけ書かれたコードをCmaj7ではなく、6のコード（C6やC6/9）として弾くのもよいでしょう。長7度のBが、ブルースらしい旋律に含まれるB♭とぶつかることがあるためです（[ブルース](/blues)を参照）。
+ブルースやゴスペル、初期のスウィングでは、Cとだけ書かれたコードをCmaj7ではなく、6のコード（C6やC6/9）として弾くのもよいでしょう。長7度のBが、ブルースらしいメロディに含まれるB♭とぶつかることがあるためです（[ブルース](/blues)を参照）。
 
 When a triad sits above a bass note or shell as an upper structure, keeping the upper part as a triad can preserve the distinct sound of the two layers. See [Upper Structure Triads](/upper-structure-triads) for more on how the layers work together.
 

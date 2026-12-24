@@ -6,9 +6,9 @@ A polyrhythm occurs when two or more pulses divide the same span of time into di
 
 ポリリズムとは、同じ長さの時間を異なる数の等しい部分に分ける2つ以上の拍を、同時に鳴らすことです。たとえば、3つの音を等間隔に並べた拍と、2つの音を等間隔に並べた拍を重ねます。拍は時間の始まりでそろい、その後ずれていき、終わりに再び重なります。どちらかの拍を基準にして追うことも、2つが一緒につくる型を聞くこともできます。ポリリズムは、アフリカやアフロ・キューバンをはじめ、さまざまな音楽の伝統に見られます。また、クラシック音楽やジャズにも見られ、拍子の枠を一時的にまたぐ形で現れます。
 
-The ring demos on this page differ only in their starting rhythm. Press **Play** to hear them. **High** sets the number of rim clicks per cycle, and **Low** sets the number of kicks. In the plot, each pulse appears as a ring: clicks on the outer ring and kicks on the inner ring.
+In the ring demos on this page, **High** sets the number of rim clicks per cycle, and **Low** sets the number of kicks. Each pulse appears as a ring: clicks on the outer ring and kicks on the inner ring.
 
-このページの輪のデモは、初期設定のリズムだけが異なります。**Play**を押すと鳴ります。**High**は周期ごとのリム・クリックの数を、**Low**はキックの数を設定します。図では、それぞれの拍を輪で示し、クリックは外側の輪、キックは内側の輪に配置しています。
+このページの輪のデモでは、**High**は周期ごとのリム・クリックの数を、**Low**はキックの数を設定します。それぞれの拍を輪で示し、クリックは外側の輪、キックは内側の輪に配置しています。
 
 # Three Against Two
 # 3対2
@@ -30,15 +30,15 @@ Before hearing three and two together, try switching between the two groupings. 
 
 3拍と2拍を同時に聞く前に、まずは2つのまとまりを切り替えて聞いてみましょう。ヘミオラでは、6つの8分音符を2通りに分けます。まず3つずつの2組に、次に2つずつの3組に分けます。2つのまとまりは同時ではなく交互に現れるため、これはポリリズムではありませんが、両方のパターンに慣れるよい練習になります。ヘミオラはクラシック音楽にも見られ、バロックの作曲家やブラームスの作品にも使われています。
 
-The song "[America](https://www.youtube.com/watch?v=YhSKk-cvblc)" from Leonard Bernstein's *West Side Story* (1957) alternates between these groupings. A similar pattern can be heard in Mexican huapango and other Latin American music. Press **Play** to hear an example. Listen as the piano and bass switch between two-beat and three-beat groupings.
+The song "[America](https://www.youtube.com/watch?v=YhSKk-cvblc)" from Leonard Bernstein's *West Side Story* (1957) alternates between these groupings. A similar pattern can be heard in Mexican huapango and other Latin American music. In the demo, listen as the piano and bass switch between two-beat and three-beat groupings.
 
-レナード・バーンスタインの『West Side Story』（1957年）の「[America](https://www.youtube.com/watch?v=YhSKk-cvblc)」では、この2つのまとまりが交互に現れます。似たパターンは、メキシコのウアパンゴなど、ラテンアメリカの音楽でも聞かれます。**Play**を押してサンプルを聞いてみましょう。ピアノとベースが2拍と3拍のまとまりを切り替えるところに耳を傾けてみましょう。
+レナード・バーンスタインの『West Side Story』（1957年）の「[America](https://www.youtube.com/watch?v=YhSKk-cvblc)」では、この2つのまとまりが交互に現れます。似たパターンは、メキシコのウアパンゴなど、ラテンアメリカの音楽でも聞かれます。デモでは、ピアノとベースが2拍と3拍のまとまりを切り替えるところに耳を傾けてみましょう。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=polyrhythm&example=six-eight-three-four" title="6/8 and 3/4" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
-Now hear the two groupings together as a polyrhythm. Press **Play** for a groove inspired by [bembé](https://youtu.be/tykRnhZyWkE?si=tixvswNZDI-OH-uj), an Afro-Cuban 6/8 rhythm. The kick and bass mark two beats while the tom and piano play three in the same span. Try tapping two with one hand and three with the other.
+Now hear the two groupings together as a polyrhythm, in a groove inspired by [bembé](https://youtu.be/tykRnhZyWkE?si=tixvswNZDI-OH-uj), an Afro-Cuban 6/8 rhythm. The kick and bass mark two beats while the tom and piano play three in the same span. Try tapping two with one hand and three with the other.
 
-今度は2つのまとまりを同時に鳴らし、ポリリズムとして聞いてみましょう。**Play**を押すと、アフロ・キューバンの6/8のリズム、[ベンベ](https://youtu.be/tykRnhZyWkE?si=tixvswNZDI-OH-uj)に着想を得たグルーヴが鳴ります。キックとベースが2拍を刻む間に、タムとピアノが同じ長さの中で3拍を刻みます。片手で2拍、もう片方の手で3拍を叩いてみましょう。
+今度は2つのまとまりを同時に鳴らし、ポリリズムとして聞いてみましょう。アフロ・キューバンの6/8のリズム、[ベンベ](https://youtu.be/tykRnhZyWkE?si=tixvswNZDI-OH-uj)に着想を得たグルーヴです。キックとベースが2拍を刻む間に、タムとピアノが同じ長さの中で3拍を刻みます。片手で2拍、もう片方の手で3拍を叩いてみましょう。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=polyrhythm&example=afro-cuban-six-eight&view=groove" title="Afro-Cuban 6/8" allow="autoplay" loading="lazy" style="height: 448px"></iframe></div>
 
@@ -51,23 +51,23 @@ Four against three divides a cycle into twelve equal parts. The four-pulse patte
 
 <div class="demo-wrap"><iframe src="/writing/demos/polyrhythm/index.html?high=4&low=3" title="Four against three" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
 
-Press **Play** to hear a pattern like this in 12/8 over an Fm9 and B♭13 vamp. The hi-hat and soft kicks mark the four beats in each bar, each beat comprising three eighth notes. The hi-hat also adds a skip on the last eighth note before each beat. Against this pulse, strong strokes fall every four eighth notes—three to a bar—and move from kick to snare to rim around the kit. Soft snare ghost notes fill the spaces between.
+The next demo plays a pattern like this in 12/8. The hi-hat and soft kicks mark the four beats in each bar, each beat comprising three eighth notes. Against this pulse, strong strokes fall every four eighth notes—three to a bar—and move from kick to snare to rim around the kit.
 
-**Play**を押して、Fm9とB♭13のヴァンプに乗せた12/8拍子のパターンを聞いてみましょう。ハイハットと弱いキックが、1小節に4つある拍を刻みます。それぞれの拍は3つの8分音符でできています。ハイハットは、それぞれの拍の直前の8分音符にも軽く入ります。そのリズムに対して、強い打音は8分音符4つごと、つまり1小節に3回入り、キックからスネア、リムへと移っていきます。その間を、弱いスネアのゴースト・ノートが埋めます。
+次のデモでは、このようなパターンが12/8拍子で鳴ります。ハイハットと弱いキックが、1小節に4つある拍を刻みます。それぞれの拍は3つの8分音符でできています。そのリズムに対して、強い打音は8分音符4つごと、つまり1小節に3回入り、キックからスネア、リムへと移っていきます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=polyrhythm&example=four-against-three&view=groove" title="Four against three on the drums" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Other Ratios
 # ほかの比
 
-Any two numbers can form a polyrhythm. When one number divides the other (four against two), the pulses align regularly, creating a simple subdivision. When the numbers have no common factor (five against four, seven against three), the pulses meet only at the start of the cycle, which takes a full span to repeat. As the numbers grow, the pulses sound more like separate streams. Conlon Nancarrow and György Ligeti composed music with such complex layered ratios that performers can struggle to keep the parts together. Set **High** and **Low** to any numbers from 1 to 9 and listen to how the rhythms fit together.
+Any two numbers can form a polyrhythm. When one number divides the other (four against two), the pulses align regularly, creating a simple subdivision. When the numbers have no common factor (five against four, seven against three), the pulses meet only at the start of the cycle, which takes a full span to repeat. As the numbers grow, the pulses sound more like separate streams. Conlon Nancarrow and György Ligeti composed music with such complex layered ratios that performers can struggle to keep the parts together. Set **High** and **Low** to any numbers and listen to how the rhythms fit together.
 
-どんな2つの数でもポリリズムを作れます。一方の数がもう一方を割り切る場合（4対2）、拍は規則的に重なり、単純な細分になります。2つの数に共通の約数がない場合（5対4、7対3）、拍が重なるのは周期の始まりだけで、パターンが繰り返されるまでに周期全体が必要です。数が大きくなるほど、拍は別々の流れのように聞こえます。コンロン・ナンカロウやジェルジ・リゲティは、演奏者がそれぞれのパートを合わせるのに苦労するほど複雑な比を重ねた曲を書きました。**High**と**Low**を1から9までの好きな数に設定し、リズムがどのように組み合わさるか聞いてみましょう。
+どんな2つの数でもポリリズムを作れます。一方の数がもう一方を割り切る場合（4対2）、拍は規則的に重なり、単純な細分になります。2つの数に共通の約数がない場合（5対4、7対3）、拍が重なるのは周期の始まりだけで、パターンが繰り返されるまでに周期全体が必要です。数が大きくなるほど、拍は別々の流れのように聞こえます。コンロン・ナンカロウやジェルジ・リゲティは、演奏者がそれぞれのパートを合わせるのに苦労するほど複雑な比を重ねた曲を書きました。**High**と**Low**を好きな数に設定し、リズムがどのように組み合わさるか聞いてみましょう。
 
 <div class="demo-wrap"><iframe src="/writing/demos/polyrhythm/index.html?high=5&low=4" title="Any two pulses" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
 
-Let's try making melodies with polyrhythms. This may make it easier to hear each part separately. In this demo, two parts play notes from the C major pentatonic scale over the same 2.4-second cycle. You can choose the number of beats for each part and click to toggle notes.
+Let's try making melodies with polyrhythms. This may make it easier to hear each part separately. In this demo, two parts play notes from the C major pentatonic scale over the same cycle. You can choose the number of beats for each part and click to toggle notes.
 
-ポリリズムで旋律を作ってみましょう。それぞれのパートを別々に聞き取りやすくなるかもしれません。このデモでは、2つのパートが同じ2.4秒の周期で、Cメジャー・ペンタトニック・スケールの音を鳴らします。それぞれのパートの拍数を選び、クリックで音のオン・オフを切り替えられます。
+ポリリズムでメロディを作ってみましょう。それぞれのパートを別々に聞き取りやすくなるかもしれません。このデモでは、2つのパートが同じ周期で、Cメジャー・ペンタトニック・スケールの音を鳴らします。それぞれのパートの拍数を選び、クリックで音のオン・オフを切り替えられます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/note-polyrhythm/index.html?high=5&low=4" title="Your own polyrhythm" allow="autoplay" loading="lazy" style="height: 416px"></iframe></div>

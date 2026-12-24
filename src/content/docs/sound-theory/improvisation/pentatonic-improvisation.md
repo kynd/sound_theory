@@ -4,7 +4,7 @@ slug: pentatonic-improvisation
 ---
 In many genres and styles, musicians don't just play what's written; they also create parts as they perform. To get started, try making up a melody with a major or minor pentatonic scale (see [Other Scales](/other-scales)). Each has five notes and no half steps, so its notes are less likely to clash sharply. Over suitable chords, almost any note can sound good. For now, just play freely and get a feel for improvising, without thinking too much about what to play.
 
-多くのジャンルやスタイルでは、譜面どおりに演奏するだけでなく、その場でパートを作ることもあります。まずは、メジャーまたはマイナーのペンタトニック・スケール（[その他の音階](/other-scales)を参照）を使って、旋律を作ってみましょう。どちらも5音からなり、半音を含みません。そのため音同士が強くぶつかりにくく、適切な和音の上では、ほとんどどの音も自然に響きます。まずは難しく考えず、自由に弾いて、即興する感覚をつかんでみましょう。
+多くのジャンルやスタイルでは、譜面どおりに演奏するだけでなく、その場でパートを作ることもあります。まずは、メジャーまたはマイナーのペンタトニック・スケール（[その他の音階](/other-scales)を参照）を使って、メロディを作ってみましょう。どちらも5音からなり、半音を含みません。そのため音同士が強くぶつかりにくく、適切な和音の上では、ほとんどどの音も自然に響きます。まずは難しく考えず、自由に弾いて、即興する感覚をつかんでみましょう。
 
 # Major and Minor Examples
 # メジャーとマイナーの例
@@ -32,7 +32,7 @@ Here, let's try pentatonic scales over a twelve-bar blues in C. The progression 
 
 But don't forget the **blue notes** from [Blues](/blues). C minor pentatonic (C, E♭, F, G, B♭) adds a bluesy quality to the melody. Over C7, E♭ rubs against the chord's E, creating bluesy tension. Try moving between these two notes. (A guitarist might bend E♭ toward E, though the pads in this demo play fixed pitches.) E♭ is also the 7th of F7, so it can bring out that chord when it appears.
 
-ただし、[ブルース](/blues)で学んだ**ブルー・ノート**も忘れずに。Cのマイナー・ペンタトニック（C、E♭、F、G、B♭）は、旋律にブルースらしさを加えます。C7の上では、E♭が和音のEとぶつかり、ブルースらしい緊張感が生まれます。この2音を行き来してみましょう。（ギターではE♭をEに向かってベンドすることもありますが、このデモのパッドは決まった高さの音しか鳴らせません。）また、E♭はF7の7度でもあるため、F7が現れたときにその和音の響きを際立たせることもできます。
+ただし、[ブルース](/blues)で学んだ**ブルー・ノート**も忘れずに。Cのマイナー・ペンタトニック（C、E♭、F、G、B♭）は、メロディにブルースらしさを加えます。C7の上では、E♭が和音のEとぶつかり、ブルースらしい緊張感が生まれます。この2音を行き来してみましょう。（ギターではE♭をEに向かってベンドすることもありますが、このデモのパッドは決まった高さの音しか鳴らせません。）また、E♭はF7の7度でもあるため、F7が現れたときにその和音の響きを際立たせることもできます。
 
 Try moving between the major and minor pentatonics, or combining notes from both. As you play, listen for how their relationship with the chords changes.
 

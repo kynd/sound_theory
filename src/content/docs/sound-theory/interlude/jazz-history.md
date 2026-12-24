@@ -11,7 +11,7 @@ Many pages of this series draw on jazz, so it helps to know roughly how the musi
 
 Jazz grew in New Orleans around 1900 from the blues (see [Blues](/blues)), ragtime, brass-band marches, church music, and the Caribbean rhythms of a port city. Early bands played collectively improvised polyphony: the trumpet or cornet leading the melody, the clarinet weaving above, the trombone below. In the 1920s, recordings and the move of musicians to Chicago and New York spread the music, and Louis Armstrong made the improvised solo, with its swing and its storytelling, the center of jazz.
 
-ジャズは1900年ごろのニューオーリンズで、ブルース（[ブルース](/blues)を参照）、ラグタイム、ブラスバンドの行進曲、教会音楽、そして港町のカリブのリズムから育ちました。初期のバンドは、集団で即興するポリフォニーを演奏しました。トランペットやコルネットが旋律を導き、クラリネットがその上を織りなし、トロンボーンが下を支えます。1920年代には、録音と、ミュージシャンのシカゴやニューヨークへの移動がこの音楽を広め、ルイ・アームストロングが、スウィングと物語性を持つ即興のソロをジャズの中心にしました。
+ジャズは1900年ごろのニューオーリンズで、ブルース（[ブルース](/blues)を参照）、ラグタイム、ブラスバンドの行進曲、教会音楽、そして港町のカリブのリズムから育ちました。初期のバンドは、集団で即興するポリフォニーを演奏しました。トランペットやコルネットがメロディを導き、クラリネットがその上を織りなし、トロンボーンが下を支えます。1920年代には、録音と、ミュージシャンのシカゴやニューヨークへの移動がこの音楽を広め、ルイ・アームストロングが、スウィングと物語性を持つ即興のソロをジャズの中心にしました。
 
 # The Swing Era
 # スウィング時代
@@ -23,9 +23,9 @@ From the mid-1930s, big bands led by Duke Ellington, Count Basie, Benny Goodman,
 # Bebop
 # ビバップ
 
-In the early 1940s, in late-night sessions in New York, Charlie Parker, Dizzy Gillespie, Thelonious Monk, Bud Powell, and others made jazz into music for listening: fast tempos, complex harmony with altered tensions and substitutions, and long eighth-note lines that outline every chord (see [Outlining the Changes](/outlining-changes), [Melodic Idioms](/melodic-idioms), and [Improvising on Two-Fives](/two-five-improvisation)). Small groups replaced big bands, and much of what is taught as jazz theory today comes from this music.
+In the early 1940s, in late-night sessions in New York, Charlie Parker, Dizzy Gillespie, Thelonious Monk, Bud Powell, and others made jazz into music for listening: fast tempos, complex harmony with altered tensions and substitutions, and long eighth-note lines that outline every chord (see [Outlining the Changes](/outlining-changes) and [Improvising on Two-Fives](/two-five-improvisation)). Small groups replaced big bands, and much of what is taught as jazz theory today comes from this music.
 
-1940年代初め、ニューヨークの深夜のセッションで、チャーリー・パーカー、ディジー・ガレスピー、セロニアス・モンク、バド・パウエルらは、ジャズを聴くための音楽に変えました。速いテンポ、変化テンションや代理和音を使う複雑な和声、そしてすべての和音を描き出す長い8分音符の旋律（[コード進行を描き出す](/outlining-changes)、[旋律のイディオム](/melodic-idioms)、[ツー・ファイブで即興する](/two-five-improvisation)を参照）。小編成がビッグバンドに取って代わり、今日ジャズ理論として教えられているものの多くは、この音楽から来ています。
+1940年代初め、ニューヨークの深夜のセッションで、チャーリー・パーカー、ディジー・ガレスピー、セロニアス・モンク、バド・パウエルらは、ジャズを聴くための音楽に変えました。速いテンポ、変化テンションや代理和音を使う複雑な和声、そしてすべての和音を描き出す長い8分音符の旋律（[コード進行を描き出す](/outlining-changes)、[ツー・ファイブで即興する](/two-five-improvisation)を参照）。小編成がビッグバンドに取って代わり、今日ジャズ理論として教えられているものの多くは、この音楽から来ています。
 
 # Cool, Hard Bop, and Modal Jazz
 # クール、ハード・バップ、モード・ジャズ

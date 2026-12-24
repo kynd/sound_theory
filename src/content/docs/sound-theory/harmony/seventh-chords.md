@@ -28,9 +28,9 @@ C6とAm7は、C、E、G、Aの同じ音でできています。F6とDm7のよう
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=sevenths&example=diatonic-sevenths,seventh-types,sixth-chords&key" title="Sevenths and sixths" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
-Seventh and sixth chords are common across many genres. Choose an **Example** and press **Play** to hear them in different chord progressions. Choose a **Key** to hear them in a different key.
+Seventh and sixth chords are common across many genres.
 
-セブンス・コードやシックス・コードは、さまざまなジャンルでよく使われます。**Example**を選んで**Play**を押し、いろいろなコード進行の中でその響きを聴いてみましょう。**Key**を選ぶと、別の調でも聴けます。
+セブンス・コードやシックス・コードは、さまざまなジャンルでよく使われます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=sevenths&example=swing-sevenths,bossa-sevenths,soul-sevenths,funk-sevenths&key" title="Sevenths in grooves" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -41,9 +41,9 @@ A diminished seventh chord stacks three minor thirds: B, D, F, A♭, written Bdi
 
 ディミニッシュ・セブンスは、短3度を3つ積んだ和音です。B、D、F、A♭で、Bdim7またはB°7と書きます。さらに短3度を積むとBに戻るので、4つの音はオクターブを4つの等しい部分に分けます。この和音は対称的で、短3度上に動かしても同じ4つの音になります。Bdim7、Ddim7、Fdim7、A♭dim7は、綴りは違っても同じ響きの、4つの名前を持つひとつの和音なのです。ディミニッシュ・セブンスは、全部で3種類しかありません。単独では、どの音がルートとも聞こえず曖昧です。コード進行の中での使い方は、[ディミニッシュ・セブンスの使い方](/using-diminished-sevenths)にあります。
 
-Press **Play** to hear Bdim7, Ddim7, Fdim7, and A♭dim7 in turn: the same four notes each time, with a different one at the bottom. Choose an **Example** to hear the other two diminished sevenths, on C (C, E♭, G♭, A) and on C♯ (C♯, E, G, B♭), each under its four names.
+Listen to each of the three diminished sevenths under its four names: the same four notes each time, with a different one at the bottom.
 
-**Play**を押して、Bdim7、Ddim7、Fdim7、A♭dim7を順に聞いてみましょう。どれも同じ4つの音で、いちばん下の音だけが変わります。**Example**を選ぶと、残りの2つのディミニッシュ・セブンス、Cの上の和音（C、E♭、G♭、A）とC♯の上の和音（C♯、E、G、B♭）を、それぞれ4つの名前で聞けます。
+3種類のディミニッシュ・セブンスを、それぞれ4つの名前で聞いてみましょう。どれも同じ4つの音で、いちばん下の音だけが変わります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diminished&example=symmetry,symmetry-c,symmetry-c-sharp" title="The three diminished sevenths" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -58,9 +58,9 @@ Dominant chords can also take altered tensions: the flat 9th, sharp 9th, sharp 1
 
 ドミナントの和音には、テンションを変化させた（altered）ものも使えます。フラット9度、シャープ9度、シャープ11度、フラット13度です（[その他の音階](/other-scales)のオルタード・スケールを参照）。これらはドミナントの緊張を高め、解決をより強くします。実際の演奏では、テンションを多く加える際、ピアニストは大きな和音からいくつかの音を省きます。ふつうは5度を省き、ベースがルートを弾く場合はルートも省くことがあります。
 
-The demo adds different tensions to Cmaj7, Dm7, and G7. Listen to how they change the color of each chord.
+Listen to how different tensions change the color of each chord.
 
-このデモでは、Cmaj7、Dm7、G7にさまざまなテンションを加えます。コードの響きがどう変わるか聞いてみましょう。
+さまざまなテンションによって、それぞれのコードの響きがどう変わるか聞いてみましょう。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=sevenths&example=major-tensions,minor-tensions,dominant-tensions&key" title="Tensions" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

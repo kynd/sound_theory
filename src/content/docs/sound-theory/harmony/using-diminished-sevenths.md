@@ -18,9 +18,9 @@ In harmonic minor, the diminished seventh chord built on the 7th degree function
 # Passing Diminished
 # パッシング・ディミニッシュ
 
-Placed between two diatonic chords, a diminished seventh fills the whole-step gap in the bass with a half step: Cmaj7–C♯dim7–Dm7–D♯dim7–Em7 moves chromatically from C to E. These passing chords are secondary dominants in disguise (see [Secondary Dominants](/secondary-dominants)). C♯dim7 is A7(♭9) without its root, the V7 of ii, so it leads to Dm7. D♯dim7 is B7(♭9) without its root, the V7 of iii, so it leads to Em7. In the demo below, select **V7(♭9)/ii and ♯i°7** to hear both versions in turn: A7(♭9) and then C♯dim7, each leading to Dm7.
+Placed between two diatonic chords, a diminished seventh fills the whole-step gap in the bass with a half step: Cmaj7–C♯dim7–Dm7–D♯dim7–Em7 moves chromatically from C to E. These passing chords are secondary dominants in disguise (see [Secondary Dominants](/secondary-dominants)). C♯dim7 is A7(♭9) without its root, the V7 of ii, so it leads to Dm7. D♯dim7 is B7(♭9) without its root, the V7 of iii, so it leads to Em7. In the demo below, select **V7(♭9)/ii and ♯i°7** to hear A7(♭9) and then C♯dim7, each leading to Dm7.
 
-2つのダイアトニック・コードの間に置くと、ディミニッシュ・セブンスがベースの全音の間隔を半音で埋めます。Cmaj7–C♯dim7–Dm7–D♯dim7–Em7の進行では、ベース音がCからEまで半音ずつ上がります。こうしたパッシング・コードは、姿を変えたセカンダリー・ドミナントです（[セカンダリー・ドミナント](/secondary-dominants)を参照）。C♯dim7はルートを省いたA7(♭9)、つまりiiのV7なので、Dm7へ進みます。D♯dim7はルートを省いたB7(♭9)、つまりiiiのV7なので、Em7へ進みます。デモでは、**V7(♭9)/ii and ♯i°7**を選ぶと、2つの形を順に聴けます。A7(♭9)、そしてC♯dim7が、どちらもDm7へ進みます。
+2つのダイアトニック・コードの間に置くと、ディミニッシュ・セブンスがベースの全音の間隔を半音で埋めます。Cmaj7–C♯dim7–Dm7–D♯dim7–Em7の進行では、ベース音がCからEまで半音ずつ上がります。こうしたパッシング・コードは、姿を変えたセカンダリー・ドミナントです（[セカンダリー・ドミナント](/secondary-dominants)を参照）。C♯dim7はルートを省いたA7(♭9)、つまりiiのV7なので、Dm7へ進みます。D♯dim7はルートを省いたB7(♭9)、つまりiiiのV7なので、Em7へ進みます。デモでは、**V7(♭9)/ii and ♯i°7**を選ぶと、A7(♭9)、そしてC♯dim7が、それぞれDm7へ進むのを聴けます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diminished&example=passing,passing-dominant&key" title="Passing diminished" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

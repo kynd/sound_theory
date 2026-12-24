@@ -9,9 +9,9 @@ This page does not explain any theory. It is a record of the instruments and eff
 # Instruments and Effects
 # 楽器とエフェクト
 
-Choose a sound with **Preset**, then play the keyboard below the display with the mouse, or with the keys from A to ; on your computer keyboard (Z and X shift the octave). The display shows the signal after the effects, as a **Waveform** or a **Spectrum**.
+The display shows the signal after the effects.
 
-**Preset**で音を選び、表示の下にある鍵盤をマウスで弾くか、コンピューターのキーボードのAから;までのキーで弾いてみましょう（ZとXでオクターブを切り替えられます）。表示は、エフェクトを通したあとの信号を、**Waveform**（波形）か**Spectrum**（スペクトル）で示します。
+表示は、エフェクトを通したあとの信号を示します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/instruments/index.html" title="Instruments and effects" allow="autoplay" loading="lazy" style="height: 672px"></iframe></div>
 
@@ -19,9 +19,9 @@ The presets:
 
 -   **Waveforms:** Sine, Triangle, Square, Sawtooth.
 
--   **Synths:** FM synth, AM synth, Electric piano, Electric piano (bright), Music box, Drawbar organ, Synth pad, Synth bass, Synth lead, 808 bass. The Synth lead and the 808 bass play one note at a time, so a sounding note can bend; the other instruments cannot bend.
+-   **Synths:** FM synth, AM synth, Electric piano, Electric piano (bright), Music box, Pizzicato strings, Drawbar organ, Synth pad, Synth bass, Synth lead, 808 bass, Acid bass. The Synth lead, the 808 bass, and the Acid bass play one note at a time, so a sounding note can bend; among the recorded instruments, only Trumpet (slides) can.
 
--   **Recorded instruments:** Piano, Violin, Cello, Contrabass, Flute, Clarinet, Saxophone, Bassoon, Trumpet, French horn, Trombone, Tuba, Acoustic guitar, Nylon guitar, Electric guitar, Electric bass, Harp, Xylophone, Organ, Harmonium. Each is recorded at a handful of notes, and the notes in between are played by shifting the nearest recording in pitch. The piano is the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm; the others come from the [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments) collection by Nicholas Brosowsky (samples from VSCO 2 Community Edition, the University of Iowa Electronic Music Studios, and Freesound). All are licensed CC BY 3.0.
+-   **Recorded instruments:** Piano, Violin, Cello, Contrabass, Flute, Clarinet, Saxophone, Bassoon, Trumpet, Trumpet (slides), French horn, Trombone, Tuba, Acoustic guitar, Nylon guitar, Electric guitar, Electric bass, Harp, Xylophone, Organ, Harmonium. Each is recorded at a handful of notes, and the notes in between are played by shifting the nearest recording in pitch. The piano is the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm; the others come from the [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments) collection by Nicholas Brosowsky (samples from VSCO 2 Community Edition, the University of Iowa Electronic Music Studios, and Freesound). All are licensed CC BY 3.0.
 
 -   **Drums and noise:** the Drum kit (synthesized) plays from a row of pads, one per piece, also on the keys from A to J. White noise and Pink noise play from a single pad, also on those keys or the space bar.
 
@@ -31,9 +31,9 @@ The presets:
 
 -   **波形：** Sine、Triangle、Square、Sawtooth。
 
--   **シンセ：** FM synth、AM synth、Electric piano、Electric piano (bright)、Music box、Drawbar organ、Synth pad、Synth bass、Synth lead、808 bass。Synth leadと808 bassは一度にひとつの音だけを鳴らすので、鳴っている音をベンドできます。ほかの楽器ではベンドできません。
+-   **シンセ：** FM synth、AM synth、Electric piano、Electric piano (bright)、Music box、Pizzicato strings、Drawbar organ、Synth pad、Synth bass、Synth lead、808 bass、Acid bass。Synth lead、808 bass、Acid bassは一度にひとつの音だけを鳴らすので、鳴っている音をベンドできます。録音した楽器でベンドできるのは、Trumpet (slides)だけです。
 
--   **録音した楽器：** Piano、Violin、Cello、Contrabass、Flute、Clarinet、Saxophone、Bassoon、Trumpet、French horn、Trombone、Tuba、Acoustic guitar、Nylon guitar、Electric guitar、Electric bass、Harp、Xylophone、Organ、Harmonium。それぞれいくつかの音だけを録音しており、そのあいだの音は、最も近い録音の音高をずらして鳴らします。ピアノはAlexander Holmによる[Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3)、ほかはNicholas Brosowskyによる[tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments)のコレクション（VSCO 2 Community Edition、アイオワ大学Electronic Music Studios、Freesoundのサンプル）です。いずれもCC BY 3.0です。
+-   **録音した楽器：** Piano、Violin、Cello、Contrabass、Flute、Clarinet、Saxophone、Bassoon、Trumpet、Trumpet (slides)、French horn、Trombone、Tuba、Acoustic guitar、Nylon guitar、Electric guitar、Electric bass、Harp、Xylophone、Organ、Harmonium。それぞれいくつかの音だけを録音しており、そのあいだの音は、最も近い録音の音高をずらして鳴らします。ピアノはAlexander Holmによる[Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3)、ほかはNicholas Brosowskyによる[tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments)のコレクション（VSCO 2 Community Edition、アイオワ大学Electronic Music Studios、Freesoundのサンプル）です。いずれもCC BY 3.0です。
 
 -   **ドラムとノイズ：** Drum kit（合成音）は、パーツごとのパッドの列で鳴らし、AからJまでのキーでも鳴らせます。White noiseとPink noiseはひとつのパッドで鳴らし、同じキーやスペースキーでも鳴らせます。
 
@@ -44,10 +44,10 @@ The presets:
 
 The jazz and improvisation pages play their examples as a small band: a melody, a backing that plays the chords, and a bass. By default the melody is the **AM synth**, raised 8 dB, the backing is the **Piano**, and the bass is the **Synth bass**.
 
-ジャズと即興のページでは、例を小さなバンドで演奏します。旋律、和音を弾く伴奏、そしてベースです。標準では、旋律は8 dB上げた**AM synth**、伴奏は**Piano**、ベースは**Synth bass**です。
+ジャズと即興のページでは、例を小さなバンドで演奏します。メロディ、和音を弾く伴奏、そしてベースです。標準では、メロディは8 dB上げた**AM synth**、伴奏は**Piano**、ベースは**Synth bass**です。
 
-Choose an **Example** and press **Play**. **Melody**, **Backing**, and **Bass** choose each part's instrument, **Volume** sets its level in decibels, and the toggle below it turns the part on and off. **Walking bass** has no melody: its line is on the bass. The piano roll shows the chords, the melody in pink, and the bass below. You can also play the keyboard with the melody's instrument, with the mouse or the keys from A to ; (Z and X shift the octave).
+**Melody**, **Backing**, and **Bass** choose each part's instrument. **Walking bass** has no melody: its line is on the bass. You can also play the keyboard with the melody's instrument.
 
-**Example**を選んで**Play**を押してみましょう。**Melody**、**Backing**、**Bass**でそれぞれのパートの楽器を選び、**Volume**でその音量をデシベルで決め、その下のトグルでパートをオンとオフに切り替えます。**Walking bass**には旋律がなく、ラインはベースにあります。ピアノロールには、和音、ピンクの旋律、その下のベースが表示されます。鍵盤は、旋律の楽器で、マウスまたはAから;までのキーで弾くこともできます（ZとXでオクターブが変わります）。
+**Melody**、**Backing**、**Bass**でそれぞれのパートの楽器を選びます。**Walking bass**にはメロディがなく、ラインはベースにあります。鍵盤をメロディの楽器で弾くこともできます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/band-mix/index.html" title="A small band" allow="autoplay" loading="lazy" style="height: 784px"></iframe></div>

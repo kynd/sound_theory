@@ -6,9 +6,9 @@ In most jazz, the bass plays one note on every beat, a walking bass line. It doe
 
 ほとんどのジャズで、ベースは毎拍ひとつずつ音を弾きます。ウォーキング・ベースです。ベースは2つの仕事を同時にこなします。時間を刻み、バンドにスウィングと推進力を与えること、そして下から和声を示し、それぞれの和音のルートに、ふつうは小節の頭で着地して、ソリストにも聞き手にも、音楽がいまどこにあるかを常に知らせることです。よいラインは、それ自体ひとつの旋律のようになめらかに動きながら、この両方を果たします。ベーシストは、ソリストがコード進行を描き出すのと同じ、いくつかの単純な考え方からラインを組み立てます（[コード進行を描き出す](/outlining-changes)を参照）。
 
-The demos on this page all use the turnaround Cmaj7–A7–Dm7–G7. The bass line, played on a synth bass, is drawn in pink below the chords, and a piano plays each chord on 1 and on the "and" of 2, changing its voicing.
+The demos on this page all use the turnaround Cmaj7–A7–Dm7–G7.
 
-このページのデモは、どれもターンアラウンドCmaj7–A7–Dm7–G7を使います。シンセ・ベースで弾くベース・ラインは和音の下にピンクで描かれ、ピアノはボイシングを変えながらそれぞれの和音を1拍目と2拍目の裏で鳴らします。
+このページのデモは、どれもターンアラウンドCmaj7–A7–Dm7–G7を使います。
 
 # Roots and Fifths
 # ルートと5度
@@ -16,10 +16,6 @@ The demos on this page all use the turnaround Cmaj7–A7–Dm7–G7. The bass li
 The simplest line plays the root on beat 1 and the fifth on beat 3, in half notes. This is called a two feel, and many tunes start this way before the bass begins to walk, which then sounds like the band shifting into a higher gear.
 
 いちばん単純なラインは、2分音符で、1拍目にルート、3拍目に5度を弾くものです。これはツー・フィールと呼ばれ、多くの曲はこの形で始まってから、ベースが歩き始めます。そうするとバンドがギアを一段上げたように聞こえます。
-
-Press **Play** to hear roots and fifths in a two feel. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
-
-**Play**を押すと、ツー・フィールのルートと5度が鳴ります。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=walking-bass&example=two-feel&key" title="Roots and fifths" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -30,10 +26,6 @@ A walking line in quarter notes usually plays the root on beat 1 and other chord
 
 4分音符で歩くラインは、ふつう1拍目にルート、2拍目と3拍目にほかの和音の音を弾き、4拍目で次のルートへ導きます。最もよく使われる導き方は、次のルートの半音上か半音下の音から入る、半音のアプローチです。ここでは、どの小節も次のルートの半音上で終わります。B♭からA、E♭からD、A♭からG、D♭からCへ。次の和音の5度も、よく使われるアプローチ・ノートです。VがIへ進むのと同じように、4度下または5度上からルートへ導きます。音階の順次進行も使えます。
 
-Press **Play** to hear the chord tones of each chord, with a chromatic approach from above on every beat 4. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
-
-**Play**を押すと、それぞれの和音の音が、毎小節4拍目の上からの半音のアプローチとともに鳴ります。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
-
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=walking-bass&example=chord-tones&key" title="Chord tones and approach notes" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Scale Steps
@@ -42,10 +34,6 @@ Press **Play** to hear the chord tones of each chord, with a chromatic approach 
 Lines that only arpeggiate jump around; mixing in scale steps makes them sing. Starting on the root, the line can walk up or down the scale of the moment and arrive at the next root by step, turning direction when it needs to, with a chromatic passing note where the scale leaves a whole step to fill (F♯ between F and G). Good bass lines mix arpeggios, steps, and approach notes freely, and avoid sitting in one place.
 
 和音をなぞるだけのラインは跳び回りますが、音階の順次進行を混ぜると歌うようになります。ルートから始めて、その時点の音階を上り下りし、必要なところで向きを変えながら、順次進行で次のルートに着くのです。音階に全音の隙間があるところには、半音の経過音を置きます（FとGのあいだのF♯）。よいベース・ラインは、アルペジオ、順次進行、アプローチ・ノートを自由に混ぜ、一か所にとどまりません。
-
-Press **Play** to hear a line that moves mostly by step, turning at the bar lines to reach each new root. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
-
-**Play**を押すと、主に順次進行で動き、小節線で向きを変えて新しいルートに着くラインが鳴ります。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=walking-bass&example=scale-steps&key" title="Scale steps" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -56,10 +44,6 @@ Great bassists bend these rules. One move often heard in the lines of Paul Chamb
 
 偉大なベーシストは、これらの規則を曲げます。1950年代のマイルス・デイヴィスのクインテットやセクステットのベーシスト、ポール・チェンバースのラインによく聞かれる動きのひとつが、小節をルートではなく、そのひとつ上の音から始め、半音ずつ滑り下りて3拍目でルートに着くことです。Cの上ならD、D♭、Cと進み、そのあと次の小節へ導く音を置きます。ルートは確かに来ますが、遅れて来るので、ラインは前のめりになり、歌うような半音の形をつくります。ほかのベーシストにも、それぞれの癖があります。たとえばレイ・ブラウンは、力強いルートと和音の音の上に築いた、大きくスウィングする音で、ロン・カーターは、広い音域を自由に動く長いラインで知られています。
 
-Press **Play** to hear each bar start a step above its root and slide down by half steps to it, the fourth note leading into the next bar's starting note. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
-
-**Play**を押すと、それぞれの小節がルートのひとつ上から始まり、半音ずつ滑り下りてルートに着き、4つ目の音が次の小節の始まりの音へ導くラインが鳴ります。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
-
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=walking-bass&example=from-above&key" title="Starting from above" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Mixing the Ideas
@@ -69,11 +53,7 @@ Real lines mix all of these from bar to bar: an arpeggio here, a scale run there
 
 実際のラインは、小節ごとにこれらすべてを混ぜ合わせます。ここではアルペジオ、そこでは音階、ある和音へは上から、次の和音へは下から導く、というようにです。下のデモは、**New line**を押すたびに新しいラインをランダムにつくります。それぞれの小節で、最初の3拍の形をひとつ（上がる和音の音、上がる順次進行、ルートから5度と3度へ下りる形、ルートのひとつ上から滑り下りる形）、4拍目の導き方をひとつ（次のルートの半音上か半音下、その5度、音階の順次進行）選びます。これはアイデアの組み合わせ方を示すためのものにすぎません。ランダムな選択は音楽的な判断をしないので、多くのラインはさまよったり、ぎこちなく繰り返したりします。ベーシストは、ラインがどこへ向かうか、ソリストとどう合うか、コーラスを通じてどう盛り上げるかを考えて、一つひとつの音を選んでいるのです。
 
-Press **Play**, then **New line** to replace the line, as often as you like; the line keeps playing. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
-
-**Play**を押し、**New line**を押すとラインが入れ替わります。何度でも押せて、ラインは鳴り続けます。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
-
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=walking-bass&example=random&key" title="A random walking line" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=walking-bass&example=random&key&bars=4" title="A random walking line" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 <aside>
   <div class="aside-body">

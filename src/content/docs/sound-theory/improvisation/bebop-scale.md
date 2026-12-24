@@ -28,11 +28,36 @@ Every other chord is C6 in one of its inversions, and the chords between them ar
 
 ひとつおきの和音は、さまざまな転回形のC6で、そのあいだの和音はディミニッシュ・セブンスです。4つのディミニッシュ・セブンスは同じ4つの音を共有していて（Bdim7、Ddim7、Fdim7、A♭dim7はひとつの和音です）、その和音はルートを省いたG7(♭9)です（[短調の和音](/minor-key-chords)を参照）。そのためハリスはこの音階を、8つの別々の和音としてではなく、ひとつのトニックC6が、そのドミナントの緊張とのあいだを行き来する動きとして教えました。短調版のマイナー・シックス・ディミニッシュ・スケール（C、D、E♭、F、G、G♯、A、B）も、Cm6と同じディミニッシュ・セブンスで、同じように働きます。
 
-Choose an **Example** and press **Play** to hear the scale harmonized up an octave and back down, one chord a beat. In the piano roll, all four voices climb together through the scale, and the Roman numerals below alternate between I6 (i6 in minor) and vii°7. Click a chord to hold it. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+In the piano roll, all four voices climb together through the scale.
 
-**Example**を選んで**Play**を押すと、和声づけした音階が1拍にひとつの和音で、1オクターブ上がって戻ってきます。ピアノロールでは、4つの声部がそろって音階を上っていき、下のローマ数字はI6（短調ではi6）とvii°7のあいだを交互します。和音をクリックすると、その和音を鳴らし続けられます。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+ピアノロールでは、4つの声部がそろって音階を上っていきます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=sixth-diminished&key" title="The sixth diminished scale harmonized" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+
+# Harmonizing a Melody
+# メロディに和音をつける
+
+The scale also gives every note of a melody its own chord. In C, a melody note that belongs to C6 (C, E, G, A) takes C6 in one of its inversions, and any other note of the scale (D, F, G♯, B) takes the diminished chord. The diminished chords pull forward and the C6 chords settle, so even a simple tune seems to breathe while the harmony hardly leaves home.
+
+この音階を使うと、メロディのどの音にも和音をつけられます。Cでは、C6に含まれる音（C、E、G、A）にはC6のいずれかの転回形を、音階のそれ以外の音（D、F、G♯、B）にはディミニッシュ・セブンスをつけます。ディミニッシュ・セブンスが先へ引っぱり、C6が落ち着かせるので、和声はほとんど動かないのに、単純なメロディでも呼吸しているように聞こえます。
+
+On solo piano, four notes packed closely together soon sound thick and muddy. The demo avoids this in a few common ways:
+
+-   **Spread the chord.** The melody is on top, and the second-highest note of the close chord is dropped an octave, a voicing called drop 2. Each voice still moves through the scale by step.
+-   **Anchor it with the bass.** Low notes come mostly on the strong beats, and the diminished chords between them pass without one. Over a low G, the same diminished chord becomes G7(♭9).
+-   **Move inside a held note.** While the last C is held, the voices under it step to the diminished chord and back.
+
+ソロ・ピアノでは、4つの音を狭く詰めて弾き続けると、すぐに重く濁った響きになります。デモでは、よく使われるいくつかの方法でこれを避けています。
+
+-   **和音を広げる。** メロディをいちばん上に置き、密集した和音の上から2番目の音を1オクターブ下げます。ドロップ2と呼ばれるボイシングです。それでも、どの声部も音階を順次進行で動きます。
+-   **ベースで支える。** 低い音は主に強い拍に置き、そのあいだのディミニッシュ・セブンスは低い音なしで通り過ぎます。低いGの上では、同じディミニッシュ・セブンスがG7(♭9)になります。
+-   **伸ばした音の下で動かす。** 最後のCを伸ばしているあいだに、その下の声部がディミニッシュ・セブンスへ動いて戻ります。
+
+Compare **Plain chords**, with one chord per bar, and **Harmonized**. **In minor** is the same tune with every E lowered to E♭. At the piano, try playing the diminished chords a little softer than the sixth chords, and change the pedal as each one resolves.
+
+1小節に1つの和音をつけた**Plain chords**と、**Harmonized**を聴き比べてみましょう。**In minor**は、同じメロディのEをすべてE♭に下げたものです。ピアノで弾くときは、ディミニッシュ・セブンスをシックス・コードより少し弱く弾き、解決するたびにペダルを踏み替えてみましょう。
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=sixth-diminished-tune&key" title="A melody harmonized with the sixth diminished scale" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Chord Tones on the Beat
 # 拍の上の和音の音
@@ -45,9 +70,9 @@ The eighth note fixes this. With G♯ added between G and A, the scale has eight
 
 8つ目の音がこれを解決します。GとAのあいだにG♯を加えると、音階は8音、つまり偶数になり、拍の上の和音の音から始めた旋律は、和音の音を拍の上に保ち続けます。シックス・ディミニッシュ・スケールをCから下ると、拍の上にはC6の音であるC、A、G、Eが来て、裏にはディミニッシュ・セブンスの音であるB、G♯、F、Dが来ます。旋律そのものが、和声づけした音階と同じように、安定と緊張のあいだを交互するのです。ビバップ・ドミナント・スケールは、♭7とルートのあいだに加えた音によって、ドミナントの和音に対して同じことをします。
 
-Choose an **Example** and press **Play**. Over C6, struck every two beats, with a click on every beat, the melody runs down two octaves in eighth notes: **Major scale** uses the seven-note scale, and **6th diminished scale** adds G♯. Listen to which notes land on the clicks. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+The demo clicks on every beat. Listen to which notes land on the clicks.
 
-**Example**を選んで**Play**を押してみましょう。2拍ごとにC6を鳴らし、拍ごとにクリックを鳴らしながら、旋律が8分音符で2オクターブ下っていきます。**Major scale**は7音の音階を、**6th diminished scale**はG♯を加えた音階を使います。クリックの上にどの音が来るかを聞いてみましょう。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモは拍ごとにクリックを鳴らします。クリックの上にどの音が来るかを聞いてみましょう。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bebop-lines&key" title="Eighth-note lines with and without the added note" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -58,11 +83,21 @@ The same ideas turn into phrases over a ii–V–I (see [Tension and Resolution]
 
 同じ考え方は、ii–V–Iの上のフレーズになります（[緊張と解決](/tension-and-resolution)を参照）。ハリスは、iiをそのVの一部として聞くよう、しばしば教えました。Dm7（D、F、A、C）はG7（G、B、D、F）とDとFを共有し、どちらも同じGミクソリディアンの音階から来ているので、ひとつのG7の旋律で2小節とも弾くことができ、ビバップ・ドミナント・スケールなら、G7の和音の音（G、B、D、F）を拍の上に保ったまま進めます。フレーズの終わりでは、G7の7度が次の和音へ順次進行で解決し（長調ならFがEへ、短調ならE♭へ下がります）、あるいは半音の音がトニックの和音の音へ導きます。短調では、7番目の音の上のディミニッシュ・セブンス（B、D、F、A♭）が、フラット9度を持つG7として働くので、そのアルペジオがii–Vの緊張の代わりになります。
 
-Choose an **Example** and press **Play**. Each phrase runs in eighth notes over Dm7 and G7, with a click on every beat, and lands on the tonic. **One scale for ii–V** runs the G bebop dominant scale down from G over Dm7 and back up over G7, so F♯ passes on the off-beats and leads into G. **Down and up** runs down from C, the 7th of Dm7, then up G7's bebop scale from B to a flat 9th (A♭) that falls to G. **Minor, diminished** climbs the diminished arpeggio over Dm7♭5, runs down C harmonic minor from F over G7, and lands with F falling to E♭ on Cm6. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+**One scale for ii–V** runs the G bebop dominant scale over both chords, so F♯ passes on the off-beats and leads into G. **Down and up** climbs G7's bebop scale to a flat 9th (A♭) that falls to G. **Minor, diminished** plays the diminished arpeggio over Dm7♭5 and C harmonic minor over G7.
 
-**Example**を選んで**Play**を押してみましょう。どのフレーズも、拍ごとのクリックとともに、Dm7とG7の上を8分音符で進み、トニックに着地します。**One scale for ii–V**は、Gのビバップ・ドミナント・スケールを、Dm7の上ではGから下り、G7の上では上り直します。F♯は裏拍を通り、Gへと導きます。**Down and up**は、Dm7の7度であるCから下り、G7のビバップ・スケールをBからフラット9度（A♭）まで上がって、Gへ下ります。**Minor, diminished**は、Dm7♭5の上でディミニッシュ・セブンスのアルペジオを上り、G7の上でCのハーモニック・マイナー（和声的短音階）をFから下り、FがE♭へ下がってCm6に着地します。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+**One scale for ii–V**は、2つの和音の上でGのビバップ・ドミナント・スケールを弾きます。F♯は裏拍を通り、Gへと導きます。**Down and up**は、G7のビバップ・スケールをフラット9度（A♭）まで上がって、Gへ下ります。**Minor, diminished**は、Dm7♭5の上でディミニッシュ・セブンスのアルペジオを、G7の上でCのハーモニック・マイナー（和声的短音階）を弾きます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bebop-ii-v&key" title="Bebop phrases on a ii–V" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+
+The next demo makes up its own phrases, a new one each time, with the same rules and dice as the one on [Improvising on Two-Fives](/two-five-improvisation). Instead of a different scale for each chord, it draws on the sixth diminished scale of the tonic all the way through, with a few chromatic notes leading into chord tones. Every phrase uses the added note, G♯ in C.
+
+次のデモは、[ツー・ファイブで即興する](/two-five-improvisation)のデモと同じルールとサイコロで、毎回新しいフレーズを作ります。和音ごとに音階を変えるのではなく、最初から最後までトニックのシックス・ディミニッシュ・スケールをもとにし、和音の音へ導く半音の音を少し加えます。どのフレーズにも、音階に加えた音、CではG♯が入ります。
+
+Listen to how the role of that one note changes with the chord. Over Dm7, it leads up to A, the 5th, or passes down to G. Over G7, it is A♭, the ♭9: it tops the diminished arpeggio B, D, F, A♭, or falls to G. Over C6, it slips between A and G on an off-beat, so both chord tones stay on the beats. In **Minor**, it also belongs to the ii, as the ♭5 of Dm7♭5.
+
+この1つの音の役割が、和音によってどう変わるかを聴いてみましょう。Dm7の上では、5度のAへ上がるか、Gへ下りる途中の音になります。G7の上では♭9のA♭で、ディミニッシュ・セブンスのアルペジオB、D、F、A♭のいちばん上に来たり、Gへ下がったりします。C6の上では、裏拍でAとGのあいだに入り、どちらの和音の音も拍の上に残ります。**Minor**では、Dm7♭5の♭5として、iiの和音にも含まれます。
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bebop-phrases&key" title="Improvised phrases from the sixth diminished scale" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 <aside>
   <div class="aside-body">

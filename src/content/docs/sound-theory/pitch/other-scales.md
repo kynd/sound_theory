@@ -6,9 +6,9 @@ Several other scales are commonly used alongside the major scale, church modes, 
 
 長音階、チャーチ・モード、短音階のほかにも、よく使われる音階があります。このページでは、ジャズやポップスでよく使われ、学校や教科書でもよく取り上げられる音階を紹介します。ほかにも、異なる音楽の伝統や音律に基づく音階や、12音のさまざまな組み合わせからなる、一般的な名称のない音階が数多くあります（[音階](/scales)を参照）。
 
-In each demo, press **Play** to hear the scale ascend from its root and then descend, or click a square to play an individual note. If the demo has a **Scale** menu, select a scale there first. As in the text, demos start on C; use **Root** to change the starting note. The descriptions below use C as the root, but the same patterns apply from any root.
+The descriptions below use C as the root, but the same patterns apply from any root.
 
-どのデモでも、**Play**を押すと、主音から上行して再び下降する音階を聴けます。四角をクリックすると、その音を鳴らせます。**Scale**メニューがあるデモでは、まず音階を選んでみましょう。デモは本文と同じくCから始まります。**Root**を使うと、主音を変えられます。以下では、それぞれの音階をCを主音として示しますが、どの主音に移調しても同じパターンが当てはまります。
+以下では、それぞれの音階をCを主音として示しますが、どの主音に移調しても同じパターンが当てはまります。
 
 Heard on their own, ascending and descending from C, these scales may not reveal much. Their character depends largely on context: the underlying chord, the notes a melody emphasizes or resolves to, and where the music goes next. Later pages show how these scales work in practice, over chords and in melodies.
 
@@ -36,9 +36,9 @@ Rooted in African vocal traditions, blue notes can be played as fixed pitches. I
 
 <div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?scale=blues&roots" title="Blues scale" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
 
-The major third isn't part of the blues scale, but it is often used in practice. Players may slide or bend from the flat third up to the natural third, or sustain the flat third over a major or dominant chord with a natural third. Press **Play** to hear a typical phrase over C7, played once per bar.
+The major third isn't part of the blues scale, but it is often used in practice. Players may slide or bend from the flat third up to the natural third, or sustain the flat third over a major or dominant chord with a natural third. The demo plays a typical phrase over C7.
 
-長3度はブルース・スケールには含まれませんが、実際の演奏ではよく使われます。フラット3度からナチュラル3度へスライドまたはベンドしたり、3度がナチュラルのメジャーコードやドミナントコードの上でフラット3度を伸ばしたりします。**Play**を押すと、C7に合わせて1小節ごとに再生される典型的なフレーズを聴けます。
+長3度はブルース・スケールには含まれませんが、実際の演奏ではよく使われます。フラット3度からナチュラル3度へスライドまたはベンドしたり、3度がナチュラルのメジャーコードやドミナントコードの上でフラット3度を伸ばしたりします。デモでは、C7に合わせた典型的なフレーズを聴けます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=blue-notes&key" title="Blue third over C7" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

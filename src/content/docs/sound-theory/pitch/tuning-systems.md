@@ -25,9 +25,9 @@ Two notes whose frequencies form a simple ratio share many harmonics. At 3:2, ev
 
 周波数が単純な比をなす2つの音は、多くの倍音を共有します。3:2では、低い音の3番目ごとの倍音が、高い音の2番目ごとの倍音にぴったり重なります。合わさった波は短い時間で繰り返し、2つの音はよく溶け合います。比が少しずれると、重なるはずの倍音が近いのに一致せず、うなり（2つの周波数の差の速さで音量が揺れる現象）が生じて、ざらついて聞こえます。
 
-Press **Play** to hear two sine waves, the lower fixed at 220 Hz and the upper at a ratio to it. Choose a whole-number **Ratio**, from 1:1 (the unison) to 2:1 (the octave), or move **Upper** to set the upper frequency as any multiple of the lower one between 1 and 2; the menu shows **Other** between the whole-number ratios. The plot shows eight cycles of the lower wave and the upper wave at the same ratio as yellow lines, and their sum as a red line. At a ratio $p$:$q$, the sum repeats every $q$ cycles of the lower wave: every two cycles at 3:2, every four at 5:4. Between them, it changes from cycle to cycle and never quite repeats. Sine waves have no harmonics, so mistuned ratios sound rough only where the two tones themselves come close; near 1:1, the two waves beat.
+The demo plays two sine waves, the lower fixed at 220 Hz. Choose a whole-number **Ratio**, from 1:1 (the unison) to 2:1 (the octave), or move **Upper** to set the upper frequency as any multiple of the lower one between 1 and 2. The plot shows the two waves and their sum over eight cycles of the lower wave. At a ratio $p$:$q$, the sum repeats every $q$ cycles of the lower wave: every two cycles at 3:2, every four at 5:4. Between them, it changes from cycle to cycle and never quite repeats. Sine waves have no harmonics, so mistuned ratios sound rough only where the two tones themselves come close; near 1:1, the two waves beat.
 
-**Play**を押すと、2つのサイン波が鳴ります。低い音は220 Hzに固定され、高い音はそれに対する比で決まります。**Ratio**で1:1（同音）から2:1（オクターブ）までの整数比を選ぶか、**Upper**を動かして、高い音の周波数を低い音の1倍から2倍のあいだの好きな倍率にしてみましょう。整数比のあいだでは、メニューは**Other**になります。図は、低い波の8周期分と、同じ比の高い波を黄色の線で、その和を赤い線で示しています。比が$p$:$q$のとき、和は低い波の$q$周期ごとに繰り返します。3:2では2周期ごと、5:4では4周期ごとです。そのあいだの比では、和は周期ごとに形を変え、きちんと繰り返すことはありません。サイン波には倍音がないため、比がずれてざらついて聞こえるのは、2つの音そのものが近づくときだけです。1:1の近くでは、2つの波がうなります。
+デモでは2つのサイン波が鳴り、低い音は220 Hzに固定されています。**Ratio**で1:1（同音）から2:1（オクターブ）までの整数比を選ぶか、**Upper**を動かして、高い音の周波数を低い音の1倍から2倍のあいだの好きな倍率にしてみましょう。図は、2つの波とその和を、低い波の8周期分示しています。比が$p$:$q$のとき、和は低い波の$q$周期ごとに繰り返します。3:2では2周期ごと、5:4では4周期ごとです。そのあいだの比では、和は周期ごとに形を変え、きちんと繰り返すことはありません。サイン波には倍音がないため、比がずれてざらついて聞こえるのは、2つの音そのものが近づくときだけです。1:1の近くでは、2つの波がうなります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/ratios/index.html" title="Frequency ratios" allow="autoplay" loading="lazy" style="height: 192px"></iframe></div>
 
@@ -64,9 +64,9 @@ $$
 \left(\dfrac{3}{2}\right)^{12} \approx 129.75 \qquad 2^{7} = 128
 $$
 
-Raise **Fifths** one step at a time to stack fifths from C. Press **Play** to hear the starting C alongside the latest note. The ring represents one octave, starting at the top and moving clockwise; each note marks where its fifth falls when folded back into the octave. After twelve fifths, B♯ (red) lands just beyond C. That gap is the comma, and you can hear the two notes beat about three and a half times per second.
+Raise **Fifths** one step at a time to stack fifths from C. You hear the starting C alongside the latest note. The ring represents one octave, starting at the top and moving clockwise; each note marks where its fifth falls when folded back into the octave. After twelve fifths, B♯ (red) lands just beyond C. That gap is the comma, and you can hear the two notes beat about three and a half times per second.
 
-**Fifths**を1段ずつ上げて、Cから5度を重ねていきます。**Play**を押すと、最初のCと最新の音を同時に聞けます。リングは1オクターブを表し、上から時計回りに進みます。それぞれの音は、5度を1オクターブ内に折り返した位置にあります。5度を12回重ねると、B♯（赤）はCをわずかに越えた位置に着地します。この差がコンマです。2つの音が1秒に約3.5回うなるのが聞こえます。
+**Fifths**を1段ずつ上げて、Cから5度を重ねていきます。最初のCと最新の音が同時に鳴ります。リングは1オクターブを表し、上から時計回りに進みます。それぞれの音は、5度を1オクターブ内に折り返した位置にあります。5度を12回重ねると、B♯（赤）はCをわずかに越えた位置に着地します。この差がコンマです。2つの音が1秒に約3.5回うなるのが聞こえます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/stacking-fifths/index.html" title="Stacking fifths" allow="autoplay" loading="lazy" style="height: 384px"></iframe></div>
 
@@ -109,9 +109,9 @@ Dividing the octave into twelve steps is no arbitrary choice. It is the smallest
 | Major sixth 長6度 | 5:3 | 884.36 | 900 | +15.64 |
 | Minor sixth 短6度 | 8:5 | 813.69 | 800 | −13.69 |
 
-Choose an **Interval** and press **Play** to hear two tones, 220 Hz and the note above it, each with eight harmonics. Switch between **Pure** (the simple ratio) and **Equal** (the equal-tempered step). The plot shows half a second of the two harmonics that meet in the pure interval (for a major third, the 5th harmonic of the lower note and the 4th of the upper one, both near 1100 Hz) as yellow lines, and their sum as a red line. When the harmonics coincide, the sum keeps a steady size; when they don't, it swells and shrinks at the beat rate. The waves are drawn at a lower pitch than they sound, so each cycle is visible, but the swells keep their real rate: in equal temperament the major third beats almost nine times a second, while the fifth beats less than once. Equal temperament is a compromise: every key is equally usable, and every key is equally, slightly, out of tune.
+Choose an **Interval** to hear two tones, 220 Hz and the note above it, each with eight harmonics, and switch between **Pure** and **Equal**. The plot shows half a second of the two harmonics that meet in the pure interval (for a major third, the 5th harmonic of the lower note and the 4th of the upper one, both near 1100 Hz) and their sum. When the harmonics coincide, the sum keeps a steady size; when they don't, it swells and shrinks at the beat rate. The waves are drawn at a lower pitch than they sound, so each cycle is visible, but the swells keep their real rate: in equal temperament the major third beats almost nine times a second, while the fifth beats less than once. Equal temperament is a compromise: every key is equally usable, and every key is equally, slightly, out of tune.
 
-**Interval**を選んで**Play**を押すと、220 Hzとその上の音、それぞれ8つの倍音を持つ2つの音が聞こえます。**Pure**（単純な比）と**Equal**（平均律の段階）を切り替えてみましょう。グラフは、純正な音程で重なる2つの倍音（長3度では、低い音の5番目と高い音の4番目の倍音で、どちらも約1100 Hz）を黄色の線で、その和を赤い線で、0.5秒分示しています。倍音が一致していれば和の大きさは一定で、一致しなければ、うなりの速さで膨らんだり縮んだりします。それぞれの周期が見えるよう、波は実際より低い音高で描いていますが、膨らみの速さは実際のままです。平均律では、長3度は1秒に約9回うなり、5度は1回未満しかうなりません。平均律は妥協の産物です。どの調も等しく使え、どの調もわずかに等しく狂っています。
+**Interval**を選ぶと、220 Hzとその上の音、それぞれ8つの倍音を持つ2つの音が聞こえます。**Pure**と**Equal**を切り替えてみましょう。グラフは、純正な音程で重なる2つの倍音（長3度では、低い音の5番目と高い音の4番目の倍音で、どちらも約1100 Hz）とその和を、0.5秒分示しています。倍音が一致していれば和の大きさは一定で、一致しなければ、うなりの速さで膨らんだり縮んだりします。それぞれの周期が見えるよう、波は実際より低い音高で描いていますが、膨らみの速さは実際のままです。平均律では、長3度は1秒に約9回うなり、5度は1回未満しかうなりません。平均律は妥協の産物です。どの調も等しく使え、どの調もわずかに等しく狂っています。
 
 <div class="demo-wrap"><iframe src="/writing/demos/intervals/index.html" title="Intervals" allow="autoplay" loading="lazy" style="height: 272px"></iframe></div>
 

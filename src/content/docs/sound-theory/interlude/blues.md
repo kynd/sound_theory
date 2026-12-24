@@ -13,9 +13,9 @@ Work songs were sung by people working together: laying railroad track, cutting 
 
 労働歌は、線路を敷いたり、木を切ったり、綿を摘んだり、刑務所の労役をしたりと、一緒に働く人々が歌った歌です。歌は仲間の動きをそろえ、働き続ける力になりました。多くはコール・アンド・レスポンスの形をとります。リーダーが1行を歌い、仲間が答えます。ハンマーや斧は拍の上に振り下ろされ、歌はそのあいだに収まります。フィールド・ハラーは、同じ伝統のひとり歌の側で、自由なリズムで音と音のあいだを滑るように叫ぶ歌です。
 
-Press **Play** to hear a short call and response written for this page. The hammer falls on the first beat of every bar. Between the strokes the leader sings a two-bar call (pink), and the group answers in octaves (yellow). The tune uses only C, E♭, G, and B♭, notes of the C minor pentatonic scale (see [Other Scales](/other-scales)). The demo plays in C minor, as in the text; choose a **Key** to hear it in another minor key.
+The demo plays a short call and response written for this page. The hammer falls on the first beat of every bar. Between the strokes the leader sings a two-bar call (pink), and the group answers in octaves (yellow). The tune uses only C, E♭, G, and B♭, notes of the C minor pentatonic scale (see [Other Scales](/other-scales)).
 
-**Play**を押すと、このページのために書いた短いコール・アンド・レスポンスが聞こえます。ハンマーは毎小節の1拍目に振り下ろされます。そのあいだにリーダーが2小節のコール（ピンク）を歌い、仲間がオクターブで答えます（黄色）。旋律は、Cのマイナー・ペンタトニック（[その他の音階](/other-scales)を参照）の音であるC、E♭、G、B♭だけを使っています。デモは本文と同じくCマイナーで鳴りますが、**Key**を選ぶとほかの短調で聞けます。
+デモでは、このページのために書いた短いコール・アンド・レスポンスが聞こえます。ハンマーは毎小節の1拍目に振り下ろされます。そのあいだにリーダーが2小節のコール（ピンク）を歌い、仲間がオクターブで答えます（黄色）。メロディは、Cのマイナー・ペンタトニック（[その他の音階](/other-scales)を参照）の音であるC、E♭、G、B♭だけを使っています。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=work-song&key=minor" title="Call and response" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -46,9 +46,9 @@ A blues is often driven by a riff, a short figure repeated over and over and mov
 
 ブルースは、リフに引っぱられて進むことがよくあります。リフとは、何度も繰り返し、和音ごとに移して弾く短い音型です。代表的なものがブギのベースラインで、和音のルート、3度、5度、6度、短7度と上がって下りてきます。リズムは、長い8分音符と短い8分音符を交互に弾くシャッフルです（[リズムとフィール](/rhythm-and-feel)を参照）。F7の上では同じ形がFから、G7の上ではGから始まります。
 
-Press **Play** to hear the twelve bars in C at 92 BPM. The melody turns the work song's call and response above into an AAB verse: each line is a two-bar call and a softer two-bar answer, as an instrument would fill. The first call is repeated over IV, and the third line answers with a new call over V and IV. The melody is syncopated: it comes in just after the beat and pushes notes ahead of the bar line, so it rarely lands together with the chords (see [Syncopation and Anticipation](/syncopation)). The chart shows the form four bars to a line. Press a chord in the chart to hear it on its own. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+The melody in the demo turns the work song's call and response above into an AAB verse: each line is a two-bar call and a softer two-bar answer, as an instrument would fill. The first call is repeated over IV, and the third line answers with a new call over V and IV. The melody is syncopated: it comes in just after the beat and pushes notes ahead of the bar line, so it rarely lands together with the chords (see [Syncopation and Anticipation](/syncopation)).
 
-**Play**を押すと、12小節がC、92 BPMで鳴ります。旋律は、上の労働歌のコール・アンド・レスポンスをAABの1節にしたものです。どの行も2小節のコールと、楽器が間を埋めるような少し弱い2小節の答えからなります。最初のコールはIVの上で繰り返され、3行目はVとIVの上の新しいコールで答えます。旋律はシンコペーションしていて、拍のすぐあとから入ったり、小節線より前に音を食い込ませたりするので、和音と同時に鳴ることはほとんどありません（[シンコペーションとアンティシペーション](/syncopation)を参照）。表は1行に4小節ずつ形式を示します。表の和音を押すと、その和音だけを鳴らせます。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモのメロディは、上の労働歌のコール・アンド・レスポンスをAABの1節にしたものです。どの行も2小節のコールと、楽器が間を埋めるような少し弱い2小節の答えからなります。最初のコールはIVの上で繰り返され、3行目はVとIVの上の新しいコールで答えます。メロディはシンコペーションしていて、拍のすぐあとから入ったり、小節線より前に音を食い込ませたりするので、和音と同時に鳴ることはほとんどありません（[シンコペーションとアンティシペーション](/syncopation)を参照）。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=blues&view=chart&key" title="Twelve-bar blues" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -65,11 +65,11 @@ A common jazz blues adds a ii–V before each landmark. Bar 4 becomes Gm7–C7, 
 
 Charlie Parker ("Bird") went further in "[Blues for Alice](https://www.youtube.com/watch?v=G7USMqAH8qk)" (1951), whose changes are known as the Bird blues. It starts on a major seventh chord and falls through a chain of ii–Vs: Bm7♭5–E7 to Am7, D7, then Gm7–C7 into F7 in bar 5. From bar 6, another chain falls by half steps, Fm7–B♭7, Em7–A7, E♭m7–A♭7, landing on the ii–V in bars 9 and 10. There is hardly a bar of plain I, IV, or V left, yet it is still a blues: the landmarks arrive on time, and a melody over it still bends toward the blue notes.
 
-チャーリー・パーカー（「バード」）は「[Blues for Alice](https://www.youtube.com/watch?v=G7USMqAH8qk)」（1951年）でさらに先へ進み、そのコード進行はバード・ブルースとして知られています。メジャー・セブンスの和音で始まり、ii–Vの連鎖で下っていきます。Bm7♭5–E7からAm7、D7へ、そしてGm7–C7から5小節目のF7へ。6小節目からは別の連鎖がFm7–B♭7、Em7–A7、E♭m7–A♭7と半音ずつ下り、9〜10小節目のii–Vにたどり着きます。ただのI、IV、Vの小節はほとんど残っていませんが、それでもブルースです。目印は時間どおりに現れ、その上の旋律は今もブルー・ノートへと揺れます。
+チャーリー・パーカー（「バード」）は「[Blues for Alice](https://www.youtube.com/watch?v=G7USMqAH8qk)」（1951年）でさらに先へ進み、そのコード進行はバード・ブルースとして知られています。メジャー・セブンスの和音で始まり、ii–Vの連鎖で下っていきます。Bm7♭5–E7からAm7、D7へ、そしてGm7–C7から5小節目のF7へ。6小節目からは別の連鎖がFm7–B♭7、Em7–A7、E♭m7–A♭7と半音ずつ下り、9〜10小節目のii–Vにたどり着きます。ただのI、IV、Vの小節はほとんど残っていませんが、それでもブルースです。目印は時間どおりに現れ、その上のメロディは今もブルー・ノートへと揺れます。
 
-Choose an **Example** and press **Play**: the basic twelve-bar blues, the jazz blues, and the Bird blues, all in C at 132 BPM. The Roman numerals follow [Tension and Resolution](/tension-and-resolution): V7/ii is the dominant of ii, and ii7/IV the ii of a ii–V that leads to IV. As above, press a chord in the chart to hear it. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+The Roman numerals in the demo follow [Tension and Resolution](/tension-and-resolution): V7/ii is the dominant of ii, and ii7/IV the ii of a ii–V that leads to IV.
 
-**Example**を選んで**Play**を押すと、基本の12小節のブルース、ジャズ・ブルース、バード・ブルースが、どれもC、132 BPMで鳴ります。ローマ数字は[緊張と解決](/tension-and-resolution)の書き方にならっています。V7/iiはiiのドミナント、ii7/IVはIVへ向かうii–Vのiiです。上と同じように、表の和音を押すと、その和音を鳴らせます。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモのローマ数字は[緊張と解決](/tension-and-resolution)の書き方にならっています。V7/iiはiiのドミナント、ii7/IVはIVへ向かうii–Vのiiです。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-blues&view=chart&key" title="Jazz blues" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

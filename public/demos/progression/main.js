@@ -1,14 +1,14 @@
 import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
 import { createInstrument } from '../../lib/audio/instruments.js';
 import { EffectChain, EFFECTS } from '../../lib/audio/effects.js';
-import { PROGRESSION_SETS, ProgressionPlayer, progressionSounds, transposeProgression, transposeSymbol, withSevenths, withoutTensions, withSwing } from '../../lib/audio/chords.js';
+import { PROGRESSION_SETS, ProgressionPlayer, progressionSounds, transposeProgression, transposeSymbol, chordPitchClasses, withSevenths, withoutTensions, withSwing } from '../../lib/audio/chords.js';
 import { ROOTS, MINOR_ROOTS } from '../../lib/audio/scales.js';
 import { Keyboard } from '../../lib/demo/Keyboard.js';
 import { ScalePads } from '../../lib/demo/ScalePads.js';
 import { ProgressionView } from '../../lib/demo/ProgressionView.js';
 import { ChordChart } from '../../lib/demo/ChordChart.js';
 import { GrooveView } from '../../lib/demo/GrooveView.js';
-import { addSelect, addReadout, addBeatSplit, addRange, addCheckbox, unwrap } from '../../lib/demo/controls.js';
+import { addSelect, addChoice, addReadout, addBeatSplit, addRange, addCheckbox, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
 // Which progressions to offer: ?set= names a set in PROGRESSION_SETS, and ?example= picks
@@ -20,31 +20,35 @@ import { wirePlayButton } from '../../lib/demo/panel.js';
 // whose progressions have seventh chords gets a 7th checkbox that switches to them, and
 // one whose chords name their chord scales shows the scale over the sounding chord.
 // A progression with `generate` (a function returning a new melody) gets a New line
-// button that replaces its melody; one with `vary` changes on every pass. A set whose
-// progressions are written in even eighths (`swing`) gets a Swing control for the timing
-// of each pair. ?tempo adds a Tempo slider (BPM), which also changes the tempo while
+// button that replaces its melody; one with `vary` changes on every pass. One with
+// `phrases` (fields that replace its own) gets a pair of buttons, Scales and Phrases, to
+// choose between its scales and improvised phrases. A set whose progressions are written in even eighths (`swing`) gets
+// a Timing control for where each pair falls. ?tempo adds a Tempo slider (BPM), which also changes the tempo while
 // playing and keeps its value when another example is chosen.
-// ?play is for playing along: the keyboard sits higher, and a Phrase toggle turns the
-// written melody off to leave a backing track. ?pads is for improvising over a
+// ?backing adds a Backing checkbox, on by default, that leaves the melody alone when off.
+// ?pads is for improvising over a
 // backing track, in a layout of its own: the chord names across the top, a full-width
 // keyboard showing the sounding chord (without its bass) in yellow and the notes being
 // played in pink, and square pads (ScalePads) with the panel beside them. The pads hold
-// every scale of the progression's `playScales`, stacked.
+// every scale of the progression's `playScales`, stacked; with `chordTones`, the pads of
+// the notes in the sounding chord are yellow too.
 const params = new URLSearchParams(location.search);
 const SET = PROGRESSION_SETS[params.get('set')] ?? PROGRESSION_SETS.diatonic;
 const ONLY = (params.get('example')?.split(',') ?? []).map(id => SET.find(p => p.id === id)).filter(Boolean);
 const PROGRESSIONS = ONLY.length ? ONLY : SET;
 const movable = params.has('roots') || params.has('key');
 const keyNames = params.get('key') === 'minor' ? MINOR_ROOTS : ROOTS;
-let progressionId = PROGRESSIONS[0].id, root = PROGRESSIONS[0].key ?? 'C', sevenths = false, tensions = true, phrase = true;
+let progressionId = PROGRESSIONS[0].id, root = PROGRESSIONS[0].key ?? 'C', sevenths = false, tensions = true, phrases = false;
 // Where each pair of eighth notes falls, for a progression written in even eighths
-// (`swing`, see withSwing); the Swing control moves it, and choosing an example resets it.
+// (`swing`, see withSwing); the Timing control moves it, and choosing an example resets it.
 let swing = PROGRESSIONS[0].swing ?? null;
 // The Tempo slider's value (?tempo), or null to play each progression at its own tempo.
 let tempo = params.has('tempo') ? PROGRESSIONS[0].tempo : null;
-const playAlong = params.has('play');
 const usePads = params.has('pads');
 const View = usePads ? ChordChart : { chart: ChordChart, groove: GrooveView }[params.get('view')] ?? ProgressionView;
+
+// On a phone, a chart of three lines needs more height than a piano roll.
+if (params.get('view') === 'chart') document.querySelector('.demo-layout').style.setProperty('--stage', '320px');
 
 const master = new MasterBus();
 
@@ -102,7 +106,7 @@ const instrument = ({ id, level = 0, part = '' }) => {
     }
     return instruments.get(key);
 };
-const sounds = PROGRESSIONS.flatMap(p => Object.entries(progressionSounds(p))
+const sounds = PROGRESSIONS.flatMap(p => (p.phrases ? [p, p.phrases] : [p])).flatMap(p => Object.entries(progressionSounds(p))
     .filter(([, sound]) => sound).map(([part, sound]) => ({ ...sound, part })));
 if (PROGRESSIONS.some(p => p.drums)) sounds.push({ id: 'drums' });
 
@@ -128,6 +132,7 @@ const player = new ProgressionPlayer(instrument({ id: 'piano' }), {
         view.setChord(i);
         // With pads the keyboard shows the chord for as long as it lasts, whatever its rhythm.
         chordNotes = i < 0 ? [] : usePads ? player.voicings[i].upper : player.chordNotes(i);
+        lightPads(i);
         light();
     },
     // The notes come with each event, so they stay right across a swap (`vary`).
@@ -154,13 +159,15 @@ const player = new ProgressionPlayer(instrument({ id: 'piano' }), {
     // the view follows when it starts.
     onLoop: seconds => {
         const base = PROGRESSIONS.find(p => p.id === progressionId);
-        if (!base.vary) return;
+        const now = phrases && base.phrases ? base.phrases : base;
+        if (!now.vary) return;
         // A new object, not the old one changed in place: the view still draws the old
         // one (it may be the very same object) until the new pass starts.
-        PROGRESSIONS[PROGRESSIONS.indexOf(base)] = { ...base, ...base.vary() };
+        const next = { ...now, ...now.vary() };
+        PROGRESSIONS[PROGRESSIONS.indexOf(base)] = now === base ? next : { ...base, phrases: next };
         player.swap(currentProgression());
-        const { progression, voicings } = player;
-        setTimeout(() => view.update(progression, voicings), seconds * 1000);
+        // What the player has by then, in case another example or key was chosen meanwhile.
+        setTimeout(() => view.update(player.progression, player.voicings), seconds * 1000);
     },
 });
 
@@ -179,19 +186,20 @@ const view = new View(document.getElementById('canvas'), {
         notes.forEach(midi => player.instrument.noteOn(midi, 0.5));
         showScale(i);
         view.setChord(i);
+        lightPads(i);
         light();
     },
     onRelease: i => {
         player.voicings[i].notes.forEach(midi => player.instrument.noteOff(midi));
         chordNotes = [];
         view.setChord(-1);
+        lightPads(-1);
         showScale(-1);
         light();
     },
 });
 
 const keyEl = document.getElementById('keyboard');
-const high = playAlong || usePads;
 /** Handlers for one input (keyboard or pads); with pads, the keyboard shows both's notes. */
 const held = [];
 const input = () => {
@@ -204,7 +212,7 @@ const input = () => {
     };
 };
 const keyboard = new Keyboard(keyEl, {
-    low: high ? 48 : 36, octaves: high ? 3 : 4, computerKeys: !usePads, ...input(),
+    low: usePads ? 48 : 36, octaves: usePads ? 3 : 4, computerKeys: !usePads, ...input(),
 });
 let pads = null;
 if (usePads) {
@@ -216,9 +224,14 @@ if (usePads) {
     keyEl.after(row);
     pads = new ScalePads(padEl, input());
 }
-/** The chosen progression, in the chosen key, with sevenths and melody as toggled. */
+/** Lights the pads of every note chord `i` names, even one its voicing leaves out (-1 for none), for a progression with `chordTones`. */
+const lightPads = i => {
+    if (player.progression.chordTones) pads?.setLit(i < 0 ? [] : chordPitchClasses(player.progression.chords[i].symbol));
+};
+/** The chosen progression, in the chosen key, with sevenths as toggled. */
 function currentProgression() {
-    const base = PROGRESSIONS.find(p => p.id === progressionId);
+    const chosen = PROGRESSIONS.find(p => p.id === progressionId);
+    const base = phrases && chosen.phrases ? { ...chosen, ...chosen.phrases } : chosen;
     // The Key select names the first example's key; others written in another key (A
     // minor beside C major) move by the same interval.
     const firstKey = PROGRESSIONS[0].key ?? 'C';
@@ -226,8 +239,7 @@ function currentProgression() {
     const swung = base.swing ? withSwing(base, swing ?? base.swing) : base;
     const colored = tensions ? swung : withoutTensions(swung);
     const moved = transposeProgression(sevenths ? withSevenths(colored) : colored, target);
-    const timed = tempo ? { ...moved, tempo } : moved;
-    return phrase ? timed : { ...timed, melody: [] };
+    return tempo ? { ...moved, tempo } : moved;
 }
 
 function useProgression() {
@@ -246,7 +258,20 @@ function useProgression() {
 }
 
 const controls = document.getElementById('controls');
-// With a Swing control, the menu also has Custom, which it shows once a handle is
+if (PROGRESSIONS.some(p => p.phrases)) {
+    addChoice(controls, {
+        options: [{ value: 'scales', label: 'Scales' }, { value: 'phrases', label: 'Phrases' }],
+        value: 'scales',
+        onChange: value => {
+            // While playing, it starts again with the other line, to compare them.
+            const wasPlaying = player.playing;
+            phrases = value === 'phrases';
+            useProgression();
+            if (wasPlaying) { startAudio(); player.start(); syncPlay?.(); }
+        },
+    });
+}
+// With a Timing control, the menu also has Custom, which it shows once a handle is
 // dragged: the chosen example keeps playing, at the dragged timing.
 const hasSwing = PROGRESSIONS.some(p => p.swing);
 let exampleSelect = null;
@@ -273,13 +298,13 @@ if (movable) {
         onChange: name => { root = name; useProgression(); },
     });
 }
-// The Swing control: one beat, with handles for where the two eighth notes of each pair
-// fall (the first at or after the beat). Moving them while playing changes the timing at
+// The Timing control: one beat, with handles for where the two eighth notes of each pair
+// fall (the first as much as a tenth of a beat ahead of it). Moving them while playing changes the timing at
 // once, without restarting, and turns the Example menu to Custom.
 let swingSplit = null;
 if (hasSwing) {
     swingSplit = addBeatSplit(controls, {
-        label: 'Swing', first: swing.first, second: swing.second,
+        label: 'Timing', first: swing.first, second: swing.second, early: 0.1,
         onChange: (first, second) => {
             swing = { first, second };
             if (exampleSelect) exampleSelect.value = 'custom';
@@ -294,6 +319,9 @@ if (tempo) {
         label: 'Tempo', min: 60, max: 280, step: 1, value: tempo,
         onChange: v => { tempo = v; player.setTempo(v); },
     });
+}
+if (params.has('backing')) {
+    addCheckbox(controls, { label: 'Backing', checked: true, onChange: on => player.setBacking(on) });
 }
 // The chord scale over the sounding chord, named from the chord's root ("G altered").
 let showScale = () => {};
@@ -345,19 +373,6 @@ if (PROGRESSIONS.some(p => p.generate)) {
     const divider = document.createElement('div');
     divider.className = 'dp-divider';
     controls.append(divider, button);
-}
-if (playAlong && PROGRESSIONS.some(p => p.melody?.length)) {
-    const toggle = document.createElement('button');
-    toggle.className = 'dp-toggle active';
-    toggle.textContent = 'Phrase';
-    toggle.addEventListener('click', () => {
-        phrase = !phrase;
-        toggle.classList.toggle('active', phrase);
-        useProgression();
-    });
-    const divider = document.createElement('div');
-    divider.className = 'dp-divider';
-    controls.append(divider, toggle);
 }
 unwrap(controls);
 

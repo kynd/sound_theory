@@ -10,9 +10,9 @@ Analyzing a song means asking what each chord is doing: which key it points to, 
 
 「Stella by Starlight」は、ヴィクター・ヤングが映画『The Uninvited』（1944年）のために書いた曲で、チャーリー・パーカー、マイルス・デイヴィスをはじめ多くのミュージシャンが録音したあと、最もよく演奏されるジャズ・スタンダードのひとつになりました。調はB♭ですが、B♭から遠いEm7♭5で始まり、B♭にはときどきしか着きません。曲の多くは、指しているように見えるところとは別の場所へ向かうii–Vを通って動きます。そのため、分析の題材として好まれ、即興演奏者にとっては難題になっています。下の和音はよく演奏されるコード進行で、出版されている譜面によって細部が少しずつ違います。
 
-In every demo, choose an **Example** to pick a reading and press **Play**. The band plays the chords, and over each one the soloist's line runs up the chord scale that reading suggests, in eighth notes; **Scale** names it, and the Roman numerals under the chords follow the reading. The melody of the song is not played. The demos play in B♭, as in the text; choose a **Key** to hear them in another key.
+In every demo, choose an **Example** to pick a reading. The Roman numerals under the chords follow the reading, and so do the chord scales the soloist's line is made from. **Scales** runs up the scale of each chord, so you can hear its notes plainly, and **Phrases** improvises with the same scales, by the rules and dice of [Random Rolls](/outlining-changes#random-rolls), with a new phrase each time around. The melody of the song is not played.
 
-どのデモでも、**Example**で読み方を選んで**Play**を押してみましょう。バンドが和音を弾き、それぞれの和音の上で、その読み方が示すコード・スケールをソリストの旋律が8分音符で上っていきます。**Scale**にはその名前が表示され、和音の下のローマ数字はその読み方にしたがいます。曲の旋律は鳴りません。デモは本文と同じくB♭で鳴りますが、**Key**を選ぶとほかの調で聞けます。
+どのデモでも、**Example**で読み方を選べます。和音の下のローマ数字も、ソリストの旋律のもとになるコード・スケールも、その読み方にしたがいます。**Scales**はそれぞれの和音の音階をそのまま上るので、音階の音がはっきり聞こえます。**Phrases**は同じ音階を使い、[ランダムに組み合わせる](/outlining-changes#random-rolls)のルールとサイコロで即興し、繰り返すたびに新しいフレーズになります。曲のメロディは鳴りません。
 
 # Bars 1–8
 # 1〜8小節

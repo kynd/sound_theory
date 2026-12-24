@@ -17,9 +17,9 @@ One approach is to repeat a pattern that includes the mode's characteristic note
 
 ひとつの方法は、モードの特徴的な音を含むパターンを繰り返すことです。**Dorian vamp**では、Dm13にDドリアンを特徴づける長6度のBが含まれ、ウォーキング・ベースがDに戻ることで音の中心を定めます。**Lydian vamp**では、Fmaj9(♯11)に、Fリディアンを特徴づける上がった4度のBが含まれています。
 
-Modal harmony can move freely, too. Musicians often use **quartal voicings**—built from fourths—to create an open sound without emphasizing conventional functional chords. In the **Quartal chords** example, inspired by "[So What](https://www.youtube.com/watch?v=zqNTltOGh5c)" from *Kind of Blue*, four notes a fourth apart (D–G–C–F) move together over the same walking bass. The voicing moves from D up a step to E and back, then down a half step to C♯ and back. The C♯ voicing briefly steps outside D Dorian before returning to D, while the bass keeps D as the center. Each voicing is labeled by its lowest note.
+Modal harmony can move freely, too. Musicians often use **quartal voicings**—built from fourths—to create an open sound without emphasizing conventional functional chords. In the **Quartal chords** example, inspired by "[So What](https://www.youtube.com/watch?v=zqNTltOGh5c)" from *Kind of Blue*, four notes a fourth apart (D–G–C–F) move together over the same walking bass. The C♯ voicing briefly steps outside D Dorian before returning to D, while the bass keeps D as the center. Each voicing is labeled by its lowest note.
 
-モード的な和声は、さらに自由に動くこともあります。奏者は、従来の機能和声を強調せず、開放的な響きを生み出すために、4度を積み重ねた**クォータル・ボイシング**をよく使います。『Kind of Blue』の「[So What](https://www.youtube.com/watch?v=zqNTltOGh5c)」を参考にした**Quartal chords**（4度堆積和音）の例では、4度ずつ離れた4つの音（D–G–C–F）が、同じウォーキング・ベースに合わせてひとまとまりで動きます。ボイシングは、Dから全音上のEへ動いて戻り、次に半音下のC♯へ動いて戻ります。C♯のボイシングは、Dドリアンの外へ一時的に出てDに戻るクロマティックな寄り道です。その間もベースはDを中心に保ちます。それぞれのボイシングは、最低音をもとに名付けられています。
+モード的な和声は、さらに自由に動くこともあります。奏者は、従来の機能和声を強調せず、開放的な響きを生み出すために、4度を積み重ねた**クォータル・ボイシング**をよく使います。『Kind of Blue』の「[So What](https://www.youtube.com/watch?v=zqNTltOGh5c)」を参考にした**Quartal chords**（4度堆積和音）の例では、4度ずつ離れた4つの音（D–G–C–F）が、同じウォーキング・ベースに合わせてひとまとまりで動きます。C♯のボイシングは、Dドリアンの外へ一時的に出てDに戻るクロマティックな寄り道です。その間もベースはDを中心に保ちます。それぞれのボイシングは、最低音をもとに名付けられています。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=non-functional&example=dorian-vamp,lydian-vamp,quartal&key" title="Modes" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -32,13 +32,13 @@ A **pedal point** holds or repeats one bass note while the chords above it chang
 # Parallel Motion
 # 平行移動
 
-**Planing** moves one chord shape in parallel. In the demo, the chords move beyond a single key: C, D, E, F♯ major and back. Debussy used it throughout his music. "[La cathédrale engloutie](https://www.youtube.com/watch?v=YIAm3AvG5ok)" (1910) rises in parallel fifths at the start and later moves whole chords, even dominant sevenths, as blocks, so none of them pulls toward a resolution.
+**Planing** moves one chord shape in parallel. In the demo, the chords move beyond a single key. Debussy used it throughout his music. "[La cathédrale engloutie](https://www.youtube.com/watch?v=YIAm3AvG5ok)" (1910) rises in parallel fifths at the start and later moves whole chords, even dominant sevenths, as blocks, so none of them pulls toward a resolution.
 
-**Planing**（平行和音）は、ひとつの和音の形を平行に動かします。デモの例では、C、D、E、F♯のメジャーと上がって戻り、和音はひとつの調に収まりません。ドビュッシーはこれを多くの曲で使いました。「[La cathédrale engloutie](https://www.youtube.com/watch?v=YIAm3AvG5ok)」（1910年）は、冒頭で平行する5度を重ねて上がり、のちには和音全体を、ドミナント・セブンスでさえ塊のまま動かすので、どの和音も解決へ向かって引かれません。
+**Planing**（平行和音）は、ひとつの和音の形を平行に動かします。デモの例では、和音はひとつの調に収まりません。ドビュッシーはこれを多くの曲で使いました。「[La cathédrale engloutie](https://www.youtube.com/watch?v=YIAm3AvG5ok)」（1910年）は、冒頭で平行する5度を重ねて上がり、のちには和音全体を、ドミナント・セブンスでさえ塊のまま動かすので、どの和音も解決へ向かって引かれません。
 
-**Constant structure** applies the same idea to richer chords: one chord type moves freely. In the example, a minor seventh chord with a bass note a fifth below its root (Am7/D, or D9sus4) moves from D to F, back to D, then to E♭. Herbie Hancock's "[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)" (1965) is built on suspended chords like these and is often heard as a modal piece. Because a sus chord replaces the 3rd with a 4th, it contains no tritone and creates no pull toward resolution. Players can therefore improvise using a mode that fits each chord. For example, Am7/D can be interpreted as D Mixolydian.
+**Constant structure** applies the same idea to richer chords: one chord type moves freely. In the example, it is a minor seventh chord with a bass note a fifth below its root (Am7/D, or D9sus4). Herbie Hancock's "[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)" (1965) is built on suspended chords like these and is often heard as a modal piece. Because a sus chord replaces the 3rd with a 4th, it contains no tritone and creates no pull toward resolution. Players can therefore improvise using a mode that fits each chord. For example, Am7/D can be interpreted as D Mixolydian.
 
-**Constant structure**（コンスタント・ストラクチャー）は、同じ考え方をより豊かな和音に応用し、同じ種類の和音を自由に動かすものです。例では、ルートの5度下の音をベースに置いたマイナー・セブンス（Am7/D、つまりD9sus4）が、DからFへ、Dに戻り、さらにE♭へ動きます。ハービー・ハンコックの「[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)」（1965年）は、こうしたサスペンデッド・コードでできており、モード的な曲として聴かれることもよくあります。3度の代わりに4度を置くサスペンデッド・コードにはトライトーンがなく、解決へ向かう力もありません。そのため奏者は、それぞれの和音に合うモードを使って即興演奏できます。たとえば、Am7/DはDミクソリディアンとして解釈できます。
+**Constant structure**（コンスタント・ストラクチャー）は、同じ考え方をより豊かな和音に応用し、同じ種類の和音を自由に動かすものです。例では、ルートの5度下の音をベースに置いたマイナー・セブンス（Am7/D、つまりD9sus4）を動かしています。ハービー・ハンコックの「[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)」（1965年）は、こうしたサスペンデッド・コードでできており、モード的な曲として聴かれることもよくあります。3度の代わりに4度を置くサスペンデッド・コードにはトライトーンがなく、解決へ向かう力もありません。そのため奏者は、それぞれの和音に合うモードを使って即興演奏できます。たとえば、Am7/DはDミクソリディアンとして解釈できます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=non-functional&example=planing,constant-structure&key" title="Parallel motion" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -49,9 +49,9 @@ Chords can also move with a clear logic that has nothing to do with V–I: throu
 
 和音は、V–Iとは関係のない、はっきりした論理で動くこともあります。共有する音と、できるだけ小さく動く声部によってです。**Chromatic mediants**（クロマティック・メディアント）は、3度離れた同じ種類の和音で、共有する音は1つだけです。たとえばCとE、CmとA♭mです。共通音が耳をつなぎとめるあいだにほかの音が大きく動き、突然の色の変化が生まれます。映画音楽でよく使われる動きです（[緊張と解決](/tension-and-resolution)、長3度離れた調については[コルトレーン・チェンジ](/coltrane-changes)を参照）。例では、CmがE♭を通ってA♭mへ、Gを通ってEmへ動きます。
 
-Neo-Riemannian theory, developed from the 1980s out of ideas of Hugo Riemann, describes such moves as small operations on a triad. P (parallel) turns C into Cm by moving the 3rd a half step; L (leading-tone exchange) turns C into Em by moving the root down a half step; R (relative) turns C into Am by moving the 5th up a whole step. In **One note at a time**, P and L alternate, C, Cm, A♭, A♭m, E, Em, and back to C, with one note moving a half step at each change. Film scores often move this way.
+Neo-Riemannian theory, developed from the 1980s out of ideas of Hugo Riemann, describes such moves as small operations on a triad. P (parallel) turns C into Cm by moving the 3rd a half step; L (leading-tone exchange) turns C into Em by moving the root down a half step; R (relative) turns C into Am by moving the 5th up a whole step. In **One note at a time**, P and L alternate, with one note moving a half step at each change. Film scores often move this way.
 
-ネオ・リーマン理論は、フーゴー・リーマンの考えをもとに1980年代から発展した理論で、こうした動きをトライアドへの小さな操作として説明します。P（平行）は3度を半音動かしてCをCmに、L（導音交換）はルートを半音下げてCをEmに、R（関係）は5度を全音上げてCをAmに変えます。**One note at a time**ではPとLが交互に起こり、C、Cm、A♭、A♭m、E、Em、そしてCへ戻ります。どの変化でも、1つの音が半音動くだけです。映画音楽は、よくこうした動き方をします。
+ネオ・リーマン理論は、フーゴー・リーマンの考えをもとに1980年代から発展した理論で、こうした動きをトライアドへの小さな操作として説明します。P（平行）は3度を半音動かしてCをCmに、L（導音交換）はルートを半音下げてCをEmに、R（関係）は5度を全音上げてCをAmに変えます。**One note at a time**ではPとLが交互に起こります。どの変化でも、1つの音が半音動くだけです。映画音楽は、よくこうした動き方をします。
 
 Loops of two to four chords with no dominant, common in R&B and neo-soul, circle without driving forward. In the **Two-chord loop**, Fmaj7 and Em7 alternate; neither leads to the other, so the music floats in place (see [Diatonic Progression Examples](/diatonic-progressions) for four-chord loops).
 
@@ -62,9 +62,9 @@ R&Bやネオ・ソウルでよく使われる、ドミナントのない2〜4個
 # Harmony from the Melody
 # 旋律からの和声
 
-Chords can also be chosen for each melody note, for the color they give it, rather than from a key. In **Following the melody**, a falling line E, D, C, B is harmonized with each note as the third of a major seventh chord, so the chords move in parallel with the melody: Cmaj7, B♭maj7, A♭maj7, Gmaj7. Freer approaches pick any chord that contains the melody note and sounds right, a common way of working in contemporary jazz, pop, and film music. In **One note, many chords**, the melody holds G while the chords change: G is the 5th of Cmaj7, the 3rd of E♭maj7, the 7th of A♭maj7, and the 9th of Fmaj7, and each chord gives it a different color. The melody is drawn in pink.
+Chords can also be chosen for each melody note, for the color they give it, rather than from a key. In **Following the melody**, a falling line E, D, C, B is harmonized with each note as the third of a major seventh chord, so the chords move in parallel with the melody. Freer approaches pick any chord that contains the melody note and sounds right, a common way of working in contemporary jazz, pop, and film music. In **One note, many chords**, the melody holds G while the chords change: G is the 5th of Cmaj7, the 3rd of E♭maj7, the 7th of A♭maj7, and the 9th of Fmaj7, and each chord gives it a different color.
 
-和音は、調から選ぶのではなく、旋律のそれぞれの音に与える色で選ぶこともできます。**Following the melody**では、下がっていく線E、D、C、Bのそれぞれの音を、メジャー・セブンスの3度として和声づけています。そのため、和音は旋律と平行に動きます。Cmaj7、B♭maj7、A♭maj7、Gmaj7です。より自由な方法では、旋律の音を含み、しっくりくる和音なら何でも選びます。現代のジャズ、ポップス、映画音楽でよく使われる方法です。**One note, many chords**では、旋律がGを保つあいだに和音が変わります。GはCmaj7の5度、E♭maj7の3度、A♭maj7の7度、Fmaj7の9度で、和音ごとに違う色を帯びます。旋律はピンクで描かれます。
+和音は、調から選ぶのではなく、旋律のそれぞれの音に与える色で選ぶこともできます。**Following the melody**では、下がっていく線E、D、C、Bのそれぞれの音を、メジャー・セブンスの3度として和声づけています。そのため、和音は旋律と平行に動きます。より自由な方法では、旋律の音を含み、しっくりくる和音なら何でも選びます。現代のジャズ、ポップス、映画音楽でよく使われる方法です。**One note, many chords**では、旋律がGを保つあいだに和音が変わります。GはCmaj7の5度、E♭maj7の3度、A♭maj7の7度、Fmaj7の9度で、和音ごとに違う色を帯びます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=non-functional&example=parallel-melody,one-note&key" title="Harmony from the melody" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

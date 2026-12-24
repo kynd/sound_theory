@@ -2,39 +2,64 @@
 title: "Improvising on Two-Fives ツー・ファイブで即興する"
 slug: two-five-improvisation
 ---
-The ii–V–I is the most common progression in jazz (see [Tension and Resolution](/tension-and-resolution)), and most of the vocabulary of jazz improvisation was built over it. The ii and the I are fairly stable; the V is where the tension lives, and where players have the most choices. This page pairs a scale with each chord, the way jazz teaching usually does, and then plays phrases that keep the same ii and change only what happens over V.
+The ii–V–I is the most common progression in jazz (see [Tension and Resolution](/tension-and-resolution)), and most of the vocabulary of jazz improvisation was built over it. The ii and the I are fairly stable; the V is where the tension lives, and where players have the most choices.
 
-ii–V–Iはジャズで最もよく使われる進行で（[緊張と解決](/tension-and-resolution)を参照）、ジャズの即興の語彙の多くは、この進行の上で生まれました。iiとIは比較的安定していて、緊張が宿るのはVです。ミュージシャンの選択肢がいちばん多いのもVです。このページでは、ジャズの教え方でふつう行われるように、それぞれの和音に音階を組み合わせ、そのあと、同じiiのままVの上だけを変えたフレーズを鳴らします。
+ii–V–Iはジャズで最もよく使われる進行で（[緊張と解決](/tension-and-resolution)を参照）、ジャズの即興の語彙の多くは、この進行の上で生まれました。iiとIは比較的安定していて、緊張が宿るのはVです。ミュージシャンの選択肢がいちばん多いのもVです。
 
-# Common Pairs of Scales
-# よく使われる音階の組み合わせ
+The demo pairs a scale with each chord, the way jazz teaching usually does. **Scales** runs through each scale so you can hear its notes. A scale is only raw material, though, and a phrase picks a path through it: **Phrases** improvises with the same scales, by the rules and dice of [Random Rolls](/outlining-changes#random-rolls), with a new phrase each time around.
 
-In major, the plainest choice is the key's own scale heard from each chord: D Dorian over Dm7, G Mixolydian over G7, and C Ionian (the major scale) over Cmaj7, all white keys in C. Over G7, though, players often want more tension. The altered scale (from A♭ melodic minor) adds every altered tension, ♭9, ♯9, ♭5, and ♯5. The half-whole diminished scale (G, A♭, B♭, B, C♯, D, E, F) gives ♭9, ♯9, ♯11, and the natural 13. Over a tritone substitute, D♭7 in place of G7, D♭ Lydian dominant has the same notes as G altered. In minor, Dm7♭5 takes D Locrian or Locrian ♮2, and G7 takes the Phrygian dominant of C harmonic minor or the altered scale, resolving to C minor (see [Minor Chord Scales](/minor-chord-scales)).
+デモでは、ジャズの教え方でふつう行われるように、それぞれの和音に音階を組み合わせています。**Scales**は音階を順に弾くので、どんな音が入っているかを聴き取れます。ただし、音階は素材にすぎず、その中を通る道筋を選ぶのがフレーズです。**Phrases**は同じ音階を使い、[ランダムに組み合わせる](/outlining-changes#random-rolls)のルールとサイコロで即興し、繰り返すたびに新しいフレーズになります。
 
-長調で最も素直な選択は、その調の音階をそれぞれの和音から聞いたものです。Dm7の上ではDドリアン、G7の上ではGミクソリディアン、Cmaj7の上ではCイオニアン（長音階）で、Cではどれも白鍵です。しかしG7の上では、もっと緊張がほしいことがよくあります。オルタード・スケール（A♭のメロディック・マイナー（旋律的短音階）から）は、♭9、♯9、♭5、♯5という変化テンションをすべて加えます。ハーフ・ホール・ディミニッシュ・スケール（G、A♭、B♭、B、C♯、D、E、F）は、♭9、♯9、♯11、そしてナチュラル13度を与えます。G7の代わりにD♭7を使う裏コードの上では、D♭リディアン・ドミナントがGオルタードと同じ音になります。短調では、Dm7♭5にDロクリアンかロクリアン♮2を、G7にCのハーモニック・マイナー（和声的短音階）のフリジアン・ドミナントかオルタードを使い、Cマイナーへ解決します（[マイナーのコード・スケール](/minor-chord-scales)を参照）。
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=two-five-improvisation&key" title="Scales and phrases over the ii–V–I" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
-Choose an **Example** and press **Play** to hear each pair. Each chord is held while its scale runs up over it in eighth notes, and **Scale** names the scale being played. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+# In Major
+# 長調
 
-**Example**を選んで**Play**を押すと、それぞれの組み合わせが聞けます。和音を鳴らしたまま、その上で音階が8分音符で上がっていき、**Scale**にはいま弾いている音階の名前が表示されます。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+The major examples repeat ii–V–I–VI7, and only what happens over V changes. The other scales stay the same: D Dorian over Dm7, C Ionian (the major scale) over Cmaj7, and A Phrygian dominant, from D harmonic minor, over A7. The A7 is the [secondary dominant](/secondary-dominants) of the ii and leads back to it.
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=two-five-scales&key" title="Scales over the ii–V–I" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+長調の例はii–V–I–VI7を繰り返し、変わるのはVの上だけです。ほかの音階はいつも同じで、Dm7の上ではDドリアン、Cmaj7の上ではCイオニアン（長音階）、A7の上ではDのハーモニック・マイナー（和声的短音階）から来るAフリジアン・ドミナントを使います。A7はiiの[セカンダリー・ドミナント](/secondary-dominants)で、iiへ戻る流れを作ります。
 
-# Phrases over V
-# Vの上のフレーズ
+**Mixolydian.** The plainest choice: G Mixolydian over G7 stays inside the key. Listen for F, the 7th of G7, falling to E on Cmaj7.
 
-A scale is raw material; a phrase picks a path through it. The phrases below all start with the same line over Dm7, chord tones on the beats, and then change only the bar of G7. **Mixolydian** stays inside the key and walks down to F, the 7th of G7, which falls to E on Cmaj7. **Altered** runs down from A♭, the ♭9, through the altered tensions, and lands on G. **Half-whole diminished** walks down the diminished scale with B, D, F, and A♭ on the beats, the notes of Bdim7.
+**Mixolydian。** 最も素直な選択です。G7の上のGミクソリディアンは、調の中にとどまります。G7の7度であるFが、Cmaj7のEへ下がるところに耳を傾けてみましょう。
 
-音階は素材であり、フレーズはその中を通る道筋です。下のフレーズは、どれもDm7の上の同じ旋律（拍の上に和音の音）で始まり、G7の小節だけを変えています。**Mixolydian**は調の中にとどまり、G7の7度であるFまで下りて、FがCmaj7のEへ下がります。**Altered**は♭9のA♭から変化テンションを通って下り、Gに着地します。**Half-whole diminished**はディミニッシュ・スケールを下り、拍の上にBdim7の音であるB、D、F、A♭を置きます。
+**Altered.** The G altered scale, from A♭ melodic minor, adds every altered tension: ♭9, ♯9, ♭5, and ♯5. They pull toward the notes of Cmaj7 by half steps, such as A♭, the ♭9, to G.
 
-A simple and very common trick is to think of the diminished seventh chord a half step above the root of V. Over G7, that is A♭dim7 (A♭, B, D, F): G7 with a flat 9th and without its root. Its arpeggio is easy to play in any key, and it brings the ♭9 tension without any other scale. **Diminished, half step up** climbs and falls through A♭dim7 over G7 and resolves to C. Finally, **Harmonic minor** plays the minor ii–V–i: D Locrian over Dm7♭5, G Phrygian dominant over G7, with F falling to E♭ on Cm6.
+**Altered。** A♭のメロディック・マイナー（旋律的短音階）から来るGオルタード・スケールは、♭9、♯9、♭5、♯5という変化テンションをすべて加えます。♭9のA♭からGへのように、半音でCmaj7の音へ向かいます。
 
-簡単でとてもよく使われる工夫が、Vのルートの半音上のディミニッシュ・セブンスを思い浮かべることです。G7の上では、それはA♭dim7（A♭、B、D、F）、つまりルートのないG7(♭9)です。このアルペジオはどの調でも弾きやすく、ほかの音階を使わずに♭9の緊張をもたらします。**Diminished, half step up**は、G7の上でA♭dim7を上って下り、Cへ解決します。最後の**Harmonic minor**は短調のii–V–iで、Dm7♭5の上にDロクリアン、G7の上にGフリジアン・ドミナントを使い、FがCm6のE♭へ下がります。
+**Half-whole diminished.** This scale (G, A♭, B♭, B, C♯, D, E, F) also has the ♭9 and ♯9, along with the ♯11, but keeps the natural 13, E. It contains B, D, F, and A♭, the notes of Bdim7, and the phrases often outline them.
 
-Choose an **Example** and press **Play**, or click a chord to hold it. **Scale** names what is being played over each chord. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+**Half-whole diminished。** この音階（G、A♭、B♭、B、C♯、D、E、F）にも♭9と♯9があり、♯11も入りますが、13度はナチュラルのEのままです。Bdim7の音であるB、D、F、A♭を含んでいて、フレーズはこの4つの音をよくなぞります。
 
-**Example**を選んで**Play**を押すか、和音をクリックして鳴らしてみましょう。**Scale**には、それぞれの和音の上でいま弾いているものの名前が表示されます。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+**Diminished, half step up.** A simple and very common trick is to think of the diminished seventh chord a half step above the root of V. Over G7, that is A♭dim7 (A♭, B, D, F): G7 with a flat 9th and without its root. Its arpeggio is easy to play in any key, and it brings the ♭9 tension without any other scale. The phrases add a few passing notes.
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=two-five-phrases&key" title="Phrases over the ii–V–I" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+**Diminished, half step up。** 簡単でとてもよく使われる工夫が、Vのルートの半音上のディミニッシュ・セブンスを思い浮かべることです。G7の上では、それはA♭dim7（A♭、B、D、F）、つまりルートのないG7(♭9)です。このアルペジオはどの調でも弾きやすく、ほかの音階を使わずに♭9の緊張をもたらします。フレーズには、いくつかの経過音も加わります。
+
+**Tritone substitute.** D♭7 takes the place of G7, with D♭ Lydian dominant over it. The notes are the same as in **Altered**, but the root under them is different.
+
+**Tritone substitute。** G7の代わりにD♭7を使い、その上でD♭リディアン・ドミナントを弾きます。音は**Altered**と同じですが、その下のルートが違います。
+
+# In Minor
+# 短調
+
+The minor examples stay on the i, Cm6, with C melodic minor, instead of moving to a VI7. F over G7 can now fall to E♭. For more on these scales, see [Minor Chord Scales](/minor-chord-scales).
+
+短調の例では、VI7へは進まずにiのCm6にとどまり、Cのメロディック・マイナーを弾きます。G7のFは、今度はE♭へ下がることができます。これらの音階について詳しくは、[マイナーのコード・スケール](/minor-chord-scales)を参照してください。
+
+**Harmonic minor.** D Locrian over Dm7♭5 leads to G Phrygian dominant, the scale of C harmonic minor starting on G. It has the ♭9 and ♭13, both notes of the minor key.
+
+**Harmonic minor。** Dm7♭5の上のDロクリアンから、Gフリジアン・ドミナントへ進みます。Cのハーモニック・マイナーをGから始めた音階です。♭9と♭13を持ち、どちらも短調の調の音です。
+
+**Altered, in minor.** D Locrian ♮2, with a brighter E♮ in place of E♭, leads to the same G altered scale as in major.
+
+**Altered, in minor。** E♭の代わりに、より明るいE♮を持つDロクリアン♮2から、長調の例と同じGオルタードへ進みます。
+
+# Going Further
+# さらに学ぶ
+
+ii–V phrases are so common, and have been studied so thoroughly, that this random demo doesn't do them justice. Many books, websites, and other materials are devoted to this topic alone, and they are well worth checking out.
+
+ii–Vのフレーズはとてもよく使われ、深く研究されてきたものなので、このランダムなデモではその豊かさをとても伝えきれません。このテーマだけを扱った本やウェブサイトなどの教材がたくさんあるので、ぜひそちらも調べてみましょう。
 
 <aside>
   <div class="aside-body">

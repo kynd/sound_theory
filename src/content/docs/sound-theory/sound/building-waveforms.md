@@ -21,9 +21,9 @@ Here $k$ is the harmonic number and $b_k$ is the amplitude of the $k$th harmonic
 
 ここで$k$は倍音の番号、$b_k$は$k$番目の倍音の振幅です。これをフーリエ級数といい、1800年代初めに熱の研究でこのような和を使ったジョゼフ・フーリエにちなんでいます。一般には、それぞれの倍音に固有の位相もあります（同じことですが、サインの項に加えてコサインの項もあります）。しかし、このページの3つの波には、[音の波](/sound-waves)のデモと同じく、そろって始まるサイン波だけで足ります。$b_k$が負なら、そのサイン波は上下が逆になるだけです。
 
-Real sums cannot go on forever, so the demos stop after a number of harmonics. In each demo, press **Play** and raise **Harmonics** from 1 to add the harmonics one at a time; **Shape** switches between the three waves. The fundamental is fixed at 220 Hz. The yellow lines are the individual sine waves and the red line their sum, over two periods. The yellow bars below show the amplitude of each harmonic, the fundamental on the left; a bar's height is the size of $b_k$, whatever its sign.
+Real sums cannot go on forever, so the demos stop after a number of harmonics. In each demo, raise **Harmonics** from 1 to add the harmonics one at a time. The fundamental is fixed at 220 Hz. The yellow bars below the waves show the amplitude of each harmonic, the fundamental on the left; a bar's height is the size of $b_k$, whatever its sign.
 
-実際の和は無限には続けられないので、デモはある数の倍音で止めます。どのデモでも、**Play**を押して**Harmonics**を1から上げると、倍音がひとつずつ加わります。**Shape**で3つの波を切り替えられます。基音は220 Hzに固定しています。黄色の線は個々のサイン波、赤い線はその和で、2周期分を示しています。下の黄色い棒はそれぞれの倍音の振幅で、左端が基音です。棒の高さは、符号にかかわらず$b_k$の大きさを示します。
+実際の和は無限には続けられないので、デモはある数の倍音で止めます。どのデモでも、**Harmonics**を1から上げると、倍音がひとつずつ加わります。基音は220 Hzに固定しています。波の下の黄色い棒はそれぞれの倍音の振幅で、左端が基音です。棒の高さは、符号にかかわらず$b_k$の大きさを示します。
 
 # Square Wave
 # 矩形波

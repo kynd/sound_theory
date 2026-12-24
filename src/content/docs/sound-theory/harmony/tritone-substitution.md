@@ -10,10 +10,6 @@ For G7, the root a tritone from G is D♭. D♭7 has F as its 3rd and C♭ (enha
 
 G7の場合、Gから全音3つ離れたルートはD♭です。D♭7では、Fが3度、C♭（Bと異名同音）が7度になります。D♭7はG7の代わりに使うことができ、同じようにCへ解決します。これをトライトーン・サブスティテューションといいます。代わりのコードはsubV7と表記され、日本語では裏コードと呼ばれます。
 
-In the demo below, **G7 and D♭7** alternate while sharing the same B and F, then resolve to Cmaj7.
-
-下のデモでは、**G7とD♭7**が同じBとFを共有しながら交互に鳴り、最後にCmaj7へ解決します。
-
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=tritone-substitution&example=same-tritone&key" title="G7 and D♭7" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Voice Leading

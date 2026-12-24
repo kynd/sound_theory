@@ -29,13 +29,13 @@ Let's listen to some different chords. In a progression, each chord has a distin
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=types&roots" title="Other chords" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
-The Chord types example plays major, minor, diminished, augmented, sus2, and sus4 chords built on C. Suspensions lets you hear the second or fourth resolve to the third.
+Suspensions lets you hear the second or fourth resolve to the third.
 
-Chord typesでは、Cをルートにしたメジャー、マイナー、ディミニッシュ、オーギュメント、sus2、sus4のコードを聴けます。Suspensionsでは、2度や4度が3度に解決する響きを聴けます。
+Suspensionsでは、2度や4度が3度に解決する響きを聴けます。
 
-Diminished and augmented chords can sound a little awkward on their own, but they can be beautiful when used carefully to connect other chords. Passing diminished inserts diminished chords between diatonic chords—C, C♯dim, Dm, D♯dim, and Em—creating a bass line that rises in half steps. Augmented line plays C, Caug, C6, and C7. One voice moves from G to G♯, A, and B♭ while the others stay in place, before the progression leads to F. Notice how the diminished and augmented chords smoothly bridge the chords on either side.
+Diminished and augmented chords can sound a little awkward on their own, but they can be beautiful when used carefully to connect other chords. Passing diminished inserts diminished chords between diatonic chords, creating a bass line that rises in half steps. In Augmented line, one voice moves from G to G♯, A, and B♭ while the others stay in place, before the progression leads to F. Notice how the diminished and augmented chords smoothly bridge the chords on either side.
 
-ディミニッシュやオーギュメントのコードは単独では少し不自然に聞こえることがありますが、ほかのコードをつなぐためにうまく使うと、美しく響くこともあります。Passing diminishedでは、ダイアトニック・コードの間にディミニッシュ・コードを挟み、C、C♯dim、Dm、D♯dim、Emと、ベースが半音ずつ上がります。Augmented lineでは、C、Caug、C6、C7と進みます。ほかの音がそのまま残る中、1声部だけがG、G♯、A、B♭と動き、その後、進行はFへつながります。ディミニッシュやオーギュメントのコードが、前後のコードを滑らかに橋渡ししていることに注目してみましょう。
+ディミニッシュやオーギュメントのコードは単独では少し不自然に聞こえることがありますが、ほかのコードをつなぐためにうまく使うと、美しく響くこともあります。Passing diminishedでは、ダイアトニック・コードの間にディミニッシュ・コードを挟み、ベースが半音ずつ上がります。Augmented lineでは、ほかの音がそのまま残る中、1声部だけがG、G♯、A、B♭と動き、その後、進行はFへつながります。ディミニッシュやオーギュメントのコードが、前後のコードを滑らかに橋渡ししていることに注目してみましょう。
 
 <aside>
   <span class="aside-icon">💡</span>

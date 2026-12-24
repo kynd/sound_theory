@@ -2,29 +2,36 @@
 title: "Improvising in One Key ひとつの調で即興する"
 slug: diatonic-improvisation
 ---
-Many songs never leave their key: every chord is one of its diatonic chords (see [Diatonic Chords](/diatonic-chords)). Over such a progression, the key's own scale works over every chord, C major (the white keys) in C, so you can improvise with seven notes instead of five. The two notes the pentatonic leaves out, the 4th and the 7th (F and B in C), add color and pull, but they also make some notes sound less settled over some chords. Knowing which notes belong to the chord of the moment is what turns the scale into melody.
+When improvising in a key, you can use its major or minor scale over its diatonic chords (see [Diatonic Chords](/diatonic-chords)). In C major, that means using the seven white-key notes rather than the five notes of the C major pentatonic scale.
 
-多くの曲は、調の外に出ません。どの和音もその調のダイアトニック・コードです（[ダイアトニック・コード](/diatonic-chords)を参照）。そうした進行の上では、その調の音階、CならCメジャー（白鍵）がどの和音にも使えるので、5つではなく7つの音で即興できます。ペンタトニックが省いた2つの音、4番目と7番目の音（CではFとB）は色と引力を加えますが、同時に、ある和音の上では落ち着かない音もつくります。いまの和音にどの音が属しているかを知ることが、音階を旋律に変える鍵になります。
+ある調で即興するときは、その調のダイアトニック・コードに合わせて、長音階または短音階を使えます（[ダイアトニック・コード](/diatonic-chords)を参照）。Cメジャーの場合、白鍵の7音を使うため、Cメジャー・ペンタトニックの5音より2音多く使えます。
+
+The two notes outside the C major pentatonic scale, F and B, can sound less settled when they're a half step away from a chord tone. But you don't always have to avoid them: you can move quickly to another note or use one as a passing tone. B, for example, is next to C, but holding it over a C major chord creates a pleasing major seventh sound. Listen to how each note sounds against the chord. Notice how the sound changes when you sustain a note or move to another, then choose the sound you like best.
+
+Cメジャー・ペンタトニックに含まれないFとBは、和音の構成音と半音の距離にあると、不安定に聞こえることがあります。ただし、必ずしも避ける必要はありません。すぐに別の音へ移ったり、フレーズの中で経過音として使ったりできます。たとえば、BはCの隣の音ですが、Cメジャーの和音の上で伸ばすと、心地よいメジャー・セブンスの響きになります。それぞれの音が和音とどう響くか聴いてみましょう。音を伸ばしたり別の音へ移ったりしたときの響きの変化を感じながら、自分の好きな響きを選んでみましょう。
+
+Play along with the demo and improvise freely on the pads. The yellow pads show the notes in the current chord. On your computer keyboard, the bottom row runs from Z to M, and the top row from A to J.
+
+デモに合わせて、パッドで自由に即興してみましょう。黄色いパッドは、現在の和音の構成音を示しています。コンピューターのキーボードでは、下の行がZからM、上の行がAからJです。
+
+**Disco** alternates between Dm and G7, with D minor as its center. This gives it a D Dorian sound: G7 contains B, the characteristic major sixth of D Dorian (see [Church Modes](/church-modes)). D Dorian uses the same notes as C major and A natural minor, but with D as its center.
+
+**Disco**は、Dマイナーを中心に、DmとG7を行き来します。そのため、Dドリアンの響きになります。G7に含まれるBが、Dドリアンを特徴づける長6度だからです（[チャーチ・モード](/church-modes)を参照）。Dドリアンは、CメジャーやAナチュラル・マイナー（自然短音階）と同じ音を使いますが、中心はDです。
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diatonic-improv&example=motown,reggaeton,disco&pads" title="Scale pads over a groove in one key" allow="autoplay" loading="lazy" style="height: 464px"></iframe></div>
 
 # Chord Tones on the Beats
 # 拍の上の和音の音
 
-A simple way to make a line follow the chords is to place the chord tones on the beats and let the other notes of the scale pass between them. Over C, the beats get C, E, or G; over Dm, D, F, or A; and so on. The notes in between connect them by step. Played this way, even a plain run up or down the scale outlines the harmony, and the ear hears each chord change in the line itself (see also [Barry Harris's Bebop Scale](/bebop-scale)). The same set of seven notes also serves the relative minor: A natural minor is C major started from A, so a progression in A minor uses the white keys as well, with A as home.
+A simple way to make a melody follow the chords is to place chord tones on the beats and let the other scale notes pass between them. Over C, play C, E, or G on the beats; over Dm, play D, F, or A, and so on. Connect them with the scale notes in between.
 
-旋律を和音に沿わせる簡単な方法は、和音の音を拍の上に置き、音階のほかの音をそのあいだに通すことです。Cの上では拍にC、E、Gを、Dmの上ではD、F、Aを置く、というようにします。あいだの音は、それらを順次進行でつなぎます。こうすると、音階をただ上り下りするだけでも和声が浮かび上がり、旋律そのものの中に和音の変化が聞こえます（[バリー・ハリスのビバップ・スケール](/bebop-scale)も参照）。同じ7つの音は平行短調にも使えます。Aのナチュラル・マイナー（自然短音階）はCメジャーをAから始めたものなので、Aマイナーの進行でも白鍵を使い、Aを家とします。
+旋律を和音に沿わせる簡単な方法は、拍に和音の構成音を置き、そのあいだを音階のほかの音でつなぐことです。Cの上では拍にC、E、Gのいずれかを、Dmの上ではD、F、Aのいずれかを置く、というようにします。間の音は、音階の音でつなぎます。
 
-# Hearing It
-# 聞いてみる
+Start by making short phrases that use the yellow chord tones over each chord. Once you're familiar with the progression, try landing on a note from the next chord as it changes. You can look for a nearby yellow pad instead of jumping back to the root. **All seven chords** moves through every diatonic chord in the key, with the roots descending by fifths (see [Diatonic Progression Examples](/diatonic-progressions)).
 
-Choose an **Example** and press **Play**. Each phrase uses only the white keys, with a chord tone on every beat. **I–vi–ii–V** and **iii–vi–ii–V–I** stay in C major; **i–♭VI–♭III–♭VII** is in A minor, with the same notes; and the **Dorian vamp** rocks between Dm7 and G7, the white keys heard from D, the sound of Miles Davis's "[So What](https://www.youtube.com/watch?v=zqNTltOGh5c)" (1959). Watch how each line turns toward the new chord at the bar line.
+まずは、それぞれの和音に合わせて、黄色いパッドの構成音を使った短いフレーズを弾いてみましょう。進行に慣れてきたら、和音が変わるタイミングで次の和音の構成音に着地してみます。ルートに戻る代わりに、近くの黄色いパッドを探してみるのもよいでしょう。**All seven chords**では、ルートが5度ずつ下がりながら、調のダイアトニック・コードをすべて通ります（[ダイアトニックなコード進行の例](/diatonic-progressions)を参照）。
 
-**Example**を選んで**Play**を押してみましょう。どのフレーズも白鍵だけを使い、拍ごとに和音の音を置いています。**I–vi–ii–V**と**iii–vi–ii–V–I**はCメジャーにとどまり、**i–♭VI–♭III–♭VII**は同じ音でAマイナーです。**Dorian vamp**はDm7とG7のあいだを行き来する、Dから聞いた白鍵、マイルス・デイヴィスの「[So What](https://www.youtube.com/watch?v=zqNTltOGh5c)」（1959年）の響きです。小節線で、旋律が新しい和音のほうへ向きを変える様子を見てみましょう。
-
-Then turn off **Phrase** and play along with the mouse or the keys from A to ; on your computer keyboard. Start by landing on a chord tone at the start of each bar, then fill the space between. The demo plays in C (A minor for **i–♭VI–♭III–♭VII**), as in the text; choose a **Key** to play in another key.
-
-次に**Phrase**をオフにして、マウスまたはコンピューターのキーボードのAから;までのキーで一緒に弾いてみましょう。まずはそれぞれの小節の頭で和音の音に着地し、そのあいだを埋めていきます。デモは本文と同じくC（**i–♭VI–♭III–♭VII**はAマイナー）で鳴りますが、**Key**を選ぶとほかの調で弾けます。
-
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diatonic-improv&key&play" title="Improvising in one key" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diatonic-improv&example=i-vi-ii-v,iv-v-iii-vi,all-seven&pads" title="Scale pads over changing chords" allow="autoplay" loading="lazy" style="height: 464px"></iframe></div>
 
 <aside>
   <div class="aside-body">

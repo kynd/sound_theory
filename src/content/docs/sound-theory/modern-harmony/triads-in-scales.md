@@ -32,9 +32,9 @@ Two triads next to each other, such as C and D in C Lydian, contain six differen
 
 C LydianのCとDのように隣り合う2つのトライアドは、あわせて音階の6つの異なる音を含みます。それを交互に弾くと、音階を順に進むのではなく、はっきりした形で跳躍する旋律になります。それぞれのトライアドを転回しながら動かせば、ペアの響きを保ったまま、旋律を上らせたり下らせたりできます。C Lydianでは、CとDがあわせてCmaj7(♯11)のルート、9度、3度、♯11、5度、13度を与えます。7度を除いた、リディアンの色のすべてです。
 
-Choose an **Example** and press **Play**. Over one chord, struck every two beats in two alternating voicings, each beat plays one triad as a triplet, climbing through the triads and coming back down; the label under each beat names the triad by its root, counted from the chord's root. **Lydian: I and II** uses C and D over Cmaj7(♯11); **Dorian: ♭III and IV** uses F and G over Dm7; **Melodic minor: IV and V** uses F and G over CmMaj7; **Altered: ♭V and ♭VI** uses D♭ and E♭ over G7alt and resolves to Cmaj7; and **Half-whole: I, ♭III, ♭V, VI** climbs the four major triads of the half-whole scale over G7(♭9). The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+In the demo, each beat plays one triad as a triplet, climbing through the triads and coming back down. The label under each beat names the triad by its root, counted from the chord's root.
 
-**Example**を選んで**Play**を押してみましょう。2拍ごとに2つのボイシングを交互に使って鳴らすひとつの和音の上で、1拍ごとにひとつのトライアドを3連符で弾き、トライアドをたどって上ってから下りてきます。それぞれの拍の下のラベルは、和音のルートから数えたトライアドのルートを示します。**Lydian: I and II**はCmaj7(♯11)の上でCとDを、**Dorian: ♭III and IV**はDm7の上でFとGを、**Melodic minor: IV and V**はCmMaj7の上でFとGを使います。**Altered: ♭V and ♭VI**はG7altの上でD♭とE♭を使ってCmaj7へ解決し、**Half-whole: I, ♭III, ♭V, VI**はG7(♭9)の上で、ハーフ・ホール・スケールの4つのメジャー・トライアドを上ります。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモでは、1拍ごとにひとつのトライアドを3連符で弾き、トライアドをたどって上ってから下りてきます。それぞれの拍の下のラベルは、和音のルートから数えたトライアドのルートを示します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=triad-pairs&key" title="Triad pairs" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

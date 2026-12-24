@@ -17,9 +17,9 @@ Indian classical music, in its northern (Hindustani) and southern (Carnatic) tra
 
 インドの古典音楽は、北の伝統（ヒンドゥスターニー）にも南の伝統（カルナータカ）にも、和音の変化がありません。伝統的にはタンプーラで奏でる保続音が、主音（サ）と、ふつうは5度（パ）を終始保ち、その上で旋律がラーガを繰り広げます。ラーガは音階以上のものです。特徴的なフレーズ、強調する音や特定のやり方で近づく音、装飾や滑らかな移り、そして時間帯や気分との結びつきを持っています。演奏は、低い音域から上へとラーガをゆっくり、拍子なしに探るアーラープで始まることが多く、そのあとで、ティーンタールの16拍のような拍の周期、ターラが太鼓とともに始まります。音高は保続音に合わせて耳で調律され、平均律にはない音程を持ちます。
 
-Press **Play** to hear a phrase in the scale of Raga Bhairav (C, D♭, E, F, G, A♭, B), a morning raga, on a flute over a drone of C and G on a harmonium. The melody rises slowly, lingering on D♭ and returning to C. The demo plays in C; choose a **Key** to hear it in another key.
+The demo plays a phrase in the scale of Raga Bhairav (C, D♭, E, F, G, A♭, B), a morning raga. The melody rises slowly, lingering on D♭ and returning to C.
 
-**Play**を押すと、朝のラーガであるラーガ・バイラヴの音階（C、D♭、E、F、G、A♭、B）のフレーズが、ハーモニウムによるCとGの保続音の上で、フルートで鳴ります。旋律はゆっくり上がり、D♭にとどまってはCへ戻ります。デモはCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモでは、朝のラーガであるラーガ・バイラヴの音階（C、D♭、E、F、G、A♭、B）のフレーズが鳴ります。旋律はゆっくり上がり、D♭にとどまってはCへ戻ります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=world&example=raga&key" title="A raga over a drone" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -34,9 +34,9 @@ Arabic, Turkish, and Persian music are organized by modes called maqam (makam in
 
 アラブ、トルコ、ペルシャの音楽は、マカーム（トルコ語ではマカム、ペルシャ語ではダストガー）と呼ばれるモードで組み立てられ、それぞれに特徴的な音程と旋律の道筋があります。多くは、半音と全音のあいだの音程、たとえばおよそ4分の3音の中立2度（[音律](/tuning-systems)を参照）を使い、ピアノでは弾けません。2番目と3番目の音のあいだに増2度（Cの上でD♭からE）を持つマカーム・ヒジャーズは、12音の音律にほぼ収まる数少ないもののひとつで、その響きは遠くまで旅をしました。フラメンコやクレズマーを通り、ギリシャと中東の曲をディック・デイルが1962年に録音した「[Misirlou](https://www.youtube.com/watch?v=sYjo__4COIo)」で、サーフ・ロックにまで届いたのです。
 
-Press **Play** to hear a phrase in Hijaz on a nylon-string guitar over a low drone on C, leaning on the augmented second as it descends to the tonic. The demo plays in C; choose a **Key** to hear it in another key.
+In the demo, the phrase leans on the augmented second as it descends to the tonic.
 
-**Play**を押すと、ナイロン弦のギターで、Cの低い保続音の上に、ヒジャーズのフレーズが鳴ります。主音へ下りながら増2度に寄りかかります。デモはCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモのフレーズは、主音へ下りながら増2度に寄りかかります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=world&example=hijaz&key" title="Maqam Hijaz" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -47,9 +47,9 @@ A gamelan is an ensemble of tuned gongs, metallophones, drums, and other instrum
 
 ガムランは、ジャワやバリの、調律されたゴング、鍵盤打楽器、太鼓などからなる合奏で、ひとつの楽器のように集団で演奏されます。その音楽は層で組み立てられています。中ほどに核となる旋律、その上にそれを装飾する速いパート、そしてその下に長い周期の終わりを示すゴングがあり、低い音ほどゆっくり鳴ります。バリのガムランでは、2人1組の奏者がかみ合うパート（コテカン）を弾き、それぞれが音の一部だけを弾くことで、一緒になって1人では弾けないほど速い旋律をつくります。ガムランは独自の音律、スレンドロ（ほぼ等しい5つの段）とペロッグ（等しくない7つの段）を使い、それぞれのセットは標準の音高ではなく、全体として調律されます。
 
-Press **Play** to hear a fast interlocking line on a xylophone over a slow, low tone that returns like a gong. The line is written as two parts, one on the beats and one between them, heard together as one; here it uses the pentatonic C, D, E, G, A in place of slendro. The demo plays in C; choose a **Key** to hear it in another key.
+In the demo, a fast interlocking line plays over a slow, low tone that returns like a gong. The line is written as two parts, one on the beats and one between them, heard together as one; here it uses the pentatonic C, D, E, G, A in place of slendro.
 
-**Play**を押すと、ゴングのように戻ってくるゆっくりした低い音の上で、かみ合う速い旋律が木琴で鳴ります。旋律は、拍の上のパートと、そのあいだのパートの2つとして書かれ、一緒にひとつに聞こえます。ここではスレンドロの代わりに、ペンタトニックのC、D、E、G、Aを使っています。デモはCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモでは、ゴングのように戻ってくるゆっくりした低い音の上で、かみ合う速い旋律が鳴ります。旋律は、拍の上のパートと、そのあいだのパートの2つとして書かれ、一緒にひとつに聞こえます。ここではスレンドロの代わりに、ペンタトニックのC、D、E、G、Aを使っています。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=world&example=gamelan&key" title="Interlocking, gamelan style" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

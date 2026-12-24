@@ -20,7 +20,8 @@ const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
  * the symbol in the first. Pressing a chord plays it through `onPress(i)` /
  * `onRelease(i)`. With `plain` it shows the chord names alone, straight on the paper and
  * all on one line, with extra space after every four bars, the sounding one underlined
- * in red.
+ * in red; where the names don't fit (a phone), four bars at a time, turning the page as
+ * it plays.
  *
  * Same interface as ProgressionView (`update`, `setChord`, `setNote`, `setHit`), so a demo can
  * use either; the melody is not drawn.
@@ -36,6 +37,7 @@ export class ChordChart {
         this.onRelease = onRelease;
         this.progression = null;
         this.chord = -1;
+        this._page = 0;   // of a plain chart too long for its line
         this._cells = [];
         this.viewport.onResize(() => this._resize());
         this._wirePointer();
@@ -46,6 +48,7 @@ export class ChordChart {
     update(progression) {
         this.progression = progression;
         this.chord = -1;
+        this._page = 0;
         this.draw();
     }
 
@@ -95,19 +98,31 @@ export class ChordChart {
         const { chords } = progression;
         const hasRoman = !this.plain && chords.some(c => c.roman);
         // A line: the chords, then a grid unit and the Roman numerals; lines are two
-        // grid units apart. A plain chart is a single line of every bar.
+        // grid units apart. A plain chart is a single line of every bar, or of four where
+        // the names would run into each other.
         const lineHeight = CELL + (hasRoman ? GRID + LINE : 0) + 2 * GRID;
         const bars = Math.ceil(chords.reduce((sum, c) => sum + c.beats, 0) / BEATS_PER_BAR - 1e-6);
-        const perLine = this.plain ? Math.max(1, bars) : BARS_PER_LINE;
         const groupGap = this.plain ? GROUP_GAP : 0;
+        let perLine = this.plain ? Math.max(1, bars) : BARS_PER_LINE;
         const groupsBefore = bar => Math.floor((bar % perLine) / BARS_PER_LINE);
-        const barWidth = (w - 2 * INSET - (perLine - 1) * BAR_GAP - groupsBefore(perLine - 1) * groupGap) / perLine;
+        const widthOfBar = () => (w - 2 * INSET - (perLine - 1) * BAR_GAP - groupsBefore(perLine - 1) * groupGap) / perLine;
+        ctx.font = FONT;
+        const paged = this.plain && bars > BARS_PER_LINE &&
+            Math.max(...chords.map(c => ctx.measureText(c.symbol).width)) > widthOfBar() + BAR_GAP - GAP;
+        if (paged) {
+            perLine = BARS_PER_LINE;
+            // Stays on the last page when nothing sounds.
+            if (this.chord >= 0) {
+                const beat = chords.slice(0, this.chord).reduce((sum, c) => sum + c.beats, 0);
+                this._page = Math.floor(beat / BEATS_PER_BAR / perLine + 1e-6);
+            }
+        }
+        const barWidth = widthOfBar();
         const xOf = beat => {
             const bar = Math.floor(beat / BEATS_PER_BAR + 1e-6);
             return INSET + (bar % perLine) * (barWidth + BAR_GAP) + groupsBefore(bar) * groupGap + ((beat - bar * BEATS_PER_BAR) / BEATS_PER_BAR) * barWidth;
         };
 
-        ctx.font = FONT;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         let at = 0;
@@ -119,7 +134,10 @@ export class ChordChart {
                 const end = Math.min(at + chord.beats, (bar + 1) * BEATS_PER_BAR);
                 const x1 = xOf(start) + (start > bar * BEATS_PER_BAR + 1e-6 ? GAP / 2 : 0);
                 const x2 = end >= (bar + 1) * BEATS_PER_BAR - 1e-6 ? xOf(bar * BEATS_PER_BAR) + barWidth : xOf(end) - GAP / 2;
-                const y = INSET + Math.floor(bar / perLine) * lineHeight;
+                const line = Math.floor(bar / perLine);
+                start = end;
+                if (paged && line !== this._page) continue;
+                const y = INSET + (paged ? 0 : line) * lineHeight;
                 if (!this.plain) {
                     ctx.fillStyle = sounding ? COLORS.red : COLORS.white;
                     ctx.beginPath();
@@ -139,7 +157,6 @@ export class ChordChart {
                     if (hasRoman) ctx.fillText(chord.roman ?? '', cx, y + CELL + GRID + LINE / 2);
                 }
                 this._cells.push({ x: x1, y, w: x2 - x1, index: i });
-                start = end;
             }
             at += chord.beats;
         });

@@ -6,6 +6,10 @@ A chord is three or more notes played simultaneously. The most common and basic 
 
 コードとは、3つ以上の音を同時に鳴らしたものです。最も一般的で基本的なコードは、3度を積み重ねて作ります。まずルートを決め、音階の音をひとつ飛ばして3度を加え、さらにひとつ飛ばして5度を加えます。このようにしてできる3音のコードをトライアドと呼びます。Cメジャー・スケールの7音をそれぞれルートにして、そのスケール内の音だけでトライアドを作ると、Cメジャーの7つのダイアトニック・コードができます。
 
+In the demos, click a chord to hear it on its own.
+
+デモでは、コードをクリックするとそのコードだけを鳴らせます。
+
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diatonic&example=diatonic-triads&key" title="Diatonic triads" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 Chords rooted on scale degrees 1, 4, and 5—C, F, and G—are major triads, each built from a major third (four semitones) followed by a minor third (three semitones). Those rooted on degrees 2, 3, and 6—Dm, Em, and Am—are minor triads, built from a minor third followed by a major third. The chord rooted on degree 7, Bdim (also written B°), is diminished: two minor thirds make its fifth (B to F) narrower. The [Other Chords](/chord-types) page compares these and other triads.
@@ -45,9 +49,9 @@ Hear how different functions shape basic chord progressions.
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diatonic&example=i-iv-v-i,i-vi-iv-v,i-v-vi-iv,vi-iv-i-v,i-vi-ii-v,canon&key" title="Diatonic progressions" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
-**I–IV–V–I** is the simplest complete progression: it starts at home, moves away, builds tension, and returns. **I–vi–IV–V** has appeared in countless pop songs, including "Stand by Me" (Ben E. King, 1961). **I–V–vi–IV** rearranges the same four chords; the Beatles use it in "[Let It Be](https://www.youtube.com/watch?v=CGj85pVzRJs)" (1970). **vi–IV–I–V** starts the same loop with a minor chord, as in "[Zombie](https://www.youtube.com/watch?v=6Ejga4kJUts)" (The Cranberries, 1994). **I–vi–ii–V** replaces IV with ii, the other subdominant chord, and appears in "[Blue Moon](https://www.youtube.com/watch?v=y4bZu56EylA)" (Richard Rodgers and Lorenz Hart, 1934). **Canon** is the progression from Johann Pachelbel's [Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0) (around 1700), transposed here to C.
+**I–IV–V–I** is the simplest complete progression: it starts at home, moves away, builds tension, and returns. **I–vi–IV–V** has appeared in countless pop songs, including "Stand by Me" (Ben E. King, 1961). **I–V–vi–IV** rearranges the same four chords; the Beatles use it in "[Let It Be](https://www.youtube.com/watch?v=CGj85pVzRJs)" (1970). **vi–IV–I–V** starts the same loop with a minor chord, as in "[Zombie](https://www.youtube.com/watch?v=6Ejga4kJUts)" (The Cranberries, 1994). **I–vi–ii–V** replaces IV with ii, the other subdominant chord, and appears in "[Blue Moon](https://www.youtube.com/watch?v=y4bZu56EylA)" (Richard Rodgers and Lorenz Hart, 1934). **Canon** is the progression from Johann Pachelbel's [Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0) (around 1700).
 
-**I–IV–V–I**は、最もシンプルで完結感のある進行です。安定した出発点から離れ、緊張を高めてから戻ってきます。**I–vi–IV–V**は、ベン・E・キングの「Stand by Me」（1961年）をはじめ、数多くのポップスで使われてきました。**I–V–vi–IV**は同じ4つの和音の順序を変えた進行で、ビートルズの「[Let It Be](https://www.youtube.com/watch?v=CGj85pVzRJs)」（1970年）にも使われています。**vi–IV–I–V**は同じループをマイナー・コードから始める進行で、クランベリーズの「[Zombie](https://www.youtube.com/watch?v=6Ejga4kJUts)」（1994年）がその例です。**I–vi–ii–V**はIVを、もうひとつのサブドミナントであるiiに置き換えた進行で、リチャード・ロジャースとロレンツ・ハートの「[Blue Moon](https://www.youtube.com/watch?v=y4bZu56EylA)」（1934年）にも使われています。**Canon**は、ヨハン・パッヘルベルの「[Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0)」（ニ長調、1700年ごろ）の進行を、ここではCに移調したものです。
+**I–IV–V–I**は、最もシンプルで完結感のある進行です。安定した出発点から離れ、緊張を高めてから戻ってきます。**I–vi–IV–V**は、ベン・E・キングの「Stand by Me」（1961年）をはじめ、数多くのポップスで使われてきました。**I–V–vi–IV**は同じ4つの和音の順序を変えた進行で、ビートルズの「[Let It Be](https://www.youtube.com/watch?v=CGj85pVzRJs)」（1970年）にも使われています。**vi–IV–I–V**は同じループをマイナー・コードから始める進行で、クランベリーズの「[Zombie](https://www.youtube.com/watch?v=6Ejga4kJUts)」（1994年）がその例です。**I–vi–ii–V**はIVを、もうひとつのサブドミナントであるiiに置き換えた進行で、リチャード・ロジャースとロレンツ・ハートの「[Blue Moon](https://www.youtube.com/watch?v=y4bZu56EylA)」（1934年）にも使われています。**Canon**は、ヨハン・パッヘルベルの「[Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0)」（ニ長調、1700年ごろ）の進行です。
 
 A minor key has its own diatonic chords, with three sets—one for each form of the minor scale. They have a page of their own: [Chords in Minor Keys](/minor-key-chords).
 

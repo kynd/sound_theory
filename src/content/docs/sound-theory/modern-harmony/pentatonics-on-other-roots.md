@@ -17,9 +17,9 @@ Over a minor seventh chord, the same idea uses minor pentatonics on the root, th
 
 マイナー・セブンスの和音の上では、同じ考え方で、ルート、5度、2度の上のマイナー・ペンタトニックを使います。Dm7の上では、Dのマイナー・ペンタトニックが素直な響きで、Aのマイナー・ペンタトニック（A、C、D、E、G）は9度と11度を加え、Eのマイナー・ペンタトニック（E、G、A、B、D）は9度、11度、13度を加えて、3度をまったく含まない明るいドリアンの響きになります。ドミナントの上では、Gのメジャー・ペンタトニックが9度と13度を、Dのマイナー・ペンタトニック（D、F、G、A、C）が3度の代わりにCを持つサスペンデッドの響きを、そしてルートの短3度上のB♭のマイナー・ペンタトニック（B♭、D♭、E♭、F、A♭）が♯9、♭5、♭13、7度、♭9を与えます。5つの音でできたオルタードの響きです。
 
-Choose an **Example** and press **Play**. **On Cmaj7**, **On Dm7**, and **On G7** hold the chord while each of its three pentatonics runs up over it in turn. **Scale** names the pentatonic being played, and the label under each chord gives its root, counted from the chord's root (upper case for major, lower case for minor). The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+In the demo, each chord's three pentatonics run up over it in turn. The label under each chord gives the pentatonic's root, counted from the chord's root (upper case for major, lower case for minor).
 
-**Example**を選んで**Play**を押してみましょう。**On Cmaj7**、**On Dm7**、**On G7**は和音を鳴らしたまま、その上で3つのペンタトニックを順に上らせます。**Scale**には、いま弾いているペンタトニックの名前が表示され、和音の下のラベルは、和音のルートから数えたその主音を示します（大文字はメジャー、小文字はマイナー）。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモでは、それぞれの和音の上で、3つのペンタトニックを順に上らせます。和音の下のラベルは、和音のルートから数えたペンタトニックの主音を示します（大文字はメジャー、小文字はマイナー）。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modern-pentatonics&example=on-maj7,on-m7,on-7&key" title="Three pentatonics for each chord" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -38,9 +38,9 @@ Because the shapes are so clear, a pentatonic can also be slipped a half step aw
 
 形がとてもはっきりしているので、ペンタトニックを和声から半音ずらして、また戻すこともできます。これをサイド・スリップといいます。長く続くCm7の上で、Cのマイナー・ペンタトニック、C♯のマイナー・ペンタトニック、そしてまたCのマイナー・ペンタトニックと弾くと、旋律が戻ったときに解き放たれる緊張が生まれます。形が同じままで、旋律が家に帰ってくるので、耳は外れた音を受け入れるのです。
 
-Choose an **Example** and press **Play**. **ii–V–I** runs the modern choices up over each chord. **On Cmaj7, skipping** and **ii–V–I, skipping** play the same pentatonics in skipping shapes, one triplet a beat. **ii–V–I phrase** turns them into a phrase of short rhythmic cells with space between them. **Side-slipping** moves between C minor pentatonic and the ones a half step above and below over Cm7, the labels marking in and out. The demo plays in C, as in the text; choose a **Key** to hear it in another key.
+In the demo, **ii–V–I phrase** turns the pentatonics above into a phrase of short rhythmic cells with space between them. **Side-slipping** moves between C minor pentatonic and the ones a half step above and below, the labels marking in and out.
 
-**Example**を選んで**Play**を押してみましょう。**ii–V–I**は、それぞれの和音の上でモダンな選択を上らせます。**On Cmaj7, skipping**と**ii–V–I, skipping**は、同じペンタトニックを、1拍に1つの3連符で、音を飛ばした形で弾きます。**ii–V–I phrase**は、それらをあいだに間を置いた短いリズムの断片からなるフレーズにします。**Side-slipping**はCm7の上で、Cのマイナー・ペンタトニックと、その半音上と半音下のものを行き来し、ラベルが内側か外側かを示します。デモは本文と同じくCで鳴りますが、**Key**を選ぶとほかの調で聞けます。
+デモの**ii–V–I phrase**は、上のペンタトニックを、あいだに間を置いた短いリズムの断片からなるフレーズにします。**Side-slipping**は、Cのマイナー・ペンタトニックと、その半音上と半音下のものを行き来し、ラベルが内側か外側かを示します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modern-pentatonics&example=ii-v-i,on-maj7-skips,ii-v-i-skips,ii-v-i-cells,side-slip&key" title="A ii–V–I and side-slipping" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

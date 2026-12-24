@@ -78,9 +78,9 @@ export function addRange(parent, { label, min, max, value, step = 0.01, unit = '
  * Appends a labeled row with a beat-split control (`.dp-split`): a white track for one
  * beat, in four parts (sixteenths), with two handles that set where a pair of notes
  * falls in the beat, in beats from its start. The first handle stays at or after the
- * start of the beat, unless `early` (beats) extends the track to the left so it can be
- * pulled a little ahead of it; the second stays after the first and before the end. A press on the track moves the nearer
- * handle there. Values snap to `step`, and `onChange(first, second)` is called as they
+ * start of the beat, unless `early` (beats) adds a short part on the left so it can be
+ * pulled a little ahead of it; the second stays after the first and before the end. A
+ * press on the track moves the nearer handle there. Values snap to `step`, and `onChange(first, second)` is called as they
  * move.
  * @returns {{ set(first: number, second: number): void }}  moves the handles without
  *          calling onChange.
@@ -91,11 +91,13 @@ export function addBeatSplit(parent, { label, first = 0, second = 0.5, early = 0
     const span = 1 + early;
     // Position in the track, as a percentage, of a time in beats.
     const pct = beats => `${(100 * (beats + early)) / span}%`;
-    for (let k = 0; k < 4; k++) {
+    const parts = [0, 1, 2, 3].map(k => [k / 4, 1 / 4]);
+    if (early) parts.unshift([-early, early]);
+    for (const [at, beats] of parts) {
         const part = el('div', 'dp-split-part');
         // Two pixels of paper on each side, so the parts are set apart by space.
-        part.style.left = `calc(${pct(k / 4)} + 2px)`;
-        part.style.width = `calc(${100 / 4 / span}% - 4px)`;
+        part.style.left = `calc(${pct(at)} + 2px)`;
+        part.style.width = `calc(${(100 * beats) / span}% - 4px)`;
         split.append(part);
     }
     const handles = [el('div', 'dp-split-handle'), el('div', 'dp-split-handle')];
@@ -187,6 +189,54 @@ export function addSelect(parent, { label, options, value, onChange }) {
         parent.append(select);
     }
     return select;
+}
+
+/**
+ * Appends a green button, or with several `{ label, onClick }` a row of them side by side.
+ * @returns {HTMLButtonElement[]}
+ */
+export function addButtons(parent, ...buttons) {
+    const made = buttons.map(({ label, onClick }) => {
+        const button = el('button', 'dp-btn', label);
+        button.addEventListener('click', () => { onClick(); button.blur(); });
+        return button;
+    });
+    if (made.length === 1) parent.append(made[0]);
+    else {
+        const row = el('div', 'dp-btn-row');
+        row.append(...made);
+        parent.append(row);
+    }
+    return made;
+}
+
+/**
+ * Appends a row of toggle buttons side by side for a few `options` (`{ value, label }`), one of
+ * them on (green) at a time. `onChange(value)` runs when another one is chosen.
+ * @returns {HTMLButtonElement[]}
+ */
+export function addChoice(parent, { options, value, onChange }) {
+    const row = el('div', 'dp-btn-row');
+    let chosen = value;
+    const buttons = options.map(option => {
+        const button = el('button', 'dp-toggle', option.label);
+        button.addEventListener('click', () => {
+            button.blur();
+            if (option.value === chosen) return;
+            chosen = option.value;
+            show();
+            onChange?.(chosen);
+        });
+        return button;
+    });
+    const show = () => buttons.forEach((button, i) => {
+        button.classList.toggle('active', options[i].value === chosen);
+        button.setAttribute('aria-pressed', options[i].value === chosen);
+    });
+    show();
+    row.append(...buttons);
+    parent.append(row);
+    return buttons;
 }
 
 /**

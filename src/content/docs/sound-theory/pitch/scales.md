@@ -28,9 +28,9 @@ Other tuning systems allow for many more scales. A scale can use intervals not f
 # Examples of Scales
 # 音階の例
 
-Choose a **Scale** and press **Play** to hear it ascend from the root to the octave above, then descend. The row of squares shows all thirteen notes, from the root to the root an octave higher, with the scale notes highlighted in yellow. The staff shows the same notes in ascending order. Click a square to play its note. The demo starts on C, as in the text, but changing **Root** lets you start the scale on another note. The step pattern stays the same, so the scale keeps its character while shifting in pitch; the note names change to match the new key.
+Choose a **Scale** and press **Play** to hear it ascend from the root to the octave above, then descend. The row of squares shows all thirteen notes, from the root to the root an octave higher, with the scale notes highlighted in yellow. The staff shows the same notes in ascending order. Click a square to play its note. Changing **Root** lets you start the scale on another note. The step pattern stays the same, so the scale keeps its character while shifting in pitch.
 
-**Scale**を選んで**Play**を押すと、主音から1オクターブ上まで上がり、そこから下がる音階を聴けます。四角の列には、主音から1オクターブ上の主音までの13音が並び、音階に含まれる音が黄色で示されます。五線譜には、同じ音を上行形で示しています。四角をクリックすると、その音が鳴ります。デモは本文と同じくCから始まりますが、**Root**を変えると、別の音から音階を始められます。音程の並びは変わらないため、音階の性格を保ったまま高さだけが変わり、音名も新しい調に合わせて変わります。
+**Scale**を選んで**Play**を押すと、主音から1オクターブ上まで上がり、そこから下がる音階を聴けます。四角の列には、主音から1オクターブ上の主音までの13音が並び、音階に含まれる音が黄色で示されます。五線譜には、同じ音を上行形で示しています。四角をクリックすると、その音が鳴ります。**Root**を変えると、別の音から音階を始められます。音程の並びは変わらないため、音階の性格を保ったまま高さだけが変わります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?roots" title="Scales" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
 

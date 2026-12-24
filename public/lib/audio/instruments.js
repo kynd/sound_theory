@@ -1,5 +1,6 @@
 import * as Tone from 'tone';
 import { midiToNote, midiToFrequency } from './AudioEngine.js';
+import { pizzicato } from './strings.js';
 
 /**
  * What Tone is given for a MIDI note: its name for a whole number, its frequency for a
@@ -44,7 +45,7 @@ export class Instrument {
     /**
      * Bends the sounding note `midi` to `toMidi` (fractional for a quarter tone), from
      * `time` over `seconds`. Only instruments that can glide a sounding note do it
-     * (BendSynth); the others ignore it and keep the note at its pitch.
+     * (BendSynth, SlidingSampler); the others ignore it and keep the note at its pitch.
      */
     bend(midi, toMidi, time = Tone.now(), seconds = 0.1) {}
 
@@ -189,6 +190,102 @@ export class SampledInstrument extends Instrument {
 }
 
 /**
+ * One recorded voice whose pitch can glide, for an instrument that slides between notes
+ * (a trumpet's scoops, falls, and vibrato), which a Sampler cannot do. Each note plays
+ * the nearest recording at the speed that gives its pitch, and `bend` moves that speed.
+ * A new note replaces the one sounding with a short crossfade. The silence before each
+ * recording speaks is skipped, so a note sounds at its time.
+ */
+export class SlidingSampler extends Instrument {
+    /**
+     * @param {object} urls     map from note name to file name, e.g. { C4: 'C4.mp3' }.
+     * @param {string} baseUrl  prefix for every file name.
+     * @param {object} [opts]
+     * @param {number} [opts.release]  release time in seconds.
+     * @param {number} [opts.volume]   in dB.
+     */
+    constructor(urls, baseUrl, { release = 0.2, volume = 0 } = {}) {
+        super();
+        this.release = release;
+        this._level = 10 ** (volume / 20);
+        this._samples = [];
+        this._voices = new Set();   // { midi, base, source, gain, level, start, end }
+        this._voice = null;         // the newest, the one that bends
+        this.ready = new Promise((resolve, reject) => {
+            this._buffers = new Tone.ToneAudioBuffers({
+                urls, baseUrl, onerror: reject,
+                onload: () => {
+                    this._samples = Object.keys(urls).map(note => {
+                        const buffer = this._buffers.get(note).get();
+                        return { midi: Tone.Frequency(note).toMidi(), buffer, from: speaksAt(buffer) };
+                    });
+                    resolve();
+                },
+            });
+        });
+    }
+
+    noteOn(midi, velocity = 0.8, time = Tone.now()) {
+        if (!this._samples.length) return;
+        for (const voice of this._voices) this._fade(voice, time, 0.04);
+        const sample = this._samples.reduce((best, s) => Math.abs(s.midi - midi) < Math.abs(best.midi - midi) ? s : best);
+        const context = Tone.getContext();
+        const source = context.createBufferSource(), gain = context.createGain();
+        source.buffer = sample.buffer;
+        source.connect(gain);
+        Tone.connect(gain, this.output);
+        const voice = { midi, base: sample.midi, source, gain, level: velocity * this._level, start: time, end: Infinity };
+        source.playbackRate.setValueAtTime(rate(voice, midi), time);
+        gain.gain.setValueAtTime(0, time);
+        gain.gain.linearRampToValueAtTime(voice.level, time + 0.008);
+        source.onended = () => { this._voices.delete(voice); gain.disconnect(); };
+        source.start(time, sample.from);
+        this._voices.add(voice);
+        this._voice = voice;
+    }
+
+    noteOff(midi, time = Tone.now()) {
+        for (const voice of this._voices) if (voice.midi === midi) this._fade(voice, time, this.release);
+    }
+
+    releaseAll() { for (const voice of this._voices) this._fade(voice, Tone.now(), this.release); }
+
+    bend(midi, toMidi, time = Tone.now(), seconds = 0.1) {
+        const voice = this._voice;
+        if (!voice) return;
+        const speed = voice.source.playbackRate;
+        speed.setValueAtTime(rate(voice, midi), time);
+        speed.exponentialRampToValueAtTime(rate(voice, toMidi), time + seconds);
+    }
+
+    /** Fades a voice out from `time`, unless it already ends sooner. */
+    _fade(voice, time, seconds) {
+        if (voice.end <= time) return;
+        voice.end = time;
+        // Not started yet: it never sounds.
+        if (time <= voice.start) { voice.source.stop(time); return; }
+        const { gain } = voice.gain;
+        gain.cancelScheduledValues(time);
+        gain.setValueAtTime(voice.level, time);
+        gain.linearRampToValueAtTime(0, time + seconds);
+        voice.source.stop(time + seconds);
+    }
+
+    dispose() { this.releaseAll(); this._buffers.dispose(); super.dispose(); }
+}
+
+/** The playback speed that sounds `midi` on a voice recorded at `base`. */
+const rate = ({ base }, midi) => 2 ** ((midi - base) / 12);
+
+/** Where a recording starts to sound (a tenth of its peak), in seconds. */
+function speaksAt(buffer) {
+    const data = buffer.getChannelData(0);
+    let peak = 0;
+    for (const x of data) peak = Math.max(peak, Math.abs(x));
+    return Math.max(0, data.findIndex(x => Math.abs(x) > peak * 0.1) / buffer.sampleRate - 0.005);
+}
+
+/**
  * A synthesized drum kit: kick, snare, clap, hat, open hat, tom, and crash. It is
  * played from pads, one per piece (`pads`). Each piece also sits on a white key, the
  * same in every octave (C to B in that order). A rim click (a stick on the snare's
@@ -269,12 +366,14 @@ export class DrumKit extends Instrument {
     noteOn(midi, velocity = 0.8, time = Tone.now()) {
         const pc = ((midi % 12) + 12) % 12;
         if (!this._pieces[pc]) return;
-        // Each piece is one voice, and Tone refuses a hit earlier than one already
-        // scheduled (a sequence stopped and started again within its look-ahead), which
-        // would stop the sequencer; such a hit waits for the scheduled one instead.
+        // Each piece is one voice (both hats share one), and Tone refuses a hit that is not
+        // later than one already scheduled (a sequence stopped and started again within its
+        // look-ahead), which would stop the sequencer; such a hit comes just after the
+        // scheduled one instead.
+        const voice = pc === 7 ? 5 : pc;
         this._last ??= {};
-        time = Math.max(time, this._last[pc] ?? 0);
-        this._last[pc] = time;
+        time = Math.max(time, (this._last[voice] ?? -1) + 0.001);
+        this._last[voice] = time;
         this._pieces[pc].play(time, velocity);
     }
 
@@ -398,10 +497,20 @@ const TONEJS_INSTRUMENTS = {
     'bassoon':         ['G2', 'C3', 'G3', 'C4', 'E4', 'G4', 'C5'],
     'contrabass':      ['F#1', 'A#1', 'D2', 'F#2', 'A2', 'C#3', 'E3', 'G#3', 'B3'],
 };
-function tonejsInstrument(name, opts) {
+function tonejsInstrument(name, opts, Kind = SampledInstrument) {
     const urls = Object.fromEntries(
         TONEJS_INSTRUMENTS[name].map(note => [note, `${note.replace('#', 's')}.mp3`]));
-    return new SampledInstrument(urls, `${TONEJS_INSTRUMENTS_BASE}${name}/`, opts);
+    return new Kind(urls, `${TONEJS_INSTRUMENTS_BASE}${name}/`, opts);
+}
+
+/** Plucked strings, worked out (`pizzicato`) every three semitones from C3 to C6 instead of recorded. */
+function pizzicatoStrings(opts) {
+    const { sampleRate } = Tone.getContext();
+    const buffers = {};
+    for (let midi = 48; midi <= 84; midi += 3) {
+        buffers[midiToNote(midi)] = Tone.ToneAudioBuffer.fromArray(pizzicato({ frequency: midiToFrequency(midi), sampleRate }));
+    }
+    return new SampledInstrument(buffers, '', opts);
 }
 
 const SALAMANDER_BASE = 'https://tonejs.github.io/audio/salamander/';
@@ -608,6 +717,14 @@ export const INSTRUMENTS = [
         envelope: { attack: 0.005, decay: 0.3, sustain: 0.6, release: 0.15 },
         filterEnvelope: { attack: 0.005, decay: 0.2, sustain: 0.2, release: 0.2, baseFrequency: 100, octaves: 3 },
     }, { volume: -10 }) },
+    // The squelch of acid house, after the Roland TB-303: a sawtooth on one voice, so it can
+    // slide, through a resonant filter that snaps shut on each note.
+    { id: 'acid-bass', label: 'Acid bass', group: 'Synths', create: () => new BendSynth({
+        oscillator: { type: 'sawtooth' },
+        filter: { type: 'lowpass', Q: 9, rolloff: -24 },
+        envelope: { attack: 0.003, decay: 0.2, sustain: 0.6, release: 0.05 },
+        filterEnvelope: { attack: 0.003, decay: 0.16, sustain: 0.08, release: 0.05, baseFrequency: 160, octaves: 3.6 },
+    }, { volume: -14 }) },
     // One voice, so its notes can bend (BendSynth): a sawtooth through a low-pass
     // filter that opens at the start of each note, like a lead guitar.
     { id: 'synth-lead', label: 'Synth lead', group: 'Synths', create: () => new BendSynth({
@@ -625,6 +742,8 @@ export const INSTRUMENTS = [
         envelope: { attack: 0.001, decay: 1.4, sustain: 0, release: 1.4 },
         modulationEnvelope: { attack: 0.001, decay: 0.12, sustain: 0, release: 0.2 },
     }, { volume: -6 }) },
+    // A section of plucked strings, calculated rather than recorded.
+    { id: 'pizzicato', label: 'Pizzicato strings', group: 'Synths', create: () => pizzicatoStrings({ release: 0.3, volume: -10 }) },
     // The 808 of trap: a deep sine on one voice, so it can glide (bend) between notes.
     { id: 'sub-808', label: '808 bass', group: 'Synths', create: () => new BendSynth({
         oscillator: { type: 'sine' },
@@ -639,6 +758,8 @@ export const INSTRUMENTS = [
     { id: 'flute',    label: 'Flute',    group: 'Sampled', create: () => tonejsInstrument('flute',    { release: 0.4, volume: -7 }) },
     { id: 'clarinet', label: 'Clarinet', group: 'Sampled', create: () => tonejsInstrument('clarinet', { release: 0.4, volume: -11 }) },
     { id: 'trumpet',  label: 'Trumpet',  group: 'Sampled', create: () => tonejsInstrument('trumpet',  { release: 0.4, volume: -8 }) },
+    // The same trumpet on one voice, so it can slide: scoops, falls, vibrato.
+    { id: 'trumpet-slide', label: 'Trumpet (slides)', group: 'Sampled', create: () => tonejsInstrument('trumpet', { release: 0.2, volume: -8 }, SlidingSampler) },
     { id: 'guitar',   label: 'Acoustic guitar', group: 'Sampled', create: () => tonejsInstrument('guitar-acoustic', { release: 1, volume: -11 }) },
     { id: 'bass',     label: 'Electric bass', group: 'Sampled', create: () => tonejsInstrument('bass-electric', { release: 0.3, volume: -4 }) },
     { id: 'organ',    label: 'Organ',    group: 'Sampled', create: () => tonejsInstrument('organ',    { release: 0.3, volume: -10 }) },

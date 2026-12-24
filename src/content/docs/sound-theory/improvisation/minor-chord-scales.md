@@ -52,9 +52,9 @@ In Japan, the Phrygian dominant is widely taught as Hmp5↓ (harmonic minor perf
 
 日本では、フリジアン・ドミナントはHmp5↓（ハーモニック・マイナー・パーフェクト・フィフス・ビロウ）として広く教えられています。Cマイナーへ解決するG7の上では、Gの完全5度下のハーモニック・マイナー、つまりCのハーモニック・マイナーを弾く、というよく知られた覚え方を略した名前です。英語では使われない呼び名で、英語ではフリジアン・ドミナント、ミクソリディアン♭9♭13、あるいはハーモニック・マイナーの第5モードと呼ばれます。
 
-Choose an **Example** and press **Play** to hear each system's seven modes in order. Each seventh chord is held while its mode runs up an octave over it in eighth notes, from the chord's root: the chord is yellow and the scale pink in the piano roll. **Scale** names the chord scale being played, from the sounding chord's root. Click a chord to hear it on its own. The demo plays in C minor, as in the text; choose a **Key** to hear it in another minor key.
+The demo plays each system's seven modes in order, holding each seventh chord while its mode runs up over it. **Scale** names the chord scale being played, from the sounding chord's root.
 
-**Example**を選んで**Play**を押すと、それぞれの体系の7つのモードが順に鳴ります。7の和音を鳴らしたまま、その上でモードが和音のルートから1オクターブ、8分音符で上がっていきます。ピアノロールでは和音が黄色、音階がピンクで示されます。**Scale**には、鳴っている和音のルートから数えた、いま弾いているコード・スケールの名前が表示されます。和音をクリックすると、その和音だけを鳴らせます。デモは本文と同じくCマイナーで鳴りますが、**Key**を選ぶとほかの短調で聞けます。
+デモでは、それぞれの体系の7つのモードが順に鳴ります。7の和音を鳴らしたまま、その上でモードが上がっていきます。**Scale**には、鳴っている和音のルートから数えた、いま弾いているコード・スケールの名前が表示されます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=minor-modes&key=minor" title="Modes of melodic and harmonic minor" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
@@ -73,9 +73,9 @@ In a major key, chords borrowed from these systems bring surprise (see [Subdomin
 
 長調では、これらの体系から借りた和音が意外性をもたらします（[サブドミナント・マイナー](/subdominant-minor)を参照）。Cメジャーでは、♭VImaj7（A♭maj7）の上で、Cのハーモニック・マイナーの6番目のモード、A♭リディアン♯2を使えます。短調のivをFm6として使うときは、Fのメロディック・マイナーが合い、Cmaj7へ滑らかに下りて解決します。そして♭VII7、つまりバックドア・ドミナントと呼ばれるB♭7には、Fのメロディック・マイナーの4番目のモード、B♭リディアン・ドミナントが合います。
 
-The demo below plays each of these with its chord scales, in the same way as the demo above. **ii–V–i, altered** uses D Locrian ♮2, G altered, and C melodic minor. **ii–V–i, harmonic** uses D Locrian ♮6, G Phrygian dominant, and C harmonic minor. **Tritone substitute** replaces G7 with D♭7 and D♭ Lydian dominant. **Borrowed in C major** runs Cmaj7–A♭maj7–Fm6–B♭7–Cmaj7, each chord with the scale described above. The demo plays in C minor (C major for **Borrowed in C major**), as in the text; choose a **Key** to hear it in another key.
+The demo below plays each of these with its chord scales. **ii–V–i, harmonic** uses D Locrian ♮6, G Phrygian dominant, and C harmonic minor.
 
-下のデモは、これらをそれぞれのコード・スケールとともに、上のデモと同じように鳴らします。**ii–V–i, altered**は、Dロクリアン♮2、Gオルタード、Cのメロディック・マイナーを使います。**ii–V–i, harmonic**は、Dロクリアン♮6、Gフリジアン・ドミナント、Cのハーモニック・マイナーを使います。**Tritone substitute**はG7をD♭7に置き換え、D♭リディアン・ドミナントを使います。**Borrowed in C major**はCmaj7–A♭maj7–Fm6–B♭7–Cmaj7と進み、どの和音も上で述べた音階とともに鳴ります。デモは本文と同じくCマイナー（**Borrowed in C major**はCメジャー）で鳴りますが、**Key**を選ぶとほかの調で聞けます。
+下のデモは、これらをそれぞれのコード・スケールとともに鳴らします。**ii–V–i, harmonic**は、Dロクリアン♮6、Gフリジアン・ドミナント、Cのハーモニック・マイナーを使います。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=minor-chord-scales&key=minor" title="Minor chord scales in practice" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

@@ -13,10 +13,6 @@ A three-note fourth shape, such as D, G, C, can be built on each note of a scale
 
 D、G、Cのような3音の4度の形は、音階のそれぞれの音の上につくり、音階に沿って上へ動かせます。Dドリアン（白鍵）では、ほとんどの形が2つの完全4度でできていて、Fから始まる形だけがFからBの増4度を含みます。1拍にひとつの形を3連符で弾くと、旋律は跳躍しながら音階を上っていきます。形ごとに上向きと下向きを交互にすると、機械的に聞こえなくなります。
 
-Press **Play** to hear the eight fourth shapes of D Dorian climb over Dm7, one triplet a beat, alternating up and down, with the chord struck every two beats. The demo plays in C (on D), as in the text; choose a **Key** to hear it in another key.
-
-**Play**を押すと、Dm7の上で、Dドリアンの8つの4度の形が、1拍に1つの3連符で、上向きと下向きを交互にしながら上っていきます。和音は2拍ごとに鳴ります。デモは本文と同じくC（Dの上）で鳴りますが、**Key**を選ぶとほかの調で聞けます。
-
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=fourths&example=dorian-fourths&key" title="Fourths in Dorian" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
 # Parallel Fourths
@@ -25,10 +21,6 @@ Press **Play** to hear the eight fourth shapes of D Dorian climb over Dm7, one t
 Because the shape is so clear, it can also be moved in parallel by half steps, ignoring the key, just as in side-stepping (see [Playing Outside](/playing-outside)). Moving the D–G–C shape up and down by half steps over Dm7 takes the line outside the key and back, and the ear accepts it because each shape is the same sound.
 
 形がとてもはっきりしているので、サイド・ステップと同じように（[アウトサイド](/playing-outside)を参照）、調を無視して半音ずつ平行に動かすこともできます。Dm7の上でD–G–Cの形を半音ずつ上下に動かすと、旋律は調の外へ出てまた戻ってきますが、どの形も同じ響きなので、耳はそれを受け入れます。
-
-Press **Play** to hear the D–G–C shape move by half steps up and back over Dm7, out of the key and in again. The demo plays in C (on D), as in the text; choose a **Key** to hear it in another key.
-
-**Play**を押すと、Dm7の上でD–G–Cの形が半音ずつ上がってから戻り、調の外へ出てまた戻ってきます。デモは本文と同じくC（Dの上）で鳴りますが、**Key**を選ぶとほかの調で聞けます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=fourths&example=parallel-fourths&key" title="Parallel fourths" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

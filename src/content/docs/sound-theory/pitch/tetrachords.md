@@ -32,9 +32,9 @@ Joining any two tetrachords with a whole step between them produces a seven-note
 
 任意の2つのテトラコードを全音でつなぐと、7音の音階になります。多くのなじみ深い音階をこの方法で作れます。長調＋長調は長音階、長調＋短調はミクソリディアン、短調＋短調はドリアン、短調＋フリジアはナチュラル・マイナー（自然短音階）、フリジア＋フリジアはフリジアン、短調＋長調はメロディック・マイナー（旋律的短音階）、短調＋和声的はハーモニック・マイナー（和声的短音階）になります。和声的テトラコードは、中東のヒジャーズ特有の響きも生みます（[西洋の外の音楽](/non-western-music)を参照）。和声的＋フリジアはフリジアン・ドミナントを、和声的＋和声的は「ダブル・ハーモニック」音階を作ります。リディアンとロクリアンはこのようには分けられません。片方のテトラコードが増4度にわたるため（リディアンではC、D、E、F♯）、つなぎ目に半音が残るからです。
 
-Choose a **Lower** and an **Upper** tetrachord, then press **Play** to hear the resulting scale rise from C to C and back. If the scale has a familiar name, it appears under **Scale**. The notes appear on the keys and staff, and you can click them to play them.
+Choose a **Lower** and an **Upper** tetrachord. If the resulting scale has a familiar name, it appears under **Scale**.
 
-**Lower**と**Upper**のテトラコードを選び、**Play**を押すと、できあがった音階がCからCまで上がって戻るのを聴けます。よく知られた名前がある場合は、**Scale**に表示されます。音は鍵盤と五線譜に示され、クリックして鳴らすことができます。
+**Lower**と**Upper**のテトラコードを選んでみましょう。できあがった音階によく知られた名前がある場合は、**Scale**に表示されます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/tetrachords/index.html" title="Tetrachords" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
 
@@ -53,8 +53,8 @@ The enharmonic genus cannot be played in twelve-tone equal temperament. In pract
 
 四分音的な類は12平均律では演奏できません。また実際には、それぞれの類には、内側の音を微調整したさまざまな形がありました（[音律](/tuning-systems)を参照）。のちのヨーロッパ音楽に残ったのは全音階的な類だけです。一方、内側の音を動かせる小さな音程から音階を組み立てる考え方は、[アラブ](https://ja.wikipedia.org/wiki/マカーム)や[トルコ](https://en.wikipedia.org/wiki/Turkish_makam)のマカームに受け継がれています。マカームの音階はいまも、テトラコードやトライコードの組み合わせ（[アジュナース](https://www.maqamworld.com/en/jins.php)）として説明されます。
 
-Choose a **Genus** and press **Play** to hear the tetrachord from B to E. It plays downward from E to B, as the Greeks wrote it, then back up. The plot shows the four notes on a pitch line from B to E, with the twelve-tone note names below; the enharmonic quarter tone therefore falls between B and C. **Lower** and **Upper** adjust the two inner notes, measured in cents above B (100 cents equal one semitone), while the outer notes remain fixed. Move them to hear the shadings between genera; between them, the menu displays **Other**. Click a note to play it.
+The **Genus** you choose plays downward from E to B, as the Greeks wrote it, then back up. The plot shows the four notes on a pitch line, with the twelve-tone note names below; the enharmonic quarter tone therefore falls between B and C. **Lower** and **Upper** adjust the two inner notes, measured in cents above B, while the outer notes remain fixed. Move them to hear the shadings between genera.
 
-**Genus**を選び、**Play**を押すと、BからEまでのテトラコードを聴けます。ギリシャ人の書き方のようにEからBへ下がり、そのあと上がります。図には、BからEまでの音高を示す線上に4つの音が示され、その下に12平均律の音名が並びます。そのため、四分音的な類の4分音はBとCのあいだに位置します。**Lower**と**Upper**を動かすと、外側の音は固定したまま、内側の2音の位置をBからのセント数で調整できます（半音は100セントです）。動かして類と類のあいだの音程の形を聴いてみましょう。その中間では、メニューに**Other**と表示されます。音をクリックすると鳴ります。
+**Genus**で選んだテトラコードは、ギリシャ人の書き方のようにEからBへ下がり、そのあと上がります。図には、音高を示す線上に4つの音が示され、その下に12平均律の音名が並びます。そのため、四分音的な類の4分音はBとCのあいだに位置します。**Lower**と**Upper**を動かすと、外側の音は固定したまま、内側の2音の位置をBからのセント数で調整できます。動かして類と類のあいだの音程の形を聴いてみましょう。
 
 <div class="demo-wrap"><iframe src="/writing/demos/genera/index.html" title="The Greek genera" allow="autoplay" loading="lazy" style="height: 224px"></iframe></div>

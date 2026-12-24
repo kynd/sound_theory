@@ -15,9 +15,9 @@ The two 1s meet at the start, then drift apart. The five-count reaches its next 
 
 2つの1は最初に重なり、それから離れていきます。5つで数える側は、次の1に8つで数える側より3つ早く着き、その次は6つ早く着く、というように進みます。
 
-In the demos, press **Play** to hear two loops play together. You can choose the length and instrument for each loop.
+In the demos, two loops play together. You can choose the length and instrument for each loop.
 
-デモでは、**Play**を押して2つのループが重なる音を聞いてみましょう。それぞれのループの長さと楽器を選べます。
+デモでは、2つのループが重なって鳴ります。それぞれのループの長さと楽器を選べます。
 
 # Three Over Four
 # 3と4
@@ -41,9 +41,9 @@ The patterns don’t have to continue until their cycles align or be filled enti
 
 パターンは周期がそろうまで続ける必要も、音符ですべて埋める必要もありません。ポリメーターは曲全体を通してではなく、フレーズやセクションで一時的に使われることがよくあります。たとえば、8カウントのパターンに5音のフレーズを重ねて好きなだけ繰り返し、いつでも通常のカウントに戻れます。
 
-Listen to the example below. Over a repeating Dm7–G7 rhythm, a five-sixteenth-note figure—a rest followed by D, G, C, and F ascending in fourths—repeats three times. With each repetition, the figure shifts by one sixteenth note against the underlying rhythm, creating a rolling feel.
+Listen to the example below. A five-sixteenth-note figure—a rest followed by D, G, C, and F ascending in fourths—repeats three times. With each repetition, the figure shifts by one sixteenth note against the underlying rhythm, creating a rolling feel.
 
-下の例を聴いてみましょう。Dm7とG7を繰り返すリズムに重ねて、休符のあとにD、G、C、Fと4度ずつ上がる、16分音符5つ分の音型が3回繰り返されます。繰り返しごとに音型が基盤となるリズムに対して16分音符1つ分ずつずれ、うねるような感覚が生まれます。
+下の例を聴いてみましょう。休符のあとにD、G、C、Fと4度ずつ上がる、16分音符5つ分の音型が3回繰り返されます。繰り返しごとに音型が基盤となるリズムに対して16分音符1つ分ずつずれ、うねるような感覚が生まれます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=polymeter" title="Fives in a bar of four" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 

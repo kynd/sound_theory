@@ -30,29 +30,29 @@ The examples below show a few common ways chords can move between functions. The
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=functional&key" title="Functional harmony" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
 
-**T–SD–D–T:** Cmaj7–Fmaj7–G7–Cmaj7 makes a complete round trip. Cmaj7 establishes the tonic; Fmaj7 moves away from it, G7 creates tension, and the return to Cmaj7 brings that tension to rest.
+**T–SD–D–T:** Cmaj7 establishes the tonic; Fmaj7 moves away from it, G7 creates tension, and the return to Cmaj7 brings that tension to rest.
 
-**T–SD–D–T：** Cmaj7–Fmaj7–G7–Cmaj7は、一巡りする進行です。Cmaj7がトニックを定め、Fmaj7でそこから離れ、G7で緊張を生み、Cmaj7に戻ることで落ち着きます。
+**T–SD–D–T：** Cmaj7がトニックを定め、Fmaj7でそこから離れ、G7で緊張を生み、Cmaj7に戻ることで落ち着きます。
 
-**ii–V–I:** Dm7–G7–Cmaj7 is a common cadence in many styles. Dm7 takes a subdominant role like Fmaj7: it prepares the dominant G7, which then resolves to Cmaj7. The roots move down by fifths from D to G to C.
+**ii–V–I:** This is a common cadence in many styles. Dm7 takes a subdominant role like Fmaj7: it prepares the dominant G7, which then resolves to Cmaj7.
 
-**ii–V–I：** Dm7–G7–Cmaj7は、さまざまなスタイルでよく使われる終止形です。Dm7はFmaj7と同じようにサブドミナントの役割を担い、ドミナントのG7へ導きます。G7はCmaj7に解決します。ルートはDからG、Cへと5度ずつ下がります。
+**ii–V–I：** さまざまなスタイルでよく使われる終止形です。Dm7はFmaj7と同じようにサブドミナントの役割を担い、ドミナントのG7へ導きます。G7はCmaj7に解決します。
 
-**I–vi–ii–V:** Cmaj7–Am7–Dm7–G7 is a turnaround: after starting on the tonic, it moves through vi and the subdominant ii to the dominant V. Ending on G7 creates a pull back to Cmaj7 when the progression repeats.
+**I–vi–ii–V:** This is a turnaround: after starting on the tonic, it moves through vi and the subdominant ii to the dominant V. Ending on G7 creates a pull back to Cmaj7 when the progression repeats.
 
-**I–vi–ii–V：** Cmaj7–Am7–Dm7–G7は、ターンアラウンドと呼ばれる進行です。トニックからvi、サブドミナントのiiを経て、ドミナントのVに進みます。G7で終わることで、進行が繰り返されるときにCmaj7へ戻ろうとする力が生まれます。
+**I–vi–ii–V：** ターンアラウンドと呼ばれる進行です。トニックからvi、サブドミナントのiiを経て、ドミナントのVに進みます。G7で終わることで、進行が繰り返されるときにCmaj7へ戻ろうとする力が生まれます。
 
-**iii–vi–ii–V–I:** Em7–Am7–Dm7–G7–Cmaj7 lengthens the path back to the tonic. The roots descend by fifths, connecting the chords in a sequence that leads to the familiar ii–V–I. Although not every chord is a dominant, the descending-fifth motion creates continuity as the functions change.
+**iii–vi–ii–V–I:** This lengthens the path back to the tonic. The roots descend by fifths, connecting the chords in a sequence that leads to the familiar ii–V–I. Although not every chord is a dominant, the descending-fifth motion creates continuity as the functions change.
 
-**iii–vi–ii–V–I：** Em7–Am7–Dm7–G7–Cmaj7は、トニックに戻るまでの道のりを長くする進行です。ルートが5度ずつ下がってコードをつなぎ、おなじみのii–V–Iへと導きます。すべてのコードがドミナントというわけではありませんが、機能が変わる中でも、5度下行が進行に一貫性をもたらします。
+**iii–vi–ii–V–I：** トニックに戻るまでの道のりを長くする進行です。ルートが5度ずつ下がってコードをつなぎ、おなじみのii–V–Iへと導きます。すべてのコードがドミナントというわけではありませんが、機能が変わる中でも、5度下行が進行に一貫性をもたらします。
 
-**Substitutes:** Cmaj7–Em7–Dm7–Bm7♭5–Am7 uses different chords to serve the same broad functions. Em7 shares notes with the tonic Cmaj7, and Dm7 prepares for the dominant. Bm7♭5 shares the B–F tritone with G7. The progression ends on Am7 (vi), a tonic substitute, rather than Cmaj7 (I), so the arrival can feel less final.
+**Substitutes:** This uses different chords to serve the same broad functions. Em7 shares notes with the tonic Cmaj7, and Dm7 prepares for the dominant. Bm7♭5 shares the B–F tritone with G7. The progression ends on Am7 (vi), a tonic substitute, rather than Cmaj7 (I), so the arrival can feel less final.
 
-**Substitutes：** Cmaj7–Em7–Dm7–Bm7♭5–Am7は、同じ大まかな機能を別のコードで担う進行です。Em7はトニックのCmaj7と音を共有し、Dm7はドミナントへの準備をします。Bm7♭5はG7とトライトーンのB–Fを共有します。最後はCmaj7（I）ではなく、トニックの代理であるAm7（vi）に着くため、終止感が弱くなります。
+**Substitutes：** 同じ大まかな機能を別のコードで担う進行です。Em7はトニックのCmaj7と音を共有し、Dm7はドミナントへの準備をします。Bm7♭5はG7とトライトーンのB–Fを共有します。最後はCmaj7（I）ではなく、トニックの代理であるAm7（vi）に着くため、終止感が弱くなります。
 
-**I–V–vi–IV:** Cmaj7–G7–Am7–Fmaj7 is a loop that takes a different path. Instead of resolving directly to I, V moves to vi, a tonic substitute. IV then leads back toward I as the loop repeats, creating a sense of continuity rather than strong resolution.
+**I–V–vi–IV:** This is a loop that takes a different path. Instead of resolving directly to I, V moves to vi, a tonic substitute. IV then leads back toward I as the loop repeats, creating a sense of continuity rather than strong resolution.
 
-**I–V–vi–IV：** Cmaj7–G7–Am7–Fmaj7は、別の道筋をたどるループです。Iへ直接解決するのではなく、Vはトニックの代理であるviへ進みます。続いてIVからIへ戻る流れが繰り返されるため、強い終止感よりも連続性が感じられます。
+**I–V–vi–IV：** 別の道筋をたどるループです。Iへ直接解決するのではなく、Vはトニックの代理であるviへ進みます。続いてIVからIへ戻る流れが繰り返されるため、強い終止感よりも連続性が感じられます。
 
 # Next Steps
 # 次のステップ
