@@ -1,0 +1,50 @@
+---
+// Ideas for a post about a page, on the Release Plan page: pick a line in either language, or
+// both, and copy them with the link. release/plan.json and release/sections.json hold the lines.
+import { postLink } from '../../scripts/release/lib.mjs';
+const { post } = Astro.props;
+const languages = ['en', 'ja'].map(id => ({ id, lines: post[id] as string[] }));
+---
+
+<div class="ideas" data-link={postLink(post.slug)}>
+  {languages.map(({ id, lines }) => (
+    <div class="ideas-column" lang={id}>
+      {lines.map((line, i) => <button type="button" class="idea" aria-pressed={i === 0 ? 'true' : 'false'}>{line}</button>)}
+    </div>
+  ))}
+  <button type="button" class="ideas-copy">Copy with link</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.ideas').forEach(ideas => {
+    ideas.querySelectorAll<HTMLElement>('.ideas-column').forEach(column => {
+      const lines = [...column.querySelectorAll('.idea')];
+      // One line per language, or none when the picked one is clicked again.
+      lines.forEach(line => line.addEventListener('click', () => {
+        const picked = line.getAttribute('aria-pressed') !== 'true';
+        lines.forEach(l => l.setAttribute('aria-pressed', String(picked && l === line)));
+      }));
+    });
+    const copy = ideas.querySelector<HTMLButtonElement>('.ideas-copy')!, name = copy.textContent;
+    copy.addEventListener('click', async () => {
+      const picked = [...ideas.querySelectorAll('.idea[aria-pressed="true"]')].map(l => l.textContent!);
+      await navigator.clipboard.writeText([...picked, ideas.dataset.link].join('\n\n'));
+      copy.textContent = 'Copied';
+      setTimeout(() => { copy.textContent = name; }, 1200);
+    });
+  });
+</script>
+
+<style>
+  .ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; margin: 0.5rem 0 0.5rem 2.5rem; }
+  .ideas-column { display: flex; flex-direction: column; gap: 0.25rem; }
+  button { font: inherit; font-size: 0.875rem; line-height: 1.5rem; border: 0; color: inherit; cursor: pointer; }
+  .idea { text-align: left; padding: 0.25rem 0.75rem; border-radius: 6px; background: transparent; }
+  .idea:hover { background: #f7f7f7; }
+  .idea[aria-pressed='true'] { background: #eeeeee; }
+  .ideas-copy { grid-column: 1 / -1; justify-self: start; font-size: 0.8rem; padding: 0.15rem 0.85rem; border-radius: 1rem; background: #eeeeee; }
+  .ideas-copy:hover { background: #e0e0e0; }
+  @media (max-width: 645px) {
+    .ideas { grid-template-columns: 1fr; margin-left: 0; }
+  }
+</style>

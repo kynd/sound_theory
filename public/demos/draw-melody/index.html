@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400&display=swap" rel="stylesheet" />
   <script type="importmap">{"imports":{"tone":"https://cdn.jsdelivr.net/npm/tone@15.1.22/+esm"}}</script>
+  <script src="../../lib/demo/frame.js"></script>
   <link rel="stylesheet" href="../../styles/demo-ui.css" />
 </head>
 <body>
@@ -15,10 +16,8 @@
     <div class="canvas-wrap"><canvas id="canvas"></canvas></div>
 
     <div class="dp-panel">
-      <div class="dp-btn-row">
-        <button id="play" class="dp-btn">Play</button>
-        <button id="clear" class="dp-btn">Clear</button>
-      </div>
+      <button id="play" class="dp-play">Play</button>
+      <button id="clear" class="dp-btn">Clear</button>
       <div id="controls"></div>
     </div>
   </div>

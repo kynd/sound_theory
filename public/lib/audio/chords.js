@@ -1,6 +1,7 @@
 import * as Tone from 'tone';
 import { FEEL_PATTERNS, STYLE_PATTERNS, HAMMER, LOFI_BEAT, SIX_EIGHT_THREE_FOUR, AFRO_CUBAN_SIX_EIGHT, FOUR_AGAINST_THREE_GROOVE, HAT_TWO_FOUR, pulsePattern } from './rhythm.js';
-import { improviseLine, improviseLoop } from './improvise.js';
+import { improviseLine, improviseLoop, withDynamics } from './improvise.js';
+import { developMotif, freeLoop, mixLoop } from './motif.js';
 import { parseNote, transposeNote, PITCH_CLASS_NAMES, FLAT_PITCH_CLASS_NAMES } from './scales.js';
 
 /**
@@ -636,7 +637,7 @@ function chordScaleRuns(list) {
             : [...scale.steps, ...scale.steps.map(s => s + 12)].slice(0, 8);
         run.forEach(s => melody.push({ midi: root + s, beats: 0.5 }));
         if (beats > 4) melody.push({ midi: null, beats: beats - 4 });
-        return { symbol, beats, roman, scale: scale.name, ...(scaleRoot ? { scaleRoot } : {}) };
+        return { symbol, beats, roman, scale: scale.name, steps: scale.steps, ...(scaleRoot ? { scaleRoot } : {}) };
     });
     return { chords: chordList, melody };
 }
@@ -1108,7 +1109,7 @@ export const REHARMONIZATION_PROGRESSIONS = [
     { id: 'diatonic-substitutes', label: 'Diatonic substitutes', tempo: 96, melody: TWINKLE, chords: chords(2, [
         ['C', 'I'], ['Am', 'vi'], ['F', 'IV'], ['Em', 'iii'], ['Dm', 'ii'], ['Am', 'vi'], ['G', 'V'], ['C', 'I'],
     ]) },
-    { id: 'secondary-dominants', label: 'Secondary dominants and ii–V', tempo: 96, melody: TWINKLE, chords: [
+    { id: 'secondary-dominants', label: 'Secondary dominants & ii–V', tempo: 96, melody: TWINKLE, chords: [
         ...chords(2, [
             ['Cmaj7', 'I'], ['C7', 'V7/IV'], ['Fmaj7', 'IV'], ['Em7', 'iii'], ['Dm7', 'ii'], ['A7', 'V7/ii'],
         ]),
@@ -1446,11 +1447,10 @@ export const BEBOP_II_V_PROGRESSIONS = [
  */
 export const STRAIGHT_EIGHTHS = { first: 0, second: 0.5 };
 export const SWUNG_EIGHTHS = { first: 0, second: 2 / 3 };
-// Even eighths, all late by a third of an eighth note, which puts the second where the
-// triplet swing has it.
-export const LAID_BACK_EIGHTHS = { first: 1 / 6, second: 2 / 3 };
-// The same with a hint of shuffle: the second of each pair a little later still (20 ms at
-// 120 BPM).
+// Both a little behind the beat, with a slight swing (the first of each pair lasts 0.58 of a
+// beat, between even eighths and the triplet).
+export const LAID_BACK_EIGHTHS = { first: 0.12, second: 0.7 };
+// For improvised lines: later and nearly even (0.54 of a beat).
 export const LAID_BACK_SHUFFLE = { first: 1 / 6, second: 2 / 3 + 0.04 };
 
 // ── Improvisation ──
@@ -1508,10 +1508,12 @@ function improvisedOver(symbol, steps, beats, scaleRoot) {
 /** A `vary` that improvises a new melody over `parts` (see improvisedOver) on every pass, laid back. */
 function improvisedPasses(parts, range) {
     const pass = improviseLoop(parts, range);
-    return () => ({
-        melody: swingEighths(pass(), LAID_BACK_SHUFFLE)
-            .map(({ tie, ...note }) => (tie ? { ...note, gate: (note.beats + tie) / note.beats } : note)),
-    });
+    return () => ({ melody: laidBack(pass()) });
+}
+
+/** An improvised line in even eighths played laid back, a last note with a `tie` held past the end. */
+function laidBack(melody) {
+    return swingEighths(melody, LAID_BACK_SHUFFLE).map(({ tie, ...note }) => (tie ? { ...note, gate: (note.beats + tie) / note.beats } : note));
 }
 
 /**
@@ -1526,7 +1528,7 @@ function improvisedPasses(parts, range) {
 function improvisedPhrases(list, range, rests = true) {
     const vary = improvisedPasses((rests ? list.slice(0, -1) : list).map(([symbol, , scale, scaleRoot], i, all) =>
         improvisedOver(symbol, scale.steps, rests && i === all.length - 1 ? 8 : 4, scaleRoot)), range);
-    return { chords: list.map(([symbol, roman, scale, scaleRoot]) => over(symbol, roman, scale.name, 4, scaleRoot)), ...vary(), vary };
+    return { chords: list.map(([symbol, roman, scale, scaleRoot]) => ({ ...over(symbol, roman, scale.name, 4, scaleRoot), steps: scale.steps })), ...vary(), vary };
 }
 
 // The chords of a ii–V–I with the scales used over them.
@@ -1635,6 +1637,30 @@ export const BEBOP_PHRASE_PROGRESSIONS = [
         chords: [...list, last].map(([symbol, roman]) => ({ symbol, roman, beats: 4, notes: VAMP_SHELLS[symbol] })) };
 });
 
+/**
+ * Eight bars of the ii–V–I vamp, improvised in three ways, new on every pass: from one motif
+ * (motif.js), whose bars are labeled with what happens to it, as phrases with nothing in common,
+ * and going back and forth between
+ * motifs and free phrases.
+ */
+export const MOTIF_PROGRESSIONS = (() => {
+    const I_SIX = ['C6', 'I6', chordScale(MAJOR_MODES, 0)];
+    const list = [II_DORIAN, V_MIXOLYDIAN, I_MAJOR, VI_MAJOR, II_DORIAN, V_MIXOLYDIAN, I_SIX, I_SIX];
+    const bars = (names = []) => list.map(([symbol, roman], i) => ({ symbol, roman, beats: 4, notes: VAMP_SHELLS[symbol], ...(names[i] ? { fn: names[i] } : {}) }));
+    const parts = list.map(([symbol, , scale]) => improvisedOver(symbol, scale.steps, 4));
+    const from = make => () => {
+        const { melody: played, names } = make(parts);
+        return { chords: bars(names), melody: laidBack(played) };
+    };
+    const develop = from(developMotif), mix = from(mixLoop(parts));
+    const unrelated = freeLoop(parts), apart = () => ({ melody: laidBack(unrelated().melody) });
+    return [
+        { id: 'one-motif', label: 'One motif', ...develop(), vary: develop },
+        { id: 'unrelated', label: 'Unrelated phrases', chords: bars(), ...apart(), vary: apart },
+        { id: 'mixed', label: 'Mixed', ...mix(), vary: mix },
+    ].map(p => ({ tempo: 120, loop: true, bar: 4, comp: VAMP_COMP, sounds: { chords: 'piano', melody: 'piano', levels: { melody: 4 } }, ...p }));
+})();
+
 /** One written phrase over ii–V–I, Dorian then Mixolydian, the same on every pass (for the band-mix demo). */
 export const TWO_FIVE_LINE = [
     { id: 'mixolydian', label: 'Mixolydian', tempo: 120, loop: true,
@@ -1682,7 +1708,7 @@ function pentatonicRuns(list) {
         const root = C + ((parseNote(scaleRoot).semitones % 12) + 12) % 12;
         [...steps, ...steps.map(s => s + 12)].slice(0, 8).forEach(s => melody.push({ midi: root + s, beats: 0.5 }));
         if (beats > 4) melody.push({ midi: null, beats: beats - 4 });
-        return { symbol, beats, roman, scale: `${kind} pentatonic`, scaleRoot };
+        return { symbol, beats, roman, scale: `${kind} pentatonic`, steps, scaleRoot };
     });
     return { chords: chordList, melody };
 }
@@ -1909,7 +1935,7 @@ export const IDIOM_PROGRESSIONS = [
             ['E5', 1], 'G5', 'B5', ['A5', 1], 'G5', 'E5',
             'D5', 'Db5', 'B4', ['C5', 2.5],
         ]) },
-    { id: 'long-turnaround', label: 'Turnaround, enclosing each 3rd',
+    { id: 'long-turnaround', label: 'Turnaround, 3rds enclosed',
         chords: chords(4, [['Cmaj7', 'Imaj7'], ['A7(♭9)', 'V7(♭9)/ii'], ['Dm7', 'ii7'], ['G7(♭9)', 'V7(♭9)']]),
         melody: line([
             'E5', 'G5', 'B5', 'G5', 'E5', 'B4', 'D5', 'C5',
@@ -2217,11 +2243,12 @@ function fourthsLine(bars) {
  * a line in fourths, moved up a half step over E♭, over comping that strikes once or
  * twice a bar and moves through the fourth voicings, all chosen at random.
  */
+const soWhatChords = () => [...soWhatComping('Dm7', 4, 0), ...soWhatComping('E♭m7', 2, 1), ...soWhatComping('Dm7', 2, 0)];
 function soWhatChorus() {
     const shift = (notes, n) => notes.map(note => ({ ...note, midi: note.midi === null ? null : note.midi + n }));
     return {
-        chords: [...soWhatComping('Dm7', 4, 0), ...soWhatComping('E♭m7', 2, 1), ...soWhatComping('Dm7', 2, 0)],
-        melody: [...fourthsLine(4), ...shift(fourthsLine(2), 1), ...fourthsLine(2)],
+        chords: soWhatChords(),
+        melody: withDynamics([...fourthsLine(4), ...shift(fourthsLine(2), 1), ...fourthsLine(2)]),
     };
 }
 
@@ -2233,7 +2260,9 @@ function soWhatChorus() {
  */
 export const MODAL_PROGRESSIONS = [
     { id: 'so-what', label: 'Dorian, a half step up', tempo: 132, loop: true,
-        ...soWhatChorus(), vary: soWhatChorus },
+        ...soWhatChorus(), vary: soWhatChorus,
+        // For withMotifs: the chord of each bar, and the comping, new on every pass.
+        solo: { over: [...Array(4).fill('Dm7'), 'E♭m7', 'E♭m7', 'Dm7', 'Dm7'].map(symbol => ({ symbol, beats: 4 })), comping: soWhatChords } },
     { id: 'fourths-comping', label: 'Fourths over a pedal', tempo: 120, loop: true,
         chords: [
             ['E–A–D', [50, 52, 57, 62]], ['F–B–E', [50, 53, 59, 64]], ['G–C–F', [50, 55, 60, 65]],
@@ -3119,7 +3148,7 @@ function scaleLines(list) {
         const line = beats > 4 ? [...up, ...up.slice(0, -1).reverse(), up[0]] : up.slice(0, beats * 2);
         line.slice(0, beats * 2).forEach(s => melody.push({ midi: root + s, beats: 0.5 }));
         for (let n = line.length; n < beats * 2; n++) melody.push({ midi: null, beats: 0.5 });
-        return { symbol, beats, roman, scale: `${scale}` };
+        return { symbol, beats, roman, scale: `${scale}`, steps };
     });
     return { chords: chordList, melody };
 }
@@ -3436,17 +3465,13 @@ export const BASS_LINE_PROGRESSIONS = [
 
 /**
  * The same notes played in different ways: a melody (`[name, beats]` pairs) given a
- * style that sets each note's length (`gate`) and loudness (`velocity`), and for
- * swing, the timing of each pair of eighth notes.
+ * style that sets each note's length (`gate`) and loudness (`velocity`).
  *
  *   - legato: every note held to the next, at one level.
  *   - staccato: every note cut short.
  *   - accents: the notes on beats 1 and 3 loud, the others soft.
  *   - swell: a crescendo to the middle of the phrase and a decrescendo after.
- *   - straight: even eighth notes, at one level.
- *   - swing: the off-beat eighths accented and slightly short, as horn players often
- *     phrase it. The timing is left even here; `swingEighths` plays the pairs
- *     long–short.
+ *   - straight: even notes, at one level (withSwing moves and weighs pairs of eighths).
  */
 function articulate(list, style) {
     const notes = melody(list);
@@ -3460,11 +3485,6 @@ function articulate(list, style) {
             case 'staccato': return { ...note, gate: 0.3, velocity: 0.75 };
             case 'accents': return { ...note, gate: 0.9, velocity: strong ? 0.95 : 0.45 };
             case 'swell': return { ...note, gate: 0.95, velocity: swell };
-            case 'swing': {
-                const eighth = Math.abs(note.beats - 0.5) < 1e-6;
-                if (!eighth) return { ...note, gate: 0.95, velocity: 0.75 };
-                return beat ? { ...note, gate: 1, velocity: 0.6 } : { ...note, gate: 0.8, velocity: 0.95 };
-            }
             default: return { ...note, gate: 0.95, velocity: 0.75 };
         }
     });
@@ -3522,16 +3542,20 @@ export function swingEighths(melody, { first, second }) {
 
 /**
  * A progression whose melody is written as even eighths (`evenMelody`) with its pairs
- * played at `timing` (see swingEighths); the progression keeps the timing as `swing`.
+ * played at `timing` (see swingEighths); the progression keeps the timing as `swing`. With
+ * `loud: [first, second]` in it (0 to 1), the notes that start on a beat take the first
+ * velocity and those that start halfway through one the second.
  */
 export function withSwing(progression, timing = progression.swing) {
-    return { ...progression, swing: timing, melody: swingEighths(progression.evenMelody, timing) };
+    let at = 0;
+    const weighed = progression.evenMelody.map(note => {
+        const into = at - Math.floor(at + 1e-6);
+        at += note.beats;
+        const velocity = into < 1e-6 ? timing.loud?.[0] : Math.abs(into - 0.5) < 1e-6 ? timing.loud?.[1] : undefined;
+        return velocity === undefined ? note : { ...note, velocity };
+    });
+    return { ...progression, swing: timing, melody: swingEighths(weighed, timing) };
 }
-
-const swungLine = (style, timing) => {
-    const evenMelody = articulate(EIGHTHS, style);
-    return { evenMelody, swing: timing, melody: swingEighths(evenMelody, timing) };
-};
 
 /**
  * A note's pitch as it sounds: `[[at, semitones], …]`, points in beats from its start
@@ -3556,7 +3580,7 @@ export function noteContour(note) {
  */
 const SCOOP_BEATS = 0.22, FALL_BEATS = 0.35;
 const VIBRATO = { cyclesPerBeat: 3.4, semitones: 0.4 };
-function inflect({ scoop = 0, vibrato = null, fall = 0, ...note }) {
+export function inflect({ scoop = 0, vibrato = null, fall = 0, ...note }) {
     if (!scoop && vibrato === null && !fall) return note;
     // A fall runs a little past the note's end, into its release.
     const length = note.beats * (note.gate ?? 1), end = length + (fall ? 0.12 : 0);
@@ -3647,10 +3671,12 @@ const SAINTS_VERSIONS = [
 export const ARTICULATION_PROGRESSIONS = [
     ...[['legato', 'Legato'], ['staccato', 'Staccato'], ['accents', 'Accents'], ['swell', 'Swell']]
         .map(([style, label]) => ({ id: `ode-${style}`, label, tempo: 100, chords: ODE_CHORDS, melody: articulate(ODE, style) })),
-    // The eighth-note line, its pairs even, swung, or even but late; the demo can move them (`withSwing`).
-    ...[['straight', 'Even', STRAIGHT_EIGHTHS], ['swing', 'Shuffle', SWUNG_EIGHTHS],
-        ['straight', 'Laid back', LAID_BACK_EIGHTHS, 'laid-back']]
-        .map(([style, label, timing, id = style]) => ({ id: `line-${id}`, label, tempo: 132, chords: EIGHTH_CHORDS, ...swungLine(style, timing) })),
+    // The eighth-note line, its pairs even, swung with the second note accented, or late with a
+    // slight swing; the demo can change their timing and loudness (`withSwing`).
+    ...[['straight', 'Even', STRAIGHT_EIGHTHS, [0.75, 0.75]], ['swing', 'Shuffle', SWUNG_EIGHTHS, [0.6, 0.95]],
+        ['laid-back', 'Laid back', LAID_BACK_EIGHTHS, [0.75, 0.75]]]
+        .map(([id, label, timing, loud]) => withSwing({ id: `line-${id}`, label, tempo: 132, chords: EIGHTH_CHORDS,
+            evenMelody: articulate(EIGHTHS, 'straight') }, { ...timing, loud })),
     ...SAINTS_VERSIONS,
 ].map(p => ({ ...p, loop: true }));
 
@@ -3920,6 +3946,60 @@ export const NOTATION_PROGRESSIONS = [
         melody: melody(FRERE_JACQUES.flat()), chords: SECOND_VOICE.map(riff => ({ symbol: 'C', beats: 4, notes: [C], riff })) },
 ];
 
+/** The scale over a chord that names none: by its 3rd and 7th, the mode it has in a major key. */
+function plainSteps(symbol) {
+    const { intervals } = parseChord(symbol);
+    return SCALE_STEPS[intervals.includes(3) ? 'Dorian' : intervals.includes(10) ? 'Mixolydian' : 'Ionian'];
+}
+
+/** A chord as a left hand plays it: the root in the octave from E2, and its 3rd and 7th (or 4th, or 6th) between D♯3 and D4. */
+function shellNotes(symbol) {
+    const { root, intervals } = parseChord(symbol);
+    const third = [4, 3, 5].find(i => intervals.includes(i)), seventh = [11, 10, 9].find(i => intervals.includes(i));
+    const from = (low, note) => low + (((note - low) % 12) + 12) % 12;
+    return [from(BASS_LOW, root), ...[third, seventh].map(i => from(51, root + i)).sort((a, b) => a - b)];
+}
+
+/**
+ * Progressions with a solo of repeated motifs and free phrases (mixLoop), new on every pass, in
+ * place of their melodies, and what is being played named under each bar. The solo takes the
+ * scale each chord has (`steps`), or the plain one for its kind, and stays above the chords.
+ * Chords come in bars of one or two; those of two bars are struck again in the second.
+ */
+export function withMotifs(progressions) {
+    return progressions.map(({ phrases, ...progression }) => {
+        const p = { ...progression, ...phrases };
+        const list = (p.solo?.over ?? p.chords).flatMap(chord => (chord.beats > 4 ? Array(chord.beats / 4).fill({ ...chord, beats: 4 }) : [chord]));
+        const bars = [];
+        let half = false;
+        for (const { symbol, steps, scaleRoot, beats } of list) {
+            const chord = improvisedOver(symbol, steps ?? plainSteps(symbol), 4, scaleRoot);
+            // Phrases end on the 3rd or 7th, or on another note of the chord in a scale without them;
+            // a scale outside the chord has only its own notes.
+            const inside = chordPitchClasses(symbol).filter(note => chord.scale.includes(note));
+            chord.guides = [...chord.guides.filter(note => inside.includes(note)), ...inside, ...chord.scale].slice(0, 2);
+            if (half) bars.at(-1).then = chord;
+            else bars.push(chord);
+            half = !half && beats < 4;
+        }
+        const voiced = list.map(chord => ({ ...chord, notes: chord.notes ?? shellNotes(chord.symbol),
+            ...(chord.beats < 4 ? { comp: [['all', 4 / 3], [null, 2 / 3]] } : {}) }));
+        const low = Math.max(...voiced.flatMap(chord => chord.notes)) + 3;
+        const pass = mixLoop(bars, { low, high: low + 18 });
+        const vary = () => {
+            const { melody: played, names } = pass();
+            let at = 0;
+            const chords = (p.solo ? p.solo.comping() : voiced).map(chord => {
+                const fn = at % 4 ? '' : names[at / 4];
+                at += chord.beats;
+                return { ...chord, fn };
+            });
+            return { chords, melody: laidBack(played) };
+        };
+        return { ...p, tempo: Math.max(120, p.tempo), loop: true, bar: 4, ...(p.solo ? {} : { comp: VAMP_COMP }), ...vary(), vary };
+    });
+}
+
 /** Named sets of progressions, for a demo that takes the set as a URL parameter. */
 const band = list => list.map(p => ({ ...p, sounds: p.sounds ?? BAND_SOUNDS }));
 
@@ -3927,7 +4007,8 @@ const band = list => list.map(p => ({ ...p, sounds: p.sounds ?? BAND_SOUNDS }));
  * What a progression's parts play on: `{ chords, melody, bass }`, each `{ id, level }`
  * (an instrument id and a level in dB), or null for a bass with no instrument of its
  * own. From the progression's `sounds` (`{ chords, melody, bass?, levels? }`, piano by
- * default, the melody on the chords' instrument unless named).
+ * default, the melody on the chords' instrument unless named). `low` plays the lowest notes
+ * of chords with a `split` (see ProgressionPlayer), and `drums` names a kit in place of the usual one.
  */
 export function progressionSounds(progression) {
     const sounds = progression.sounds ?? {};
@@ -3937,6 +4018,7 @@ export function progressionSounds(progression) {
         chords: part('chords', sounds.chords ?? 'piano'),
         melody: part('melody', sounds.melody ?? sounds.chords ?? 'piano'),
         bass: part('bass', sounds.bass),
+        low: part('low', sounds.low),
     };
 }
 const rootless = list => band(list).map(p => ({ ...p, voicing: 'rootless' }));
@@ -4027,6 +4109,7 @@ export const PROGRESSION_SETS = {
     'two-five-improvisation': rootless(TWO_FIVE_IMPROVISATION),
     'two-five-line': rootless(TWO_FIVE_LINE),
     'bebop-phrases': rootless(BEBOP_PHRASE_PROGRESSIONS),
+    motif: rootless(MOTIF_PROGRESSIONS),
     'modern-pentatonics': rootless([...MODERN_PENTATONIC_PROGRESSIONS, ...MODERN_PENTATONIC_PHRASES]),
     'jazz-chords': rootless(JAZZ_CHORD_PROGRESSIONS),
     'triad-pairs': band(TRIAD_PAIR_PROGRESSIONS),
@@ -4099,12 +4182,15 @@ export class ProgressionPlayer {
      * @param {object} [opts]
      * @param {object} [opts.melodyInstrument]  defaults to `instrument`.
      * @param {object} [opts.drums]             a drum kit, for progressions with `drums`.
+     * @param {object} [opts.lowInstrument]     for chords with a `split`: plays that many of
+     *                                          their lowest notes, `instrument` the rest.
      */
-    constructor(instrument, { melodyInstrument = instrument, bassInstrument = null, drums = null,
+    constructor(instrument, { melodyInstrument = instrument, bassInstrument = null, drums = null, lowInstrument = null,
         onChord = () => {}, onMelody = () => {}, onBass = () => {}, onHit = () => {}, onEnd = () => {}, onLoop = () => {} } = {}) {
         this.instrument = instrument;
         this.melodyInstrument = melodyInstrument;
         this.bassInstrument = bassInstrument;
+        this.lowInstrument = lowInstrument;
         this.drums = drums;
         this.onChord = onChord;
         this.onMelody = onMelody;
@@ -4262,6 +4348,11 @@ export class ProgressionPlayer {
             held = { at, beats: chord.beats, notes: withoutBass(this.chordNotes(i), i), velocity: riffs.length ? 0.35 : 0.5,
                 instrument: this.instrument, kind: 'chord', index: i };
             events.push(held);
+            // A chord in two layers: its lowest notes on an instrument of their own.
+            if (this.lowInstrument && chord.split) {
+                events.push({ ...held, notes: held.notes.slice(0, chord.split), instrument: this.lowInstrument, kind: 'layer' });
+                held.sounds = held.notes.slice(chord.split);
+            }
             heldBass = null;
             if (bassApart && this.voicings[i].notes.length) {
                 const bass = this.voicings[i].bass;
@@ -4342,7 +4433,7 @@ export class ProgressionPlayer {
                 continue;
             }
             const off = time + event.beats * beat * 0.95;
-            for (const midi of silent ? [] : event.notes) {
+            for (const midi of silent ? [] : event.sounds ?? event.notes) {
                 event.instrument.noteOn(midi, event.velocity, time);
                 event.contour?.slice(1).forEach(([at, semitones], k) => {
                     const [from, start] = event.contour[k];
@@ -4354,7 +4445,7 @@ export class ProgressionPlayer {
             // Forget notes that have ended, so the set stays small while looping.
             for (const entry of this._sounding) if (entry.off < now) this._sounding.delete(entry);
             const callback = { chord: this.onChord, melody: this.onMelody, bass: this.onBass, hit: this.onHit }[event.kind];
-            const draw = setTimeout(() => { this._draws.delete(draw); callback(event.index, event.notes); },
+            const draw = setTimeout(() => { this._draws.delete(draw); callback?.(event.index, event.notes); },
                 Math.max(0, (time - now) * 1000));
             this._draws.add(draw);
         }

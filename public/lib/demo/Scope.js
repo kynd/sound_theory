@@ -28,7 +28,7 @@ const TRIGGER_STAGES = 4;       // one-pole low passes in a row, 24 dB per octav
  * first part of the buffer, which is not searched. Falls back to the first raw
  * crossing (or 0) when the filtered copy has none, as in silence.
  */
-function triggerPoint(values, span, sampleRate) {
+export function triggerPoint(values, span, sampleRate) {
     const n = values.length;
     const last = n - span;
     const rawCrossing = from => {
@@ -70,8 +70,8 @@ function triggerPoint(values, span, sampleRate) {
  * over frequency), or both stacked. Connect any Tone node as the source; the scope
  * only listens and does not pass audio on.
  *
- * Plots sit directly on the paper, with no panels or grid lines. The waveform is a
- * red line (the main wave); the spectrum is filled yellow below the curve. Only the
+ * Plots sit directly on the ground, with no panels or grid lines. The waveform is a
+ * black line; the spectrum is filled in the secondary color below the curve. Only the
  * spectrum's frequencies are labeled; the waveform's time span is left to the page.
  */
 export class Scope {
@@ -196,8 +196,8 @@ export class Scope {
         const crossing = triggerPoint(values, span, Tone.getContext().sampleRate);
         const start = Math.ceil(crossing), shift = start - crossing;
 
-        ctx.strokeStyle = COLORS.red;
-        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = COLORS.ink;
+        ctx.lineWidth = 2;
         ctx.lineJoin = 'round';
         ctx.beginPath();
         for (let i = 0; i < span; i++) {
@@ -220,8 +220,13 @@ export class Scope {
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'center';
         const labelY = y0 + h - GRID / 2;
+        // On a narrow plot, a label too close to the one before it is left out.
+        let end = -Infinity;
         for (const f of [50, 100, 200, 500, 1000, 2000, 5000, 10000]) {
-            ctx.fillText(f >= 1000 ? `${f / 1000}k` : `${f}`, xOf(f), labelY);
+            const text = f >= 1000 ? `${f / 1000}k` : `${f}`, half = ctx.measureText(text).width / 2;
+            if (xOf(f) - half < end + 6 || xOf(f) + half > x0 + w - 20) continue;
+            ctx.fillText(text, xOf(f), labelY);
+            end = xOf(f) + half;
         }
         ctx.textAlign = 'right';
         ctx.fillText('Hz', x0 + w, labelY);
@@ -235,7 +240,7 @@ export class Scope {
         }
         if (points.length < 2) return;
 
-        ctx.fillStyle = COLORS.yellow;
+        ctx.fillStyle = COLORS.secondary;
         ctx.beginPath();
         ctx.moveTo(points[0][0], bottom);
         for (const [x, y] of points) ctx.lineTo(x, y);

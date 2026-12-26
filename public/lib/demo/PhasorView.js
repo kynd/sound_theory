@@ -22,12 +22,12 @@ function arrow(ctx, x1, y1, x2, y2, color) {
 /**
  * A frequency-modulated tone as spinning arrows, laid tip to tail: the carrier's, then a
  * pair for each sideband, each as long as its partial is strong and turning at its
- * frequency. The red dot is the end of the last arrow; its height is the wave itself.
+ * frequency. The black dot is the end of the last arrow; its height is the wave itself.
  *
  * `carrierTurns` is how often the carrier's arrow turns per second in the picture. With
  * `held`, the picture turns along with the carrier, so only the modulation shows. `pairs`
  * leaves out the sidebands past that many. `spectrum` draws under the arrows how strong each
- * partial is at its frequency (for a `carrier` in Hz), and `trail` keeps the path of the red
+ * partial is at its frequency (for a `carrier` in Hz), and `trail` keeps the path of the
  * dot for that many seconds.
  */
 export class PhasorView extends CanvasView {
@@ -58,7 +58,7 @@ export class PhasorView extends CanvasView {
         const radius = this.pairs >= 12 ? full : full / 1.35;
         const place = ([x, y]) => [cx + radius * x, cy - radius * y];
 
-        ctx.fillStyle = COLORS.white;
+        ctx.fillStyle = COLORS.well;
         ctx.beginPath(); ctx.arc(cx, cy, radius, 0, 2 * Math.PI); ctx.fill();
 
         const steps = Math.min(4000, Math.ceil(this.trail * 60 * Math.max(1, this.ratio) * (this.trail > 2 ? 2 : 1)));
@@ -70,14 +70,14 @@ export class PhasorView extends CanvasView {
         const pieces = 24, size = Math.ceil(steps / pieces);
         for (let k = 0; k * size < steps; k++) {
             ctx.globalAlpha = Math.min(1, 0.1 + ((k + 1) * size) / steps);
-            strokePath(ctx, path.slice(k * size, (k + 1) * size + 1), COLORS.red, 2);
+            strokePath(ctx, path.slice(k * size, (k + 1) * size + 1), COLORS.ink, 2);
         }
         ctx.globalAlpha = 1;
 
         const ends = this._chain(bands, this.time).map(place);
-        
-        for (let i = 1; i < ends.length; i++) arrow(ctx, ...ends[i - 1], ...ends[i], COLORS.yellow);
-        dot(ctx, ...ends[ends.length - 1], COLORS.red);
+        // The carrier's arrow is the longest and comes first.
+        for (let i = 1; i < ends.length; i++) arrow(ctx, ...ends[i - 1], ...ends[i], i === 1 ? COLORS.primaryLit : COLORS.secondaryLit);
+        dot(ctx, ...ends[ends.length - 1], COLORS.ink, 6);
         if (this.spectrum) this._spectrum(ctx, w, h);
     }
 
@@ -91,7 +91,7 @@ export class PhasorView extends CanvasView {
         for (const f of [500, 1000, 1500, 2000, 2500]) ctx.fillText(f >= 1000 ? `${f / 1000}k` : `${f}`, xOf(f), h - INSET - GRID / 2);
         ctx.textAlign = 'right';
         ctx.fillText('Hz', INSET + width, h - INSET - GRID / 2);
-        ctx.fillStyle = COLORS.yellow;
+        ctx.fillStyle = COLORS.secondary;
         for (const { frequency, amplitude } of fmSpectrum(this.carrier, this.carrier * this.ratio, this.index)) {
             if (frequency < TOP_HZ) ctx.fillRect(xOf(frequency) - 3, bottom - amplitude * BARS, 6, amplitude * BARS);
         }

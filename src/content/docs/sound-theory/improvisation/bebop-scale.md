@@ -32,7 +32,7 @@ In the piano roll, all four voices climb together through the scale.
 
 ピアノロールでは、4つの声部がそろって音階を上っていきます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=sixth-diminished&key" title="The sixth diminished scale harmonized" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=sixth-diminished&key" title="The sixth diminished scale harmonized" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Harmonizing a Melody
 # メロディに和音をつける
@@ -57,7 +57,7 @@ Compare **Plain chords**, with one chord per bar, and **Harmonized**. **In minor
 
 1小節に1つの和音をつけた**Plain chords**と、**Harmonized**を聴き比べてみましょう。**In minor**は、同じメロディのEをすべてE♭に下げたものです。ピアノで弾くときは、ディミニッシュ・セブンスをシックス・コードより少し弱く弾き、解決するたびにペダルを踏み替えてみましょう。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=sixth-diminished-tune&key" title="A melody harmonized with the sixth diminished scale" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=sixth-diminished-tune&key" title="A melody harmonized with the sixth diminished scale" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Chord Tones on the Beat
 # 拍の上の和音の音
@@ -74,7 +74,7 @@ The demo clicks on every beat. Listen to which notes land on the clicks.
 
 デモは拍ごとにクリックを鳴らします。クリックの上にどの音が来るかを聞いてみましょう。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bebop-lines&key" title="Eighth-note lines with and without the added note" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bebop-lines&key" title="Eighth-note lines with and without the added note" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Phrases on a ii–V
 # ii–Vの上のフレーズ
@@ -87,7 +87,7 @@ The same ideas turn into phrases over a ii–V–I (see [Tension and Resolution]
 
 **One scale for ii–V**は、2つの和音の上でGのビバップ・ドミナント・スケールを弾きます。F♯は裏拍を通り、Gへと導きます。**Down and up**は、G7のビバップ・スケールをフラット9度（A♭）まで上がって、Gへ下ります。**Minor, diminished**は、Dm7♭5の上でディミニッシュ・セブンスのアルペジオを、G7の上でCのハーモニック・マイナー（和声的短音階）を弾きます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bebop-ii-v&key" title="Bebop phrases on a ii–V" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bebop-ii-v&key" title="Bebop phrases on a ii–V" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 The next demo makes up its own phrases, a new one each time, with the same rules and dice as the one on [Improvising on Two-Fives](/two-five-improvisation). Instead of a different scale for each chord, it draws on the sixth diminished scale of the tonic all the way through, with a few chromatic notes leading into chord tones. Every phrase uses the added note, G♯ in C.
 
@@ -97,7 +97,15 @@ Listen to how the role of that one note changes with the chord. Over Dm7, it lea
 
 この1つの音の役割が、和音によってどう変わるかを聴いてみましょう。Dm7の上では、5度のAへ上がるか、Gへ下りる途中の音になります。G7の上では♭9のA♭で、ディミニッシュ・セブンスのアルペジオB、D、F、A♭のいちばん上に来たり、Gへ下がったりします。C6の上では、裏拍でAとGのあいだに入り、どちらの和音の音も拍の上に残ります。**Minor**では、Dm7♭5の♭5として、iiの和音にも含まれます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bebop-phrases&key" title="Improvised phrases from the sixth diminished scale" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bebop-phrases&key" title="Improvised phrases from the sixth diminished scale" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 1 - saxophone]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bebop-phrases&key&palette=sax-quartet" title="Improvised phrases from the sixth diminished scale" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 2 - vibraphone]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bebop-phrases&key&palette=vibes-trio" title="Improvised phrases from the sixth diminished scale" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 <aside>
   <div class="aside-body">

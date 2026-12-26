@@ -1,5 +1,5 @@
 import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
-import { MalletSynth } from '../../lib/audio/instruments.js';
+import { MalletSynth, createInstrument } from '../../lib/audio/instruments.js';
 import { EffectChain } from '../../lib/audio/effects.js';
 import { StepSequencer, pitchedPattern } from '../../lib/audio/rhythm.js';
 import { StepGrid } from '../../lib/demo/StepGrid.js';
@@ -17,7 +17,9 @@ const master = new MasterBus();
 const effects = new EffectChain(['delay', 'reverb']).connect(master.input);
 effects.set('delay', 'mix', 0.2);
 effects.set('reverb', 'mix', 0.3);
-const instrument = new MalletSynth().connect(effects.input);
+// ?sound= plays it on another instrument (an id from MODELED_INSTRUMENTS).
+const sound = new URLSearchParams(location.search).get('sound');
+const instrument = (sound ? createInstrument(sound) : new MalletSynth()).connect(effects.input);
 const pattern = pitchedPattern(NOTES, { steps: 16, stepsPerBeat: 2, tempo: 100 });
 
 const grid = new StepGrid(document.getElementById('grid'), { paint: true });

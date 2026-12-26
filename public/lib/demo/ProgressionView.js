@@ -1,5 +1,6 @@
 import { Viewport } from './viewport.js';
-import { COLORS } from './colors.js';
+import { COLORS, voiceColor } from './colors.js';
+import { playhead } from './CanvasView.js';
 import { compHits, riffNotes, noteContour, chordKeys, outsideKey, keyName } from '../audio/chords.js';
 
 const GRID = 16;           // the demos' base grid
@@ -9,22 +10,23 @@ const GAP = 4;             // background showing between chords
 const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
 
 /**
- * A chord progression as a piano roll, directly on the paper: time runs left to right
+ * A chord progression as a piano roll: time runs left to right
  * (each chord as wide as its beats), pitch bottom to top, and each note of a chord's
- * voicing is a yellow bar across the chord's width, so the way voices move from chord
+ * voicing is a bar (secondary color) across the chord's width, so the way voices move from chord
  * to chord shows as bars that stay level or step a little. A melody is drawn over the
- * chords in pink, each note as long as it sounds and as thick as it is loud, and moved
+ * chords in the primary color, each note as long as it sounds and as thick as it is loud, and moved
  * by its `offset` (beats; negative is early) where it has one. A chord
  * with a `comp` is drawn as its hits (the bass alone, the
  * notes above it) at the beats they fall on. A bass riff is drawn as its own line in
- * dark green, and the chords above it without their bass; so is a bass on its own
- * instrument (`sounds.bass`) that the comp's hits leave out, held through each chord. Sounding notes are red.
+ * the third color, and the chords above it without their bass; so is a bass on its own
+ * instrument (`sounds.bass`) that the comp's hits leave out, held through each chord. Sounding notes are
+ * lit, and a black line marks the moment that sounds.
  *
- * While the music plays, what is red comes from where playback is (`position()`, beats
+ * While the music plays, what is lit comes from where playback is (`position()`, beats
  * from the start of the pass, as GrooveView uses): a hit, riff note, or melody note is
- * red from where it starts for as long as it lasts, and none is red in a rest. The
+ * lit from where it starts for as long as it lasts, and none is lit in a rest. The
  * player's callbacks (`setChord`, `setHit`, `setNote`, `setBass`) start the redrawing
- * and turn the page; their indices only decide what is red when a chord is pressed by
+ * and turn the page; their indices only decide what is lit when a chord is pressed by
  * hand, with nothing playing. (Indices from separate callbacks went stale: the last
  * hit of one chord lit the next chord's hit of the same number until its first hit.)
  *
@@ -298,10 +300,10 @@ export class ProgressionView {
             const x1 = xOf(at) + GAP / 2, x2 = xOf(at + chord.beats) - GAP / 2;
             const pressed = pos === null && i === this.chord;
             (this.hits[i] ?? []).forEach((hit, k) => {
-                const red = pos === null ? pressed && (!progression.comp || k === this.hit) : sounding(at + hit.at, hit.beats);
+                const lit = pos === null ? pressed && (!progression.comp || k === this.hit) : sounding(at + hit.at, hit.beats);
                 const h1 = hit.at ? xOf(at + hit.at) + GAP / 2 : x1;
                 const h2 = hit.at + hit.beats < chord.beats - 1e-6 ? xOf(at + hit.at + hit.beats) - GAP / 2 : x2;
-                for (const midi of hit.notes) bar(h1, h2, midi, red ? COLORS.red : this.outside[i] ? COLORS.darkGreen : COLORS.yellow);
+                for (const midi of hit.notes) bar(h1, h2, midi, voiceColor(this.outside[i] ? 'third' : 'secondary', lit));
             });
             const shown = Math.min(at + chord.beats, p1) - Math.max(at, p0);
             if (shown <= 0.5) { at += chord.beats; return; }
@@ -336,26 +338,26 @@ export class ProgressionView {
 
         this.heldBass.forEach(note => {
             bar(xOf(note.at) + GAP / 2, xOf(note.at + note.beats) - GAP / 2, note.midi,
-                sounding(note.at, note.beats) ? COLORS.red : COLORS.darkGreen);
+                voiceColor('third', sounding(note.at, note.beats)));
         });
 
         this.riff.forEach((note, i) => {
             bar(xOf(note.at) + GAP / 2, xOf(note.at + note.beats) - GAP / 2, note.midi,
-                (pos === null ? i === this.bass : sounding(note.at, note.beats)) ? COLORS.red : COLORS.darkGreen);
+                voiceColor('third', pos === null ? i === this.bass : sounding(note.at, note.beats)));
         });
 
         at = 0;
         melody.forEach((note, i) => {
             // A note's sounding length (`gate`) sets the bar's length, and its loudness
             // (`velocity`) the bar's thickness.
-            // A marked note (`mark`, the blue third of a blues phrase) is dark green, and a
+            // A marked note (`mark`, the blue third of a blues phrase) is the third color, and a
             // one whose pitch moves (`bend`, `contour`) follows it.
             if (note.midi !== null) {
                 const height = Math.max(2, barH * (0.4 + 0.6 * (note.velocity ?? 0.8)) / 0.88);
                 const start = at + (note.offset ?? 0);
                 const x1 = xOf(start) + GAP / 2, x2 = xOf(start + note.beats * (note.gate ?? 1)) - GAP / 2;
-                const red = pos === null ? i === this.note : sounding(start, note.beats * (note.gate ?? 1));
-                const color = red ? COLORS.red : note.mark ? COLORS.darkGreen : COLORS.pink;
+                const lit = pos === null ? i === this.note : sounding(start, note.beats * (note.gate ?? 1));
+                const color = voiceColor(note.mark ? 'third' : 'primary', lit);
                 const contour = noteContour(note);
                 if (contour) {
                     bentBar(x1, x2, contour.map(([t, semitones]) => [xOf(start + t), note.midi + semitones]), color, height);
@@ -365,6 +367,7 @@ export class ProgressionView {
             }
             at += note.beats;
         });
+        if (pos !== null) playhead(ctx, xOf(pos), top, bottom - top);
         ctx.restore();
     }
 }

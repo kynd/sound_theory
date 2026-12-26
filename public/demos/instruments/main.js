@@ -3,7 +3,7 @@ import { INSTRUMENTS, createInstrument } from '../../lib/audio/instruments.js';
 import { EffectChain } from '../../lib/audio/effects.js';
 import { Keyboard } from '../../lib/demo/Keyboard.js';
 import { Scope } from '../../lib/demo/Scope.js';
-import { addSelect, addRange, addEffectControls, unwrap } from '../../lib/demo/controls.js';
+import { addChoice, addSelect, addRange, addEffectControls, unwrap } from '../../lib/demo/controls.js';
 
 const master = new MasterBus();
 const effects = new EffectChain().connect(master.input);
@@ -51,11 +51,11 @@ addEffectControls(effectControls, effects);
 unwrap(soundControls);
 unwrap(effectControls);
 
-document.querySelectorAll('[data-mode]').forEach(button => {
-    button.addEventListener('click', () => {
-        scope.mode = button.dataset.mode;
-        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b === button));
-    });
+const modeControls = document.getElementById('mode-controls');
+addChoice(modeControls, {
+    options: [{ value: 'wave', label: 'Wave' }, { value: 'spectrum', label: 'Spectrum' }], value: scope.mode,
+    onChange: mode => { scope.mode = mode; },
 });
+unwrap(modeControls);
 
 useInstrument('sine');

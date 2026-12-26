@@ -1,12 +1,14 @@
 import { Viewport } from './viewport.js';
-import { COLORS } from './colors.js';
+import { COLORS, voiceColor } from './colors.js';
 import { FULL } from '../audio/rhythm.js';
 import { formatValue } from './controls.js';
 
 const GRID = 16;           // the demos' base grid
-const ROW = 2 * GRID;      // one track per row
-const GAP = 4;             // background showing between cells, like the keys' gaps
+const PHONE = matchMedia('(max-width: 600px)');
+const GAP = 4;             // background showing between cells
 const GROUP_GAP = 12;      // between beat groups
+const DRUM_VOICES = { hat: 'third', open: 'third', rim: 'third', snare: 'secondary', clap: 'secondary', tom: 'secondary' };
+const COUNT = 24;          // height of the beat count
 const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
 const DRAG_RATE = 0.00025; // seconds a hit moves per pixel dragged sideways
 const VOLUME_RATE = 0.01;  // velocity a hit gains per pixel dragged up
@@ -17,8 +19,8 @@ const DRAG_START = 4;      // pixels a press moves before it becomes a drag
  * A rhythm pattern (see rhythm.js) as an editable grid, one row per track (labeled on
  * the left, in a column as wide as the longest label, rounded up to the grid) and
  * one cell per step, with extra space between beat groups. Cells are
- * white wells; a hit fills its cell yellow from the bottom, as high as its velocity.
- * The column that is sounding shows its wells in butter and its hits in red. Clicking
+ * wells; a hit fills its cell from the bottom, as high as its velocity, in the color of its
+ * drum (a row of notes is in the primary). The column that is sounding is darker, and its hits are lit. Clicking
  * a cell turns it on (a full hit) or off, and dragging a hit up or down makes it
  * louder or softer (a hundredth of a full hit per pixel), with its velocity shown on
  * its cell as a percentage while dragging; each change is reported to `onEdit`. A
@@ -36,10 +38,9 @@ const DRAG_START = 4;      // pixels a press moves before it becomes a drag
  * that moves sideways turns off the hits it passes (up or down still changes the
  * volume). It cannot be combined with `shift`, which uses sideways drags.
  *
- * With `count`, a row above the tracks counts the beats: one well per beat group,
- * as wide as the group, numbered from 1 and starting again each bar
- * (`pattern.beatsPerBar`, or every group being one bar's beats). The sounding beat is
- * red with white text.
+ * With `count`, a row above the tracks counts the beats: a number over each beat
+ * group, from 1 and starting again each bar (`pattern.beatsPerBar`, or every group being one
+ * bar's beats). The sounding beat takes the primary color across its whole width.
  *
  * The canvas sits in a `.canvas-wrap.dp-strip`; the grid sets the strip's height to
  * fit its rows.
@@ -53,11 +54,14 @@ export class StepGrid {
      * @param {number}   [opts.shift]   let hits be dragged off the grid, up to this
      *                                  many seconds either way.
      * @param {boolean}  [opts.paint]   toggle cells by dragging across them.
+     * @param {number}   [opts.row]     height of a row and the gap under it, where the
+     *                                  usual one would leave a short grid too small.
      */
-    constructor(canvas, { onEdit = () => {}, count = false, shift = 0, paint = false } = {}) {
+    constructor(canvas, { onEdit = () => {}, count = false, shift = 0, paint = false, row = null } = {}) {
         this.canvas = canvas;
         this.count = count;
         this.shift = shift;
+        this.row = row;
         this.paint = paint && !shift;
         this._drag = null;
         this.ctx = canvas.getContext('2d');
@@ -88,13 +92,18 @@ export class StepGrid {
     update(pattern, stepDuration = this.stepDuration) {
         this.pattern = pattern;
         this.stepDuration = stepDuration;
-        this.viewport.wrap.style.height = `${this._top() + pattern.tracks.length * ROW}px`;
+        this.viewport.wrap.style.height = `${this._top() + pattern.tracks.length * this._row() - GAP}px`;
         this.draw();
+    }
+
+    /** Height of a row and the gap under it: less in a tall grid, more for a finger. */
+    _row() {
+        return this.row ? this.row : PHONE.matches ? 44 : this.pattern.tracks.length > 8 ? 32 : 36;
     }
 
     /** Height of the count row and the space below it, or 0 without a count. */
     _top() {
-        return this.count ? ROW + GRID : 0;
+        return this.count ? COUNT + GRID / 2 : 0;
     }
 
     /** Marks step `i` as sounding, or none with -1. */
@@ -106,7 +115,8 @@ export class StepGrid {
     _resize() {
         this.canvas.width = this.viewport.pixelWidth;
         this.canvas.height = this.viewport.pixelHeight;
-        this.draw();
+        // Turning a phone changes the rows' height.
+        if (this.pattern) this.update(this.pattern);
     }
 
     /** The cell under a pointer event, or undefined. */
@@ -240,24 +250,26 @@ export class StepGrid {
         ctx.textBaseline = 'middle';
         const top = this._top();
         if (this.count) {
-            // One well per beat; the beat that holds the sounding step is red.
             const perBar = pattern.beatsPerBar ?? pattern.groups.length;
             let first = 0;
             pattern.groups.forEach((size, b) => {
                 const x1 = xs[first], x2 = xs[first + size - 1] + cellW;
                 const sounding = this.step >= first && this.step < first + size;
-                ctx.fillStyle = sounding ? COLORS.red : COLORS.white;
-                ctx.beginPath();
-                ctx.roundRect(x1, 0, x2 - x1, ROW - GAP, 4);
-                ctx.fill();
-                ctx.fillStyle = sounding ? COLORS.white : COLORS.ink;
+                if (sounding) {
+                    ctx.fillStyle = COLORS.primary;
+                    ctx.beginPath();
+                    ctx.roundRect(x1, 0, x2 - x1, COUNT, 4);
+                    ctx.fill();
+                }
+                ctx.fillStyle = COLORS.ink;
                 ctx.textAlign = 'center';
-                ctx.fillText(String(b % perBar + 1), (x1 + x2) / 2, (ROW - GAP) / 2);
+                ctx.fillText(String(b % perBar + 1), (x1 + x2) / 2, COUNT / 2);
                 first += size;
             });
         }
+        const row = this._row();
         pattern.tracks.forEach((track, t) => {
-            const y = top + t * ROW, cellH = ROW - GAP;
+            const y = top + t * row, cellH = row - GAP, voice = DRUM_VOICES[track.id] ?? 'primary';
             ctx.fillStyle = COLORS.ink;
             ctx.textAlign = 'left';
             ctx.fillText(track.label, 0, y + cellH / 2);
@@ -266,7 +278,7 @@ export class StepGrid {
                 const offset = (track.offset ?? 0) + (track.offsets?.[i] ?? 0);
                 const shift = (offset / this.stepDuration) * pitch;
                 const x = xs[i], sounding = i === this.step;
-                ctx.fillStyle = sounding ? COLORS.butter : COLORS.white;
+                ctx.fillStyle = sounding ? COLORS.wellNow : COLORS.well;
                 ctx.beginPath();
                 ctx.roundRect(x, y, cellW, cellH, 4);
                 ctx.fill();
@@ -274,16 +286,15 @@ export class StepGrid {
                 if (velocity <= 0) return;
                 const v = Math.min(1, velocity * (track.gain ?? 1));
                 const fillH = cellH * v;
-                ctx.fillStyle = sounding ? COLORS.red : COLORS.yellow;
+                ctx.fillStyle = voiceColor(voice, sounding);
                 ctx.beginPath();
                 ctx.roundRect(x + shift, y + cellH - fillH, cellW, fillH, 4);
                 ctx.fill();
-                // The dragged hit's offset or velocity, on its cell; white where the red
-                // fill reaches the text.
+                // The dragged hit's offset or velocity, on its cell.
                 const drag = this._drag;
                 if ((drag?.axis === 'time' || drag?.axis === 'volume') && drag.cell.track === t && drag.cell.step === i) {
                     const text = drag.axis === 'time' ? formatValue(track.offsets[i], 's') : `${Math.round(velocity * 100)}%`;
-                    ctx.fillStyle = sounding && fillH > cellH / 2 ? COLORS.white : COLORS.ink;
+                    ctx.fillStyle = COLORS.ink;
                     ctx.textAlign = 'center';
                     ctx.fillText(text, x + shift + cellW / 2, y + cellH / 2);
                 }

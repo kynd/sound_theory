@@ -1,21 +1,35 @@
-import { accent } from './colors.js';
 import { startAudio } from '../audio/AudioEngine.js';
+import './panel.js';     // for the engine of a demo without a Play button, which sleeps like the others
 import { MicRecorder } from '../audio/sampler.js';
 
 /**
- * Builds panel controls from data, using the `dp-*` components in demo-ui.css.
+ * Builds a panel's controls from the `dp-*` components in demo-ui.css, each kind with a shape
+ * of its own: a pill to press, a switch, a trough of options, a slider with a round knob, and
+ * a menu box with a colored end. Each function appends its control to `parent`.
  *
- * Demos whose controls are fixed write them in HTML. These helpers are for controls
- * that come from a library registry (the instrument presets, an effect's parameters),
- * so the panel stays in step with the library without each demo listing them.
+ * Neighbors of one kind go in a `.dp-run` together, so that a phone, which sets sliders and
+ * switches two to a row, never pairs one with the other.
  */
 
-function el(tag, className, text) {
+export function el(tag, className = '', text = null) {
     const node = document.createElement(tag);
     if (className) node.className = className;
-    if (text != null) node.textContent = text;
+    if (text !== null) node.textContent = text;
     return node;
 }
+
+/** Where a control of `kind` goes in `parent`: with the ones of its kind just before it. */
+function run(parent, kind) {
+    const last = parent.lastElementChild;
+    if (last?.dataset.run === kind) return last;
+    const node = el('div', 'dp-run');
+    node.dataset.run = kind;
+    parent.append(node);
+    return node;
+}
+
+/** Gives the computer keyboard back to the notes after a press with the pointer; a press from the keyboard keeps its place. */
+const release = (node, event) => { if (event.detail > 0) node.blur(); };
 
 /** Formats a parameter value to fit the narrow `.dp-val` column. */
 export function formatValue(v, unit = '', step = 0.01) {
@@ -29,54 +43,52 @@ export function formatValue(v, unit = '', step = 0.01) {
     return Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(step < 0.01 ? 3 : 2);
 }
 
-// Per-slider value mapping and readout, so setRange can move a slider from code.
+// Each slider's `set`, so setRange can move it from code.
 const ranges = new WeakMap();
 
 /**
- * Appends a labeled slider row. The track fills with the accent color up to the
- * value; `color` sets that accent for this row (otherwise it inherits `--accent`).
+ * Appends a slider: its name, a thin track with a black knob, and its value.
  * @param {HTMLElement} parent
  * @param {object} p  `label`, `min`, `max`, `value`, and optionally `step`, `unit`,
- *                    `scale: 'log'`, `live: false`, `color`, `onChange(value)`.
+ *                    `scale: 'log'`, `format(value)` for the readout, `live: false` to report
+ *                    only when it is let go, `voice` ('secondary', 'third') for the color of
+ *                    its track, `onChange(value)`.
  * @returns {HTMLInputElement}
  */
-export function addRange(parent, { label, min, max, value, step = 0.01, unit = '', scale = 'linear', live = true, color, onChange }) {
-    const row = el('div', 'dp-row');
-    const input = el('input', 'dp-range');
-    const val = el('span', 'dp-val');
-    input.type = 'range';
-
-    // A log slider runs over 0–1000 and maps exponentially between min and max. Its
-    // value is then snapped to `step`, as a linear slider's is by the input itself, so
-    // the readout and onChange always get the same exact value.
+export function addRange(parent, { label, min, max, value, step = 0.01, unit = '', scale = 'linear', live = true, format = null, voice = null, onChange }) {
+    const node = el('label', 'dp-slider'), track = el('span', 'dp-track'), input = el('input'), out = el('output');
+    // The input runs over 0-1000. The value is snapped to `step`, so the readout and
+    // onChange always get the same exact value.
     const log = scale === 'log';
-    const toSlider = v => log ? Math.round(1000 * Math.log(v / min) / Math.log(max / min)) : v;
     const snap = v => Math.min(max, Math.max(min, Math.round(v / step) * step));
-    const fromSlider = s => log ? snap(min * Math.pow(max / min, s / 1000)) : s;
-    if (log) { input.min = 0; input.max = 1000; input.step = 1; }
-    else { input.min = min; input.max = max; input.step = step; }
-    input.value = toSlider(value);
-    val.textContent = formatValue(value, unit, step);
-    if (color) row.style.setProperty('--accent', color);
-    fillTrack(input);
-
-    input.addEventListener('input', () => {
-        const v = fromSlider(Number(input.value));
-        val.textContent = formatValue(v, unit, step);
-        fillTrack(input);
-        if (live) onChange?.(v);
-    });
-    if (!live) input.addEventListener('change', () => onChange?.(fromSlider(Number(input.value))));
-
-    row.append(el('span', 'dp-label', label), input, val);
-    parent.append(row);
-    ranges.set(input, { toSlider, readout: val, unit, step });
+    const toShare = v => (log ? Math.log(v / min) / Math.log(max / min) : (v - min) / (max - min));
+    const fromShare = s => snap(log ? min * (max / min) ** s : min + s * (max - min));
+    Object.assign(input, { type: 'range', min: 0, max: 1000, step: log ? 1 : Math.max(1e-3, 1000 * step / (max - min)) });
+    input.setAttribute('aria-label', label);
+    if (voice) node.style.setProperty('--voice', `var(--${voice})`);
+    const show = v => {
+        out.textContent = format?.(v) ?? formatValue(v, unit, step);
+        input.setAttribute('aria-valuetext', out.textContent);
+        track.style.setProperty('--share', toShare(v));
+    };
+    const set = v => { input.value = 1000 * toShare(v); show(v); };
+    const read = () => fromShare(Number(input.value) / 1000);
+    input.addEventListener('input', () => { const v = read(); show(v); if (live) onChange?.(v); });
+    if (!live) input.addEventListener('change', () => onChange?.(read()));
+    track.append(input);
+    node.append(el('span', '', label), track, out);
+    set(value);
+    run(parent, 'slider').append(node);
+    ranges.set(input, set);
     return input;
 }
 
+/** Moves a slider made by addRange to `value` and updates its readout, without firing onChange. */
+export function setRange(input, value) { ranges.get(input)(value); }
+
 /**
- * Appends a labeled row with a beat-split control (`.dp-split`): a white track for one
- * beat, in four parts (sixteenths), with two handles that set where a pair of notes
+ * Appends a labeled row with a beat-split control (`.dp-split`): a track for one
+ * beat, in four parts (sixteenths), with two black knobs that set where a pair of notes
  * falls in the beat, in beats from its start. The first handle stays at or after the
  * start of the beat, unless `early` (beats) adds a short part on the left so it can be
  * pulled a little ahead of it; the second stays after the first and before the end. A
@@ -86,7 +98,7 @@ export function addRange(parent, { label, min, max, value, step = 0.01, unit = '
  *          calling onChange.
  */
 export function addBeatSplit(parent, { label, first = 0, second = 0.5, early = 0, step = 0.01, gap = 1 / 16, onChange }) {
-    const row = el('div', 'dp-row');
+    const row = el('div', 'dp-split-row');
     const split = el('div', 'dp-split');
     const span = 1 + early;
     // Position in the track, as a percentage, of a time in beats.
@@ -95,7 +107,7 @@ export function addBeatSplit(parent, { label, first = 0, second = 0.5, early = 0
     if (early) parts.unshift([-early, early]);
     for (const [at, beats] of parts) {
         const part = el('div', 'dp-split-part');
-        // Two pixels of paper on each side, so the parts are set apart by space.
+        // Two pixels on each side, so the parts are set apart by space.
         part.style.left = `calc(${pct(at)} + 2px)`;
         part.style.width = `calc(${(100 * beats) / span}% - 4px)`;
         split.append(part);
@@ -134,71 +146,48 @@ export function addBeatSplit(parent, { label, first = 0, second = 0.5, early = 0
     split.addEventListener('pointerup', () => { dragging = -1; });
     split.addEventListener('pointercancel', () => { dragging = -1; });
     place();
-    row.append(el('span', 'dp-label', label), split);
+    row.append(el('span', '', label), split);
     parent.append(row);
     return { set(a, b) { values = [a, b]; place(); } };
 }
 
-/** Moves a slider made by addRange to `value` and updates its readout, without firing onChange. */
-export function setRange(input, value) {
-    const { toSlider, readout, unit, step } = ranges.get(input);
-    input.value = toSlider(value);
-    readout.textContent = formatValue(value, unit, step);
-    fillTrack(input);
-}
-
-/** Sets `--fill`, the share of the track drawn in the accent color, from the slider's position. */
-function fillTrack(input) {
-    const min = Number(input.min), max = Number(input.max);
-    const t = max > min ? (Number(input.value) - min) / (max - min) : 0;
-    input.style.setProperty('--fill', `${(t * 100).toFixed(2)}%`);
-}
-
 /**
- * Appends a select. `options` is a list of `{ value, label, group? }`; items that
- * share a `group` are gathered into one optgroup. The select gives up focus after a
- * change, so the computer keyboard goes back to playing notes.
+ * Appends a menu. `options` is a list of `{ value, label, group? }`; items that share a
+ * `group` are gathered into one optgroup. The menu gives up focus after a change, so the
+ * computer keyboard goes back to playing notes.
  * @returns {HTMLSelectElement}
  */
 export function addSelect(parent, { label, options, value, onChange }) {
-    const select = el('select', 'dp-select');
+    const node = el('label', 'dp-menu'), box = el('span', 'dp-select'), select = el('select');
     const groups = new Map();
     for (const opt of options) {
-        const option = el('option', null, opt.label);
+        const option = el('option', '', opt.label);
         option.value = opt.value;
-        if (opt.group) {
-            if (!groups.has(opt.group)) {
-                const optgroup = el('optgroup');
-                optgroup.label = opt.group;
-                groups.set(opt.group, optgroup);
-                select.append(optgroup);
-            }
-            groups.get(opt.group).append(option);
-        } else {
-            select.append(option);
+        if (opt.group && !groups.has(opt.group)) {
+            groups.set(opt.group, Object.assign(el('optgroup'), { label: opt.group }));
+            select.append(groups.get(opt.group));
         }
+        (groups.get(opt.group) ?? select).append(option);
     }
+    // Its longest option always fits: where the box would be too narrow, the name goes over it.
+    node.style.setProperty('--longest', `${Math.max(...options.map(opt => opt.label.length))}ch`);
     select.value = value;
+    select.setAttribute('aria-label', label);
     select.addEventListener('change', () => { onChange?.(select.value); select.blur(); });
-
-    if (label) {
-        const row = el('div', 'dp-row');
-        row.append(el('span', 'dp-label', label), select);
-        parent.append(row);
-    } else {
-        parent.append(select);
-    }
+    box.append(select);
+    node.append(el('span', '', label), box);
+    parent.append(node);
     return select;
 }
 
 /**
- * Appends a green button, or with several `{ label, onClick }` a row of them side by side.
+ * Appends a button, or with several `{ label, onClick }` a row of them side by side.
  * @returns {HTMLButtonElement[]}
  */
 export function addButtons(parent, ...buttons) {
     const made = buttons.map(({ label, onClick }) => {
         const button = el('button', 'dp-btn', label);
-        button.addEventListener('click', () => { onClick(); button.blur(); });
+        button.addEventListener('click', e => { onClick(); release(button, e); });
         return button;
     });
     if (made.length === 1) parent.append(made[0]);
@@ -211,48 +200,72 @@ export function addButtons(parent, ...buttons) {
 }
 
 /**
- * Appends a row of toggle buttons side by side for a few `options` (`{ value, label }`), one of
- * them on (green) at a time. `onChange(value)` runs when another one is chosen.
- * @returns {HTMLButtonElement[]}
+ * Appends a few `options` (`{ value, label }`) side by side in one trough, exactly one of them
+ * chosen. Tab stops at the chosen one, and the arrow keys move the choice. `onChange(value)`
+ * runs when another one is chosen.
+ * @returns {{ set(value): void }}  shows another choice without calling onChange.
  */
 export function addChoice(parent, { options, value, onChange }) {
-    const row = el('div', 'dp-btn-row');
+    const node = el('div', 'dp-choice');
+    node.setAttribute('role', 'radiogroup');
     let chosen = value;
     const buttons = options.map(option => {
-        const button = el('button', 'dp-toggle', option.label);
-        button.addEventListener('click', () => {
-            button.blur();
+        const button = el('button', '', option.label);
+        button.setAttribute('role', 'radio');
+        button.addEventListener('click', e => {
+            release(button, e);
             if (option.value === chosen) return;
-            chosen = option.value;
-            show();
+            show(option.value);
             onChange?.(chosen);
         });
         return button;
     });
-    const show = () => buttons.forEach((button, i) => {
-        button.classList.toggle('active', options[i].value === chosen);
-        button.setAttribute('aria-pressed', options[i].value === chosen);
+    const show = v => {
+        chosen = v;
+        buttons.forEach((button, i) => {
+            const on = options[i].value === v;
+            button.setAttribute('aria-checked', String(on));
+            button.tabIndex = on ? 0 : -1;
+        });
+    };
+    node.addEventListener('keydown', e => {
+        const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!by) return;
+        e.preventDefault();
+        const next = buttons[(buttons.indexOf(document.activeElement) + by + buttons.length) % buttons.length];
+        next.focus();
+        next.click();
     });
-    show();
-    row.append(...buttons);
-    parent.append(row);
-    return buttons;
+    show(value);
+    node.append(...buttons);
+    parent.append(node);
+    return { set: show };
 }
 
 /**
- * Appends a checkbox row (`.dp-check`): a round well, green when checked, before its
- * label. `onChange(checked)` runs on every change.
- * @returns {HTMLInputElement}
+ * Appends a switch beside its name. `onChange(checked)` runs on every change.
+ * @returns {{ set(checked: boolean): void }}  shows a state without calling onChange.
  */
 export function addCheckbox(parent, { label, checked = false, onChange }) {
-    const row = el('label', 'dp-row dp-check');
-    const input = el('input');
-    input.type = 'checkbox';
-    input.checked = checked;
-    input.addEventListener('change', () => { onChange?.(input.checked); input.blur(); });
-    row.append(input, el('span', null, label));
-    parent.append(row);
-    return input;
+    // A name longer than its column pushes the switch along.
+    const node = el('button', label.length > 9 ? 'dp-toggle long' : 'dp-toggle', label);
+    node.setAttribute('role', 'switch');
+    let on;
+    const set = v => { on = v; node.setAttribute('aria-checked', String(v)); };
+    node.addEventListener('click', e => { set(!on); onChange?.(on); release(node, e); });
+    set(checked);
+    run(parent, 'toggle').append(node);
+    return { set };
+}
+
+/**
+ * Appends several switches (`{ value, label }`), each on or off by itself.
+ * `onChange(value, on)` runs when one is pressed.
+ * @returns {{ set(states: object): void }}  shows `{ [value]: on }` without calling onChange.
+ */
+export function addToggles(parent, { options, onChange }) {
+    const switches = options.map(({ value, label }) => addCheckbox(parent, { label, onChange: on => onChange?.(value, on) }));
+    return { set(states) { options.forEach(({ value }, i) => switches[i].set(!!states[value])); } };
 }
 
 /**
@@ -265,16 +278,15 @@ export function addCheckbox(parent, { label, checked = false, onChange }) {
  */
 export function addRecordButton(parent, { select, status, maxSeconds = 10, onRecorded }) {
     const mic = new MicRecorder();
-    const button = el('button', 'dp-toggle dp-record', 'Record');
+    const button = el('button', 'dp-btn dp-record', 'Record');
     let timeout = null;
     const stop = async () => {
         clearTimeout(timeout);
-        button.classList.remove('active');
         button.textContent = 'Record';
         status.textContent = '';
         const buffer = await mic.stop();
         if (![...select.options].some(o => o.value === 'recording')) {
-            const option = el('option', null, 'Recording');
+            const option = el('option', '', 'Recording');
             option.value = 'recording';
             select.append(option);
         }
@@ -290,8 +302,7 @@ export function addRecordButton(parent, { select, status, maxSeconds = 10, onRec
             status.textContent = 'The microphone is not available.';
             return;
         }
-        button.classList.add('active');
-        button.textContent = 'Stop recording';
+        button.textContent = 'Stop';
         status.textContent = 'Recording…';
         timeout = setTimeout(stop, maxSeconds * 1000);
     });
@@ -300,51 +311,41 @@ export function addRecordButton(parent, { select, status, maxSeconds = 10, onRec
 }
 
 /**
- * Appends a labeled read-only value, one row tall, for something the demo reports as it
- * plays (the scale over the sounding chord). Returns a function that sets the text; an
- * empty string leaves the value blank.
+ * Appends a name and a live value, text only, for something the demo reports as it plays (the
+ * scale over the sounding chord). Returns a function that sets the text; an empty string
+ * leaves the value blank.
  * @returns {(text: string) => void}
  */
 export function addReadout(parent, { label, value = '' }) {
-    const out = el('span', 'dp-readout', value);
-    const row = el('div', 'dp-row');
-    row.append(el('span', 'dp-label', label), out);
-    parent.append(row);
+    const node = el('div', 'dp-readout'), out = el('span', '', value);
+    node.append(el('span', '', label), out);
+    parent.append(node);
     return text => { out.textContent = text; };
 }
 
-/**
- * Appends a collapsible `.dp-section` and returns its body for the caller to fill.
- * `color` sets the accent for the section and the controls in it.
- * Wired directly, so it does not depend on `wireCollapsibles` running afterward.
- */
-export function addSection(parent, title, { collapsed = false, color } = {}) {
-    const section = el('div', collapsed ? 'dp-section collapsed' : 'dp-section');
-    if (color) section.style.setProperty('--accent', color);
-    const header = el('div', 'dp-section-hd');
-    header.append(el('span', 'dp-chevron'), el('span', null, title));
-    header.addEventListener('click', () => section.classList.toggle('collapsed'));
-    const body = el('div', 'dp-section-body');
-    section.append(header, body);
-    parent.append(section);
-    return body;
+/** Appends a line of space between two groups of controls. */
+export function addDivider(parent) { parent.append(el('div', 'dp-divider')); }
+
+/** Appends a section, whose heading folds the controls in it, and returns it for the caller to fill. */
+export function addSection(parent, title, { collapsed = false } = {}) {
+    const node = el('div', collapsed ? 'dp-group dp-section folded' : 'dp-group dp-section');
+    const heading = el('button', 'dp-heading', title);
+    const sync = () => heading.setAttribute('aria-expanded', String(!node.classList.contains('folded')));
+    heading.addEventListener('click', e => { node.classList.toggle('folded'); sync(); release(heading, e); });
+    sync();
+    node.append(heading);
+    parent.append(node);
+    return node;
 }
 
-/**
- * Appends one collapsible section per effect in an EffectChain, with a slider per
- * parameter. Each section takes the next accent color.
- */
+/** Appends one section per effect in an EffectChain, with a slider per parameter. */
 export function addEffectControls(parent, chain, { collapsed = false } = {}) {
-    chain.effects.forEach(({ def, values }, i) => {
-        const body = addSection(parent, def.label, { collapsed, color: accent(i + 1) });
+    for (const { def, values } of chain.effects) {
+        const body = addSection(parent, def.label, { collapsed });
         for (const param of def.params) {
-            addRange(body, {
-                ...param,
-                value: values[param.key],
-                onChange: v => chain.set(def.id, param.key, v),
-            });
+            addRange(body, { ...param, value: values[param.key], onChange: v => chain.set(def.id, param.key, v) });
         }
-    });
+    }
 }
 
 /**
@@ -367,10 +368,7 @@ export function addEngineControls(parent, engine, { onChange } = {}) {
 }
 
 /**
- * Replaces a mount element (an empty element in the demo's HTML that marks where
- * built controls go) with the controls built into it, so they sit directly in the
- * panel without an extra container. Call it after the controls are built.
+ * Finishes a mount element (an empty element in the demo's HTML that marks where built
+ * controls go): it becomes a group of the panel. Call it after the controls are built.
  */
-export function unwrap(mount) {
-    mount.replaceWith(...mount.childNodes);
-}
+export function unwrap(mount) { mount.classList.add('dp-group'); }

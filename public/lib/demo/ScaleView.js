@@ -11,18 +11,18 @@ const SPACE = 12;          // distance between staff lines
 const CLEF_WIDTH = 3 * GRID;
 
 /**
- * Shows a scale two ways, one above the other, directly on the paper:
+ * Shows a scale two ways, one above the other:
  *
  *   - the 13 notes from the scale's root up to the root an octave above as a row of
- *     squares (the high root gets its own square): white wells for notes outside the
- *     scale, yellow for notes in it, labeled with the scale's own spelling (E♭, not
+ *     squares (the high root gets its own square): wells for notes outside the
+ *     scale, the primary color for notes in it, labeled with the scale's own spelling (E♭, not
  *     D♯) or the plain name;
  *   - the scale written ascending on a treble staff, from the root in octave 4 to the
  *     octave above, with ledger lines above and below and accidentals. A scale with
  *     different notes coming down (`descending`, the melodic minor) is written up and
  *     back down.
  *
- * The note that is sounding is red in both (white text on the red square). While a
+ * The note that is sounding is lit in both. While a
  * run up and down is played, `setSounding` also takes the step in the run, so the
  * squares show the notes of the direction being played and the staff marks that one
  * note rather than every note of the same pitch. Pressing
@@ -60,7 +60,7 @@ export class ScaleView {
     }
 
     /**
-     * Marks a MIDI note as sounding (red), or none with null. `step` is its index in
+     * Marks a MIDI note as sounding (lit), or none with null. `step` is its index in
      * `scaleRun(scale)` when the note comes from a run up and down, or null.
      */
     setSounding(midi, step = null) {
@@ -137,11 +137,11 @@ export class ScaleView {
         for (let i = 0; i <= 12; i++) {
             const x = x0 + i * (size + SQUARE_GAP);
             const sounding = i === soundingIndex;
-            ctx.fillStyle = sounding ? COLORS.red : inScale.has(i) ? COLORS.yellow : COLORS.white;
+            ctx.fillStyle = sounding ? COLORS.primaryLit : inScale.has(i) ? COLORS.primary : COLORS.well;
             ctx.beginPath();
             ctx.roundRect(x, y, size, size, 6);
             ctx.fill();
-            ctx.fillStyle = sounding ? COLORS.white : COLORS.ink;
+            ctx.fillStyle = COLORS.ink;
             ctx.fillText(inScale.get(i) ?? pitchClassNames(this.scale)[(this.root + i) % 12], x + size / 2, y + size / 2);
             this._squares.push({ x, y, size, midi: this.root + i });
         }
@@ -195,7 +195,7 @@ export class ScaleView {
             if (sign) ctx.fillText(sign, x - 11, y);
             written.set(position, note.accidental);
             const sounding = run && this.step !== null ? i === this.step : note.midi === this.sounding;
-            ctx.fillStyle = sounding ? COLORS.red : COLORS.ink;
+            ctx.fillStyle = sounding ? COLORS.primaryLit : COLORS.ink;
             ctx.beginPath();
             ctx.ellipse(x, y, 7, 5, -0.35, 0, 2 * Math.PI);
             ctx.fill();

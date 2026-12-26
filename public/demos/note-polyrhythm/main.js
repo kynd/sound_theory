@@ -1,5 +1,5 @@
 import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
-import { MalletSynth } from '../../lib/audio/instruments.js';
+import { MalletSynth, createInstrument } from '../../lib/audio/instruments.js';
 import { EffectChain } from '../../lib/audio/effects.js';
 import { StepSequencer, notePartsPattern, randomCells, resizeCells, cycleLength } from '../../lib/audio/rhythm.js';
 import { findScale, scaleLadder } from '../../lib/audio/scales.js';
@@ -10,6 +10,7 @@ import { wirePlayButton } from '../../lib/demo/panel.js';
 // Two parts on the C major pentatonic, High from C5 and Low from C4, five notes each
 // (high to low), in one 2.4-second cycle. Each part has twice its number of columns,
 // so 5 against 4 is ten columns over eight. ?high=5&low=4 sets where the sliders start.
+// ?sounds=vibraphone,marimba gives High and Low instruments of their own.
 const params = new URLSearchParams(location.search);
 const MAX = 9;
 const SCALE = findScale('major-pentatonic');
@@ -32,16 +33,20 @@ if (parts[0].count === 5 && parts[1].count === 4) {
 const master = new MasterBus();
 const effects = new EffectChain(['reverb']).connect(master.input);
 effects.set('reverb', 'mix', 0.25);
-const instrument = new MalletSynth().connect(effects.input);
+const names = params.get('sounds')?.split(',');
+const voices = Object.fromEntries((names ?? []).map((id, p) => [p, createInstrument(id).connect(effects.input)]));
+const instrument = names ? null : new MalletSynth().connect(effects.input);
 
 let steps = 1;
 const grid = new PolyGrid(document.getElementById('grid'), { onEdit: () => usePattern() });
-const sequencer = new StepSequencer(instrument, { onStep: i => grid.setPhase(i < 0 ? -1 : i / steps) });
+const sequencer = new StepSequencer(instrument, { voices, onStep: i => grid.setPhase(i < 0 ? -1 : i / steps) });
 
 // A new pattern from the cells, swapped in while playing: the step count changes with
 // the parts' column counts, so the sequencer starts the cycle again only when it does.
 function usePattern() {
     const pattern = notePartsPattern(parts);
+    // The rows come part by part, High first. A struck bar rings for as long as its column.
+    if (names) pattern.tracks.forEach((track, r) => { track.voice = String(Math.floor(r / ROWS)); track.held = pattern.tracks[r].steps.length / parts[Math.floor(r / ROWS)].cells[0].length; });
     const restart = sequencer.playing && cycleLength(pattern) !== steps;
     steps = cycleLength(pattern);
     sequencer.pattern = pattern;

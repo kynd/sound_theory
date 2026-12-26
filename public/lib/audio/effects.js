@@ -179,3 +179,40 @@ export class EffectChain {
         return fx;
     }
 }
+
+/**
+ * A long echo that repeats: a delay of up to `longest` seconds whose output goes back into it,
+ * a little duller each time. `set({ time, feedback })`: the first echo is `feedback` as loud as
+ * the sound, the next `feedback` as loud as that. Unlike the `delay` effect, it is long enough
+ * to hold a whole phrase. `clear()` silences the echoes under way.
+ */
+export class EchoLine {
+    constructor({ longest = 6 } = {}) {
+        this.input = new Tone.Gain();
+        this.output = new Tone.Gain();
+        this._send = new Tone.Gain(0.5);
+        this._tone = new Tone.Filter({ type: 'lowpass', frequency: 5000, Q: 0.3 });
+        this._delay = new Tone.Delay({ delayTime: 1, maxDelay: longest });
+        this.input.connect(this.output);
+        this.input.connect(this._delay);
+        this._delay.chain(this._tone, this._send);
+        this._send.fan(this.output, this._delay);
+    }
+
+    connect(destination) { this.output.connect(destination); return this; }
+
+    set({ time, feedback }) {
+        if (time !== undefined) this._delay.delayTime.rampTo(time, 0.05);
+        if (feedback !== undefined) this._send.gain.rampTo(feedback, 0.05);
+        this._level = feedback ?? this._level;
+    }
+
+    /** Lets the line run empty: nothing goes round for as long as it is. */
+    clear() {
+        const { gain } = this._send, now = Tone.now(), end = now + this._delay.delayTime.value + 0.05;
+        gain.cancelScheduledValues(now);
+        gain.rampTo(0, 0.1, now);
+        clearTimeout(this._timer);
+        this._timer = setTimeout(() => gain.rampTo(this._level, 0.05), 1000 * (end - now));
+    }
+}

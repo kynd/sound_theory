@@ -2,9 +2,9 @@
 title: "Modal Harmony モーダル・ハーモニー"
 slug: modal-harmony
 ---
-Bebop tunes change chords every bar or two, and players outline each change (see [Outlining the Changes](/outlining-changes)). In the late 1950s, Miles Davis and others turned the other way. Drawing on ideas such as George Russell's Lydian Chromatic Concept (1953), they built pieces on a few modes held for many bars each, instead of fast functional progressions. Davis's "[Milestones](https://www.youtube.com/watch?v=k94zDsJ-JMU)" (1958) and the album *Kind of Blue* (1959), with Bill Evans and John Coltrane, made this modal jazz widely heard. With fewer changes, the improviser's attention moves from making the changes to exploring the color of one mode (see [Church Modes](/church-modes)) and shaping long lines and textures over it. Modal harmony is not limited to jazz: vamps on a single mode run through rock, funk, and film music as well.
+Bebop tunes change chords every bar or two, and players outline each change (see [Outlining the Changes](/outlining-changes)). In the late 1950s, Miles Davis and others turned the other way. Drawing on ideas such as George Russell's Lydian Chromatic Concept (1953), they built pieces on a few modes held for many bars each, instead of fast functional progressions. Davis's "[Milestones](https://www.youtube.com/watch?v=k94zDsJ-JMU)" (1958) and the album *Kind of Blue* (1959), with Bill Evans and John Coltrane, made this modal jazz widely heard. With fewer changes, the improviser's attention moves from making the changes to exploring the color of one mode (see [Church Modes](/church-modes)) and shaping long lines and textures over it. Vamps on a single mode run through rock, funk, and film music as well.
 
-ビバップの曲は1〜2小節ごとに和音が変わり、ミュージシャンはその変化を一つひとつ描き出します（[コード進行を描き出す](/outlining-changes)を参照）。1950年代後半、マイルス・デイヴィスらは逆の方向へ向かいました。ジョージ・ラッセルのリディアン・クロマティック・コンセプト（1953年）のような考えをもとに、速い機能和声の進行の代わりに、それぞれ何小節も続く少数のモードの上に曲を組み立てたのです。デイヴィスの「[Milestones](https://www.youtube.com/watch?v=k94zDsJ-JMU)」（1958年）と、ビル・エヴァンスやジョン・コルトレーンが参加したアルバム『Kind of Blue』（1959年）が、このモード・ジャズを広く知らしめました。和音の変化が少ないぶん、即興演奏者の関心は、変化をなぞることから、ひとつのモードの色（[チャーチ・モード](/church-modes)を参照）を探り、その上で長い旋律や響きの質感を形づくることへ移ります。モーダルな和声はジャズに限りません。ひとつのモードの上のヴァンプは、ロックやファンク、映画音楽にもよく見られます。
+ビバップの曲は1〜2小節ごとに和音が変わり、ミュージシャンはその変化を一つひとつ描き出します（[コード進行を描き出す](/outlining-changes)を参照）。1950年代後半、マイルス・デイヴィスらは逆の方向へ向かいました。ジョージ・ラッセルのリディアン・クロマティック・コンセプト（1953年）のような考えをもとに、速い機能和声の進行の代わりに、それぞれ何小節も続く少数のモードの上に曲を組み立てたのです。デイヴィスの「[Milestones](https://www.youtube.com/watch?v=k94zDsJ-JMU)」（1958年）と、ビル・エヴァンスやジョン・コルトレーンが参加したアルバム『Kind of Blue』（1959年）が、このモード・ジャズを広く知らしめました。和音の変化が少ないぶん、即興演奏者の関心は、変化をなぞることから、ひとつのモードの色（[チャーチ・モード](/church-modes)を参照）を探り、その上で長い旋律や響きの質感を形づくることへ移ります。ひとつのモードの上のヴァンプは、ロックやファンク、映画音楽にもよく見られます。
 
 # A Mode, a Half Step Up
 # ひとつのモードと、半音上
@@ -13,11 +13,23 @@ Bebop tunes change chords every bar or two, and players outline each change (see
 
 『Kind of Blue』の1曲目「[So What](https://www.youtube.com/watch?v=zqNTltOGh5c)」は、32小節のAABA形式です。Dドリアンが16小節、半音上のE♭ドリアンが8小節、そしてまたDドリアンが8小節。和声はこれだけです。曲のピアノの和音は、ソー・ホワット・ボイシングと呼ばれることが多く、Dの上に3つの完全4度と長3度（E、A、D、G、B）を積んだものです。上のほうにはっきりした長3度も短3度もない、開いた現代的な響きです。ドリアンの特徴的な音、長6度（DドリアンではB）がナチュラル・マイナー（自然短音階）との違いで、モードの旋律はこの音に寄りかかります。コルトレーンの「[Impressions](https://www.youtube.com/watch?v=MKXUF-nMnvU)」（1961年）は、同じ形式を速いテンポで使いました。
 
-The demo plays a shortened version of the form. The line is built from fourths, a sound closely tied to modal jazz: every four eighth notes it climbs a stack of three perfect fourths and then jumps to a new starting note. In D Dorian, stacks starting on A, B, D, and E stay in the mode (A, D, G, C; B, E, A, D; D, G, C, F; E, A, D, G). Under it, the piano moves between fourth voicings that stay in the mode, most often the So What voicing on E and its neighbor a step down on D (D, G, C, F, A), the two chords of the tune's famous "so what" answer. The line, rhythm, and voicings are all chosen at random, only to illustrate the idea; a player shapes a solo as a whole.
+The demo plays a shortened version of the form. The line is built from fourths, a sound closely tied to modal playing: every four eighth notes it climbs a stack of three perfect fourths and then jumps to a new starting note. In D Dorian, stacks starting on A, B, D, and E stay in the mode (A–D–G–C, B–E–A–D, D–G–C–F, and E–A–D–G). Under it, the piano moves between fourth voicings that stay in the mode, most often the So What voicing on E and its neighbor a step down on D (D, G, C, F, A), the two chords of the tune's famous "so what" answer. The line, rhythm, and voicings are all chosen at random, only to illustrate the idea. A player shapes a solo as a whole.
 
-デモでは、この形式を短くしたものが鳴ります。旋律は、モード・ジャズと深く結びついた響きである4度でできています。8分音符4つごとに、3つの完全4度の積み重ねを上り、それから新しい出発音へ跳びます。Dドリアンでは、A、B、D、Eから始まる積み重ねがモードの中にとどまります（A、D、G、C／B、E、A、D／D、G、C、F／E、A、D、G）。その下でピアノは、モードの中にとどまる4度のボイシングのあいだを動きます。いちばん多いのは、Eの上のソー・ホワット・ボイシングと、その一音下のDの上の隣のボイシング（D、G、C、F、A）で、曲の有名な「So What」という応答の2つの和音です。旋律、リズム、ボイシングはすべてランダムに選ばれ、考え方を示すためのものにすぎません。ミュージシャンはソロを全体として形づくります。
+デモでは、この形式を短くしたものが鳴ります。旋律は、モードの演奏と深く結びついた響きである4度でできています。8分音符4つごとに、3つの完全4度の積み重ねを上り、それから新しい出発音へ跳びます。Dドリアンでは、A、B、D、Eから始まる積み重ねがモードの中にとどまります（A、D、G、C／B、E、A、D／D、G、C、F／E、A、D、G）。その下でピアノは、モードの中にとどまる4度のボイシングのあいだを動きます。いちばん多いのは、Eの上のソー・ホワット・ボイシングと、その一音下のDの上の隣のボイシング（D、G、C、F、A）で、曲の有名な「So What」という応答の2つの和音です。旋律、リズム、ボイシングはすべてランダムに選ばれ、考え方を示すためのものにすぎません。ミュージシャンはソロを全体として形づくります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modal&example=so-what&key" title="Dorian, a half step up" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modal&example=so-what&key" title="Dorian, a half step up" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 1 - saxophone]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modal&example=so-what&key&palette=sax-quartet" title="Dorian, a half step up" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 2 - vibraphone]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modal&example=so-what&key&palette=vibes-trio" title="Dorian, a half step up" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 3 - motifs, trumpet and electric piano]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modal&example=so-what&motifs&key&backing&bars=4&palette=trumpet-epiano" title="A solo with motifs in Dorian" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Fourths and Suspended Chords
 # 4度とサスペンデッド・コード
@@ -30,7 +42,7 @@ Suspended chords suit modal music for a related reason: with the 4th in place of
 
 サスペンデッド・コードがモードの音楽に合うのも、似た理由からです。3度の代わりに4度を持つ7sus4の和音は、長でも短でもなく、どこへも強く引かれません。めずらしい音程で動くサスペンデッド・コードの連なりは、解決せずに色から色へ漂います。ハービー・ハンコックの「[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)」（1965年）を思わせる響きです。デモの**Suspended chords**は、そうした動きを示す短い例で、この曲の進行ではありません。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modal&example=fourths-comping,sus-chords&key" title="Fourths and suspended chords" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modal&example=fourths-comping,sus-chords&key" title="Fourths and suspended chords" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 <aside>
   <div class="aside-body">

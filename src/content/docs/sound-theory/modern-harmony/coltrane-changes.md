@@ -2,9 +2,9 @@
 title: "Coltrane Changes コルトレーン・チェンジ"
 slug: coltrane-changes
 ---
-In 1959, John Coltrane recorded "[Giant Steps](https://www.youtube.com/watch?v=KwIC6B_dvW4)", built on a progression that moves through three keys a major third apart, B, G, and E♭, so fast that each chord lasts only a bar or half a bar. This cycle, and his habit of fitting it into ordinary progressions, became known as Coltrane changes. They are a rite of passage for jazz players, and their influence runs through later players such as Michael Brecker, who absorbed both the harmony and the patterns Coltrane used to play over it.
+In 1959, John Coltrane recorded "[Giant Steps](https://www.youtube.com/watch?v=KwIC6B_dvW4)", built on a progression that moves through three keys a major third apart, B, G, and E♭, so fast that each chord lasts only a bar or half a bar. This cycle, and his habit of fitting it into ordinary progressions, became known as Coltrane changes. They are a rite of passage for improvisers, and their influence runs through later players such as Michael Brecker, who absorbed both the harmony and the patterns Coltrane used to play over it.
 
-1959年、ジョン・コルトレーンは「[Giant Steps](https://www.youtube.com/watch?v=KwIC6B_dvW4)」を録音しました。長3度ずつ離れた3つの調、B、G、E♭をめぐる進行でできていて、ひとつの和音が1小節か半小節しか続かないほど速く動きます。このめぐり方と、それをふつうの進行の中に組み込むコルトレーンの方法は、コルトレーン・チェンジとして知られるようになりました。ジャズ・ミュージシャンにとっての通過儀礼であり、その影響は、和声もその上で弾くパターンも吸収したマイケル・ブレッカーのような、のちのミュージシャンにまで及んでいます。
+1959年、ジョン・コルトレーンは「[Giant Steps](https://www.youtube.com/watch?v=KwIC6B_dvW4)」を録音しました。長3度ずつ離れた3つの調、B、G、E♭をめぐる進行でできていて、ひとつの和音が1小節か半小節しか続かないほど速く動きます。このめぐり方と、それをふつうの進行の中に組み込むコルトレーンの方法は、コルトレーン・チェンジとして知られるようになりました。即興演奏者にとっての通過儀礼であり、その影響は、和声もその上で弾くパターンも吸収したマイケル・ブレッカーのような、のちのミュージシャンにまで及んでいます。
 
 # Three Keys a Major Third Apart
 # 長3度ずつ離れた3つの調
@@ -32,7 +32,11 @@ The demo plays the three steps, each chord spelled with the 1-2-3-5 pattern (des
 
 デモでは、3つの段階が、それぞれの和音を1-2-3-5のパターン（下で説明します）でなぞりながら鳴ります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=coltrane&example=three-tonics,three-keys,ii-v-cycle&key" title="How Giant Steps is built" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=coltrane&example=three-tonics,three-keys,ii-v-cycle&key" title="How Giant Steps is built" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 1 - motifs, electric band, Moog and clavinet]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=coltrane&example=three-tonics,three-keys,ii-v-cycle&motifs&key&backing&bars=4&palette=funk-clavinet" title="A solo with motifs over the Giant Steps cycle" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # The Coltrane Substitution
 # コルトレーンの代理
@@ -45,7 +49,11 @@ In the demo, **ii–V–I** is the plain progression, one chord a bar. **Coltran
 
 デモの**ii–V–I**はふつうの進行で、1小節にひとつの和音です。**Coltrane substitution**は、2拍にひとつの和音で進みます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=coltrane&example=ii-v-i,coltrane-substitution&key" title="The Coltrane substitution" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=coltrane&example=ii-v-i,coltrane-substitution&key" title="The Coltrane substitution" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 2 - motifs, halo synth and digital piano]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=coltrane&example=ii-v-i,coltrane-substitution&motifs&key&backing&palette=halo-digital" title="A solo with motifs over the Coltrane substitution" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # The 1-2-3-5 Pattern
 # 1-2-3-5のパターン

@@ -10,7 +10,11 @@ The demo plays the shell of G7, an A major triad, and then the two together.
 
 デモでは、G7のシェル、Aメジャー・トライアド、そして両方を重ねたものを順に鳴らします。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=layers&roots" title="A shell and a triad" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=layers&roots" title="A shell and a triad" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=layers&roots&palette=layers" title="A shell and a triad on two instruments" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Five Common Upper Structures
 # よく使われる5つのアッパー・ストラクチャー
@@ -37,7 +41,7 @@ II, with its natural 9th, ♯11, and 13th, belongs to the Lydian dominant scale,
 
 ナチュラル9度、♯11、13度を持つIIはリディアン・ドミナント・スケールに属し、5度下へ解決しないドミナントの明るい響きです。ここでは、G7が半音下のF♯maj9へ進みます（[裏コード](/tritone-substitution)を参照）。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=ii&roots" title="II over G7" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=ii&roots" title="II over G7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 ## VI
 
@@ -45,7 +49,7 @@ VI belongs to the half-whole diminished scale. It is bright like II because of i
 
 VIはハーフ・ホール・ディミニッシュ・スケールに属します。13度があるためIIのように明るい一方、♭9が緊張を加えます。ここでのCmaj9のように、メジャーの和音へも解決できます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=vi&roots" title="VI over G7" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=vi&roots" title="VI over G7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 ## ♭V and ♭VI
 ## ♭Vと♭VI
@@ -54,7 +58,7 @@ VIはハーフ・ホール・ディミニッシュ・スケールに属します
 
 ♭Vと♭VIはどちらもオルタード・スケールの中にあり、その2つのメジャー・トライアドです（[スケールの中のトライアド](/triads-in-scales)を参照）。暗く緊張した響きで、強く解決するドミナント、特に短調への解決に合います。デモでは2つを続けて鳴らし、Cm9へ解決します。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=altered&roots" title="♭V and ♭VI over G7" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=altered&roots" title="♭V and ♭VI over G7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 ## ♭III
 
@@ -62,7 +66,7 @@ VIはハーフ・ホール・ディミニッシュ・スケールに属します
 
 ♭IIIは、ナチュラル5度とともに♯9を与える、ブルージーな響きです。ここでは、ブルースでよくあるようにC9へ進みます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=biii&roots" title="♭III over G7" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=biii&roots" title="♭III over G7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Over Other Chords
 # ほかの和音の上で
@@ -89,7 +93,7 @@ E minor only doubles notes of the chord, G major adds the 9th, and D major adds 
 
 Eマイナーは和音の音を重ねるだけで、Gメジャーは9度を加えます。Dメジャーは、リディアン・モードの♯11を含む3つのテンションを一度に加えます。Dマイナー（D、F、A）は、ナチュラル11度のFが半音下のEとぶつかるため、ふつうは避けられます。デモでは、シェルのあとに、GとDをその上に重ねます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=major&roots" title="Triads over Cmaj7" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=major&roots" title="Triads over Cmaj7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 ## Minor Chords
 ## マイナーの和音
@@ -108,7 +112,7 @@ B♭ major works in both Dorian and Aeolian, since the two modes share its notes
 
 B♭メジャーの音はドリアンとエオリアンに共通なので、どちらでも使えます。DマイナーとFメジャーは、ナチュラル13度のAを含み、響きをドリアンにします（[チャーチ・モード](/church-modes)を参照）。マイナー・シックスのシェル（C、E♭、A）の上では、Gメジャーが長7度（B）と9度を加え、メロディック・マイナー（旋律的短音階）の響きになります。デモでは、B♭からDマイナーへ移るとき、動くのはB♭からAへの1音だけです。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=minor&roots" title="Triads over Cm7" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=minor&roots" title="Triads over Cm7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 ## Sus Chords
 ## サスペンデッド・コード
@@ -117,7 +121,7 @@ A C7sus4 chord has no 3rd, so a triad containing F, the 4th, has nothing to clas
 
 C7sus4には3度がないので、4度のFを含むトライアドを重ねても、ぶつかる音がありません。C、G、B♭だけの上にB♭メジャー・トライアド（♭7、9、4）を重ねると、トライアドが4度そのものを補い、開放的でモード的な響きのC9sus4になります。Dマイナー（9、4、13）ならC13sus4です。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=sus&roots" title="Triads over C7sus4" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=sus&roots" title="Triads over C7sus4" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 ## Half-Diminished and Diminished Chords
 ## ハーフ・ディミニッシュとディミニッシュ
@@ -126,13 +130,13 @@ Over Cm7♭5, the same B♭ major triad adds the 9th and 11th. The natural 9th (
 
 Cm7♭5の上では、同じB♭メジャー・トライアドが9度と11度を加えます。ナチュラル9度（D）は、ロクリアン♮2スケールの音です（[マイナーのコード・スケール](/minor-chord-scales)を参照）。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=half-diminished&roots" title="B♭ over Cm7♭5" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=half-diminished&roots" title="B♭ over Cm7♭5" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 Over a diminished seventh chord, a triad can add a dissonance that wants to move. B major over Cdim7 shares two notes with the chord (E♭ and G♭, written D♯ and F♯) and adds B, the major 7th. In the demo, all three notes of the triad then climb a half step, into C major.
 
 ディミニッシュ・セブンスの上では、トライアドが、動きたがる不協和音を加えることがあります。Cdim7の上のBメジャーは、和音と2つの音を共有し（E♭とG♭。D♯とF♯とも書きます）、長7度のBを加えます。デモでは、そのあとトライアドの3つの音がすべて半音上がり、Cメジャーになります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=diminished&roots" title="B over Cdim7" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=diminished&roots" title="B over Cdim7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 ## Open Fifths and Pedals
 ## 空虚5度とペダル・ポイント
@@ -141,4 +145,4 @@ A triad can also sit over a single bass note, or over a root and 5th with no 3rd
 
 トライアドは、1つのベース音の上や、3度も7度もないルートと5度だけの上にも置けます。下の音が少ないので、色を決めるのはトライアドです。トライアドを変えれば、はっきりした7の和音にせずにモードを移せます。CとGの上で、Dメジャーはリディアンに響き、A♭メジャーとB♭メジャーはマイナーへ傾きます。ペダル・ポイントやポリコードも同じ考え方です（[機能和声の外へ](/non-functional-harmony)を参照）。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=open-fifth&roots" title="Triads over an open fifth" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&example=open-fifth&roots" title="Triads over an open fifth" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>

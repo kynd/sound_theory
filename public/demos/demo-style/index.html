@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400&family=Noto+Music&display=swap" rel="stylesheet" />
+  <script type="importmap">{"imports":{"tone":"https://cdn.jsdelivr.net/npm/tone@15.1.22/+esm"}}</script>
+  <script src="../../lib/demo/frame.js"></script>
+  <link rel="stylesheet" href="../../styles/demo-ui.css" />
+  <style>
+    /* Two sheets that only this page needs: the themes' swatches, and the parts in columns. */
+    body { height: auto; }
+    main { padding: 16px var(--edge); }
+    .themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .theme { display: grid; gap: 8px; align-content: start; }
+    .swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    .swatches > * { height: 32px; padding: 8px 10px; border-radius: var(--round); }
+    .swatches > :last-child { grid-column: 1 / -1; }
+    .parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; white-space: nowrap; }
+    .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-bottom: 32px; }
+    .part > h2 { font: inherit; }
+    .part > .dp-play { margin: 0; justify-self: start; }
+    .part > .canvas-wrap { min-height: 0; }
+    .part > .canvas-wrap > canvas { pointer-events: none; }
+    @media (max-width: 600px) { main { overflow-x: clip; } .themes, .parts { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main id="sheet"></main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

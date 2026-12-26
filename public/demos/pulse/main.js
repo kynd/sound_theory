@@ -8,14 +8,18 @@ import { wirePlayButton } from '../../lib/demo/panel.js';
 
 // ?accent=off plays an even pulse with no Accent slider, scrolling by instead of
 // going around a ring, since it has no cycle.
-const accented = new URLSearchParams(location.search).get('accent') !== 'off';
+// ?kit= plays it on another kit (an id from MODELED_INSTRUMENTS).
+const params = new URLSearchParams(location.search);
+const accented = params.get('accent') !== 'off';
 
 const master = new MasterBus();
-const drums = createInstrument('drums').connect(master.input);
+const drums = createInstrument(params.get('kit') ?? 'drums').connect(master.input);
 const canvas = document.getElementById('canvas');
 const sequencer = new StepSequencer(drums, { tempo: 120 });
 
 let view;
+// On a phone, a line of beats needs less height than a ring.
+if (!accented) document.querySelector('.demo-layout').style.setProperty('--stage', '96px');
 if (accented) {
     // The first beat of each cycle is another sound, drawn in another color.
     view = new CycleView(canvas, { oneRing: true });

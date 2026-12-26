@@ -7,7 +7,8 @@
     "build": "astro build && touch dist/.nojekyll",
     "preview": "astro preview",
     "migrate": "node scripts/migrate.js",
-    "build:index": "node scripts/build-index.mjs"
+    "build:index": "node scripts/build-index.mjs",
+    "release": "node scripts/release/index.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^3.1.0",

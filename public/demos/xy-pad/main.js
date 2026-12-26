@@ -3,7 +3,7 @@ import { EffectChain } from '../../lib/audio/effects.js';
 import { GestureSynth, pitchAt, cutoffAt } from '../../lib/audio/gesture.js';
 import { TOY_SCALES, findScale, scalePitchClasses } from '../../lib/audio/scales.js';
 import { XYPad } from '../../lib/demo/XYPad.js';
-import { addSelect, addEffectControls, unwrap } from '../../lib/demo/controls.js';
+import { addSelect, addDivider, addEffectControls, unwrap } from '../../lib/demo/controls.js';
 
 // Drag on the pad: left to right is pitch (C3 to C6), bottom to top the filter cutoff.
 const LOW = 48, HIGH = 84;
@@ -42,9 +42,7 @@ addSelect(controls, {
     value: 'sawtooth',
     onChange: v => { synth.type = v; },
 });
-const divider = document.createElement('hr');
-divider.className = 'dp-divider';
-controls.append(divider);
+addDivider(controls);
 addEffectControls(controls, effects);
 unwrap(controls);
 showMarks();

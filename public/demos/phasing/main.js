@@ -5,9 +5,14 @@ import { CycleView } from '../../lib/demo/CycleView.js';
 import { addRange, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
+// ?sound=syllables plays a spoken phrase instead, eight syllables on two tapes, as in the
+// first phase pieces.
+const spoken = new URLSearchParams(location.search).get('sound') === 'syllables';
+const NOTES = spoken ? [60, 61, 62, 63, 64, 65, 66, 67] : PHASE_LOOP;
+
 const master = new MasterBus();
-// One piano per voice, one on each side.
-const pianos = [createInstrument('piano'), createInstrument('piano')];
+// One piano (or tape) per voice, one on each side.
+const pianos = [0, 1].map(() => createInstrument(spoken ? 'syllables' : 'piano'));
 
 // Empty unless something is loading or failed.
 const status = document.getElementById('status');
@@ -19,10 +24,10 @@ Promise.all(pianos.map(p => p.ready)).then(
 // Both voices as rings of the same loop: the first outside, the second inside.
 const steps = [-1, -1];
 const view = new CycleView(document.getElementById('canvas'));
-view.update({ tracks: [0, 1].map(() => ({ steps: PHASE_LOOP.map(() => 1) })) });
+view.update({ tracks: [0, 1].map(() => ({ steps: NOTES.map(() => 1) })) });
 
 const player = new PhasePlayer(pianos, {
-    notes: PHASE_LOOP, step: 0.15, drift: 1,
+    notes: NOTES, step: spoken ? 0.24 : 0.15, drift: 1,
     onStep: (voice, i) => {
         if (voice < 0) steps.fill(-1); else steps[voice] = i;
         view.setStep([...steps]);

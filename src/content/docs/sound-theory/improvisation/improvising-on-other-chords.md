@@ -21,7 +21,15 @@ In **II7**, listen for G♯, the ♯11 of D7, and how the line settles when Dm7 
 
 **II7**では、D7の♯11であるG♯に耳を傾け、Dm7でGとFに戻ると旋律がどう落ち着くかを聴いてみましょう。**♭VII7**では、B♭7の♯11はEで、もともとCメジャーにある音なので、音階は調から大きく離れません。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=ii7-lydian-dominant,backdoor-lydian-dominant&key" title="Lydian dominant" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=ii7-lydian-dominant,backdoor-lydian-dominant&key" title="Lydian dominant" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 1 - flute and piano]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=ii7-lydian-dominant,backdoor-lydian-dominant&key&palette=flute-piano" title="Lydian dominant" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 4 - motifs, ribbon synth]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=ii7-lydian-dominant,backdoor-lydian-dominant&motifs&key&backing&palette=ribbon" title="A solo with motifs over Lydian dominants" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Augmented Dominants and the Whole-Tone Scale
 # 増5度のドミナントとホールトーン・スケール
@@ -34,7 +42,15 @@ The demo plays both. In **Phrases**, listen for the line floating over each 7♯
 
 デモではこの両方が出てきます。**Phrases**では、旋律がそれぞれの7♯5の上で宙に浮き、次の和音で地に足がつくところを聴いてみましょう。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=augmented-whole-tone&key" title="Augmented dominants" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=augmented-whole-tone&key" title="Augmented dominants" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 2 - vibraphone]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=augmented-whole-tone&key&palette=vibes-trio" title="Augmented dominants" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 5 - motifs, marimba and electric piano]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=augmented-whole-tone&motifs&key&backing&palette=marimba-epiano" title="A solo with motifs over augmented dominants" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Diminished Chords and Scales
 # ディミニッシュの和音と音階
@@ -47,7 +63,15 @@ The demo uses whole-half over C♯dim7 and half-whole over G7(♭9). In **Phrase
 
 デモでは、C♯dim7の上でホール・ハーフを、G7(♭9)の上でハーフ・ホールを使います。**Phrases**の旋律は、それぞれの音階に含まれるディミニッシュ・セブンスのアルペジオをよくなぞります。C♯dim7の上ではC♯dim7そのもの、G7(♭9)の上ではBdim7（B、D、F、A♭）、つまりルートのないG7(♭9)です。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=diminished&key" title="Diminished chords" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=diminished&key" title="Diminished chords" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 3 - organ and guitar]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=diminished&key&palette=organ-trio" title="Diminished chords" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 6 - motifs, clarinet and guitar]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=jazz-chords&example=diminished&motifs&key&backing&palette=clarinet-guitar" title="A solo with motifs over diminished chords" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 <aside>
   <div class="aside-body">

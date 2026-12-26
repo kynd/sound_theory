@@ -2,7 +2,7 @@
 title: "Functional Harmony 機能和声"
 slug: functional-harmony
 ---
-Functional harmony describes how chords relate to the tonic—the chord that feels like home—and to one another. Rather than focusing only on the notes a chord contains, it considers the chord’s role in a progression. A chord can feel settled, move away from home, or create tension that draws it back; progressions move among these states. This approach to understanding chords originated in European classical music and was later developed further in jazz and popular-music theory. It is one way to hear chords, not a strict rule, but it helps explain why many progressions sound the way they do.
+Functional harmony describes how chords relate to the tonic, the chord that feels like home, and to one another. Rather than focusing only on the notes a chord contains, it considers the chord’s role in a progression. A chord can feel settled, move away from home, or create tension that draws it back. Progressions move among these states. This approach to understanding chords originated in European classical music and was later developed further in jazz and popular-music theory. It is one way to hear chords, not a strict rule, but it helps explain why many progressions sound the way they do.
 
 機能和声は、和音どうしが主和音（トニック、家のように落ち着く和音）とどう関わるかに注目します。和音に含まれる音だけでなく、和声進行の中で果たす役割を捉えます。和音は安定して聞こえることもあれば、主和音から離れたり、そこへ戻ろうとする緊張を生んだりします。和声進行はこうした状態のあいだを移り変わります。こうした和音の捉え方はヨーロッパのクラシック音楽に由来し、のちにジャズやポピュラー音楽の理論でも発展しました。これは和音を聴くためのひとつの見方であり、厳密な規則ではありませんが、多くの和声進行がなぜそのように聞こえるのかを理解する手がかりになります。
 
@@ -24,13 +24,13 @@ Minor keys use the same three functions: i is the tonic, iv and iiø7 are subdom
 # Basic Examples
 # 基本的な例
 
-The examples below show a few common ways chords can move between functions. They are not an exhaustive list—many other progressions are possible.
+The examples below show a few common ways chords can move between functions. They are not an exhaustive list. Many other progressions are possible.
 
 下の例は、コードが異なる機能のあいだを進む、いくつかのよくある形です。すべてを網羅しているわけではなく、ほかにもさまざまな進行があります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=functional&key" title="Functional harmony" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=functional&key" title="Functional harmony" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
-**T–SD–D–T:** Cmaj7 establishes the tonic; Fmaj7 moves away from it, G7 creates tension, and the return to Cmaj7 brings that tension to rest.
+**T–SD–D–T:** Cmaj7 establishes the tonic, Fmaj7 moves away from it, G7 creates tension, and the return to Cmaj7 brings that tension to rest.
 
 **T–SD–D–T：** Cmaj7がトニックを定め、Fmaj7でそこから離れ、G7で緊張を生み、Cmaj7に戻ることで落ち着きます。
 
@@ -57,6 +57,6 @@ The examples below show a few common ways chords can move between functions. The
 # Next Steps
 # 次のステップ
 
-This is just a starting point. Borrowing chords from other keys, adding chords between existing ones, substituting chords, and changing keys can all add variety to a progression. The following pages explore these techniques.
+This is just a starting point. Borrowing chords from other keys, adding chords between existing ones, substituting chords, and changing keys can all add variety to a progression. The other pages in this section explore these techniques.
 
-ここで取り上げたのは、出発点にすぎません。他の調から和音を借りたり、既存の和音の間に加えたり、別の和音に置き換えたり、転調したりすることで、進行に変化をつけられます。以下のページでは、こうした手法を紹介します。
+ここで取り上げたのは、出発点にすぎません。他の調から和音を借りたり、既存の和音の間に加えたり、別の和音に置き換えたり、転調したりすることで、進行に変化をつけられます。このセクションのほかのページでは、こうした手法を紹介します。

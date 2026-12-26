@@ -26,7 +26,7 @@ One of the most common polymeters pairs a three-step figure with a meter of four
 
 よく使われるポリメーターのひとつは、4拍子に3ステップの音型を重ねる形です。4/4のグルーヴでは、その音型は繰り返すたびに小節内の異なる位置から始まり、12ステップ、つまり4拍子の小節3つ分が過ぎて初めて、小節頭と再びそろいます。どちらのパターンも同じ拍に乗っていますが、3つの音は小節に対してずれていくように聞こえます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/polymeter/index.html?top=3&bottom=4" title="Three over four" allow="autoplay" loading="lazy" style="height: 288px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/polymeter/index.html?top=3&bottom=4" title="Three over four" allow="autoplay" loading="lazy" style="height: 272px"></iframe></div>
 
 # Longer Cycles
 # 長い周期
@@ -35,17 +35,23 @@ When patterns have lengths with no common factor greater than 1, their combined 
 
 長さに1以外の公約数がないパターンを重ねると、両方が再びそろうまでの周期は長くなります。8ステップと5ステップの組み合わせは40ステップ、7ステップと4ステップの組み合わせは28ステップでそろいます。それぞれのパターン自体は単純なので、組み合わせが変化しても、どちらか一方を追って聴けます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/polymeter/index.html?top=5&bottom=8" title="Any two loops" allow="autoplay" loading="lazy" style="height: 288px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/polymeter/index.html?top=5&bottom=8" title="Any two loops" allow="autoplay" loading="lazy" style="height: 272px"></iframe></div>
+
+This sketch is a polymeter across the marimba and two vibraphones. Their 8, 7, and 5-step patterns realign after 8 × 7 × 5 = 280 steps.
+
+このスケッチは、マリンバと2台のビブラフォンのポリメーターです。それぞれの8、7、5ステップのパターンは、8×7×5＝280ステップ後に再びそろいます。
+
+<div class="demo-wrap"><iframe src="/writing/demos/sound-maker/mallet-weave/index.html" title="Mallet weave" allow="autoplay" loading="lazy" style="height: 608px"></iframe></div>
 
 The patterns don’t have to continue until their cycles align or be filled entirely with notes. Polymeters are often used for a phrase or section rather than throughout an entire song. You can repeat a five-note phrase over an eight-count pattern for as long as you like, then return to the regular count at any time.
 
 パターンは周期がそろうまで続ける必要も、音符ですべて埋める必要もありません。ポリメーターは曲全体を通してではなく、フレーズやセクションで一時的に使われることがよくあります。たとえば、8カウントのパターンに5音のフレーズを重ねて好きなだけ繰り返し、いつでも通常のカウントに戻れます。
 
-Listen to the example below. A five-sixteenth-note figure—a rest followed by D, G, C, and F ascending in fourths—repeats three times. With each repetition, the figure shifts by one sixteenth note against the underlying rhythm, creating a rolling feel.
+Listen to the example below. A five-sixteenth-note figure, a rest followed by D, G, C, and F ascending in fourths, repeats three times. With each repetition, the figure shifts by one sixteenth note against the underlying rhythm, creating a rolling feel.
 
 下の例を聴いてみましょう。休符のあとにD、G、C、Fと4度ずつ上がる、16分音符5つ分の音型が3回繰り返されます。繰り返しごとに音型が基盤となるリズムに対して16分音符1つ分ずつずれ、うねるような感覚が生まれます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=polymeter" title="Fives in a bar of four" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=polymeter" title="Fives in a bar of four" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Polymeter or Polyrhythm
 # ポリメーターかポリリズムか

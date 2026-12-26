@@ -1,24 +1,17 @@
 import { Viewport } from './viewport.js';
-import { COLORS } from './colors.js';
+import { COLORS, mix } from './colors.js';
 
 const INSET = 32;       // the demos' plot inset
 const TRAIL = 120;      // points kept in the trail
-const DOT = 16;         // size of the pointer's dot
+const DOT = 32;         // size of the pointer's disc
 const LINE = 8;         // width of the trail where it meets the dot
 
-const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
-/** `a` mixed toward `b` by `t` (0–1), as an opaque CSS color. */
-const mix = (a, b, t) => {
-    const [p, q] = [rgb(a), rgb(b)];
-    return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * t)).join(',')})`;
-};
-
 /**
- * A surface to play by dragging: a white well on the paper where the pointer's
+ * A surface to play by dragging: a well where the pointer's
  * position is reported as x and y from 0 to 1 (y = 0 at the bottom) through
- * `onStart(x, y)`, `onMove(x, y)`, and `onEnd()`. While dragging, the pointer shows as a
- * red dot trailing a yellow line, a smooth curve through the recent positions that
- * thins and fades toward its tail, so the gesture stays visible. With `marks`
+ * `onStart(x, y)`, `onMove(x, y)`, and `onEnd()`. While dragging, two black lines cross at
+ * the pointer's exact place, on a disc in the primary color that trails a smooth curve
+ * through the recent positions, thinning and fading toward its tail. With `marks`
  * (positions from 0 to 1 along x), short ticks along the bottom edge show where
  * snapped notes fall.
  */
@@ -91,19 +84,28 @@ export class XYPad {
         ctx.setTransform(pr, 0, 0, pr, 0, 0);
         ctx.clearRect(0, 0, viewport.width, viewport.height);
         const a = this._area();
-        ctx.fillStyle = COLORS.white;
+        ctx.fillStyle = COLORS.well;
         ctx.beginPath();
-        ctx.roundRect(a.x, a.y, a.w, a.h, 8);
+        ctx.roundRect(a.x, a.y, a.w, a.h, 6);
         ctx.fill();
-        ctx.fillStyle = COLORS.butter;
-        for (const m of this.marks) ctx.fillRect(a.x + m * a.w - 1, a.y + a.h - 8, 2, 8);
+        ctx.fillStyle = COLORS.ink;
+        for (const m of this.marks) ctx.fillRect(a.x + m * a.w - 0.5, a.y + a.h - 8, 1, 8);
         this._drawTrail(a);
         const head = this.trail[this.trail.length - 1];
         if (this.down && head) {
-            ctx.fillStyle = COLORS.red;
+            const x = a.x + head.x * a.w, y = a.y + (1 - head.y) * a.h;
+            ctx.save();
             ctx.beginPath();
-            ctx.arc(a.x + head.x * a.w, a.y + (1 - head.y) * a.h, DOT / 2, 0, Math.PI * 2);
+            ctx.roundRect(a.x, a.y, a.w, a.h, 6);
+            ctx.clip();
+            ctx.fillStyle = COLORS.primaryLit;
+            ctx.beginPath();
+            ctx.arc(x, y, DOT / 2, 0, Math.PI * 2);
             ctx.fill();
+            ctx.fillStyle = COLORS.ink;
+            ctx.fillRect(x - 1, a.y, 2, a.h);
+            ctx.fillRect(a.x, y - 1, a.w, 2);
+            ctx.restore();
         }
         ctx.globalAlpha = 1;
     }
@@ -111,7 +113,7 @@ export class XYPad {
     /**
      * The trail as quadratic curves through the midpoints between positions (each
      * position is a control point), one piece per position so that each can take its own
-     * fade and width. The fade mixes yellow into the well's white rather than using
+     * fade and width. The fade mixes the color into the well's rather than using
      * transparency, so the round ends where pieces overlap don't show as beads.
      */
     _drawTrail(a) {
@@ -127,7 +129,7 @@ export class XYPad {
             const to = i === n - 2 ? pts[n - 1] : mid(pts[i], pts[i + 1]);
             const life = Math.max(0, Math.min(pts[i].life, pts[i + 1].life));
             const along = (i + 1) / (n - 1);    // 0 at the tail, 1 at the head
-            ctx.strokeStyle = mix(COLORS.white, COLORS.yellow, life);
+            ctx.strokeStyle = mix(COLORS.well, COLORS.primary, life);
             ctx.lineWidth = LINE * (0.25 + 0.75 * along);
             ctx.beginPath();
             ctx.moveTo(from.x, from.y);

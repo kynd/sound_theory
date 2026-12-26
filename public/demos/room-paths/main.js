@@ -5,7 +5,7 @@ import { RoomView } from '../../lib/demo/RoomView.js';
 import { addRange, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
-// A clap in a room three wide to two deep, heard by the pink dot along its direct path and
+// A clap in a room three wide to two deep, heard by the colored dot along its direct path and
 // every path with up to a few reflections.
 const settings = { width: 12, order: 1, absorption: 0.2 };
 const source = { x: 0.2, y: 0.35 }, listener = { x: 0.72, y: 0.68 };

@@ -2,7 +2,7 @@ import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
 import { SpectralPlayer } from '../../lib/audio/spectral.js';
 import { EffectChain } from '../../lib/audio/effects.js';
 import { PaintGrid } from '../../lib/demo/PaintGrid.js';
-import { addRange, addEffectControls, unwrap } from '../../lib/demo/controls.js';
+import { addButtons, addDivider, addRange, addEffectControls, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
 // Paint sine waves on a grid: rows are frequencies from 60 Hz to 6 kHz (low at the
@@ -25,18 +25,12 @@ const player = new SpectralPlayer(grid, { duration: 8, onColumn: i => view.setCo
 player.output.connect(chain.input);
 
 const controls = document.getElementById('controls');
-const clear = document.createElement('button');
-clear.className = 'dp-btn';
-clear.textContent = 'Clear';
-clear.addEventListener('click', () => { grid.forEach(col => col.fill(0)); view.draw(); });
-controls.append(clear);
+addButtons(controls, { label: 'Clear', onClick: () => { grid.forEach(col => col.fill(0)); view.draw(); } });
 addRange(controls, {
     label: 'Length', min: 2, max: 30, step: 1, value: player.duration, unit: 's',
     onChange: v => { player.duration = v; },
 });
-const divider = document.createElement('div');
-divider.className = 'dp-divider';
-controls.append(divider);
+addDivider(controls);
 addEffectControls(controls, chain, { collapsed: true });
 unwrap(controls);
 

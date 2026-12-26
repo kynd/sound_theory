@@ -13,7 +13,7 @@ In harmonic minor, the diminished seventh chord built on the 7th degree function
 
 ハーモニック・マイナー（和声的短音階）では、第7音上にできるディミニッシュ・セブンスがドミナントとして機能し（[短調の和音](/minor-key-chords)を参照）、長調でも借用されます。Bdim7は、G7(♭9)からルートを省いた和音で、G7(♭9)の残りの4音、B、D、F、A♭で構成されます。この4音は、Gの半音上にある♭9のA♭をルートとするA♭dim7の構成音でもあります。この和音にはトライトーンB–Fが含まれ、A♭がGへ下がるため、G7と同じようにCやCmへ強く解決します。対称性により、同じ4音はB♭7、D♭7、E7という3つのドミナントからルートを省いた♭9の和音にもなります。つまり、ひとつのディミニッシュ・セブンスから、4つの異なる調へ進むことができます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diminished&example=dominant&key" title="V7(♭9) and vii°7" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diminished&example=dominant&key" title="V7(♭9) and vii°7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Passing Diminished
 # パッシング・ディミニッシュ
@@ -22,13 +22,13 @@ Placed between two diatonic chords, a diminished seventh fills the whole-step ga
 
 2つのダイアトニック・コードの間に置くと、ディミニッシュ・セブンスがベースの全音の間隔を半音で埋めます。Cmaj7–C♯dim7–Dm7–D♯dim7–Em7の進行では、ベース音がCからEまで半音ずつ上がります。こうしたパッシング・コードは、姿を変えたセカンダリー・ドミナントです（[セカンダリー・ドミナント](/secondary-dominants)を参照）。C♯dim7はルートを省いたA7(♭9)、つまりiiのV7なので、Dm7へ進みます。D♯dim7はルートを省いたB7(♭9)、つまりiiiのV7なので、Em7へ進みます。デモでは、**V7(♭9)/ii and ♯i°7**を選ぶと、A7(♭9)、そしてC♯dim7が、それぞれDm7へ進むのを聴けます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diminished&example=passing,passing-dominant&key" title="Passing diminished" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diminished&example=passing,passing-dominant&key" title="Passing diminished" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Common-Tone Diminished
 # コモン・トーン・ディミニッシュ
 
-A diminished seventh can decorate a chord rather than lead to a new one. In the move from Cdim7 to C6, C stays in the bass and A remains on top, while the two inner voices rise by a half step to E and G. A common-tone diminished chord shares one or more notes with the chord it decorates; it colors that chord rather than acting as a dominant that leads to a new one. Here, the notes can be spelled C, D♯, F♯, A to show D♯ and F♯ moving up to E and G.
+A diminished seventh can decorate a chord rather than lead to a new one. In the move from Cdim7 to C6, C stays in the bass and A remains on top, while the two inner voices rise by a half step to E and G. A common-tone diminished chord shares one or more notes with the chord it decorates. It colors that chord rather than acting as a dominant that leads to a new one. Here, the notes can be spelled C, D♯, F♯, A to show D♯ and F♯ moving up to E and G.
 
 ディミニッシュ・セブンスは、新しい和音へ進むのではなく、和音に彩りを添えるために使われることもあります。Cdim7からC6へ進むと、ベースのCと最上声のAはそのまま残り、内声の2音が半音上がってEとGになります。コモン・トーン・ディミニッシュは、彩りを添える和音と1つ以上の音を共有します。新しい和音へ導くドミナントとしてではなく、元の和音を彩る役割を果たします。この例では、D♯とF♯が半音上がってEとGへ進むことが分かるよう、構成音をC、D♯、F♯、Aと表記できます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diminished&example=common-tone&key" title="Common-tone diminished" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=diminished&example=common-tone&key" title="Common-tone diminished" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>

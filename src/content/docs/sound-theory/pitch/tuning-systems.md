@@ -2,7 +2,7 @@
 title: "Tuning Systems 音律"
 slug: tuning-systems
 ---
-As discussed in [Sound and Timbre](/sound-and-timbre), pitch is only one aspect of sound; many sounds have no definite pitch. In much music, however, melodies and harmonies are built from a set of distinct pitches, or notes. A tuning system defines the frequency relationships among those notes, while a reference pitch assigns each one a specific frequency.
+As discussed in [Sound and Timbre](/sound-and-timbre), pitch is only one aspect of sound. Many sounds have no definite pitch. In much music, however, melodies and harmonies are built from a set of distinct pitches, or notes. A tuning system defines the frequency relationships among those notes, while a reference pitch assigns each one a specific frequency.
 
 [音と音色](/sound-and-timbre)のページで見たように、音高は音の一要素にすぎず、明確な音高を持たない音も数多くあります。一方、多くの音楽では、旋律や和声は明確な音高を持つ個々の音（音符）をもとに組み立てられています。音律はそれらの音の周波数の関係を定め、基準音はそれぞれの音の周波数を具体的に定めます。
 
@@ -13,7 +13,7 @@ A taut string is one of the simplest instruments to make, and its pitch is easy 
 
 ピンと張った弦は、最も簡単に作れる楽器の1つで、音高も簡単に変えられます。輪ゴムを使えば、家でも手軽に試せます。
 
-A string's fundamental frequency depends on its vibrating length, mass per unit length, and tension. A shorter or more tightly stretched string sounds higher; a heavier string with the same length and tension sounds lower. On instruments such as guitars and violins, players press a string against the fingerboard, shortening its vibrating length to produce different notes. Stopping the string at its midpoint halves its vibrating length. If the tension remains unchanged, its frequency doubles, raising the note by one octave.
+A string's fundamental frequency depends on its vibrating length, mass per unit length, and tension. A shorter or more tightly stretched string sounds higher. A heavier string with the same length and tension sounds lower. On instruments such as guitars and violins, players press a string against the fingerboard, shortening its vibrating length to produce different notes. Stopping the string at its midpoint halves its vibrating length. If the tension remains unchanged, its frequency doubles, raising the note by one octave.
 
 弦の基音の周波数は、振動する部分の長さ、単位長さあたりの質量、張力によって決まります。弦は短いほど、また張力が強いほど高い音を出し、長さと張力が同じなら、質量の大きい弦ほど低い音になります。ギターやバイオリンなどでは、弦を指板に押さえて振動部分を短くし、音高を変えます。弦の中央を押さえると、振動部分の長さは半分になります。張力が変わらなければ周波数は2倍になり、音高は1オクターブ上がります。
 
@@ -25,17 +25,21 @@ Two notes whose frequencies form a simple ratio share many harmonics. At 3:2, ev
 
 周波数が単純な比をなす2つの音は、多くの倍音を共有します。3:2では、低い音の3番目ごとの倍音が、高い音の2番目ごとの倍音にぴったり重なります。合わさった波は短い時間で繰り返し、2つの音はよく溶け合います。比が少しずれると、重なるはずの倍音が近いのに一致せず、うなり（2つの周波数の差の速さで音量が揺れる現象）が生じて、ざらついて聞こえます。
 
-The demo plays two sine waves, the lower fixed at 220 Hz. Choose a whole-number **Ratio**, from 1:1 (the unison) to 2:1 (the octave), or move **Upper** to set the upper frequency as any multiple of the lower one between 1 and 2. The plot shows the two waves and their sum over eight cycles of the lower wave. At a ratio $p$:$q$, the sum repeats every $q$ cycles of the lower wave: every two cycles at 3:2, every four at 5:4. Between them, it changes from cycle to cycle and never quite repeats. Sine waves have no harmonics, so mistuned ratios sound rough only where the two tones themselves come close; near 1:1, the two waves beat.
+The demo plays two sine waves, the lower fixed at 220 Hz. Choose a whole-number **Ratio**, from 1:1 (the unison) to 2:1 (the octave), or move **Upper** to set the upper frequency as any multiple of the lower one between 1 and 2. The plot shows the two waves and their sum over eight cycles of the lower wave. At a ratio $p$:$q$, the sum repeats every $q$ cycles of the lower wave: every two cycles at 3:2, every four at 5:4. Between them, it changes from cycle to cycle and never quite repeats. Sine waves have no harmonics, so mistuned ratios sound rough only where the two tones themselves come close. Near 1:1, the two waves beat.
 
 デモでは2つのサイン波が鳴り、低い音は220 Hzに固定されています。**Ratio**で1:1（同音）から2:1（オクターブ）までの整数比を選ぶか、**Upper**を動かして、高い音の周波数を低い音の1倍から2倍のあいだの好きな倍率にしてみましょう。図は、2つの波とその和を、低い波の8周期分示しています。比が$p$:$q$のとき、和は低い波の$q$周期ごとに繰り返します。3:2では2周期ごと、5:4では4周期ごとです。そのあいだの比では、和は周期ごとに形を変え、きちんと繰り返すことはありません。サイン波には倍音がないため、比がずれてざらついて聞こえるのは、2つの音そのものが近づくときだけです。1:1の近くでは、2つの波がうなります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/ratios/index.html" title="Frequency ratios" allow="autoplay" loading="lazy" style="height: 192px"></iframe></div>
 
+[ALT]
+
+<div class="demo-wrap"><iframe src="/writing/demos/monochord/index.html" title="Ratios on a string cut short by a bridge" allow="autoplay" loading="lazy" style="height: 208px"></iframe></div>
+
 The simplest ratios have names: 2:1 is the octave, 3:2 the perfect fifth, 4:3 the perfect fourth, 5:4 the major third, and 6:5 the minor third. In an octave, the upper note sounds so similar to the lower one that both are given the same note name.
 
 最も単純な比には、それぞれ名前があります。2:1はオクターブ、3:2は完全5度、4:3は完全4度、5:4は長3度、6:5は短3度です。オクターブでは、上の音が下の音とよく似て聞こえるため、どちらにも同じ音名が与えられます。
 
-A bar free at both ends, such as a xylophone or glockenspiel bar, does not vibrate in segments whose lengths are simple fractions of the bar's length. Its overtones are therefore not whole-number multiples of the fundamental: in a uniform bar, they occur at about 2.76, 5.40, and 8.93 times the fundamental frequency. Bells and gongs are similarly inharmonic. Makers carve material from the underside of marimba bars to tune the first overtone to four times the fundamental (two octaves); for xylophone bars, they tune it to three times the fundamental (an octave and a fifth). This brings the overtones closer to the harmonic series. Which ratios sound smooth depends on an instrument's overtones. This may help explain why music centered on metallophones, such as Indonesian gamelan, uses different tunings.
+A bar free at both ends, such as a xylophone or glockenspiel bar, does not vibrate in segments whose lengths are simple fractions of the bar's length. Its overtones are therefore not whole-number multiples of the fundamental: in a uniform bar, they occur at about 2.76, 5.40, and 8.93 times the fundamental frequency. Bells and gongs are similarly inharmonic. Makers carve material from the underside of marimba bars to tune the first overtone to four times the fundamental (two octaves). For xylophone bars, they tune it to three times the fundamental (an octave and a fifth). This brings the overtones closer to the harmonic series. Which ratios sound smooth depends on an instrument's overtones. This may help explain why music centered on metallophones, such as Indonesian gamelan, uses different tunings.
 
 木琴や鉄琴の音板のように両端が自由な棒は、長さを単純な分数に分けた部分ごとには振動しません。そのため、その倍音は基音の整数倍にはならず、均一な棒では基音周波数の約2.76倍、5.40倍、8.93倍に現れます。鐘やゴングも同様に、倍音は基音の整数倍にはなりません。マリンバでは、音板の裏側を削って最初の倍音が基音の4倍（2オクターブ）になるように調整します。木琴では、最初の倍音が基音の3倍（1オクターブと5度）になるように調整します。こうして、主な上音の周波数を基音の整数倍に近づけます。どの比がなめらかに聞こえるかは、楽器の倍音によって異なります。そのため、インドネシアのガムランのように金属製の旋律打楽器を中心とする音楽では、異なる音律が使われるのかもしれません。
 
@@ -43,7 +47,7 @@ A bar free at both ends, such as a xylophone or glockenspiel bar, does not vibra
   <span class="aside-icon">💡</span>
   <div class="aside-body">
     <p class="aside-title"><strong>Overtones, harmonics, and the harmonic series</strong></p>
-    <p>An <strong>overtone</strong> is any component above the fundamental frequency. A <strong>harmonic</strong> is a component at a whole-number multiple of the fundamental; the fundamental itself is the first harmonic. Overtones can be harmonic or inharmonic, so the first overtone is not necessarily the second harmonic. The <strong>harmonic series</strong> is the sequence of whole-number multiples: 1, 2, 3, 4, … times the fundamental.</p>
+    <p>An <strong>overtone</strong> is any component above the fundamental frequency. A <strong>harmonic</strong> is a component at a whole-number multiple of the fundamental. The fundamental itself is the first harmonic. Overtones can be harmonic or inharmonic, so the first overtone is not necessarily the second harmonic. The <strong>harmonic series</strong> is the sequence of whole-number multiples: 1, 2, 3, 4, … times the fundamental.</p>
     <p class="aside-title"><strong>上音・倍音・倍音列の違い</strong></p>
     <p><strong>上音</strong>は、基音より高い周波数の成分を指します。<strong>倍音</strong>は、厳密には基音の整数倍の周波数を持つ成分で、基音自体が第1倍音です。上音には、基音の整数倍になるものと、ならないものがあるため、最初の上音が必ず第2倍音になるわけではありません。<strong>倍音列</strong>は、基音の1倍、2倍、3倍、4倍……という周波数の並びです。日本語では「倍音」を上音全般の意味で使うこともありますが、この違いを説明するときは「上音」と「基音の整数倍」を使い分けると明確になります。</p>
   </div>
@@ -52,7 +56,7 @@ A bar free at both ends, such as a xylophone or glockenspiel bar, does not vibra
 # Pythagorean Tuning
 # ピタゴラス音律
 
-According to Greek tradition, [Pythagoras](https://en.wikipedia.org/wiki/Pythagoras) (6th century BCE) studied these ratios using a [monochord](https://en.wikipedia.org/wiki/Monochord)—a single string with a movable bridge. Pythagorean tuning derives every note from two simple ratios: repeatedly raise the pitch by a fifth (×3/2), then lower it by an octave (÷2) whenever it exceeds the octave. Starting from C, successive fifths produce G, D, A, E, B, F♯, and so on. Folded into a single octave, these notes fill out a scale.
+According to Greek tradition, [Pythagoras](https://en.wikipedia.org/wiki/Pythagoras) (6th century BCE) studied these ratios using a [monochord](https://en.wikipedia.org/wiki/Monochord), a single string with a movable bridge. Pythagorean tuning derives every note from two simple ratios: repeatedly raise the pitch by a fifth (×3/2), then lower it by an octave (÷2) whenever it exceeds the octave. Starting from C, successive fifths produce G, D, A, E, B, F♯, and so on. Folded into a single octave, these notes fill out a scale.
 
 ギリシャの伝承によれば、[ピタゴラス](https://ja.wikipedia.org/wiki/ピタゴラス)（紀元前6世紀）は、可動式の駒を備えた1本の弦、[モノコード](https://ja.wikipedia.org/wiki/モノコード)を使ってこれらの比を調べました。ピタゴラス音律では、2つの単純な比を使ってすべての音を導きます。5度上げる（×3/2）操作を繰り返し、音が1オクターブを超えたら1オクターブ下げます（÷2）。Cから始めると、5度上げるたびにG、D、A、E、B、F♯……が得られます。これらを1オクターブ内に収めると、音階ができます。
 
@@ -64,13 +68,13 @@ $$
 \left(\dfrac{3}{2}\right)^{12} \approx 129.75 \qquad 2^{7} = 128
 $$
 
-Raise **Fifths** one step at a time to stack fifths from C. You hear the starting C alongside the latest note. The ring represents one octave, starting at the top and moving clockwise; each note marks where its fifth falls when folded back into the octave. After twelve fifths, B♯ (red) lands just beyond C. That gap is the comma, and you can hear the two notes beat about three and a half times per second.
+Raise **Fifths** one step at a time to stack fifths from C. You hear the starting C alongside the latest note. The ring represents one octave, starting at the top and moving clockwise. Each note marks where its fifth falls when folded back into the octave. After twelve fifths, B♯ lands just beyond C. That gap is the comma, and you can hear the two notes beat about three and a half times per second.
 
-**Fifths**を1段ずつ上げて、Cから5度を重ねていきます。最初のCと最新の音が同時に鳴ります。リングは1オクターブを表し、上から時計回りに進みます。それぞれの音は、5度を1オクターブ内に折り返した位置にあります。5度を12回重ねると、B♯（赤）はCをわずかに越えた位置に着地します。この差がコンマです。2つの音が1秒に約3.5回うなるのが聞こえます。
+**Fifths**を1段ずつ上げて、Cから5度を重ねていきます。最初のCと最新の音が同時に鳴ります。リングは1オクターブを表し、上から時計回りに進みます。それぞれの音は、5度を1オクターブ内に折り返した位置にあります。5度を12回重ねると、B♯はCをわずかに越えた位置に着地します。この差がコンマです。2つの音が1秒に約3.5回うなるのが聞こえます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/stacking-fifths/index.html" title="Stacking fifths" allow="autoplay" loading="lazy" style="height: 384px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/stacking-fifths/index.html" title="Stacking fifths" allow="autoplay" loading="lazy" style="height: 352px"></iframe></div>
 
-Tunings that directly use simple ratios—such as 5:4 for thirds—are called [just intonation](https://en.wikipedia.org/wiki/Just_intonation). They sound pure in their home key, but go out of tune when the music moves to another key.
+Tunings that directly use simple ratios, such as 5:4 for thirds, are called [just intonation](https://en.wikipedia.org/wiki/Just_intonation). They sound pure in their home key, but go out of tune when the music moves to another key.
 
 3度に5:4などの単純な比を直接用いる音律を[純正律](https://ja.wikipedia.org/wiki/純正律)と呼びます。基準となる調では純粋に響きますが、別の調に移ると音程が合わなくなります。
 
@@ -93,7 +97,7 @@ In equal temperament, the circle of fifths closes exactly. After twelve fifths, 
 
 平均律では、5度を重ねた環がぴったり閉じます。5度を12回重ねると、B♯はCに重なり、2つの音はひとつに聞こえます。ピタゴラスコンマは、12の5度すべてに均等に分散されます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/stacking-fifths/index.html?tuning=equal" title="Stacking equal-tempered fifths" allow="autoplay" loading="lazy" style="height: 384px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/stacking-fifths/index.html?tuning=equal" title="Stacking equal-tempered fifths" allow="autoplay" loading="lazy" style="height: 352px"></iframe></div>
 
 Dividing the octave into twelve steps is no arbitrary choice. It is the smallest equal division that comes close to a pure fifth: seven steps span 700 cents, just 2 cents less than the pure 3:2 ratio. The trade-off is that thirds and sixths fall 14 to 16 cents from their simple ratios, producing noticeable beats when sustained.
 
@@ -109,11 +113,11 @@ Dividing the octave into twelve steps is no arbitrary choice. It is the smallest
 | Major sixth 長6度 | 5:3 | 884.36 | 900 | +15.64 |
 | Minor sixth 短6度 | 8:5 | 813.69 | 800 | −13.69 |
 
-Choose an **Interval** to hear two tones, 220 Hz and the note above it, each with eight harmonics, and switch between **Pure** and **Equal**. The plot shows half a second of the two harmonics that meet in the pure interval (for a major third, the 5th harmonic of the lower note and the 4th of the upper one, both near 1100 Hz) and their sum. When the harmonics coincide, the sum keeps a steady size; when they don't, it swells and shrinks at the beat rate. The waves are drawn at a lower pitch than they sound, so each cycle is visible, but the swells keep their real rate: in equal temperament the major third beats almost nine times a second, while the fifth beats less than once. Equal temperament is a compromise: every key is equally usable, and every key is equally, slightly, out of tune.
+Choose an **Interval** to hear two tones, 220 Hz and the note above it, each with eight harmonics, and switch between **Pure** and **Equal**. The plot shows half a second of the two harmonics that meet in the pure interval (for a major third, the 5th harmonic of the lower note and the 4th of the upper one, both near 1100 Hz) and their sum. When the harmonics coincide, the sum keeps a steady size. When they don't, it swells and shrinks at the beat rate. The waves are drawn at a lower pitch than they sound, so each cycle is visible, but the swells keep their real rate: in equal temperament the major third beats almost nine times a second, while the fifth beats less than once. Equal temperament is a compromise: every key is equally usable, and every key is equally, slightly, out of tune.
 
 **Interval**を選ぶと、220 Hzとその上の音、それぞれ8つの倍音を持つ2つの音が聞こえます。**Pure**と**Equal**を切り替えてみましょう。グラフは、純正な音程で重なる2つの倍音（長3度では、低い音の5番目と高い音の4番目の倍音で、どちらも約1100 Hz）とその和を、0.5秒分示しています。倍音が一致していれば和の大きさは一定で、一致しなければ、うなりの速さで膨らんだり縮んだりします。それぞれの周期が見えるよう、波は実際より低い音高で描いていますが、膨らみの速さは実際のままです。平均律では、長3度は1秒に約9回うなり、5度は1回未満しかうなりません。平均律は妥協の産物です。どの調も等しく使え、どの調もわずかに等しく狂っています。
 
-<div class="demo-wrap"><iframe src="/writing/demos/intervals/index.html" title="Intervals" allow="autoplay" loading="lazy" style="height: 272px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/intervals/index.html" title="Intervals" allow="autoplay" loading="lazy" style="height: 240px"></iframe></div>
 
 # Other Systems
 # ほかの音律
@@ -130,6 +134,6 @@ In Indonesian [gamelan](https://en.wikipedia.org/wiki/Gamelan), [slendro](https:
 
 インドネシアの[ガムラン](https://ja.wikipedia.org/wiki/ガムラン)では、[スレンドロ](https://ja.wikipedia.org/wiki/スレンドロ)が1オクターブをほぼ等しい5段階に、[ペロッグ](https://ja.wikipedia.org/wiki/ペロッグ)が不均等な7段階に分けます。ガムランは1組ごとに調律されるため、どの2組もまったく同じ響きにはなりません。
 
-Equal divisions other than twelve are possible too. Dividing the octave into [19](https://en.wikipedia.org/wiki/19_equal_temperament) or [31](https://en.wikipedia.org/wiki/31_equal_temperament) equal steps gives purer thirds than dividing it into 12; the major third in 31-tone equal temperament is within 1 cent of 5:4. The [Bohlen–Pierce scale](https://en.wikipedia.org/wiki/Bohlen%E2%80%93Pierce_scale) goes further: it divides the ratio 3:1, rather than the octave, into 13 steps, and has no octave at all.
+Equal divisions other than twelve are possible too. Dividing the octave into [19](https://en.wikipedia.org/wiki/19_equal_temperament) or [31](https://en.wikipedia.org/wiki/31_equal_temperament) equal steps gives purer thirds than dividing it into 12. The major third in 31-tone equal temperament is within 1 cent of 5:4. The [Bohlen–Pierce scale](https://en.wikipedia.org/wiki/Bohlen%E2%80%93Pierce_scale) goes further: it divides the ratio 3:1, rather than the octave, into 13 steps, and has no octave at all.
 
 12以外の等分も可能です。1オクターブを[19](https://en.wikipedia.org/wiki/19_equal_temperament)または[31](https://en.wikipedia.org/wiki/31_equal_temperament)段階に等分すると、12等分より純正な3度が得られ、31等分の平均律における長3度は、5:4との差が1セント以内です。[ボーレン＝ピアス音階](https://en.wikipedia.org/wiki/Bohlen%E2%80%93Pierce_scale)はさらに進んで、オクターブではなく3:1の比を13段階に分け、オクターブをまったく持ちません。

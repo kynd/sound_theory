@@ -1,4 +1,4 @@
-// The small band of the jazz demos, with an instrument, a volume, and an on/off toggle
+// The small band of the jazz demos, with an instrument, a volume, and an on/off switch
 // for each part (melody, backing, bass), over a few of the jazz examples.
 import * as Tone from 'tone';
 import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
@@ -6,7 +6,7 @@ import { INSTRUMENTS, createInstrument } from '../../lib/audio/instruments.js';
 import { PROGRESSION_SETS, ProgressionPlayer, BAND_SOUNDS } from '../../lib/audio/chords.js';
 import { Keyboard } from '../../lib/demo/Keyboard.js';
 import { ProgressionView } from '../../lib/demo/ProgressionView.js';
-import { addSelect, addRange, unwrap } from '../../lib/demo/controls.js';
+import { addSelect, addRange, addCheckbox, addDivider, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
 const EXAMPLES = [
@@ -51,7 +51,7 @@ const drums = createInstrument('drums').connect(master.input);
 
 let chordNotes = [], melodyNote = null, bassNote = null;
 const light = () => keyboard.setLit([...chordNotes, melodyNote, bassNote].filter(n => n !== null));
-// What is red follows the playback position, once the player below exists.
+// What is lit follows the playback position, once the player below exists.
 let following = null;
 const view = new ProgressionView(document.getElementById('canvas'), { position: () => following?.position() ?? null });
 const player = new ProgressionPlayer(parts.backing.instrument, {
@@ -87,9 +87,7 @@ addSelect(controls, {
     onChange: k => { example = EXAMPLES.find(e => e.key === k); refresh(); },
 });
 for (const p of Object.values(parts)) {
-    const divider = document.createElement('div');
-    divider.className = 'dp-divider';
-    controls.append(divider);
+    addDivider(controls);
     addSelect(controls, {
         label: p.name, value: p.id,
         options: PITCHED.map(({ id, label, group }) => ({ value: id, label, group })),
@@ -100,16 +98,7 @@ for (const p of Object.values(parts)) {
         label: 'Volume', min: -24, max: 12, step: 1, value: p.db, unit: 'dB',
         onChange: v => { p.volume.volume.value = v; },
     });
-    const toggle = document.createElement('button');
-    toggle.className = 'dp-toggle active';
-    toggle.textContent = `${p.name} on`;
-    toggle.addEventListener('click', () => {
-        p.on = !p.on;
-        p.volume.mute = !p.on;
-        toggle.classList.toggle('active', p.on);
-        toggle.textContent = `${p.name} ${p.on ? 'on' : 'off'}`;
-    });
-    controls.append(toggle);
+    addCheckbox(controls, { label: 'On', checked: true, onChange: on => { p.volume.mute = !on; } });
 }
 unwrap(controls);
 

@@ -7,7 +7,7 @@ const GAP = 1;      // px between cells, so the cells read as a grid without lin
 /**
  * A grid to paint on (`grid[col][row]`, row 0 at the bottom): pressing an empty cell
  * and dragging paints, pressing a painted cell and dragging erases. Painted cells are
- * yellow on white wells; the cells of the sounding column turn red. `onChange()` is
+ * in the primary color on wells, and lit in the sounding column. `onChange()` is
  * called after each stroke.
  */
 export class PaintGrid {
@@ -86,7 +86,7 @@ export class PaintGrid {
         for (let col = 0; col < cols; col++) {
             for (let row = 0; row < rows; row++) {
                 const on = grid[col][row] > 0;
-                ctx.fillStyle = on ? (col === this.column ? COLORS.red : COLORS.yellow) : COLORS.white;
+                ctx.fillStyle = on ? (col === this.column ? COLORS.primaryLit : COLORS.primary) : COLORS.well;
                 ctx.fillRect(INSET + col * cw, INSET + (rows - 1 - row) * ch, cw - GAP, ch - GAP);
             }
         }

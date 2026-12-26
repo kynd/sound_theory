@@ -8,7 +8,7 @@ const GRAIN = 1.6;      // size of a grain of sand, in CSS pixels
 /**
  * Sand on a square plate, seen from above. Each frame every grain jumps as far as
  * the plate moves under it (`setAmplitude`), at random but a little more toward the quieter
- * side, so the sand leaves the moving parts and stays on the lines that keep still. A red dot marks where the plate
+ * side, so the sand leaves the moving parts and stays on the lines that keep still. A dot in the primary color marks where the plate
  * is driven; dragging it calls `onDrive(x, y)`, from 0 to 1 across the plate. While
  * `moving` is false the sand lies still. A fine pattern needs a shorter throw (`reach`).
  */
@@ -63,11 +63,11 @@ export class PlateView extends CanvasView {
     draw(ctx, w, h, seconds) {
         if (this.moving) this._shake(Math.min(2, seconds * 60));
         const { x, y, size } = this._plate();
-        ctx.fillStyle = COLORS.ink;
+        ctx.fillStyle = COLORS.well;
         ctx.fillRect(x, y, size, size);
-        ctx.fillStyle = COLORS.butter;
+        ctx.fillStyle = COLORS.ink;
         const { sand } = this, span = size - GRAIN;
         for (let i = 0; i < sand.length; i += 2) ctx.fillRect(x + sand[i] * span, y + sand[i + 1] * span, GRAIN, GRAIN);
-        dot(ctx, x + this.driver.x * size, y + this.driver.y * size, COLORS.red);
+        dot(ctx, x + this.driver.x * size, y + this.driver.y * size, COLORS.primaryLit);
     }
 }

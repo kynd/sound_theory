@@ -2,7 +2,7 @@
 title: "Secondary Dominants セカンダリー・ドミナント"
 slug: secondary-dominants
 ---
-A dominant seventh resolving to the tonic creates the strongest pull in tonal music (see [Tension and Resolution](/tension-and-resolution)). We can also introduce a dominant seventh to lead toward another chord in the key. To do this, treat that chord as a temporary tonic and place the dominant seventh that leads to it before it. In C major, you can place A7 before Dm7: A7 is the V7 of ii, written V7/ii. Likewise, you can place D7 before G7; it is written V7/V. These borrowed dominants are called secondary dominants.
+A dominant seventh resolving to the tonic creates the strongest pull in tonal music (see [Tension and Resolution](/tension-and-resolution)). We can also introduce a dominant seventh to lead toward another chord in the key. To do this, treat that chord as a temporary tonic and place the dominant seventh that leads to it before it. In C major, you can place A7 before Dm7: A7 is the V7 of ii, written V7/ii. Likewise, you can place D7 before G7. It is written V7/V. These borrowed dominants are called secondary dominants.
 
 ドミナント・セブンスがトニックに解決するとき、調性音楽で最も強い引力が生まれます（[緊張と解決](/tension-and-resolution)を参照）。調内のほかの和音に向かうドミナント・セブンスを取り入れることもできます。そのためには、目標の和音を一時的なトニックとみなし、そこへ向かうドミナント・セブンスを前に置きます。Cメジャーでは、Dm7の前にA7を置くことができます。A7はiiに向かうV7で、V7/iiと表します。同じように、G7の前にはD7を置くことができ、V7/Vと表します。こうした借用ドミナントを、セカンダリー・ドミナントといいます。
 
@@ -14,7 +14,7 @@ In the demo below, each of ii, iii, IV, V, and vi is preceded by its own V7. **I
 
 下のデモでは、ii、iii、IV、V、viのそれぞれの前に、それぞれに対応するV7を置いています。**I–VI7–ii–V**はターンアラウンドで、ダイアトニックのAm7の代わりにA7を使っています。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=secondary-dominants&example=each-chord,i-vi-ii-v&key" title="Secondary dominants" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=secondary-dominants&example=each-chord,i-vi-ii-v&key" title="Secondary dominants" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Secondary ii–V
 # セカンダリー・ツー・ファイブ
@@ -23,7 +23,7 @@ Just as a ii chord often precedes V7, a secondary dominant can be preceded by th
 
 V7の前にiiが置かれるように、セカンダリー・ドミナントの前にも、その目標コードへ向かうiiを置くことができます。こうしてできる進行をセカンダリー・ツー・ファイブといいます。たとえば、Am7–D7はG7へ、Gm7–C7はFmaj7へ向かいます。目標がマイナーコードの場合、短調の場合と同様に、iiはハーフ・ディミニッシュになることがよくあります（[短調の和音](/minor-key-chords)を参照）。たとえば、Em7♭5–A7はDm7へ向かいます。曲の中では、全体の調を保ったまま、セカンダリー・ツー・ファイブが続き、それぞれが一時的に異なるコードへ向かうことがあります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=secondary-dominants&example=secondary-ii-v&key" title="Secondary ii–V" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=secondary-dominants&example=secondary-ii-v&key" title="Secondary ii–V" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Extended Dominants
 # エクステンデッド・ドミナント
@@ -32,4 +32,4 @@ Dominant seventh chords can follow one another, each leading to the next before 
 
 たとえばE7–A7–D7–G7–Cmaj7のように、ドミナント・セブンスを続けて並べ、それぞれが次のドミナントに向かったあと、最後にトニックへ進むこともできます。これをエクステンデッド・ドミナントといいます。ルートは完全5度ずつ下降し、ドミナントどうしの動きでは、ひとつのコードの3度が半音下がって次のコードの7度になることがあります（G♯からG、C♯からC、F♯からF）。こうした動きはラグタイムや初期のジャズによく見られます。「[I Got Rhythm](https://www.youtube.com/watch?v=PCyC6FDA5og)」に基づくリズム・チェンジのブリッジ（[ダイアトニックなコード進行の例](/diatonic-progressions)を参照）や、「[Sweet Georgia Brown](https://www.youtube.com/watch?v=RfM9eRmvZvM)」（1925年）も、こうした進行を元にしています。それぞれのドミナントの前に対応するiiコードを置くと、Bm7–E7、Em7–A7、Am7–D7、Dm7–G7、Cmaj7と、ツー・ファイブが続く進行になります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=secondary-dominants&example=extended-dominants,extended-ii-vs&key" title="Extended dominants" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=secondary-dominants&example=extended-dominants,extended-ii-vs&key" title="Extended dominants" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>

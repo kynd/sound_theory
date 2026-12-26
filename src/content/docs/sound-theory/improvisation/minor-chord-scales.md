@@ -2,9 +2,9 @@
 title: "Minor Chord Scales マイナーのコード・スケール"
 slug: minor-chord-scales
 ---
-The major scale gives seven chords and seven modes, one on each of its notes (see [Diatonic Chords](/diatonic-chords) and [Church Modes](/church-modes)). The harmonic minor and the jazz melodic minor do the same: harmonized in stacked thirds, each gives seven seventh chords, and started from each of its notes, seven modes. Each is a complete harmonic system of its own, and the word "diatonic" is often stretched to cover them. In jazz they are the source of many chord scales, the scales an improviser plays over a chord (see [Writing Chords](/chord-notation) on chord–scale theory). This page builds both systems on C, then shows how their chords and scales are used.
+The major scale gives seven chords and seven modes, one on each of its notes (see [Diatonic Chords](/diatonic-chords) and [Church Modes](/church-modes)). The harmonic minor and the melodic minor, in its ascending form, do the same: harmonized in stacked thirds, each gives seven seventh chords, and started from each of its notes, seven modes. Each is a complete harmonic system of its own, and the word "diatonic" is often stretched to cover them. They are the source of many chord scales, the scales an improviser plays over a chord (see [Writing Chords](/chord-notation) on chord–scale theory). This page builds both systems on C, then shows how their chords and scales are used.
 
-長音階は、それぞれの音の上に7つの和音と7つのモードをつくります（[ダイアトニック・コード](/diatonic-chords)と[チャーチ・モード](/church-modes)を参照）。ハーモニック・マイナー（和声的短音階）とジャズのメロディック・マイナー（旋律的短音階）も同じです。3度を積んで和声づけすると7つの7の和音が、それぞれの音から始めると7つのモードができます。どちらもそれだけで完結したひとつの和声の体系で、「ダイアトニック」という言葉がこれらにまで広げて使われることもよくあります。ジャズでは、これらはコード・スケール、つまり即興演奏者がある和音の上で弾く音階の、大きな供給源です（コード・スケール理論については[コードの書き方](/chord-notation)を参照）。このページでは、2つの体系をCの上に組み立て、その和音と音階がどう使われるかを見ていきます。
+長音階は、それぞれの音の上に7つの和音と7つのモードをつくります（[ダイアトニック・コード](/diatonic-chords)と[チャーチ・モード](/church-modes)を参照）。ハーモニック・マイナー（和声的短音階）と、上行形のメロディック・マイナー（旋律的短音階）も同じです。3度を積んで和声づけすると7つの7の和音が、それぞれの音から始めると7つのモードができます。どちらもそれだけで完結したひとつの和声の体系で、「ダイアトニック」という言葉がこれらにまで広げて使われることもよくあります。これらはコード・スケール、つまり即興演奏者がある和音の上で弾く音階の、大きな供給源です（コード・スケール理論については[コードの書き方](/chord-notation)を参照）。このページでは、2つの体系をCの上に組み立て、その和音と音階がどう使われるかを見ていきます。
 
 # The Melodic Minor System
 # メロディック・マイナーの体系
@@ -56,7 +56,7 @@ The demo plays each system's seven modes in order, holding each seventh chord wh
 
 デモでは、それぞれの体系の7つのモードが順に鳴ります。7の和音を鳴らしたまま、その上でモードが上がっていきます。**Scale**には、鳴っている和音のルートから数えた、いま弾いているコード・スケールの名前が表示されます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=minor-modes&key=minor" title="Modes of melodic and harmonic minor" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=minor-modes&key=minor" title="Modes of melodic and harmonic minor" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # In Practice
 # 実際の使い方
@@ -77,7 +77,11 @@ The demo below plays each of these with its chord scales. **ii–V–i, harmonic
 
 下のデモは、これらをそれぞれのコード・スケールとともに鳴らします。**ii–V–i, harmonic**は、Dロクリアン♮6、Gフリジアン・ドミナント、Cのハーモニック・マイナーを使います。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=minor-chord-scales&key=minor" title="Minor chord scales in practice" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=minor-chord-scales&key=minor" title="Minor chord scales in practice" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT - motifs, Moog and electric piano]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=minor-chord-scales&motifs&key=minor&backing&bars=4&palette=moog-epiano" title="A solo with motifs over minor chord scales" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 <aside>
   <div class="aside-body">

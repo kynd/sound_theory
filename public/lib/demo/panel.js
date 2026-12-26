@@ -1,16 +1,4 @@
-/**
- * Wires every `.dp-section` in the document so clicking its header collapses it.
- *
- * Shared rather than repeated per demo, so a section behaves the same everywhere.
- * Mark a section `class="dp-section collapsed"` to have it start closed.
- */
-export function wireCollapsibles(root = document) {
-    root.querySelectorAll('.dp-section-hd').forEach(header => {
-        header.addEventListener('click', () => {
-            header.closest('.dp-section')?.classList.toggle('collapsed');
-        });
-    });
-}
+import { restAudio } from '../audio/AudioEngine.js';
 
 const PLAY_MESSAGE = 'demo-play';
 
@@ -33,15 +21,17 @@ export function onOtherPlay(callback) {
     });
 }
 
+// Whatever a demo does when another starts playing, its audio engine sleeps once it is silent.
+onOtherPlay(restAudio);
+
 /**
  * Wires a button that starts and stops a continuous source (anything with `start()`,
- * `stop()`, and `playing`). The button reads Play, green, or, while the source plays,
- * Stop, white with black text. `startAudio` is called first, since the click is the
+ * `stop()`, and `playing`): a big circle (`.dp-play`) with a sign for Play or, lit, for Stop,
+ * and its name for a screen reader. `startAudio` is called first, since the click is the
  * user gesture that unlocks audio, but not awaited (see startAudio). Only one demo on a
  * page plays at a time: Play stops the others, and Play in another stops this one.
  */
 export function wirePlayButton(button, source, startAudio) {
-    // While playing, the button reads Stop and turns white (`.playing` in demo-ui.css).
     const sync = () => {
         button.textContent = source.playing ? 'Stop' : 'Play';
         button.classList.toggle('playing', source.playing);

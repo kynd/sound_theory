@@ -1,8 +1,8 @@
 import { Viewport } from './viewport.js';
-import { COLORS } from './colors.js';
+import { COLORS, voiceColor } from './colors.js';
 
 const GRID = 16;           // the demos' base grid
-const ROW = 2 * GRID;      // one note per row
+const PHONE = matchMedia('(max-width: 600px)');
 const GAP = 4;             // background showing between cells, as in StepGrid
 const PART_GAP = 2 * GRID; // between parts
 const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
@@ -13,8 +13,8 @@ const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
  * (a polyrhythm of melodies; see `notePartsPattern` in rhythm.js). A part is
  * `{ rows: [{ label }], cells }`, `cells[row][col]` on (1) or off (0), rows listed top
  * to bottom and labeled on the left, in a column as wide as the longest label, rounded
- * up to the grid. Cells are white wells and notes fill them yellow; the sounding column
- * of every part shows its wells in butter and its notes in red.
+ * up to the grid. Cells are wells, and notes fill them in the color of their part
+ * (primary, then secondary); the sounding column of every part is darker, and its notes are lit.
  *
  * Pressing a cell toggles it, and dragging on carries the change across the cells the
  * pointer passes in the same part. Each change is reported to `onEdit(part, row, col,
@@ -50,9 +50,12 @@ export class PolyGrid {
     update(parts) {
         this.parts = parts;
         const rows = parts.reduce((n, part) => n + part.rows.length, 0);
-        this.viewport.wrap.style.height = `${rows * ROW + Math.max(0, parts.length - 1) * PART_GAP}px`;
+        this.viewport.wrap.style.height = `${rows * this._row() - GAP + Math.max(0, parts.length - 1) * PART_GAP}px`;
         this.draw();
     }
+
+    /** Height of a row and the gap under it, more for a finger. */
+    _row() { return PHONE.matches ? 36 : 32; }
 
     /** Marks where the cycle is, 0 to 1, or nowhere with -1. */
     setPhase(phase) {
@@ -124,19 +127,19 @@ export class PolyGrid {
             const pitch = width / cols, cellW = pitch - GAP;
             const sounding = this.phase < 0 ? -1 : Math.floor(this.phase * cols);
             part.rows.forEach((row, r) => {
-                const cellH = ROW - GAP;
+                const cellH = this._row() - GAP;
                 ctx.fillStyle = COLORS.ink;
                 ctx.textAlign = 'left';
                 ctx.fillText(row.label, 0, y + cellH / 2);
                 for (let c = 0; c < cols; c++) {
                     const x = left + c * pitch, on = part.cells[r][c] > 0;
-                    ctx.fillStyle = on ? (c === sounding ? COLORS.red : COLORS.yellow) : (c === sounding ? COLORS.butter : COLORS.white);
+                    ctx.fillStyle = on ? voiceColor(p, c === sounding) : c === sounding ? COLORS.wellNow : COLORS.well;
                     ctx.beginPath();
                     ctx.roundRect(x, y, cellW, cellH, 4);
                     ctx.fill();
                     this._cells.push({ x, y, w: cellW, h: cellH, part: p, row: r, col: c });
                 }
-                y += ROW;
+                y += this._row();
             });
             y += PART_GAP;
         });

@@ -7,7 +7,7 @@ import { wirePlayButton } from '../../lib/demo/panel.js';
 
 // ?scene= picks what is in the tank: two sources in step (interference), two sources
 // slightly apart in frequency (beats), or a source crossing it (moving). The sound is what
-// the pink dot hears, higher than the drawn waves but changing at the same moments.
+// the colored dot hears, higher than the drawn waves but changing at the same moments.
 const scene = new URLSearchParams(location.search).get('scene') ?? 'interference';
 const HEARD = 70;       // the pitch heard over the frequency drawn, both in Hz
 const NEAR = 30;        // cells from a source where it sounds at full level

@@ -1,14 +1,15 @@
 import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
 import { createInstrument } from '../../lib/audio/instruments.js';
 import { EffectChain, EFFECTS } from '../../lib/audio/effects.js';
-import { PROGRESSION_SETS, ProgressionPlayer, progressionSounds, transposeProgression, transposeSymbol, chordPitchClasses, withSevenths, withoutTensions, withSwing } from '../../lib/audio/chords.js';
+import { PROGRESSION_SETS, ProgressionPlayer, progressionSounds, transposeProgression, transposeSymbol, chordPitchClasses, withMotifs, withSevenths, withoutTensions, withSwing } from '../../lib/audio/chords.js';
+import { withPalette } from '../../lib/audio/palettes.js';
 import { ROOTS, MINOR_ROOTS } from '../../lib/audio/scales.js';
 import { Keyboard } from '../../lib/demo/Keyboard.js';
 import { ScalePads } from '../../lib/demo/ScalePads.js';
 import { ProgressionView } from '../../lib/demo/ProgressionView.js';
 import { ChordChart } from '../../lib/demo/ChordChart.js';
 import { GrooveView } from '../../lib/demo/GrooveView.js';
-import { addSelect, addChoice, addReadout, addBeatSplit, addRange, addCheckbox, unwrap } from '../../lib/demo/controls.js';
+import { addButtons, addSelect, addChoice, addDivider, addReadout, addBeatSplit, addRange, setRange, addCheckbox, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
 // Which progressions to offer: ?set= names a set in PROGRESSION_SETS, and ?example= picks
@@ -26,16 +27,20 @@ import { wirePlayButton } from '../../lib/demo/panel.js';
 // a Timing control for where each pair falls. ?tempo adds a Tempo slider (BPM), which also changes the tempo while
 // playing and keeps its value when another example is chosen.
 // ?backing adds a Backing checkbox, on by default, that leaves the melody alone when off.
+// ?motifs plays a solo of repeated motifs and free phrases over the chords, new on every pass
+// (withMotifs), instead of the progression's own melody.
+// ?palette= plays the same progressions with other sounds (PALETTES in palettes.js).
 // ?pads is for improvising over a
 // backing track, in a layout of its own: the chord names across the top, a full-width
-// keyboard showing the sounding chord (without its bass) in yellow and the notes being
-// played in pink, and square pads (ScalePads) with the panel beside them. The pads hold
+// keyboard showing the sounding chord (without its bass) in the secondary color and the notes being
+// played in the primary, and square pads (ScalePads) with the panel beside them. The pads hold
 // every scale of the progression's `playScales`, stacked; with `chordTones`, the pads of
-// the notes in the sounding chord are yellow too.
+// the notes in the sounding chord have the chord's color too.
 const params = new URLSearchParams(location.search);
-const SET = PROGRESSION_SETS[params.get('set')] ?? PROGRESSION_SETS.diatonic;
-const ONLY = (params.get('example')?.split(',') ?? []).map(id => SET.find(p => p.id === id)).filter(Boolean);
-const PROGRESSIONS = ONLY.length ? ONLY : SET;
+const SOURCE = PROGRESSION_SETS[params.get('set')] ?? PROGRESSION_SETS.diatonic;
+const ONLY = (params.get('example')?.split(',') ?? []).map(id => SOURCE.find(p => p.id === id)).filter(Boolean);
+const CHOSEN = ONLY.length ? ONLY : SOURCE;
+const PROGRESSIONS = withPalette(params.has('motifs') ? withMotifs(CHOSEN) : CHOSEN, params.get('palette'));
 const movable = params.has('roots') || params.has('key');
 const keyNames = params.get('key') === 'minor' ? MINOR_ROOTS : ROOTS;
 let progressionId = PROGRESSIONS[0].id, root = PROGRESSIONS[0].key ?? 'C', sevenths = false, tensions = true, phrases = false;
@@ -55,14 +60,16 @@ const master = new MasterBus();
 // A progression with `effects` ({ id: { key: value } }) plays through a lo-fi chain
 // (bit crusher, filter, vibrato), set from it; the others leave the chain transparent.
 // The chain exists only when one of the progressions on offer asks for it.
-const FX_IDS = ['bitcrush', 'filter', 'vibrato'];
-const fx = PROGRESSIONS.some(p => p.effects) ? new EffectChain(FX_IDS) : null;
+// Each chain has only the effects its progressions use, since every effect takes work even at Mix 0.
+const used = (ids, key) => ids.filter(id => PROGRESSIONS.some(p => p[key]?.[id] || p.phrases?.[key]?.[id]));
+const FX_IDS = used(['bitcrush', 'filter', 'vibrato'], 'effects');
+const fx = FX_IDS.length ? new EffectChain(FX_IDS) : null;
 fx?.output.connect(master.input);
 const destination = fx ? fx.input : master.input;
 // Likewise `drumEffects` for the drums alone, before they join the rest: compressed,
 // saturated, crushed, filtered, and put in a small room, so they sound less raw.
-const DRUM_FX_IDS = ['compressor', 'distortion', 'bitcrush', 'filter', 'reverb'];
-const drumFx = PROGRESSIONS.some(p => p.drumEffects) ? new EffectChain(DRUM_FX_IDS) : null;
+const DRUM_FX_IDS = used(['compressor', 'distortion', 'bitcrush', 'filter', 'reverb'], 'drumEffects');
+const drumFx = DRUM_FX_IDS.length ? new EffectChain(DRUM_FX_IDS) : null;
 drumFx?.output.connect(destination);
 const setChain = (chain, ids, settings = {}) => {
     if (!chain) return;
@@ -75,13 +82,13 @@ const setChain = (chain, ids, settings = {}) => {
 // And `chordEffects` for the chord instrument alone: wah-wahed, distorted (an overdriven
 // guitar amp), crushed, filtered, widened, wobbled like worn tape, echoed, and given some
 // room, as the progression sets them. The bass stays clean.
-const CHORD_FX_IDS = ['autowah', 'distortion', 'bitcrush', 'filter', 'chorus', 'vibrato', 'delay', 'reverb'];
-const chordFx = PROGRESSIONS.some(p => p.chordEffects) ? new EffectChain(CHORD_FX_IDS) : null;
+const CHORD_FX_IDS = used(['autowah', 'distortion', 'bitcrush', 'filter', 'chorus', 'vibrato', 'delay', 'reverb'], 'chordEffects');
+const chordFx = CHORD_FX_IDS.length ? new EffectChain(CHORD_FX_IDS) : null;
 chordFx?.output.connect(destination);
 // And `melodyEffects` for the melody instrument alone: distorted, crushed, filtered,
 // widened, wobbled, echoed, and given some room.
-const MELODY_FX_IDS = ['distortion', 'bitcrush', 'filter', 'chorus', 'vibrato', 'delay', 'reverb'];
-const melodyFx = PROGRESSIONS.some(p => p.melodyEffects) ? new EffectChain(MELODY_FX_IDS) : null;
+const MELODY_FX_IDS = used(['distortion', 'bitcrush', 'filter', 'chorus', 'vibrato', 'delay', 'reverb'], 'melodyEffects');
+const melodyFx = MELODY_FX_IDS.length ? new EffectChain(MELODY_FX_IDS) : null;
 melodyFx?.output.connect(destination);
 function useEffects(progression) {
     setChain(fx, FX_IDS, progression.effects);
@@ -99,7 +106,7 @@ const instrument = ({ id, level = 0, part = '' }) => {
     const chain = partChains[part] ?? null;
     const key = `${id}@${level}${chain ? '@' + part : ''}`;
     if (!instruments.has(key)) {
-        const to = chain ? chain.input : id === 'drums' && drumFx ? drumFx.input : destination;
+        const to = chain ? chain.input : part === 'drums' && drumFx ? drumFx.input : destination;
         const created = createInstrument(id).connect(to);
         created.output.gain.value = 10 ** (level / 20);
         instruments.set(key, created);
@@ -108,7 +115,8 @@ const instrument = ({ id, level = 0, part = '' }) => {
 };
 const sounds = PROGRESSIONS.flatMap(p => (p.phrases ? [p, p.phrases] : [p])).flatMap(p => Object.entries(progressionSounds(p))
     .filter(([, sound]) => sound).map(([part, sound]) => ({ ...sound, part })));
-if (PROGRESSIONS.some(p => p.drums)) sounds.push({ id: 'drums' });
+const kit = { id: PROGRESSIONS.find(p => p.sounds?.drums)?.sounds.drums ?? 'drums', part: 'drums' };
+if (PROGRESSIONS.some(p => p.drums)) sounds.push(kit);
 
 // Empty unless something is loading or failed.
 const status = document.getElementById('status');
@@ -124,8 +132,9 @@ let syncPlay = null;
 let chordNotes = [], melodyNote = null, bassNote = null, chord = -1;
 const light = () => keyboard.setLit(usePads ? chordNotes : [...chordNotes, melodyNote, bassNote].filter(n => n !== null));
 
-const player = new ProgressionPlayer(instrument({ id: 'piano' }), {
-    drums: PROGRESSIONS.some(p => p.drums) ? instrument({ id: 'drums' }) : null,
+// The piano stands in until useProgression, unless another palette makes it needless to load.
+const player = new ProgressionPlayer(params.has('palette') ? instrument({ ...sounds[0] }) : instrument({ id: 'piano' }), {
+    drums: PROGRESSIONS.some(p => p.drums) ? instrument(kit) : null,
     onChord: i => {
         chord = i;
         showScale(i);
@@ -248,6 +257,7 @@ function useProgression() {
     player.instrument = instrument({ ...parts.chords, part: 'chords' });
     player.melodyInstrument = instrument({ ...parts.melody, part: 'melody' });
     player.bassInstrument = parts.bass ? instrument(parts.bass) : null;
+    player.lowInstrument = parts.low ? instrument(parts.low) : null;
     useEffects(progression);
     player.setProgression(progression);
     view.update(player.progression, player.voicings);
@@ -285,7 +295,11 @@ if (PROGRESSIONS.length > 1) {
             if (id === 'custom') return;
             progressionId = id;
             const { swing: timing } = PROGRESSIONS.find(p => p.id === id);
-            if (timing) { swing = { ...timing }; swingSplit?.set(swing.first, swing.second); }
+            if (timing) {
+                swing = { ...timing };
+                swingSplit?.set(swing.first, swing.second);
+                swingVolumes.forEach((slider, i) => setRange(slider, Math.round(swing.loud[i] * 100)));
+            }
             useProgression();
         },
     });
@@ -300,19 +314,27 @@ if (movable) {
 }
 // The Timing control: one beat, with handles for where the two eighth notes of each pair
 // fall (the first as much as a tenth of a beat ahead of it). Moving them while playing changes the timing at
-// once, without restarting, and turns the Example menu to Custom.
-let swingSplit = null;
+// once, without restarting, and turns the Example menu to Custom. Where the examples set the
+// loudness of the pair (`loud`), a slider for each note changes it the same way.
+let swingSplit = null, swingVolumes = [];
+function changeSwing(change) {
+    swing = { ...swing, ...change };
+    if (exampleSelect) exampleSelect.value = 'custom';
+    if (!player.playing) { useProgression(); return; }
+    player.swap(currentProgression());
+    view.update(player.progression, player.voicings);
+}
 if (hasSwing) {
     swingSplit = addBeatSplit(controls, {
         label: 'Timing', first: swing.first, second: swing.second, early: 0.1,
-        onChange: (first, second) => {
-            swing = { first, second };
-            if (exampleSelect) exampleSelect.value = 'custom';
-            if (!player.playing) { useProgression(); return; }
-            player.swap(currentProgression());
-            view.update(player.progression, player.voicings);
-        },
+        onChange: (first, second) => changeSwing({ first, second }),
     });
+    if (swing.loud) {
+        swingVolumes = ['Volume 1', 'Volume 2'].map((label, i) => addRange(controls, {
+            label, min: 0, max: 100, step: 1, value: Math.round(swing.loud[i] * 100),
+            onChange: v => changeSwing({ loud: swing.loud.map((x, k) => (k === i ? v / 100 : x)) }),
+        }));
+    }
 }
 if (tempo) {
     addRange(controls, {
@@ -359,20 +381,15 @@ if (PROGRESSIONS.some(p => p.plain)) {
     });
 }
 if (PROGRESSIONS.some(p => p.generate)) {
-    const button = document.createElement('button');
-    button.className = 'dp-btn';
-    button.textContent = 'New line';
-    button.addEventListener('click', () => {
+    addDivider(controls);
+    addButtons(controls, { label: 'New line', onClick: () => {
         const base = PROGRESSIONS.find(p => p.id === progressionId);
         if (!base.generate) return;
         const wasPlaying = player.playing;
         base.melody = base.generate();
         useProgression();
         if (wasPlaying) { startAudio(); player.start(); syncPlay?.(); }
-    });
-    const divider = document.createElement('div');
-    divider.className = 'dp-divider';
-    controls.append(divider, button);
+    } });
 }
 unwrap(controls);
 

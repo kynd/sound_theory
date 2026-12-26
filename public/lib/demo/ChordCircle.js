@@ -1,5 +1,5 @@
 import { Viewport } from './viewport.js';
-import { COLORS, accent } from './colors.js';
+import { COLORS, voiceColor } from './colors.js';
 
 const GRID = 16;           // the demos' base grid
 const INSET = 2 * GRID;    // space around the drawing
@@ -7,16 +7,15 @@ const LINE = GRID;         // one line of text
 const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
 const RING = 16;           // ring thickness
 const DOT = 8;             // a chord note's radius
-const EDGE = 4;            // the width of a chord's outline
 
 /** The twelve notes from C, spelled the common way. */
 const NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 
 /**
- * The twelve notes of the octave on a circle, directly on the paper: C at the top and
- * each semitone a twelfth of the way round clockwise, on a white ring with the names
- * outside it. A chord is an outlined shape joining its notes, the color of its quality
- * (`qualities`, in order: the first quality takes `accent(0)`, and so on), with a dot
+ * The twelve notes of the octave on a circle, C at the top and
+ * each semitone a twelfth of the way round clockwise, on a ring with the names
+ * outside it. A chord is a filled shape joining its notes, the color of its quality
+ * (a voice, by its index), with a black dot
  * at every note and the chord's `symbol` in the middle of the shape. Chords of the same quality are the same shape, turned.
  *
  * `update({ notes, quality, symbol })` takes the chord's notes (MIDI numbers or pitch classes;
@@ -60,7 +59,7 @@ export class ChordCircle {
             return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
         };
 
-        ctx.strokeStyle = COLORS.white;
+        ctx.strokeStyle = COLORS.well;
         ctx.lineWidth = RING;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, 2 * Math.PI);
@@ -74,21 +73,16 @@ export class ChordCircle {
 
         if (!this.chord) return;
         const pcs = [...new Set(this.chord.notes.map(n => ((n % 12) + 12) % 12))].sort((a, b) => a - b);
-        const color = accent(this.chord.quality ?? 0);
         const points = pcs.map(pc => at(pc, r));
 
-        // The shape as an outline, so the name inside sits on the paper.
-        ctx.strokeStyle = color;
-        ctx.lineWidth = EDGE;
-        ctx.lineJoin = 'round';
+        ctx.fillStyle = voiceColor(this.chord.quality ?? 0);
         ctx.beginPath();
         points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-        ctx.closePath();
-        ctx.stroke();
-        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.fillStyle = COLORS.ink;
         for (const [x, y] of points) {
             ctx.beginPath();
-            ctx.arc(x, y, DOT, 0, 2 * Math.PI);
+            ctx.arc(x, y, DOT / 2 + 1, 0, 2 * Math.PI);
             ctx.fill();
         }
 

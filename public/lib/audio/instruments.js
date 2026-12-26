@@ -1,6 +1,7 @@
 import * as Tone from 'tone';
 import { midiToNote, midiToFrequency } from './AudioEngine.js';
 import { pizzicato } from './strings.js';
+import { struck, pluck, sing, choir, bronzePair, gong, spoken, HAND_DRUMS, MOUTH_DRUMS, FOUND_OBJECTS, KITCHEN_OBJECTS, SYLLABLES, piano, reedPiano, digitalPiano, VOWELS } from './models.js';
 
 /**
  * What Tone is given for a MIDI note: its name for a whole number, its frequency for a
@@ -211,16 +212,18 @@ export class SlidingSampler extends Instrument {
         this._samples = [];
         this._voices = new Set();   // { midi, base, source, gain, level, start, end }
         this._voice = null;         // the newest, the one that bends
+        const use = bufferOf => {
+            this._samples = Object.keys(urls).map(note => {
+                const buffer = bufferOf(note).get();
+                return { midi: Tone.Frequency(note).toMidi(), buffer, from: speaksAt(buffer) };
+            });
+        };
+        // Sounds worked out rather than loaded come as buffers in place of file names.
+        if (Object.values(urls).every(url => url instanceof Tone.ToneAudioBuffer)) { use(note => urls[note]); return; }
         this.ready = new Promise((resolve, reject) => {
             this._buffers = new Tone.ToneAudioBuffers({
                 urls, baseUrl, onerror: reject,
-                onload: () => {
-                    this._samples = Object.keys(urls).map(note => {
-                        const buffer = this._buffers.get(note).get();
-                        return { midi: Tone.Frequency(note).toMidi(), buffer, from: speaksAt(buffer) };
-                    });
-                    resolve();
-                },
+                onload: () => { use(note => this._buffers.get(note)); resolve(); },
             });
         });
     }
@@ -271,7 +274,7 @@ export class SlidingSampler extends Instrument {
         voice.source.stop(time + seconds);
     }
 
-    dispose() { this.releaseAll(); this._buffers.dispose(); super.dispose(); }
+    dispose() { this.releaseAll(); this._buffers?.dispose(); super.dispose(); }
 }
 
 /** The playback speed that sounds `midi` on a voice recorded at `base`. */
@@ -369,12 +372,13 @@ export class DrumKit extends Instrument {
         // Each piece is one voice (both hats share one), and Tone refuses a hit that is not
         // later than one already scheduled (a sequence stopped and started again within its
         // look-ahead), which would stop the sequencer; such a hit comes just after the
-        // scheduled one instead.
+        // scheduled one instead. Tone moves a late hit to the present, so what is kept is no earlier
+        // than that: two late ones would otherwise land on the same instant.
         const voice = pc === 7 ? 5 : pc;
         this._last ??= {};
         time = Math.max(time, (this._last[voice] ?? -1) + 0.001);
-        this._last[voice] = time;
         this._pieces[pc].play(time, velocity);
+        this._last[voice] = Math.max(time, Tone.getContext().currentTime);
     }
 
     dispose() {
@@ -502,6 +506,89 @@ function tonejsInstrument(name, opts, Kind = SampledInstrument) {
         TONEJS_INSTRUMENTS[name].map(note => [note, `${note.replace('#', 's')}.mp3`]));
     return new Kind(urls, `${TONEJS_INSTRUMENTS_BASE}${name}/`, opts);
 }
+
+const buffer = signal => Tone.ToneAudioBuffer.fromArray(signal);
+/** Lets the page draw between notes that take a moment to work out. */
+const breathe = () => new Promise(resolve => setTimeout(resolve, 0));
+/** Rendered notes by preset, so two instruments of one kind work them out once. */
+const rendered = new Map();
+
+/**
+ * An instrument whose notes are worked out from a model (models.js) when it is created, one
+ * every few semitones, and then played like samples: `render(sampleRate, frequency)` gives a
+ * note as a Float32Array. With `slides`, it has one voice whose pitch can move (SlidingSampler).
+ */
+export class ModeledInstrument extends Instrument {
+    constructor(id, render, { low = 48, high = 84, every = 4, slides = false, ...opts } = {}) {
+        super();
+        if (!rendered.has(id)) {
+            rendered.set(id, (async () => {
+                const { sampleRate } = Tone.getContext(), notes = {};
+                for (let midi = low; midi <= high; midi += every) {
+                    await breathe();
+                    notes[midiToNote(midi)] = buffer(render(sampleRate, midiToFrequency(midi)));
+                }
+                return notes;
+            })());
+        }
+        this.ready = rendered.get(id).then(async notes => {
+            const player = new (slides ? SlidingSampler : SampledInstrument)(notes, '', opts).connect(this.output);
+            await player.ready;
+            this._player = player;
+        });
+    }
+
+    noteOn(midi, velocity = 0.8, time = Tone.now()) { this._player?.noteOn(midi, velocity, time); }
+    noteOff(midi, time = Tone.now()) { this._player?.noteOff(midi, time); }
+    releaseAll() { this._player?.releaseAll(); }
+    bend(...args) { this._player?.bend(...args); }
+    dispose() { this._player?.dispose(); super.dispose(); }
+}
+
+/**
+ * A kit of one-shot sounds worked out from models, on the notes of DrumKit (or any others), so
+ * it can take the kit's place in a pattern. `pieces` maps a pitch class to
+ * `render(sampleRate, hard)`; with `layers`, each is worked out at several strengths, and a hit
+ * plays the one nearest its velocity, so a harder hit is brighter as well as louder.
+ */
+export class ModeledKit extends Instrument {
+    constructor(id, pieces, { layers = [0.6], volume = 0 } = {}) {
+        super();
+        this._level = 10 ** (volume / 20);
+        this._layers = layers;
+        this._playing = new Set();
+        if (!rendered.has(id)) {
+            rendered.set(id, (async () => {
+                const { sampleRate } = Tone.getContext(), out = {};
+                for (const [pc, render] of Object.entries(pieces)) {
+                    await breathe();
+                    out[pc] = layers.map(hard => buffer(render(sampleRate, hard)).get());
+                }
+                return out;
+            })());
+        }
+        this.ready = rendered.get(id).then(out => { this._pieces = out; });
+    }
+
+    noteOn(midi, velocity = 0.8, time = Tone.now()) {
+        const piece = this._pieces?.[((midi % 12) + 12) % 12];
+        if (!piece) return;
+        const nearest = this._layers.reduce((best, hard, i) => (Math.abs(hard - velocity) < Math.abs(this._layers[best] - velocity) ? i : best), 0);
+        const context = Tone.getContext(), source = context.createBufferSource(), gain = context.createGain();
+        source.buffer = piece[nearest];
+        gain.gain.value = velocity * this._level;
+        source.connect(gain);
+        Tone.connect(gain, this.output);
+        source.onended = () => { this._playing.delete(source); gain.disconnect(); };
+        source.start(Math.max(time, context.currentTime));
+        this._playing.add(source);
+    }
+
+    releaseAll() { for (const source of this._playing) source.stop(); }
+}
+
+/** A kit's sounds by name, on the notes of DrumKit. */
+const onDrumNotes = sounds => Object.fromEntries(Object.entries(sounds).map(([name, render]) => [DRUM_NOTES[name] % 12, render]));
 
 /** Plucked strings, worked out (`pizzicato`) every three semitones from C3 to C6 instead of recorded. */
 function pizzicatoStrings(opts) {
@@ -779,8 +866,313 @@ export const INSTRUMENTS = [
     { id: 'pink-noise',  label: 'Pink noise',  group: 'Noise', create: () => new NoiseInstrument('pink', { volume: -8 }) },
 ];
 
+/**
+ * One voice after the Minimoog: `oscillators` (`{ type?, ratio?, detune?, level? }`) added
+ * together through a steep low-pass filter that opens and closes on every note. The filter rests
+ * at `cutoff` times the note's frequency and opens `octaves` above that at the strike, closing
+ * over about `decay` seconds; `resonance` makes it speak. A note played right after another
+ * slides to its pitch over `glide` seconds.
+ */
+export class LadderSynth extends Instrument {
+    constructor({ oscillators, cutoff = 3, octaves = 2, decay = 0.15, resonance = 2, sustain = 0.8, glide = 0.04, release = 0.08,
+        vibrato = { rate: 5.4, cents: 0, delay: 0.3 } } = {}, { volume = 0 } = {}) {
+        super();
+        Object.assign(this, { cutoff, octaves, decay, glide, vibrato });
+        this.level = new Tone.Volume(volume).connect(this.output);
+        this.envelope = new Tone.AmplitudeEnvelope({ attack: 0.003, decay: 0.3, sustain, release }).connect(this.level);
+        this.filter = new Tone.Filter({ type: 'lowpass', frequency: 400, rolloff: -24, Q: resonance }).connect(this.envelope);
+        this.sway = new Tone.LFO({ frequency: vibrato.rate, min: -1, max: 1 }).start();
+        this.depth = new Tone.Gain(0);
+        this.sway.connect(this.depth);
+        this.oscillators = oscillators.map(({ type = 'sawtooth', ratio = 1, detune = 0, level = 1 }) => {
+            const gain = new Tone.Gain(level).connect(this.filter), source = new Tone.Oscillator({ type }).connect(gain).start();
+            this.depth.connect(source.detune);
+            return { gain, source, ratio: ratio * 2 ** (detune / 1200) };
+        });
+        this._midi = null;
+        this._off = -1;
+    }
+
+    noteOn(midi, velocity = 0.8, time = Tone.now()) {
+        // One voice: a note earlier than one already scheduled waits for it (see DrumKit).
+        time = Math.max(time, this._lastOn ?? 0);
+        this._lastOn = time;
+        const to = midiToFrequency(midi), from = midiToFrequency(this._midi ?? midi), joined = this._midi !== null && time - this._off < 0.08;
+        for (const { source: { frequency }, ratio } of this.oscillators) {
+            frequency.setValueAtTime((joined ? from : to) * ratio, time);
+            if (joined) frequency.exponentialRampToValueAtTime(to * ratio, time + this.glide);
+        }
+        const rest = Math.min(9000, to * this.cutoff), { frequency } = this.filter;
+        frequency.cancelScheduledValues(time);
+        frequency.setTargetAtTime(Math.min(14000, rest * 2 ** (this.octaves * (0.4 + 0.75 * velocity))), time, 0.004);
+        frequency.setTargetAtTime(rest, time + 0.02, this.decay);
+        this.envelope.triggerAttack(time, velocity);
+        const { cents, delay } = this.vibrato, depth = this.depth.gain;
+        depth.cancelScheduledValues(time);
+        depth.setTargetAtTime(0, time, 0.02);
+        depth.setTargetAtTime(cents, time + delay, 0.15);
+        this._midi = midi;
+        this._off = Infinity;
+    }
+    noteOff(midi, time = Tone.now()) {
+        if (midi !== this._midi) return;
+        this._off = time;
+        this.envelope.triggerRelease(time);
+    }
+    releaseAll() { this.envelope.triggerRelease(); this._midi = null; }
+    dispose() {
+        for (const { gain, source } of this.oscillators) { source.dispose(); gain.dispose(); }
+        [this.sway, this.depth, this.filter, this.envelope, this.level].forEach(node => node.dispose());
+        super.dispose();
+    }
+}
+
+/** What the vocoder says, one after another: from one vowel (VOWELS) to the next, some with a hiss ahead. */
+const SPOKEN = [['u', 'a'], ['i', 'o'], ['e', 'i', true], ['o', 'a'], ['a', 'e'], ['i', 'u', true], ['a', 'o'], ['u', 'i'], ['o', 'e', true], ['i', 'a']];
+
+/**
+ * A vocoder: a keyboard's sawtooth waves through a bank of filters whose levels follow a voice,
+ * so the synthesizer seems to speak the notes. There is no singer here: the levels are those of
+ * vowels, which change on every note or chord. Plays chords as well as single notes.
+ */
+export class Vocoder extends Instrument {
+    constructor({ bands = 16, voices = 5, release = 0.05 } = {}, { volume = 0 } = {}) {
+        super();
+        this.release = release;
+        this.level = new Tone.Volume(volume).connect(this.output);
+        this.carrier = new Tone.Gain(1);
+        this.bands = Array.from({ length: bands }, (_, i) => {
+            const frequency = 180 * (7000 / 180) ** (i / (bands - 1)), gain = new Tone.Gain(0).connect(this.level);
+            return { frequency, gain, filter: new Tone.Filter({ type: 'bandpass', frequency, rolloff: -24, Q: 4.5 }).connect(gain) };
+        });
+        this.bands.forEach(({ filter }) => this.carrier.connect(filter));
+        this.hiss = new Tone.Gain(0).connect(this.level);
+        this.noise = new Tone.Noise('white').start();
+        this.sibilance = new Tone.Filter({ type: 'bandpass', frequency: 5600, Q: 1 }).connect(this.hiss);
+        this.noise.connect(this.sibilance);
+        this.voices = Array.from({ length: voices }, () => {
+            const gate = new Tone.Gain(0).connect(this.carrier);
+            const parts = [[1, 'sawtooth', 0.5], [1.005, 'sawtooth', 0.4], [0.5, 'square', 0.18]].map(([ratio, type, level]) => {
+                const gain = new Tone.Gain(level).connect(gate);
+                return { ratio, gain, source: new Tone.Oscillator({ type }).connect(gain).start() };
+            });
+            return { gate, parts, midi: null, on: -1 };
+        });
+        this._said = 0;
+        this._spokeAt = -1;
+    }
+
+    /** How strongly a vowel sounds at `frequency`, from its resonances. */
+    static strength(vowel, frequency) {
+        return VOWELS[vowel].reduce((sum, [f, level]) => sum + Math.sqrt(level) / (1 + ((frequency - f) / (70 + 0.09 * f)) ** 2), 0);
+    }
+
+    _speak(time) {
+        // The notes of one chord share a syllable.
+        if (time - this._spokeAt < 0.03) return;
+        this._spokeAt = time;
+        const [from, to, hiss] = SPOKEN[this._said++ % SPOKEN.length];
+        for (const { frequency, gain: { gain } } of this.bands) {
+            gain.cancelScheduledValues(time);
+            gain.setTargetAtTime(Vocoder.strength(from, frequency), time, 0.006);
+            gain.setTargetAtTime(Vocoder.strength(to, frequency), time + 0.05, 0.05);
+        }
+        if (!hiss) return;
+        this.hiss.gain.setTargetAtTime(0.12, time, 0.004);
+        this.hiss.gain.setTargetAtTime(0, time + 0.03, 0.012);
+    }
+
+    noteOn(midi, velocity = 0.8, time = Tone.now()) {
+        this._speak(time);
+        // The same key's voice, or else the one struck longest ago.
+        const voice = this.voices.find(v => v.midi === midi) ?? this.voices.reduce((a, b) => (b.on < a.on ? b : a));
+        Object.assign(voice, { midi, on: time });
+        voice.parts.forEach(({ source, ratio }) => source.frequency.setValueAtTime(midiToFrequency(midi) * ratio, time));
+        voice.gate.gain.cancelScheduledValues(time);
+        voice.gate.gain.setTargetAtTime(velocity, time, 0.006);
+    }
+    noteOff(midi, time = Tone.now()) {
+        const voice = this.voices.find(v => v.midi === midi);
+        if (voice) voice.gate.gain.setTargetAtTime(0, time, this.release);
+    }
+    releaseAll() {
+        for (const { gate } of this.voices) { gate.gain.cancelScheduledValues(Tone.now()); gate.gain.setTargetAtTime(0, Tone.now(), this.release); }
+    }
+    dispose() {
+        this.voices.forEach(({ gate, parts }) => { parts.forEach(({ source, gain }) => { source.dispose(); gain.dispose(); }); gate.dispose(); });
+        this.bands.forEach(({ filter, gain }) => { filter.dispose(); gain.dispose(); });
+        [this.noise, this.sibilance, this.hiss, this.carrier, this.level].forEach(node => node.dispose());
+        super.dispose();
+    }
+}
+
+/**
+ * One voice made of layers that fade in at their own speeds, so a held note keeps changing: a
+ * lead with the softness of a wind instrument that is not meant to sound like one. A layer is a
+ * wave (`type`, at `ratio` times the pitch, `detune` in cents) or, with `breath`, noise in a
+ * narrow band around the pitch (`breath` is the filter's Q); `level` is its loudness.
+ * A louder note is also brighter (`bright`, the filter's cutoff as a multiple of the pitch). Notes
+ * that follow one another without a gap slide over `glide` seconds, and a held note
+ * begins to sway after a moment (`vibrato`: `{ rate, cents, delay }`).
+ */
+export class LayeredLead extends Instrument {
+    constructor({ layers, bright = 6, glide = 0.03, release = 0.25, vibrato = { rate: 4.6, cents: 9, delay: 0.35 } }, { volume = 0 } = {}) {
+        super();
+        Object.assign(this, { bright, glide, vibrato });
+        this.level = new Tone.Volume(volume).connect(this.output);
+        this.filter = new Tone.Filter({ type: 'lowpass', frequency: 2000, rolloff: -12, Q: 0.3 }).connect(this.level);
+        this.sway = new Tone.LFO({ frequency: vibrato.rate, min: -1, max: 1 }).start();
+        this.depth = new Tone.Gain(0);
+        this.sway.connect(this.depth);
+        this.layers = layers.map(({ type = 'sine', ratio = 1, detune = 0, level = 1, breath = 0, attack = 0.05, decay = 0.1, sustain = 1 }) => {
+            const envelope = new Tone.AmplitudeEnvelope({ attack, decay, sustain, release });
+            const gain = new Tone.Gain(level).connect(this.filter);
+            envelope.connect(gain);
+            if (breath) {
+                const source = new Tone.Noise('pink').start(), band = new Tone.Filter({ type: 'bandpass', Q: breath });
+                source.chain(band, envelope);
+                return { envelope, gain, source, band, ratio, pitch: band.frequency };
+            }
+            // The fixed detuning is in the pitch, since the vibrato drives `detune`.
+            const source = new Tone.Oscillator({ type }).start();
+            this.depth.connect(source.detune);
+            source.connect(envelope);
+            return { envelope, gain, source, ratio: ratio * 2 ** (detune / 1200), pitch: source.frequency };
+        });
+        this._midi = null;
+        this._off = -1;
+    }
+
+    noteOn(midi, velocity = 0.8, time = Tone.now()) {
+        // One voice: a note earlier than one already scheduled waits for it (see DrumKit).
+        time = Math.max(time, this._lastOn ?? 0);
+        this._lastOn = time;
+        const to = midiToFrequency(midi), from = midiToFrequency(this._midi ?? midi);
+        const joined = this._midi !== null && time - this._off < 0.08;
+        for (const { envelope, pitch: frequency, ratio } of this.layers) {
+            frequency.setValueAtTime((joined ? from : to) * ratio, time);
+            if (joined) frequency.exponentialRampToValueAtTime(to * ratio, time + this.glide);
+            envelope.triggerAttack(time, velocity);
+        }
+        this.filter.frequency.setTargetAtTime(Math.min(12000, to * this.bright * (0.4 + 0.8 * velocity)), time, 0.03);
+        const { cents, delay } = this.vibrato, depth = this.depth.gain;
+        depth.cancelScheduledValues(time);
+        depth.setTargetAtTime(0, time, 0.02);
+        depth.setTargetAtTime(cents, time + delay, 0.25);
+        this._midi = midi;
+        this._off = Infinity;
+    }
+    noteOff(midi, time = Tone.now()) {
+        if (midi !== this._midi) return;
+        this._off = time;
+        for (const { envelope } of this.layers) envelope.triggerRelease(time);
+    }
+    releaseAll() {
+        for (const { envelope } of this.layers) envelope.triggerRelease();
+        this._midi = null;
+    }
+    dispose() {
+        for (const { envelope, gain, source, band } of this.layers) [source, band, envelope, gain].forEach(node => node?.dispose());
+        [this.sway, this.depth, this.filter, this.level].forEach(node => node.dispose());
+        super.dispose();
+    }
+}
+
+/**
+ * Instruments and kits worked out from the sound models of the synthesizer pages (models.js),
+ * created by id like the others. They are apart from INSTRUMENTS, so that they are not in the
+ * menus that list every preset.
+ */
+const modeled = (id, label, render, opts) => ({ id, label, group: 'Modeled', create: () => new ModeledInstrument(id, render, opts) });
+const kit = (id, label, pieces, opts) => ({ id, label, group: 'Kits', create: () => new ModeledKit(id, pieces, opts) });
+export const MODELED_INSTRUMENTS = [
+    modeled('marimba', 'Marimba', (sr, f) => struck(sr, 'marimba', f, { hard: 0.25, decay: 1.2 * (330 / f) ** 0.5 }), { low: 45, high: 93, release: 0.8, volume: -8 }),
+    modeled('vibraphone', 'Vibraphone', (sr, f) => struck(sr, 'vibraphone', f, { hard: 0.2, decay: 0.7 }), { low: 53, high: 89, release: 0.5, volume: -12 }),
+    modeled('glass', 'Glasses', (sr, f) => struck(sr, 'glass', f, { hard: 0.12, decay: 1.4 }), { low: 60, high: 96, release: 1, volume: -13 }),
+    modeled('bell', 'Bell', (sr, f) => struck(sr, 'bell', f, { hard: 0.35, dur: 5 }), { low: 48, high: 84, release: 1.5, volume: -11 }),
+    // Metal tubes, whose partials are those of a free bar, left to ring.
+    modeled('chimes', 'Chimes', (sr, f) => struck(sr, 'bar', f, { hard: 0.12, decay: 1.5, dur: 4.5 }), { low: 64, high: 96, release: 3, volume: -12 }),
+    modeled('string', 'Plucked string', (sr, f) => pluck(sr, f, { damp: 0.25, bright: 0.45, pos: 0.2, dur: 3 }), { low: 36, high: 88, release: 0.6, volume: -7 }),
+    // Electric pianos: struck reeds, the digital kind, and strings with a pickup in place of a soundboard.
+    modeled('reed-piano', 'Reed electric piano', (sr, f) => reedPiano(sr, f), { low: 36, high: 84, release: 0.25, volume: -9 }),
+    modeled('digital-piano', 'Digital electric piano', (sr, f) => digitalPiano(sr, f), { low: 36, high: 84, release: 0.4, volume: -9 }),
+    modeled('electric-grand', 'Electric grand', (sr, f) => piano(sr, f, { dur: 3.5, vel: 0.85 }), { low: 36, high: 84, every: 3, release: 0.25, volume: -9 }),
+    // Two strings to a note, plucked near the end by a quill: bright, and as loud whatever the touch.
+    modeled('harpsichord', 'Harpsichord', (sr, f) => {
+        const a = pluck(sr, f, { damp: 0.2, bright: 1, pos: 0.09, dur: 3 }), b = pluck(sr, f * 2, { damp: 0.25, bright: 1, pos: 0.11, dur: 3 });
+        return a.map((x, i) => 0.75 * x + 0.3 * b[i]);
+    }, { low: 36, high: 84, release: 0.12, volume: -15 }),
+    // The strings of a tanpura, left to ring over each other.
+    modeled('tanpura', 'Tanpura', (sr, f) => pluck(sr, f, { damp: 0.03, bright: 0.95, pos: 0.38, dur: 6 }), { low: 33, high: 64, release: 5, volume: -10 }),
+    modeled('voice', 'Voice', (sr, f) => sing(sr, f, { vowel: 'a' }), { low: 45, high: 84, every: 3, slides: true, release: 0.12, volume: -8 }),
+    modeled('choir', 'Choir', (sr, f) => choir(sr, f, { vowel: 'a' }), { low: 36, high: 84, release: 0.35, volume: -15 }),
+    modeled('singer-high', 'Singer (ah)', (sr, f) => sing(sr, f, { vowel: 'a', vibrato: 0.007 }), { low: 52, high: 84, release: 0.15, volume: -13 }),
+    modeled('singer-low', 'Singer (oh)', (sr, f) => sing(sr, f, { vowel: 'o', vibrato: 0.007, seed: 4 }), { low: 40, high: 72, release: 0.15, volume: -11 }),
+    modeled('bronze', 'Paired bronze bars', (sr, f) => bronzePair(sr, f), { low: 60, high: 96, release: 0.18, volume: -11 }),
+    modeled('gong', 'Gong', (sr, f) => gong(sr, f), { low: 28, high: 52, release: 4, volume: -3 }),
+    // A chord as house and techno keep it in a sampler: detuned saws, a filter that shuts at once.
+    { id: 'stab', label: 'Chord stab', group: 'Modeled', create: () => new PolyInstrument(Tone.MonoSynth, {
+        oscillator: { type: 'fatsawtooth', count: 3, spread: 24 },
+        filter: { type: 'lowpass', Q: 2, rolloff: -24 },
+        envelope: { attack: 0.003, decay: 0.35, sustain: 0.12, release: 0.25 },
+        filterEnvelope: { attack: 0.003, decay: 0.22, sustain: 0.05, release: 0.2, baseFrequency: 260, octaves: 3.6 },
+    }, { volume: -9 }) },
+    // A clavinet: strings hit by rubber tips, picked up near their ends, and stopped as the key comes up.
+    modeled('clavinet', 'Clavinet', (sr, f) => pluck(sr, f, { damp: 0.3, bright: 1, pos: 0.12, dur: 1.6 }), { low: 36, high: 84, release: 0.03, volume: -6 }),
+    // The synthesizers of 1970s jazz-funk.
+    { id: 'moog-lead', label: 'Moog lead', group: 'Synths', create: () => new LadderSynth({
+        oscillators: [{ level: 0.4 }, { detune: 8, level: 0.35 }, { type: 'square', ratio: 0.5, detune: -4, level: 0.2 }],
+        cutoff: 2.2, octaves: 2.4, decay: 0.16, resonance: 2.5, glide: 0.045, vibrato: { rate: 5.6, cents: 16, delay: 0.3 } }, { volume: -7 }) },
+    { id: 'moog-bass', label: 'Moog bass', group: 'Synths', create: () => new LadderSynth({
+        oscillators: [{ level: 0.5 }, { detune: 7, level: 0.35 }, { type: 'square', ratio: 0.5, detune: -5, level: 0.4 }],
+        cutoff: 2.2, octaves: 3, decay: 0.09, resonance: 3, sustain: 0.7, glide: 0.03, release: 0.05 }, { volume: -8 }) },
+    { id: 'vocoder', label: 'Vocoder', group: 'Synths', create: () => new Vocoder({}, { volume: 4 }) },
+    // Soft leads and chords that do not stand for any instrument.
+    // Mist: a sine inside a band of noise tuned to it, more noise at the start of a note.
+    { id: 'mist', label: 'Mist', group: 'Abstract', create: () => new LayeredLead({
+        layers: [
+            { level: 0.8, attack: 0.07 }, { ratio: 2, level: 0.1, attack: 0.12 },
+            { breath: 14, level: 15, attack: 0.03, decay: 0.25, sustain: 0.4 }, { breath: 9, ratio: 3, level: 6, attack: 0.02, decay: 0.12, sustain: 0.15 },
+        ], glide: 0.04 }, { volume: -9 }) },
+    // Halo: sines that beat against each other, with higher ones that appear only as the note is held.
+    { id: 'halo', label: 'Halo', group: 'Abstract', create: () => new LayeredLead({
+        layers: [
+            { detune: -2, level: 0.75, attack: 0.04 }, { detune: 7, level: 0.22, attack: 0.06 },
+            { ratio: 2, detune: 4, level: 0.3, attack: 0.45 }, { ratio: 3, detune: -3, level: 0.18, attack: 0.8 }, { ratio: 5, level: 0.07, attack: 1.2 },
+        ], bright: 9, release: 0.5, vibrato: { rate: 3.2, cents: 5, delay: 0.5 } }, { volume: -9 }) },
+    // Ribbon: a rounded sawtooth and a triangle that slide from note to note.
+    { id: 'ribbon', label: 'Ribbon', group: 'Abstract', create: () => new LayeredLead({
+        layers: [
+            { type: 'triangle', level: 0.6, attack: 0.05 }, { type: 'sawtooth', detune: 5, level: 0.16, attack: 0.12 },
+            { type: 'sawtooth', detune: -8, level: 0.13, attack: 0.18 }, { ratio: 0.5, level: 0.15, attack: 0.1 },
+        ], bright: 2.4, glide: 0.09, release: 0.3, vibrato: { rate: 5, cents: 11, delay: 0.3 } }, { volume: -9 }) },
+    // Haze: detuned sines and a few overtones, struck like a piano's strings: bright for a
+    // moment, then rounder as the note fades.
+    { id: 'haze', label: 'Haze', group: 'Abstract', create: () => new PolyInstrument(Tone.MonoSynth, {
+        oscillator: { type: 'fatcustom', partials: [1, 0.5, 0.32, 0.2, 0.14, 0.08, 0.05], count: 3, spread: 12 },
+        filter: { type: 'lowpass', Q: 0.5, rolloff: -12 },
+        envelope: { attack: 0.002, decay: 2.4, sustain: 0.04, release: 0.5 },
+        filterEnvelope: { attack: 0.001, decay: 0.3, sustain: 0.12, release: 0.5, baseFrequency: 400, octaves: 4 },
+    }, { volume: -6 }) },
+    // Tide: a dark tone struck the same way, its filter thrown open and closing slowly.
+    { id: 'tide', label: 'Tide', group: 'Abstract', create: () => new PolyInstrument(Tone.MonoSynth, {
+        oscillator: { type: 'fatsawtooth', count: 2, spread: 14 },
+        filter: { type: 'lowpass', Q: 1.2, rolloff: -24 },
+        envelope: { attack: 0.002, decay: 2.6, sustain: 0.06, release: 0.5 },
+        filterEnvelope: { attack: 0.002, decay: 0.45, sustain: 0.15, release: 0.5, baseFrequency: 220, octaves: 3.8 },
+    }, { volume: -9 }) },
+    kit('hand-drums', 'Hand drums', onDrumNotes(HAND_DRUMS), { layers: [0.25, 0.5, 0.75, 1] }),
+    kit('mouth-drums', 'Mouth', onDrumNotes(MOUTH_DRUMS)),
+    kit('found-objects', 'Found objects', onDrumNotes(FOUND_OBJECTS)),
+    kit('kitchen-objects', 'Kitchen objects', onDrumNotes(KITCHEN_OBJECTS)),
+    // Two syllables in place of the kick and the rim, for counting a cycle aloud.
+    kit('counting', 'Counting', { 0: sr => spoken(sr, ['b', 'a', 165], 0.3), 1: sr => spoken(sr, ['d', 'i', 124], 0.22) }),
+    // Eight syllables from C upward.
+    kit('syllables', 'Syllables', Object.fromEntries(SYLLABLES.map((syllable, i) => [i, sr => spoken(sr, syllable)])), { volume: -9 }),
+];
+
 export function createInstrument(id) {
-    const def = INSTRUMENTS.find(d => d.id === id);
+    const def = [...INSTRUMENTS, ...MODELED_INSTRUMENTS].find(d => d.id === id);
     if (!def) throw new Error(`Unknown instrument: ${id}`);
     return def.create();
 }

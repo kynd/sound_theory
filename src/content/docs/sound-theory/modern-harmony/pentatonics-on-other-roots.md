@@ -13,7 +13,7 @@ Over a major seventh chord, three major pentatonics are common. On Cmaj7, the C 
 
 メジャー・セブンスの和音の上では、3つのメジャー・ペンタトニックがよく使われます。Cmaj7の上では、Cのメジャー・ペンタトニック（C、D、E、G、A）がルート、9度、3度、5度、6度を与えます。Gのメジャー・ペンタトニック（G、A、B、D、E）は長7度を加えてルートを省き、より開いた響きになります。Dのメジャー・ペンタトニック（D、E、F♯、A、B）は、Bのマイナー・ペンタトニックと同じ音で、♯11を加え、リディアンの響きになります。Cmaj7の上でBマイナー・ペンタトニックが合うのはこのためです。ルートの半音下のペンタトニックで、7度、9度、3度、♯11、13度からできているのです。
 
-Over a minor seventh chord, the same idea uses minor pentatonics on the root, the 5th, and the 2nd. On Dm7, D minor pentatonic is the plain sound; A minor pentatonic (A, C, D, E, G) adds the 9th and 11th; and E minor pentatonic (E, G, A, B, D) adds the 9th, 11th, and 13th, a bright Dorian sound with no 3rd at all. Over a dominant, G major pentatonic gives the 9th and 13th; D minor pentatonic (D, F, G, A, C) gives a suspended sound, with C in place of the 3rd; and B♭ minor pentatonic (B♭, D♭, E♭, F, A♭), a minor third above the root, gives ♯9, ♭5, ♭13, 7, and ♭9, the altered sound in five notes.
+Over a minor seventh chord, the same idea uses minor pentatonics on the root, the 5th, and the 2nd. On Dm7, D minor pentatonic is the plain sound. A minor pentatonic (A, C, D, E, G) adds the 9th and 11th, and E minor pentatonic (E, G, A, B, D) adds the 9th, 11th, and 13th, a bright Dorian sound with no 3rd at all. Over a dominant, G major pentatonic gives the 9th and 13th. D minor pentatonic (D, F, G, A, C) gives a suspended sound, with C in place of the 3rd. B♭ minor pentatonic (B♭, D♭, E♭, F, A♭), a minor third above the root, gives ♯9, ♭5, ♭13, 7, and ♭9, the altered sound in five notes.
 
 マイナー・セブンスの和音の上では、同じ考え方で、ルート、5度、2度の上のマイナー・ペンタトニックを使います。Dm7の上では、Dのマイナー・ペンタトニックが素直な響きで、Aのマイナー・ペンタトニック（A、C、D、E、G）は9度と11度を加え、Eのマイナー・ペンタトニック（E、G、A、B、D）は9度、11度、13度を加えて、3度をまったく含まない明るいドリアンの響きになります。ドミナントの上では、Gのメジャー・ペンタトニックが9度と13度を、Dのマイナー・ペンタトニック（D、F、G、A、C）が3度の代わりにCを持つサスペンデッドの響きを、そしてルートの短3度上のB♭のマイナー・ペンタトニック（B♭、D♭、E♭、F、A♭）が♯9、♭5、♭13、7度、♭9を与えます。5つの音でできたオルタードの響きです。
 
@@ -21,7 +21,7 @@ In the demo, each chord's three pentatonics run up over it in turn. The label un
 
 デモでは、それぞれの和音の上で、3つのペンタトニックを順に上らせます。和音の下のラベルは、和音のルートから数えたペンタトニックの主音を示します（大文字はメジャー、小文字はマイナー）。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modern-pentatonics&example=on-maj7,on-m7,on-7&key" title="Three pentatonics for each chord" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modern-pentatonics&example=on-maj7,on-m7,on-7&key" title="Three pentatonics for each chord" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # A ii–V–I and Side-Slipping
 # ii–V–Iとサイド・スリップ
@@ -42,7 +42,11 @@ In the demo, **ii–V–I phrase** turns the pentatonics above into a phrase of 
 
 デモの**ii–V–I phrase**は、上のペンタトニックを、あいだに間を置いた短いリズムの断片からなるフレーズにします。**Side-slipping**は、Cのマイナー・ペンタトニックと、その半音上と半音下のものを行き来し、ラベルが内側か外側かを示します。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modern-pentatonics&example=ii-v-i,on-maj7-skips,ii-v-i-skips,ii-v-i-cells,side-slip&key" title="A ii–V–I and side-slipping" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modern-pentatonics&example=ii-v-i,on-maj7-skips,ii-v-i-skips,ii-v-i-cells,side-slip&key" title="A ii–V–I and side-slipping" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT - motifs, Moog over vocoder chords]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=modern-pentatonics&example=ii-v-i&motifs&key&backing&palette=funk-vocoder-chords" title="A solo with motifs in pentatonics" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 <aside>
   <div class="aside-body">

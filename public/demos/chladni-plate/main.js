@@ -5,7 +5,7 @@ import { PlateView } from '../../lib/demo/PlateView.js';
 import { addRange, addCheckbox, addButtons, setRange, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
-// A square plate with free edges, its lowest mode at 100 Hz, driven at the red dot by a
+// A square plate with free edges, its lowest mode at 100 Hz, driven at the colored dot by a
 // steady tone. The tone sounds as loud as the plate moves.
 const LOW = 90, HIGH = 3000;
 const SWEEP = 0.035;    // octaves per second

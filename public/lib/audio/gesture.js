@@ -1,4 +1,5 @@
 import * as Tone from 'tone';
+import { VOWELS } from './models.js';
 
 /**
  * Sound controlled continuously by a gesture rather than by notes: one voice whose
@@ -65,6 +66,49 @@ export class GestureSynth {
     stop() { this.sounding = false; this.gate.gain.rampTo(0, 0.08); }
 
     dispose() { [this.osc, this.filter, this.gate, this.output].forEach(n => n.dispose()); }
+}
+
+/** The first four resonances of the mouth for vowels from closed (oo) to open (ah): [Hz, level]. */
+const MOUTH = ['u', 'o', 'a'].map(v => VOWELS[v]);
+
+/**
+ * A GestureSynth that sings: a buzz (the vocal cords) through the resonances of a mouth. Instead
+ * of a cutoff, `setVowel(open)` moves it from "oo" (0) through "oh" to "ah" (1). A little
+ * vibrato runs all the time.
+ */
+export class VowelSynth {
+    constructor() {
+        this.osc = new Tone.Oscillator({ type: 'sawtooth', frequency: 220 });
+        this._vibrato = new Tone.LFO({ frequency: 5.2, min: -18, max: 18 }).connect(this.osc.detune).start();
+        this.gate = new Tone.Gain(0);
+        this.output = new Tone.Gain(0.9);
+        this._formants = MOUTH[1].map(([frequency], i) => {
+            const level = new Tone.Gain(0).connect(this.gate);
+            return { level, filter: new Tone.Filter({ type: 'bandpass', frequency, Q: 8 + 4 * i }).connect(level) };
+        });
+        this._formants.forEach(({ filter }) => this.osc.connect(filter));
+        this.gate.connect(this.output);
+        this.osc.start();
+        this.sounding = false;
+        this.setVowel(0.5, 0);
+    }
+
+    connect(destination) { this.output.connect(destination); return this; }
+
+    setPitch(midi, glide = 0.02) { this.osc.frequency.rampTo(Tone.Frequency(midi, 'midi').toFrequency(), glide); }
+
+    setVowel(open, glide = 0.05) {
+        const place = Math.max(0, Math.min(1, open)) * (MOUTH.length - 1), k = Math.min(MOUTH.length - 2, Math.floor(place)), t = place - k;
+        this._formants.forEach(({ filter, level }, i) => {
+            const [[f0, a0], [f1, a1]] = [MOUTH[k][i], MOUTH[k + 1][i]];
+            filter.frequency.rampTo(f0 + t * (f1 - f0), glide);
+            level.gain.rampTo(a0 + t * (a1 - a0), glide);
+        });
+    }
+
+    start() { this.sounding = true; this.gate.gain.rampTo(1, 0.05); }
+    stop() { this.sounding = false; this.gate.gain.rampTo(0, 0.1); }
+    dispose() { [this.osc, this._vibrato, this.gate, this.output, ...this._formants.flatMap(f => [f.filter, f.level])].forEach(n => n.dispose()); }
 }
 
 /**

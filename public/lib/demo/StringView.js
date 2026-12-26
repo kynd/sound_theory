@@ -6,7 +6,7 @@ const BARS = 96;    // height of the harmonic bars
 
 /**
  * A plucked string in slow motion, and under it how strongly each of its first 16
- * harmonics moves, as yellow bars, the fundamental on the left. The motion is that of a
+ * harmonics moves, as bars, the fundamental on the left. The motion is that of a
  * `StringModel`, `slowness` times slower than it sounds. Pulling the string with the
  * pointer and letting go calls `onPluck(position, height)`.
  */
@@ -48,15 +48,15 @@ export class StringView extends CanvasView {
         }
         const bar = width / HARMONICS;
         // Scaled to the fundamental of a string pulled fully at its middle.
-        ctx.fillStyle = COLORS.yellow;
+        ctx.fillStyle = COLORS.secondary;
         model.harmonics(HARMONICS).forEach((a, i) => {
             const height = Math.min(1, Math.sqrt(a / 0.81)) * BARS;
             ctx.fillRect(x0 + i * bar + 1, h - INSET - height, bar - 2, height);
         });
-        strokePath(ctx, Array.from(model.u, (u, i) => [x0 + (i / model.points) * width, middle - u * reach]), COLORS.red, 3);
+        strokePath(ctx, Array.from(model.u, (u, i) => [x0 + (i / model.points) * width, middle - u * reach]), COLORS.ink, 2.5);
         dot(ctx, x0, middle, COLORS.ink, GRID / 4);
         dot(ctx, x0 + width, middle, COLORS.ink, GRID / 4);
-        if (this._pull) dot(ctx, x0 + this._pull.position * width, middle - this._pull.height * reach, COLORS.ink);
+        if (this._pull) dot(ctx, x0 + this._pull.position * width, middle - this._pull.height * reach, COLORS.primaryLit);
     }
 }
 
@@ -80,7 +80,7 @@ export class LoopWaveView extends CanvasView {
 
     draw(ctx, w, h, seconds) {
         const middle = h / 2;
-        if (!this.signal) { strokePath(ctx, [[INSET, middle], [w - INSET, middle]], COLORS.red); return; }
+        if (!this.signal) { strokePath(ctx, [[INSET, middle], [w - INSET, middle]], COLORS.ink, 2); return; }
         const { signal, period } = this;
         this._pass += seconds * this.passesPerSecond;
         const last = Math.floor(signal.length / period) - 2;
@@ -90,6 +90,6 @@ export class LoopWaveView extends CanvasView {
             const at = start + i, k = Math.floor(at), t = at - k;
             return [INSET + (i / count) * (w - 2 * INSET), middle - (signal[k] * (1 - t) + signal[k + 1] * t) * (h / 2 - INSET)];
         });
-        strokePath(ctx, points, COLORS.red);
+        strokePath(ctx, points, COLORS.ink, 2);
     }
 }

@@ -569,12 +569,12 @@ export class StepSequencer {
                 const offset = (track.offset ?? 0) + (track.offsets?.[j] ?? 0);
                 if (velocity <= 0) continue;
                 // A track with a `voice` plays its own instrument, a pitch per step
-                // (`notes`), held for most of the step.
+                // (`notes`), held for most of the step (or of `held` steps).
                 const instrument = track.voice ? this.voices[track.voice] : this.instrument;
                 const midi = track.notes?.[j] ?? track.midi;
                 const time = this._next + offset;
                 instrument.noteOn(midi, velocity, time);
-                if (track.voice) instrument.noteOff(midi, time + 0.9 * this.stepDuration);
+                if (track.voice) instrument.noteOff(midi, time + 0.9 * (track.held ?? 1) * this.stepDuration);
             }
             this.onSchedule(i, this._next);
             const draw = setTimeout(() => { this._draws.delete(draw); this.onStep(i); },

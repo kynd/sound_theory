@@ -2,9 +2,10 @@ import { CanvasView, CellImage, colorRamp, dot, drawLabels, strokePath, INSET, G
 import { COLORS } from './colors.js';
 
 /**
- * A filled yellow curve with a red marker to drag along it: `setCurve(values)` gives
+ * A filled curve with a black marker to drag along it: `setCurve(values)` gives
  * evenly spaced heights (0 and up, scaled to the tallest unless `top` is set), and `marks`
- * (`{ at, label }`, 0–1 across) name places under it. Dragging calls `onChange(at)`.
+ * (`{ at, label }`, 0–1 across) name places under it; a mark with a `row` (0 or 1) stays
+ * on that line, for two scales under one curve. Dragging calls `onChange(at)`.
  */
 export class CurveView extends CanvasView {
     constructor(canvas, { marks = [], at = 0, onChange = () => {} } = {}) {
@@ -29,31 +30,33 @@ export class CurveView extends CanvasView {
         const bottom = h - INSET - (this.marks.length ? 2 * GRID : 0);
         const most = this.top ?? Math.max(1e-9, ...values);
         const yOf = v => bottom - Math.min(1, v / most) * (bottom - top);
-        ctx.fillStyle = COLORS.yellow;
+        ctx.fillStyle = COLORS.secondary;
         ctx.beginPath();
         ctx.moveTo(x0, bottom);
         values.forEach((v, i) => ctx.lineTo(x0 + (i / (values.length - 1)) * width, yOf(v)));
         ctx.lineTo(x0 + width, bottom);
         ctx.fill();
 
-        // A name too close to the one before it drops to a second line.
+        // Without a row, a name too close to the one before it drops to a second line.
         const line = h - INSET - GRID / 2;
-        drawLabels(ctx, this.marks.map(({ at, label }) => ({ text: label, x: x0 + at * width, places: [line, line + GRID] })), 4);
+        drawLabels(ctx, this.marks.map(({ at, label, row }) => ({
+            text: label, x: x0 + at * width, places: row === undefined ? [line, line + GRID] : [line + row * GRID],
+        })), 4);
         const x = x0 + this.at * width, place = this.at * (values.length - 1), k = Math.min(values.length - 2, Math.floor(place));
         const v = values[k] + (place - k) * (values[k + 1] - values[k]);
-        strokePath(ctx, [[x, top], [x, bottom]], COLORS.red, 2);
-        dot(ctx, x, yOf(v), COLORS.red);
+        strokePath(ctx, [[x, top], [x, bottom]], COLORS.ink, 2);
+        dot(ctx, x, yOf(v), COLORS.ink, 7);
     }
 }
 
 const MAP_RAMP = colorRamp([
-    [0, COLORS.white], [0.25, COLORS.butter], [0.45, COLORS.yellow], [1, COLORS.red],
+    [0, COLORS.ground], [0.45, COLORS.secondary], [1, COLORS.primary],
 ]);
 
 /**
  * A square map of a quantity over two others: `setMap(values, size)` gives a `size` ×
- * `size` lattice, the first row at the bottom, colored white where it is least, through
- * yellow to red. `places` (`{ x, y, label }`, 0–1) are named on it, each over its dot (on a
+ * `size` lattice, the first row at the bottom, white where it is least, through the
+ * secondary color to the primary. `places` (`{ x, y, label }`, 0–1) are named on it, each over its dot (on a
  * small map, only those with room; the first come first), and
  * dragging the marker calls `onChange(x, y)`. It snaps to a multiple of 1 / `steps` near
  * one, when `steps` is given.
@@ -101,6 +104,6 @@ export class MapView extends CanvasView {
         const spots = this.places.map(p => ({ text: p.label, x: x + p.x * size, y: y + (1 - p.y) * size }));
         const named = drawLabels(ctx, spots.map(s => ({ ...s, places: [s.y - 14] })), 4);
         for (const spot of named) dot(ctx, spot.x, spot.y, COLORS.ink, 3);
-        dot(ctx, x + this.at.x * size, y + (1 - this.at.y) * size, COLORS.pink);
+        dot(ctx, x + this.at.x * size, y + (1 - this.at.y) * size, COLORS.thirdLit);
     }
 }

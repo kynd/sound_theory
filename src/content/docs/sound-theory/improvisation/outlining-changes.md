@@ -6,7 +6,7 @@ You can write a melody that makes the chord changes audible even when the backin
 
 伴奏がコードを明確に鳴らしていなくても、コードの変化が聴き取れる旋律を作れます。その方法のひとつは、それぞれのコードの構成音、特に前後のコードとの違いが際立つ音を強調することです。
 
-Here are a few common ideas, each shown in a separate example. In practice, players combine techniques freely, with leaps and rests in between. When listening to an improvised solo or reading a transcription, look for these techniques—they can offer clues to what the player may have been thinking.
+Here are a few common ideas, each shown in a separate example. In practice, players combine techniques freely, with leaps and rests in between. When listening to an improvised solo or reading a transcription, look for these techniques. They can offer clues to what the player may have been thinking.
 
 ここでは代表的なアイデアをいくつか取り上げ、それぞれを別の例で示します。実際の演奏では、跳躍や休符を交えながら、複数の手法を自由に組み合わせます。即興ソロを聴いたり、採譜を読んだりするときは、こうした手法に注目してみましょう。演奏者が何を考えていたのかを推し量る手がかりになります。
 
@@ -21,7 +21,7 @@ The simplest line is an arpeggio: the notes of each chord, played in sequence. *
 
 最も単純な旋律はアルペジオ、つまり和音の構成音を順に並べたものです。**From the root**は、それぞれの和音のルートから上がっていきます。**Connected**は、近くの構成音へ移り、必要に応じて上行・下行することで、旋律を滑らかにつなぎます。**Skipping**はそれぞれの和音の中では構成音の間を跳びますが、和音の変わり目は順次進行でつなぎます。そのため、Dm7とG7ではルートではなく3度から始めています。特にA7に注目して聴いてみましょう。C♯はCメジャーに含まれない音で、和声の変化を際立たせます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=arpeggios-root,arpeggios,arpeggios-skips&key&backing" title="Arpeggios through a turnaround" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=arpeggios-root,arpeggios,arpeggios-skips&key&backing" title="Arpeggios through a turnaround" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Guide Tones
 # ガイド・トーン
@@ -30,7 +30,7 @@ The 3rd and 7th of a chord, called guide tones, help define its sound. They dist
 
 和音の3度と7度はガイド・トーンと呼ばれ、和音の響きを特徴づける音です。メジャー・コードとマイナー・コードを区別し、セブンス・コードの種類を聴き分ける手がかりにもなります。旋律にガイド・トーンを取り入れて強調すると、その下で鳴る和音を感じさせることができます。このデモでは、それぞれの和音からこの2音だけを使って旋律を作っています。それぞれの小節の1つ目の音をつなぐとE–G–F–Fという線になり、2つ目の音をつなぐとB–C♯–C–Bという別の線になります。和音が変わっても、それぞれの線では音が同じままか、わずかな音程だけ移動します。1小節に長い音が2つだけでも、コード進行がどう浮かび上がるか聴いてみましょう。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=guide-tones&key&backing" title="Guide tones through a turnaround" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=guide-tones&key&backing" title="Guide tones through a turnaround" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Connecting by Steps
 # 順次進行でつなぐ
@@ -39,13 +39,13 @@ With eighth notes, place a chord tone on each beat, connecting them with interve
 
 8分音符を使い、それぞれの拍に和音の構成音を置き、その間を音階上の音や半音の経過音でつなぎます。耳には、拍上の音が和声を示し、それ以外の音はその間をつなぐ動きとして聞こえます。この旋律の最後では、半音階的なD♯からCmaj7の3度であるEへと進みます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=stepwise&key&backing" title="Chord tones joined by steps" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=stepwise&key&backing" title="Chord tones joined by steps" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 Here's the same line in score form, with the chord tones highlighted in pink and their place within each chord indicated below the notes. In this example, every beat falls on a chord tone and the black notes connect them.
 
 同じ旋律を楽譜で見てみましょう。和音の構成音はピンクで示し、それぞれの音が和音の中でどの位置にあるかを音符の下に記しています。この例では、すべての拍にコードの音が置かれ、黒い音符がそれらをつないでいます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/score/index.html?line=steps" title="Chord tones joined by steps, as a score" allow="autoplay" loading="lazy" style="height: 272px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/score/index.html?line=steps" title="Chord tones joined by steps, as a score" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
 
 # Approach Notes and Enclosures
 # アプローチ・ノートとエンクロージャー
@@ -54,30 +54,38 @@ An approach note leads to a chord tone, often from a half step below. An enclosu
 
 アプローチ・ノートは和音の構成音へ導く音で、多くの場合、その半音下から近づきます。エンクロージャーでは、目標音の上と下に音を置いて囲んでから、目標音に着地します。ビバップの旋律にはエンクロージャーがよく使われます。3度は和音の性格を決める音なので、目標音として適しています。このデモでは、新しい和音の3度に小節の1拍目で着地し、和音の変化を際立たせています。
 
-In this score, the targets—the 3rd of each new chord—are shown in pink and fall on the first beat of each bar. The two yellow notes immediately before each target form its enclosure. The pale band marks the target pitch, making it easy to see that one note is above it and the other below. The arrows show how each note leads to the target.
+In this score, the targets, the 3rd of each new chord, are shown in pink and fall on the first beat of each bar. The two yellow notes immediately before each target form its enclosure. The pale band marks the target pitch, making it easy to see that one note is above it and the other below. The arrows show how each note leads to the target.
 
 この楽譜では、目標音（新しい和音の3度）がピンクで示され、小節の1拍目に置かれています。その直前の2つの黄色い音がエンクロージャーを形作ります。淡い帯は目標音の高さを示していて、1つの音がその上に、もう1つの音がその下にあることがわかります。矢印は、それぞれの音が目標音へどう向かうかを示します。
 
-<div class="demo-wrap"><iframe src="/writing/demos/score/index.html?line=enclosures" title="Enclosures into each new chord, as a score" allow="autoplay" loading="lazy" style="height: 272px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/score/index.html?line=enclosures" title="Enclosures into each new chord, as a score" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
 
 The next demo uses this technique twice as often. Chord tones fall on beats 1 and 3, while the notes on beats 2 and 4 enclose the next target.
 
 次のデモでは、この手法を2倍の頻度で使います。1拍目と3拍目には構成音を置き、2拍目と4拍目の音で次の目標音を囲みます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=enclosures&key&backing" title="Enclosures through a turnaround" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=enclosures&key&backing" title="Enclosures through a turnaround" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Random Rolls
 # ランダムに組み合わせる
 
-This last demo is an experiment that randomly selects and strings together the techniques above, along with others such as triplets, [syncopation](/syncopation), and [anticipations](/syncopation#anticipation). It uses just a few simple rules and a roll of the dice—no clever AI. The rules ensure that the line lands on a chord tone at every change, most often the 3rd or 7th, and usually approaches it by step or with an enclosure. The result isn't always great, and some moments feel awkward, but it still has a bit of feel.
+This last demo is an experiment that randomly selects and strings together the techniques above, along with others such as triplets, [syncopation](/syncopation), and [anticipations](/syncopation#anticipation). It uses just a few simple rules and a roll of the dice, with no clever AI. The rules ensure that the line lands on a chord tone at every change, most often the 3rd or 7th, and usually approaches it by step or with an enclosure. The result isn't always great, and some moments feel awkward, but it still has a bit of feel.
 
 最後のデモは実験です。ここまでの手法に加え、3連符、[シンコペーション](/syncopation)、[アンティシペーション](/syncopation#anticipation)などもランダムに選んでつなぎます。使っているのは、いくつかの単純なルールとサイコロだけで、賢いAIは使っていません。ルールによって、旋律は和音が変わるたびにその構成音（多くは3度か7度）に着地し、たいてい順次進行かエンクロージャーでそこへ向かいます。いつもうまくいくわけではなく、ぎこちないところもありますが、ある程度の雰囲気は出ています。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=random&key&backing&bars=4" title="A random line that combines the techniques" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=random&key&backing&bars=4" title="A random line that combines the techniques" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
-As you listen, notice what's missing. Two obvious omissions are a relationship between the phrases and an overall musical arc. A real player might repeat and develop an idea, build toward a high point, or deliberately leave space.
+[ALT 1 - saxophone]
 
-聴きながら、何が欠けているかにも注目してみましょう。明らかに足りないのは、フレーズ同士のつながりと、音楽全体の大きな流れです。実際の演奏者なら、アイデアを繰り返しながら発展させたり、山場に向けて盛り上げたり、意図的に間を取ったりするかもしれません。
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=random&key&backing&bars=4&palette=sax-quartet" title="A random line that combines the techniques" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 2 - organ and guitar]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=random&key&backing&bars=4&palette=organ-trio" title="A random line that combines the techniques" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+As you listen, notice what's missing. Two obvious omissions are a relationship between the phrases and an overall musical arc. A real player might repeat and develop an idea, build toward a high point, or deliberately leave space (see [Theme and Development](/theme-and-development#in-improvisation)).
+
+聴きながら、何が欠けているかにも注目してみましょう。明らかに足りないのは、フレーズ同士のつながりと、音楽全体の大きな流れです。実際の演奏者なら、アイデアを繰り返しながら発展させたり、山場に向けて盛り上げたり、意図的に間を取ったりするかもしれません（[主題と展開](/theme-and-development#in-improvisation)を参照）。
 
 <aside>
   <div class="aside-body">

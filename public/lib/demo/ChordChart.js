@@ -14,13 +14,13 @@ const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
 
 /**
  * A progression as a chord chart, the way a lead sheet writes a form: four bars to a
- * line, each chord a white well as wide as its share of the bar with its symbol inside,
+ * line, each chord a well as wide as its share of the bar with its symbol inside,
  * and its Roman numeral (where the progression has them) on a line below. The sounding
- * chord is red with white text. A chord longer than a bar fills each of its bars, with
+ * chord takes the secondary color. A chord longer than a bar fills each of its bars, with
  * the symbol in the first. Pressing a chord plays it through `onPress(i)` /
- * `onRelease(i)`. With `plain` it shows the chord names alone, straight on the paper and
- * all on one line, with extra space after every four bars, the sounding one underlined
- * in red; where the names don't fit (a phone), four bars at a time, turning the page as
+ * `onRelease(i)`. With `plain` it shows the chord names alone, with no wells and
+ * all on one line, with extra space after every four bars, the sounding one on a small
+ * patch of the same color; where the names don't fit (a phone), four bars at a time, turning the page as
  * it plays.
  *
  * Same interface as ProgressionView (`update`, `setChord`, `setNote`, `setHit`), so a demo can
@@ -139,7 +139,7 @@ export class ChordChart {
                 if (paged && line !== this._page) continue;
                 const y = INSET + (paged ? 0 : line) * lineHeight;
                 if (!this.plain) {
-                    ctx.fillStyle = sounding ? COLORS.red : COLORS.white;
+                    ctx.fillStyle = sounding ? COLORS.secondary : COLORS.well;
                     ctx.beginPath();
                     ctx.roundRect(x1, y, x2 - x1, CELL, 6);
                     ctx.fill();
@@ -147,13 +147,14 @@ export class ChordChart {
                 if (first) {
                     const cx = (x1 + x2) / 2;
                     if (this.plain && sounding) {
-                        const wide = ctx.measureText(chord.symbol).width;
-                        ctx.fillStyle = COLORS.red;
-                        ctx.fillRect(cx - wide / 2, y + CELL / 2 + LINE / 2 + 2, wide, 2);
+                        const wide = ctx.measureText(chord.symbol).width + 12;
+                        ctx.fillStyle = COLORS.secondary;
+                        ctx.beginPath();
+                        ctx.roundRect(cx - wide / 2, y + CELL / 2 - 12, wide, 24, 4);
+                        ctx.fill();
                     }
-                    ctx.fillStyle = sounding && !this.plain ? COLORS.white : COLORS.ink;
-                    ctx.fillText(chord.symbol, cx, y + CELL / 2);
                     ctx.fillStyle = COLORS.ink;
+                    ctx.fillText(chord.symbol, cx, y + CELL / 2);
                     if (hasRoman) ctx.fillText(chord.roman ?? '', cx, y + CELL + GRID + LINE / 2);
                 }
                 this._cells.push({ x: x1, y, w: x2 - x1, index: i });

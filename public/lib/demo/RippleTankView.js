@@ -8,7 +8,7 @@ const CELL = 2.5;           // CSS pixels to a cell of water
  * A ripple tank filling the stage, seen from above, its height drawn in color
  * (`HEIGHT_RAMP`). `sources` (`{ x, y, frequency, amplitude, moving }`, places from 0 to 1
  * across the tank, frequency in swings per second of the picture) push the water up and down, shown
- * as black dots; `listener` is a pink dot. Both can be dragged. `pace` is the
+ * as black dots; `listener` is a dot in the third color. Both can be dragged. `pace` is the
  * steps the water takes per second. `onStep(view, seconds)` runs before each frame, to move
  * a source or follow the listener.
  */
@@ -78,7 +78,7 @@ export class RippleTankView extends CanvasView {
         ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
         this._image.drawTo(ctx, 0, 0, w, h);
         for (const s of this.sources) dot(ctx, s.x * w, s.y * h, COLORS.ink);
-        if (this.listener) dot(ctx, this.listener.x * w, this.listener.y * h, COLORS.pink);
+        if (this.listener) dot(ctx, this.listener.x * w, this.listener.y * h, COLORS.thirdLit);
         ctx.restore();
     }
 }

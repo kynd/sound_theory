@@ -8,9 +8,8 @@ const COLUMNS = 240;       // resolution of the drawn line along x
  * A surface to draw a line on, read back as a height (0–1, 0 at the bottom) at each
  * position from left to right: `sample(x)` gives the height at x, or null where
  * nothing is drawn. Drawing over a part replaces it; `clear()` erases everything.
- * The line is pink on a white well, and `setPlayhead(x)` (or -1 for none) marks the
- * position being played with a red dot on the line, or a small butter dot at the
- * bottom where it is silent.
+ * The line is in the primary color on a well, and `setPlayhead(x)` (or -1 for none) marks the
+ * position being played with a black line, and a dot on it where there is a height to play.
  */
 export class DrawPad {
     /** @param {HTMLCanvasElement} canvas  inside a `.canvas-wrap`. */
@@ -96,12 +95,12 @@ export class DrawPad {
         ctx.setTransform(pr, 0, 0, pr, 0, 0);
         ctx.clearRect(0, 0, viewport.width, viewport.height);
         const a = this._area();
-        ctx.fillStyle = COLORS.white;
+        ctx.fillStyle = COLORS.well;
         ctx.beginPath();
-        ctx.roundRect(a.x, a.y, a.w, a.h, 8);
+        ctx.roundRect(a.x, a.y, a.w, a.h, 6);
         ctx.fill();
         const px = i => a.x + ((i + 0.5) / COLUMNS) * a.w, py = y => a.y + (1 - y) * a.h;
-        ctx.strokeStyle = COLORS.pink;
+        ctx.strokeStyle = COLORS.primaryLit;
         ctx.lineWidth = 4;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
@@ -114,15 +113,11 @@ export class DrawPad {
         ctx.stroke();
         if (this.playhead >= 0) {
             const x = a.x + this.playhead * a.w, y = this.sample(this.playhead);
-            if (y === null) {
-                ctx.fillStyle = COLORS.butter;
+            ctx.fillStyle = COLORS.ink;
+            ctx.fillRect(x - 1, a.y, 2, a.h);
+            if (y !== null) {
                 ctx.beginPath();
-                ctx.arc(x, a.y + a.h - 8, 4, 0, Math.PI * 2);
-                ctx.fill();
-            } else {
-                ctx.fillStyle = COLORS.red;
-                ctx.beginPath();
-                ctx.arc(x, py(y), 8, 0, Math.PI * 2);
+                ctx.arc(x, py(y), 7, 0, Math.PI * 2);
                 ctx.fill();
             }
         }

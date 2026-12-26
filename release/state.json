@@ -1,0 +1,38 @@
+{
+  "reviewed": {
+    "sound-theory": {
+      "date": "2026-12-26",
+      "source": "0d3d105164a983c1"
+    },
+    "sound-and-timbre": {
+      "date": "2026-12-26",
+      "source": "cecd59f672168242"
+    },
+    "sound-waves": {
+      "date": "2026-12-26",
+      "source": "10775d25af24b982"
+    },
+    "pitch-and-scales": {
+      "date": "2026-12-26",
+      "source": "f98b91f95fb04e26"
+    },
+    "scales": {
+      "date": "2026-12-26",
+      "source": "becf01fef9bacde9"
+    },
+    "rhythm-and-time": {
+      "date": "2026-12-26",
+      "source": "519ba38479149ec5"
+    },
+    "syncopation": {
+      "date": "2026-12-26",
+      "source": "ed2fcee0767d7218"
+    }
+  },
+  "pages": {},
+  "shared": {
+    "astro.config.mjs": "b8113437b5e8a36b",
+    "src/layouts/DocLayout.astro": "224d8510bef37fdf"
+  },
+  "files": {}
+}

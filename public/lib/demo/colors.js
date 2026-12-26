@@ -1,40 +1,41 @@
 /**
- * The demo color palette, sampled from a flower illustration (a birthday card):
- * near-black lettering and flat flower and leaf colors, on a bright paper.
+ * The colors a demo draws with, by role. A demo never names a color: demo-ui.css gives each
+ * role its color in the page's theme (set by frame.js), and this reads them once, when the
+ * demo loads.
  *
- * `paper` is the background, brighter than the card's. `white` is for wells that sit
- * on the paper: white keys, slider tracks, idle buttons, selects. Text is `ink`,
- * or `white` on red, green, and other dark fills. `green` marks the main controls (play buttons, active toggles, sliders
- * that are not part of a series), and `red` draws the main wave of a plot. The rest
- * are accents for everything else: a series, a spectrum, played keys.
- *
- * demo-ui.css mirrors these values as CSS custom properties. Change both together.
+ * - `ground` is the background, `well` anything empty or idle, `ink` text and exact places
+ *   (waves, playheads, knobs), `record` recording and nothing else.
+ * - The voices, each at rest and lit: `primary` is what one controls or follows (a melody),
+ *   `secondary` what goes with it (chords, a spectrum), `third` one more part (a bass).
+ *   `fourth`, a gray, is for four parts that cross each other, and nothing else.
+ * - A highlight goes one step up: what is empty at rest takes a voice's resting color, what
+ *   already has that color takes the lit one. A large area is never lit; a thin line or a
+ *   small mark among black ones is lit from the start.
  */
-export const COLORS = {
-    paper:     '#fbf8f5',
-    white:     '#ffffff',
-    ink:       '#111111',
+const style = getComputedStyle(document.documentElement);
+const role = name => style.getPropertyValue(`--${name}`).trim();
 
-    red:       '#f05829',
-    pink:      '#e75c9f',
-    yellow:    '#febf28',
-    butter:    '#fdd77e',
-    green:     '#3a9548',
-    darkGreen: '#17592d',
+export const COLORS = {
+    ground: role('ground'), well: role('well'), ink: role('ink'), record: role('record'),
+    primary: role('primary'), primaryLit: role('primary-lit'),
+    secondary: role('secondary'), secondaryLit: role('secondary-lit'),
+    third: role('third'), thirdLit: role('third-lit'),
+    fourth: role('fourth'), fourthLit: role('fourth-lit'),
 };
 
-/**
- * The accents in the order a demo should use them for a series of things (voices,
- * notes, harmonics), ordered so that neighbors contrast. Red is left out, since it is
- * reserved for the main wave drawn over the series. Green, the main control color,
- * comes last so it appears only in longer series; an odd count of five keeps every
- * other item (the odd harmonics of a square wave) from repeating after two colors.
- */
-export const ACCENTS = [
-    COLORS.pink, COLORS.yellow, COLORS.darkGreen, COLORS.butter, COLORS.green,
-];
+/** `a` mixed toward `b` by `t` (0-1), both written `#rrggbb`. */
+export function mix(a, b, t) {
+    const [p, q] = [a, b].map(hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)));
+    return `#${p.map((v, i) => Math.round(v + (q[i] - v) * t).toString(16).padStart(2, '0')).join('')}`;
+}
 
-/** The accent for the i-th item of a series, cycling through ACCENTS. */
-export function accent(i) {
-    return ACCENTS[((i % ACCENTS.length) + ACCENTS.length) % ACCENTS.length];
+/** An empty step while it sounds. */
+COLORS.wellNow = mix(COLORS.well, COLORS.ink, 0.14);
+
+export const VOICES = ['primary', 'secondary', 'third', 'fourth'];
+
+/** The color of a voice, by name or by its place in a series (which repeats after the four). */
+export function voiceColor(voice, lit = false) {
+    const name = typeof voice === 'number' ? VOICES[voice % VOICES.length] : voice;
+    return COLORS[lit ? `${name}Lit` : name];
 }

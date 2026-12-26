@@ -17,7 +17,7 @@ In the demo, the backing keeps striking Dm7, so the chord stays in your ear whil
 
 デモでは、伴奏がDm7を鳴らし続けるので、旋律が外へ出ているあいだも和音が耳に残ります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=side-step&key" title="Side-stepping" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=side-step&key" title="Side-stepping" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Superimposing a ii–V
 # ii–Vを重ねる
@@ -30,7 +30,7 @@ In the demo, the arpeggios over G7 are named under the chord.
 
 デモでは、G7の上で弾くアルペジオの名前を、和音の下に示します。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=tritone-ii-v&key" title="ii–V a tritone away" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=tritone-ii-v&key" title="ii–V a tritone away" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Sequences
 # シーケンス
@@ -43,7 +43,7 @@ In the demo, the cell D, F, E, A over Dm7 moves up a whole step at a time (start
 
 デモでは、Dm7の上でD、F、E、Aというセルが鳴り、全音ずつ上へ移って（D、E、F♯、G♯から始まり、最後はかなり外側）、それから短3度下のFへ、そしてDへと内側に戻り、Dm7の3度であるFに着地します。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=sequence&key" title="Motivic sequence" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=sequence&key" title="Motivic sequence" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Imagined Changes and Symmetric Cycles
 # 想像上の進行と対称な周期
@@ -60,14 +60,14 @@ In the demo, the imagined chords and the arpeggios are named under the chord tha
 
 デモでは、想像上の和音とアルペジオの名前を、鳴っている和音の下に示します。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=imposed-turnaround,minor-third-cycle&key" title="Imagined changes and symmetric cycles" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=outside&example=imposed-turnaround,minor-third-cycle&key" title="Imagined changes and symmetric cycles" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # What Keeps It Musical
 # 音楽的に保つもの
 
 Whatever the method, outside playing works when the listener can tell it is meant. A few principles hold across all of them:
 
--   **Rhythm first:** outside notes played with weak, uncertain rhythm sound like mistakes; the same notes played with strong, decisive rhythm and swing sound deliberate.
+-   **Rhythm first:** outside notes played with weak, uncertain rhythm sound like mistakes. The same notes played with strong, decisive rhythm and swing sound deliberate.
 
 -   **In, out, in:** start inside, so the harmony is clear, go out, building tension, and come back in decisively on a strong beat. The return is what gives the excursion its meaning.
 

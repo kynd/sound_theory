@@ -2,10 +2,10 @@ import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
 import { createInstrument } from '../../lib/audio/instruments.js';
 import { StepSequencer, polymeterPattern } from '../../lib/audio/rhythm.js';
 import { LoopView } from '../../lib/demo/LoopView.js';
-import { addRange, addSelect, unwrap } from '../../lib/demo/controls.js';
+import { addDivider, addRange, addSelect, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
-// Two loops over one pulse (a polymeter), drawn as rows of equal squares, one per step:
+// Two loops over one pulse (a polymeter), drawn as rows of equal blocks, one per step:
 // Top and Bottom each choose Notes (C, D, E, … on the electric piano) or Drums (rim
 // clicks on top, kicks below), and Steps sets each loop's length. ?top=3&bottom=4 sets
 // where the sliders start; the top loop starts as notes and the bottom one as drums.
@@ -19,7 +19,7 @@ const parts = [
 const master = new MasterBus();
 const drums = createInstrument('drums').connect(master.input);
 const notes = createInstrument('epiano').connect(master.input);
-const view = new LoopView(document.getElementById('canvas'), { maxSteps: MAX });
+const view = new LoopView(document.getElementById('canvas'));
 const sequencer = new StepSequencer(drums, { voices: { notes }, onStep: i => view.setStep(i) });
 
 function usePattern() {
@@ -34,7 +34,7 @@ function usePattern() {
 
 const controls = document.getElementById('controls');
 parts.forEach((part, i) => {
-    if (i > 0) controls.append(Object.assign(document.createElement('div'), { className: 'dp-divider' }));
+    if (i > 0) addDivider(controls);
     addSelect(controls, {
         label: part.label,
         options: [{ value: 'notes', label: 'Notes' }, { value: 'drums', label: 'Drums' }],

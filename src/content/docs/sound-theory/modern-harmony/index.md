@@ -2,10 +2,11 @@
 title: "Modern Harmony and Lines モダンな和声と旋律"
 slug: modern-harmony
 ---
-Ideas that took shape in modal and post-bop jazz and are now widely used: modes, upper structure triads, triad pairs, pentatonics on other roots, playing outside, fourths, and Coltrane changes.
+Let's look at ideas that go beyond functional harmony. Most took shape in the 1950s and 1960s and are now widely used.
 
-モード・ジャズやポスト・バップの中で形づくられ、いまでは広く使われているアイデア。モード、アッパー・ストラクチャー・トライアド、トライアド・ペア、ほかの根音のペンタトニック、アウトサイド、4度、コルトレーン・チェンジ。
+機能和声の先にある考え方を見ていきましょう。多くは1950年代から1960年代にかけて形づくられ、いまでは広く使われています。
 
+-   [Beyond Functional Harmony 機能和声の外へ](/non-functional-harmony)
 -   [Modal Harmony モーダル・ハーモニー](/modal-harmony)
 -   [Upper Structure Triads アッパー・ストラクチャー・トライアド](/upper-structure-triads)
 -   [Triads Inside Scales スケールの中のトライアド](/triads-in-scales)

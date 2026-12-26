@@ -2,15 +2,27 @@
 title: "Improvising on Two-Fives ツー・ファイブで即興する"
 slug: two-five-improvisation
 ---
-The ii–V–I is the most common progression in jazz (see [Tension and Resolution](/tension-and-resolution)), and most of the vocabulary of jazz improvisation was built over it. The ii and the I are fairly stable; the V is where the tension lives, and where players have the most choices.
+The ii–V–I turns up in countless songs (see [Tension and Resolution](/tension-and-resolution)), and much of the vocabulary of improvising over chord changes was built on it. The ii and the I are fairly stable. The V is where the tension lives, and where players have the most choices.
 
-ii–V–Iはジャズで最もよく使われる進行で（[緊張と解決](/tension-and-resolution)を参照）、ジャズの即興の語彙の多くは、この進行の上で生まれました。iiとIは比較的安定していて、緊張が宿るのはVです。ミュージシャンの選択肢がいちばん多いのもVです。
+ii–V–Iは数えきれないほどの曲に登場し（[緊張と解決](/tension-and-resolution)を参照）、コード進行の上で即興するための語彙の多くは、この進行の上で生まれました。iiとIは比較的安定していて、緊張が宿るのはVです。ミュージシャンの選択肢がいちばん多いのもVです。
 
-The demo pairs a scale with each chord, the way jazz teaching usually does. **Scales** runs through each scale so you can hear its notes. A scale is only raw material, though, and a phrase picks a path through it: **Phrases** improvises with the same scales, by the rules and dice of [Random Rolls](/outlining-changes#random-rolls), with a new phrase each time around.
+The demo pairs a scale with each chord, the way improvisation is often taught. **Scales** runs through each scale so you can hear its notes. A scale is only raw material, though, and a phrase picks a path through it: **Phrases** improvises with the same scales, by the rules and dice of [Random Rolls](/outlining-changes#random-rolls), with a new phrase each time around.
 
-デモでは、ジャズの教え方でふつう行われるように、それぞれの和音に音階を組み合わせています。**Scales**は音階を順に弾くので、どんな音が入っているかを聴き取れます。ただし、音階は素材にすぎず、その中を通る道筋を選ぶのがフレーズです。**Phrases**は同じ音階を使い、[ランダムに組み合わせる](/outlining-changes#random-rolls)のルールとサイコロで即興し、繰り返すたびに新しいフレーズになります。
+デモでは、即興の教え方でよく行われるように、それぞれの和音に音階を組み合わせています。**Scales**は音階を順に弾くので、どんな音が入っているかを聴き取れます。ただし、音階は素材にすぎず、その中を通る道筋を選ぶのがフレーズです。**Phrases**は同じ音階を使い、[ランダムに組み合わせる](/outlining-changes#random-rolls)のルールとサイコロで即興し、繰り返すたびに新しいフレーズになります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=two-five-improvisation&key" title="Scales and phrases over the ii–V–I" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=two-five-improvisation&key" title="Scales and phrases over the ii–V–I" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 1 - vibraphone]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=two-five-improvisation&key&palette=vibes-trio" title="Scales and phrases over the ii–V–I" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 2 - organ and guitar]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=two-five-improvisation&key&palette=organ-trio" title="Scales and phrases over the ii–V–I" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 3 - motifs, halo synth and reed piano]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=two-five-improvisation&motifs&key&backing&palette=halo-reed" title="A solo with motifs over the ii–V–I" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # In Major
 # 長調

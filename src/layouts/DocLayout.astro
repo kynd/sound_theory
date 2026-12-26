@@ -10,6 +10,20 @@ export interface Props {
 
 const { title, slug, filePath } = Astro.props;
 
+// The colors of a sound theory page's demos (see demo-ui.css), by the folder its category is in.
+const DEMO_THEMES: Record<string, string> = {
+  'sound': 'sound', 'synthesizers-and-instruments': 'sound', 'manipulating-sound': 'sound',
+  'pitch': 'harmony', 'chords': 'harmony', 'harmony': 'harmony', 'modern-harmony': 'harmony',
+  'rhythm': 'rhythm',
+  'melody': 'playing', 'improvisation': 'playing', 'miscellany': 'playing',
+};
+// Pages in progress take the theme of the category they would suit.
+const DRAFT_THEMES: Record<string, string> = {
+  'melodic-idioms': 'playing',
+};
+const demoFolder = filePath.match(/sound-theory\/([^/]+)\//)?.[1] ?? '';
+const demoTheme = DRAFT_THEMES[slug] ?? DEMO_THEMES[demoFolder] ?? 'sound';
+
 const allDocs = await getCollection('docs');
 
 type TreeNode = {
@@ -75,80 +89,112 @@ const SOUND_THEORY_ORDER: Record<string, number> = {
   'sound': 0,
   'sound-waves': 1,
   'building-waveforms': 2,
-  'synthesis': 3,
-  'sound-as-material': 4,
-  'sound-toys': 5,
-  'pitch': 6,
-  'tuning-systems': 7,
-  'scales': 8,
-  'church-modes': 9,
-  'minor-scales': 10,
-  'tetrachords': 11,
-  'other-scales': 12,
-  'rhythm': 13,
-  'pulse-and-cycles': 14,
-  'time-signatures': 15,
-  'rhythm-and-feel': 16,
-  'syncopation': 17,
-  'rhythm-patterns': 18,
-  'polyrhythm': 19,
-  'polymeter': 20,
-  'articulation': 21,
-  'harmony': 22,
-  'diatonic-chords': 23,
-  'chord-types': 24,
-  'seventh-chords': 25,
-  'minor-key-chords': 26,
-  'chord-voicing': 27,
-  'functional-harmony': 28,
-  'tension-and-resolution': 29,
-  'secondary-dominants': 30,
-  'tritone-substitution': 31,
-  'subdominant-minor': 32,
-  'using-diminished-sevenths': 33,
-  'reharmonization': 34,
-  'diatonic-progressions': 35,
-  'non-diatonic-progressions': 36,
-  'non-functional-harmony': 37,
-  'interlude': 38,
-  'choice-and-possibility': 39,
-  'non-western-music': 40,
-  'blues': 41,
-  'jazz-history': 42,
-  'chord-notation': 43,
-  'idioms': 44,
-  'breaking-conventions': 45,
-  'minimal-music': 46,
-  'improvisation': 47,
-  'pentatonic-improvisation': 48,
-  'diatonic-improvisation': 49,
-  'outlining-changes': 50,
-  'bass-lines': 51,
-  'walking-bass': 52,
-  'bebop-scale': 53,
-  'minor-chord-scales': 54,
-  'two-five-improvisation': 55,
-  'improvising-on-other-chords': 56,
-  'stella-by-starlight': 57,
-  'modern-harmony': 58,
-  'modal-harmony': 59,
-  'upper-structure-triads': 60,
-  'triads-in-scales': 61,
-  'pentatonics-on-other-roots': 62,
-  'playing-outside': 63,
-  'fourths': 64,
-  'coltrane-changes': 65,
-  'sound-sources': 66,
-  'working-draft': 67,
-  'chladni-plates': 68,
-  'plucked-string': 69,
-  'consonance-map': 70,
-  'lissajous': 71,
-  'ripple-tank': 72,
-  'rays-in-a-room': 73,
-  'grains-in-time-and-frequency': 74,
-  'fm-arrows': 75,
-  'melodic-idioms': 76,
+  'ripple-tank': 3,
+  'vibrating-strings': 4,
+  'chladni-plates': 5,
+  'rays-in-a-room': 6,
+  'pitch': 7,
+  'tuning-systems': 8,
+  'consonance-map': 9,
+  'lissajous': 10,
+  'scales': 11,
+  'church-modes': 12,
+  'minor-scales': 13,
+  'tetrachords': 14,
+  'other-scales': 15,
+  'synthesizers-and-instruments': 16,
+  'synthesis': 17,
+  'waveforms': 18,
+  'noise-as-sound': 19,
+  'envelopes': 20,
+  'subtractive-synthesis': 21,
+  'additive-synthesis': 22,
+  'frequency-modulation': 23,
+  'fm-arrows': 24,
+  'karplus-strong': 25,
+  'struck-objects': 26,
+  'blown-tube': 27,
+  'formant-voice': 28,
+  'sound-toys': 29,
+  'manipulating-sound': 30,
+  'sound-as-material': 31,
+  'tape-speed': 32,
+  'reversed-sound': 33,
+  'chopping-samples': 34,
+  'granular-synthesis': 35,
+  'grains-in-time-and-frequency': 36,
+  'time-stretching': 37,
+  'spectral-freeze': 38,
+  'feedback-delay': 39,
+  'sound-convolution': 40,
+  'ring-modulation': 41,
+  'distortion': 42,
+  'resonators': 43,
+  'cross-synthesis': 44,
+  'rhythm': 45,
+  'pulse-and-cycles': 46,
+  'time-signatures': 47,
+  'rhythm-and-feel': 48,
+  'syncopation': 49,
+  'rhythm-patterns': 50,
+  'polyrhythm': 51,
+  'polymeter': 52,
+  'articulation': 53,
+  'chords': 54,
+  'diatonic-chords': 55,
+  'chord-types': 56,
+  'seventh-chords': 57,
+  'minor-key-chords': 58,
+  'chord-notation': 59,
+  'chord-voicing': 60,
+  'harmony': 61,
+  'functional-harmony': 62,
+  'diatonic-progressions': 63,
+  'tension-and-resolution': 64,
+  'secondary-dominants': 65,
+  'tritone-substitution': 66,
+  'subdominant-minor': 67,
+  'using-diminished-sevenths': 68,
+  'non-diatonic-progressions': 69,
+  'reharmonization': 70,
+  'melody': 71,
+  'pentatonic-improvisation': 72,
+  'diatonic-improvisation': 73,
+  'theme-and-development': 74,
+  'counterpoint': 75,
+  'imitation-and-canon': 76,
+  'bass-lines': 77,
+  'improvisation': 78,
+  'outlining-changes': 79,
+  'walking-bass': 80,
+  'bebop-scale': 81,
+  'minor-chord-scales': 82,
+  'two-five-improvisation': 83,
+  'improvising-on-other-chords': 84,
+  'stella-by-starlight': 85,
+  'modern-harmony': 86,
+  'non-functional-harmony': 87,
+  'modal-harmony': 88,
+  'upper-structure-triads': 89,
+  'triads-in-scales': 90,
+  'pentatonics-on-other-roots': 91,
+  'playing-outside': 92,
+  'fourths': 93,
+  'coltrane-changes': 94,
+  'miscellany': 95,
+  'choice-and-possibility': 96,
+  'non-western-music': 97,
+  'blues': 98,
+  'jazz-history': 99,
+  'idioms': 100,
+  'breaking-conventions': 101,
+  'minimal-music': 102,
+  'release-plan': 103,
+  'working-draft': 104,
+  'proposed-contents': 105,
+  'melodic-idioms': 106,
+  'sound-sources': 107,
+  'demo-style': 108,
 };
 
 function buildTree(docs: typeof allDocs): TreeNode {
@@ -245,7 +291,7 @@ const breadcrumbs = buildBreadcrumbs(filePath, allDocs);
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-demo-theme={demoTheme}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -679,25 +725,25 @@ const breadcrumbs = buildBreadcrumbs(filePath, allDocs);
       width: 100%;
       border-radius: 4px;
     }
-    /* Sound theory demos: a page from public/demos/ that fills the frame. */
-    .prose .demo-wrap {
-      margin: 3rem 0;
-      overflow: hidden;
-    }
+    /* Sound theory demos: a page from public/demos/ that fills the frame. The frame is 4px
+       wider than the text on each side, the room a demo keeps for a focus ring. */
+    .prose .demo-wrap { margin: 3rem -4px; }
     .prose .demo-wrap iframe {
       display: block;
       width: 100%;
       height: 620px;
       border: none;
-      border-radius: 16px;
     }
-    /* Square while it is recorded, so the page does not show at the corners of the video. */
-    .prose .demo-wrap.recording iframe { border-radius: 0; }
     .prose .demo-wrap .demo-open { display: none; }
+    /* The color of the button that opens a demo on a phone: the theme's primary (demo-ui.css). */
+    html { --demo-play: #7fe3a0; }
+    html[data-demo-theme='harmony'] { --demo-play: #ffa07a; }
+    html[data-demo-theme='rhythm'] { --demo-play: #ff9fd0; }
+    html[data-demo-theme='playing'] { --demo-play: #8accff; }
     /* Sound theory demos: the record button under each demo (demoRecorder.js). */
     .prose .demo-wrap .demo-record {
       display: flex; align-items: center; gap: 0.4em;
-      margin: 0.5rem 0 0 auto;
+      margin: 0.5rem 4px 0 auto;
       padding: 0;
       background: none; border: none; cursor: pointer;
       font: inherit; font-family: 'Sora', 'Noto Sans JP', sans-serif; font-size: 0.75rem; color: var(--fg-muted, #777);
@@ -705,7 +751,7 @@ const breadcrumbs = buildBreadcrumbs(filePath, allDocs);
     .prose .demo-wrap .demo-record:hover { color: var(--fg, #000); }
     .prose .demo-wrap .demo-record-mark {
       display: inline-block; width: 0.6em; height: 0.6em;
-      border-radius: 50%; background: #f05829;
+      border-radius: 50%; background: #ff6b57;
     }
     .prose .demo-wrap .demo-record-mark.stop { border-radius: 0; background: currentColor; }
     /* On a phone a demo is a thumbnail, twice as wide as tall: the top of its phone layout
@@ -713,8 +759,8 @@ const breadcrumbs = buildBreadcrumbs(filePath, allDocs);
        out of reach under a link that opens it in a new tab (demoLink.js). */
     @media (max-width: 645px) {
       .prose .demo-wrap {
-        position: relative; aspect-ratio: 2 / 1;
-        border-radius: 16px; background: #fbf8f5;
+        position: relative; aspect-ratio: 2 / 1; overflow: hidden;
+        margin-inline: 0; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px #e8e8ea;
       }
       .prose .demo-wrap iframe { height: 1200px !important; opacity: 0.3; pointer-events: none; }
       .prose .demo-wrap .demo-record { display: none; }
@@ -725,7 +771,7 @@ const breadcrumbs = buildBreadcrumbs(filePath, allDocs);
       }
       .prose .demo-wrap .demo-open span {
         padding: 0 24px; border-radius: 999px;
-        background: #3a9548; color: #fff;
+        background: var(--demo-play); color: #111;
         font-family: 'Sora', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 32px;
       }
     }
@@ -880,16 +926,25 @@ const breadcrumbs = buildBreadcrumbs(filePath, allDocs);
     }
     .prose summary { cursor: pointer; font-weight: 500; }
 
+    /* Beside the name of a page that is not out yet, in place of a link to it (release tool). */
+    .prose .soon {
+      margin-left: 0.35em;
+      font-size: 0.75em;
+      color: var(--fg-muted);
+      white-space: nowrap;
+    }
+
     .prose aside {
       display: flex;
       gap: 0.75rem;
       background: #f7f7f7;
       border-radius: 6px;
       padding: 0.9rem 1rem;
-      margin: 1.25rem 0;
+      margin: 2.1rem 0; /* the same as between paragraphs */
       font-size: 0.875rem;
       line-height: 1.6;
     }
+    .prose :is(h1, h2, h3) + aside { margin-top: 0; } /* the heading sets the gap, as for text */
     .prose aside .aside-icon {
       flex-shrink: 0;
       font-size: 1.1rem;

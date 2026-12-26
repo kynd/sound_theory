@@ -9,8 +9,8 @@ const DOT = 8;       // note radius
 
 /**
  * Draws notes within one octave on a ring: the full circle is one octave (1200 cents),
- * starting at the top and running clockwise. The ring is a white well; each note is a
- * yellow dot labeled with its name outside the ring, and the latest note is red with
+ * starting at the top and running clockwise. The ring is a well; each note is a
+ * dot labeled with its name outside the ring, and the latest note is lit with
  * its label inside, so it can sit right next to another note (the Pythagorean comma)
  * without the labels colliding.
  */
@@ -54,8 +54,8 @@ export class FifthsRing {
             return [cx + Math.cos(a) * radius, cy + Math.sin(a) * radius];
         };
 
-        // The octave as a white well.
-        ctx.fillStyle = COLORS.white;
+        // The octave as a well.
+        ctx.fillStyle = COLORS.well;
         ctx.beginPath();
         ctx.arc(cx, cy, r + RING / 2, 0, 2 * Math.PI);
         ctx.arc(cx, cy, r - RING / 2, 0, 2 * Math.PI, true);
@@ -64,7 +64,7 @@ export class FifthsRing {
         notes.forEach((note, i) => {
             const latest = i === notes.length - 1 && notes.length > 1;
             const [x, y] = at(note.cents, r);
-            ctx.fillStyle = latest ? COLORS.red : COLORS.yellow;
+            ctx.fillStyle = latest ? COLORS.primaryLit : COLORS.primary;
             ctx.beginPath();
             ctx.arc(x, y, DOT, 0, 2 * Math.PI);
             ctx.fill();

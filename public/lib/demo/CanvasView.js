@@ -108,8 +108,11 @@ export function drawLabels(ctx, labels, gap = GRID / 2) {
     ctx.fillStyle = COLORS.ink;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    return labels.filter(({ text, x, places }) => {
+    // A name at either end stays inside the picture.
+    const right = ctx.canvas.width / ctx.getTransform().a - INSET;
+    return labels.filter(({ text, x: center, places }) => {
         const half = ctx.measureText(text).width / 2;
+        const x = Math.max(INSET + half, Math.min(right - half, center));
         const clear = y => drawn.every(d => Math.abs(d.y - y) >= GRID - 2 || Math.abs(d.x - x) >= d.half + half + gap);
         const y = places.find(clear);
         if (y === undefined) return false;
@@ -148,10 +151,14 @@ export function colorRamp(stops) {
     return table;
 }
 
-/** Still water and an unmoved skin are paper; crests turn yellow, then red, troughs green. */
-export const HEIGHT_RAMP = colorRamp([
-    [0, COLORS.darkGreen], [0.25, COLORS.green], [0.48, COLORS.paper], [0.52, COLORS.paper], [0.74, COLORS.yellow], [1, COLORS.red],
-]);
+/** A surface that moves: up in the primary color, down in the secondary, and white where it is still. Never lit, since it is large. */
+export const HEIGHT_RAMP = colorRamp([[0, COLORS.secondary], [0.25, COLORS.secondary], [0.48, COLORS.ground], [0.52, COLORS.ground], [0.74, COLORS.primary], [1, COLORS.primary]]);
+
+/** A black line across a picture at the moment that sounds. */
+export function playhead(ctx, x, top, height) {
+    ctx.fillStyle = COLORS.ink;
+    ctx.fillRect(Math.round(x) - 1, top, 2, height);
+}
 
 /**
  * A small image of one color per cell, drawn smoothly at any size: fill it with

@@ -21,7 +21,11 @@ A pentatonic scale contains five notes. The major pentatonic scale (C, D, E, G, 
 
 ペンタトニック・スケールは5音で構成されます。C、D、E、G、Aからなるメジャー・ペンタトニック・スケールは、長音階の第4音と第7音を省いたものです。一方、C、E♭、F、G、B♭からなるマイナー・ペンタトニック・スケールは、ナチュラル・マイナー（自然短音階）の第2音と第6音を省いています。どちらにも半音がないため、音同士がぶつかりにくく、どのような順に並べても旋律らしく聞こえます。そのため、ペンタトニック・スケールは即興演奏を始める際によく使われます。この2つの音階はモードのような関係にあります。Cのマイナー・ペンタトニックは、E♭のメジャー・ペンタトニックと同じ音を使い、Cから始まります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?set=pentatonic&roots" title="Pentatonic scales" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?set=pentatonic&roots" title="Pentatonic scales" allow="autoplay" loading="lazy" style="height: 224px"></iframe></div>
+
+[ALT]
+
+<div class="demo-wrap"><iframe src="/writing/demos/chimes/index.html" title="Wind chimes tuned to a scale" allow="autoplay" loading="lazy" style="height: 272px"></iframe></div>
 
 # Blues Scale
 # ブルース・スケール
@@ -34,13 +38,13 @@ Rooted in African vocal traditions, blue notes can be played as fixed pitches. I
 
 アフリカ系の歌唱の伝統に根ざしたブルー・ノートは、固定された音高で演奏することもできます。しかしブルースでは、第3・第5・第7音の周辺で音高を表情豊かに変化させ、十二平均律の音のあいだの音高を使うこともよくあります。ギターなど音高を連続的に変えられる楽器では、ベンド（チョーキング）やスライドでそうした音高に達し、その微妙なニュアンスを形づくります。五線譜による表記は、この流動的で歌声のような響きを、西洋音楽の固定された音高で近似したものです。
 
-<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?scale=blues&roots" title="Blues scale" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?scale=blues&roots" title="Blues scale" allow="autoplay" loading="lazy" style="height: 224px"></iframe></div>
 
 The major third isn't part of the blues scale, but it is often used in practice. Players may slide or bend from the flat third up to the natural third, or sustain the flat third over a major or dominant chord with a natural third. The demo plays a typical phrase over C7.
 
 長3度はブルース・スケールには含まれませんが、実際の演奏ではよく使われます。フラット3度からナチュラル3度へスライドまたはベンドしたり、3度がナチュラルのメジャーコードやドミナントコードの上でフラット3度を伸ばしたりします。デモでは、C7に合わせた典型的なフレーズを聴けます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=blue-notes&key" title="Blue third over C7" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=blue-notes&key" title="Blue third over C7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Whole Tone Scale
 # 全音音階
@@ -49,7 +53,7 @@ The whole-tone scale consists of six notes, each a whole step apart: C, D, E, F�
 
 全音音階は、全音ずつ離れた6つの音からなります（C、D、E、F♯、G♯、A♯）。音程がすべて等しいため、主音として際立つ音がありません。また、安定感の手がかりとなる完全5度や半音も含まれないため、ドビュッシーの作品に見られるような、夢幻的で解決感のない響きになります。音階内のどの音から始めても同じ音の組み合わせになるため、異なる全音音階は2種類しかありません。
 
-<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?scale=whole-tone&roots" title="Whole tone scale" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?scale=whole-tone&roots" title="Whole tone scale" allow="autoplay" loading="lazy" style="height: 224px"></iframe></div>
 
 # Diminished Scales
 # ディミニッシュ・スケール
@@ -58,7 +62,7 @@ A diminished scale is an eight-note scale that alternates half steps and whole s
 
 ディミニッシュ・スケールは、半音と全音を交互に並べた8音音階で、2つの形があります。ハーフ・ホール（コンビネーション・オブ・ディミニッシュ）は半音から始まり（C、D♭、D♯、E、F♯、G、A、B♭）、ホール・ハーフは全音から始まります（C、D、E♭、F、F♯、G♯、A、B）。パターンは短3度ごとに繰り返されるため、C、E♭、F♯、Aのどの音から始めても同じ音階になります。したがって、異なるディミニッシュ・スケールは3種類しかありません。
 
-<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?set=diminished&roots" title="Diminished scales" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?set=diminished&roots" title="Diminished scales" allow="autoplay" loading="lazy" style="height: 224px"></iframe></div>
 
 In Japan, the half–whole diminished scale is called the "combination of diminished" (コンビネーション・オブ・ディミニッシュ), or "con-dimi" (コンディミ) for short. The name likely arose when Japanese musicians encountered a jazz method book that described the scale as a "combination of two diminished seventh chords" a half step apart.
 
@@ -71,7 +75,7 @@ The altered scale is the melodic minor scale starting on its 7th degree: C alter
 
 オルタード・スケールは、メロディック・マイナー（旋律的短音階）の第7音から始めた音階です。Cのオルタードは、D♭のメロディック・マイナーと同じ音で構成されます。Cの属七和音（C、E、G、B♭）に重ねると、ルート・第3音・第7音を保ちながら、ほかの音を変化させて4つのテンション、すなわち♭9（D♭）、♯9（D♯）、♯11（F♯）、♭13（G♯）を作ります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?scale=altered&roots" title="Altered scale" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?scale=altered&roots" title="Altered scale" allow="autoplay" loading="lazy" style="height: 224px"></iframe></div>
 
 # Lydian 7th Scale
 # リディアン・セブンス・スケール
@@ -80,13 +84,13 @@ The Lydian 7th scale, also called Lydian dominant or Lydian ♭7, is the Lydian 
 
 リディアン・セブンス・スケールは、リディアン・ドミナントまたはリディアン♭7とも呼ばれます。リディアン・モードの第7音を下げた音階、あるいはミクソリディアン・モードの第4音を上げた音階です。構成音はC、D、E、F♯、G、A、B♭です。メロディック・マイナーの第4音から始めた音階で、Cのリディアン・セブンスはGのメロディック・マイナーと同じ音で構成されます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?scale=lydian-7th&roots" title="Lydian 7th scale" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?scale=lydian-7th&roots" title="Lydian 7th scale" allow="autoplay" loading="lazy" style="height: 224px"></iframe></div>
 
 The altered scale and the Lydian 7th are the same scale starting on different notes. Both come from the melodic minor, so C altered (C, D♭, D♯, E, F♯, G♯, B♭) and G♭ Lydian 7th (G♭, A♭, B♭, C, D♭, E♭, F♭) contain the same seven pitches, spelled differently to reflect their roots. The **Scale** menu also offers D♭ melodic minor, the scale both come from.
 
 オルタード・スケールとリディアン・セブンスは、同じ音階を異なる音から始めたものです。どちらもメロディック・マイナーに由来します。そのため、Cのオルタード（C、D♭、D♯、E、F♯、G♯、B♭）とG♭のリディアン・セブンス（G♭、A♭、B♭、C、D♭、E♭、F♭）は、主音に合わせて異なる音名で表記されていますが、同じ7つの音高を含みます。**Scale**メニューでは、2つの音階のもとになるD♭のメロディック・マイナーも選べます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?set=altered-lydian&roots" title="Altered and Lydian 7th" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?set=altered-lydian&roots" title="Altered and Lydian 7th" allow="autoplay" loading="lazy" style="height: 224px"></iframe></div>
 
 <aside>
   <span class="aside-icon">💡</span>

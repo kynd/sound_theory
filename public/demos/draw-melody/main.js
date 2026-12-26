@@ -1,6 +1,6 @@
 import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
 import { EffectChain } from '../../lib/audio/effects.js';
-import { GestureSynth, ContourPlayer, pitchAt } from '../../lib/audio/gesture.js';
+import { GestureSynth, VowelSynth, ContourPlayer, pitchAt } from '../../lib/audio/gesture.js';
 import { TOY_SCALES, findScale, scalePitchClasses } from '../../lib/audio/scales.js';
 import { DrawPad } from '../../lib/demo/DrawPad.js';
 import { addSelect, addRange, unwrap } from '../../lib/demo/controls.js';
@@ -11,16 +11,24 @@ import { wirePlayButton } from '../../lib/demo/panel.js';
 const master = new MasterBus();
 const effects = new EffectChain(['delay', 'reverb']).connect(master.input);
 effects.set('reverb', 'mix', 0.25);
-const synth = new GestureSynth({ type: 'triangle', resonance: 1 }).connect(effects.input);
-synth.setCutoff(3000);
+// ?voice sings the line instead, on a vowel that opens and closes with its height.
+const sings = new URLSearchParams(location.search).has('voice');
+const synth = (sings ? new VowelSynth() : new GestureSynth({ type: 'triangle', resonance: 1 })).connect(effects.input);
+if (!sings) synth.setCutoff(3000);
 let pcs = scalePitchClasses(TOY_SCALES[0]);
 
 const pad = new DrawPad(document.getElementById('canvas'));
+// A voice sings an octave lower.
+const [low, high] = sings ? [43, 79] : [48, 84];
 const player = new ContourPlayer(synth, {
     sample: x => pad.sample(x),
-    pitch: y => pitchAt(y, { low: 48, high: 84, pcs }),
+    pitch: y => pitchAt(y, { low, high, pcs }),
     duration: 4,
-    onPosition: x => pad.setPlayhead(x),
+    onPosition: x => {
+        pad.setPlayhead(x);
+        const y = sings && x >= 0 ? pad.sample(x) : null;
+        if (y !== null) synth.setVowel(y);
+    },
 });
 // A first line to play: one unbroken sine wave, rising and falling twice.
 pad.fill(x => 0.5 + 0.3 * Math.sin(x * Math.PI * 4));

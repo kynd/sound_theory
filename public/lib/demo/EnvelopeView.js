@@ -23,10 +23,10 @@ export function envelopeLevel(t, { attack, decay, sustain, release }, hold) {
 }
 
 /**
- * Draws an ADSR envelope as a yellow filled shape on the paper: level over time for a
+ * Draws an ADSR envelope as a filled shape in the secondary color: level over time for a
  * note held `hold` seconds, over a fixed span of `span` seconds so that longer stages
- * take more room. While a note plays (`play(time)`), the part already sounded fills
- * pink, moving with the audio clock. No labels: the page explains the stages.
+ * take more room. While a note plays (`play(time)`), the part already sounded takes
+ * the primary color, moving with the audio clock. No labels: the page explains the stages.
  *
  * The shape is computed with `envelopeLevel`, which matches the straight-line stages
  * of the `envelope` synth engine.
@@ -96,7 +96,7 @@ export class EnvelopeView {
         };
 
         shape();
-        ctx.fillStyle = COLORS.yellow;
+        ctx.fillStyle = COLORS.secondary;
         ctx.fill();
 
         if (this._start !== null) {
@@ -106,7 +106,7 @@ export class EnvelopeView {
             ctx.rect(x0, 0, (elapsed / this.span) * width, h);
             ctx.clip();
             shape();
-            ctx.fillStyle = COLORS.pink;
+            ctx.fillStyle = COLORS.primary;
             ctx.fill();
             ctx.restore();
         }

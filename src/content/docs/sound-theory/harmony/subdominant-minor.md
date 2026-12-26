@@ -27,16 +27,16 @@ The major IV can turn minor on its way home. In **IV–iv–I**, A falls to A♭
 
 メジャーのIVは、家へ帰る途中でマイナーに変わることがあります。**IV–iv–I**では、AがA♭、そしてGへ下ります。ポップスのバラード、ビートルズ、映画音楽で好まれる終わり方です。**IVmaj7–iv6**は同じ考え方を7の和音と6の和音で行います。バラードでよく使われます。**I–III–IV–iv**は、レディオヘッドの「[Creep](https://www.youtube.com/watch?v=XFkzRNyygfk)」の繰り返し（原曲はG）です。viのセカンダリー・ドミナントであるメジャーのIIIがIVへ進み、そのIVがサブドミナント・マイナーに変わります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=subdominant-minor&example=iv-iv-i,iv6,major-third&key" title="iv in place of IV" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=subdominant-minor&example=iv-iv-i,iv6,major-third&key" title="iv in place of IV" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 ## Approaching the Tonic
 ## トニックへの近づき方
 
-Borrowed chords can also change how the music approaches the tonic. **Backdoor** is the backdoor ii–V described above; many standards and pop songs use it. **iiø–V–I** keeps G7 but puts Dm7♭5 in place of Dm7 before it, so the borrowed A♭ darkens the approach to a major tonic.
+Borrowed chords can also change how the music approaches the tonic. **Backdoor** is the backdoor ii–V described above. Many standards and pop songs use it. **iiø–V–I** keeps G7 but puts Dm7♭5 in place of Dm7 before it, so the borrowed A♭ darkens the approach to a major tonic.
 
 借りた和音は、トニックへの近づき方を変えることもできます。**Backdoor**は上で説明したバックドア・ツー・ファイブで、多くのスタンダードやポップスで使われています。**iiø–V–I**はG7を残したまま、その前のDm7をDm7♭5に替えるので、借りたA♭が長調のトニックへの近づき方に陰りを加えます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=subdominant-minor&example=backdoor,half-diminished&key" title="Approaching the tonic" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=subdominant-minor&example=backdoor,half-diminished&key" title="Approaching the tonic" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 ## Chords on ♭VI, ♭VII, and ♭II
 ## ♭VI、♭VII、♭IIの和音
@@ -45,13 +45,13 @@ Chords built on the lowered degrees of the minor scale bring a stronger color. *
 
 短音階の下げられた音の上に立つ和音は、より強い色をもたらします。**♭VI–♭VII–I**は、ロックのアンセム、映画音楽、ゲーム音楽で聞かれる、上っていくファンファーレです。**Neapolitan**はクラシック音楽から来た和音で、Cマイナーで、G7の前にベースをFにしたD♭（♭II6）を置きます。D♭から導音Bへの劇的な半音を持つ、サブドミナント・マイナーの親戚です。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=subdominant-minor&example=flat-six-flat-seven,neapolitan&key" title="Chords on ♭VI, ♭VII, and ♭II" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=subdominant-minor&example=flat-six-flat-seven,neapolitan&key" title="Chords on ♭VI, ♭VII, and ♭II" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Borrowing from Other Modes
 # ほかのモードからの借用
 
-The parallel minor is not the only source. Any mode on the same tonic can lend a chord (see [Church Modes](/church-modes)). Mixolydian, the major scale with a flat 7th, lends ♭VII, B♭ in C: **I–♭VII–IV–I** is a staple of rock (see [Non-Diatonic Progression Examples](/non-diatonic-progressions)). Lydian, with its raised 4th, lends a major II, D over C, a bright, floating sound common in film music (**I–II**). Phrygian lends ♭II, D♭maj7, which slides down a half step to the tonic (**♭IImaj7–I**); in a minor key, the same chord is the Neapolitan. Each brings notes from outside the key, B♭, F♯, or D♭ and A♭, and those notes give the chord its color, while the tonic stays the same.
+The parallel minor is not the only source. Any mode on the same tonic can lend a chord (see [Church Modes](/church-modes)). Mixolydian, the major scale with a flat 7th, lends ♭VII, B♭ in C: **I–♭VII–IV–I** is a staple of rock (see [Non-Diatonic Progression Examples](/non-diatonic-progressions)). Lydian, with its raised 4th, lends a major II, D over C, a bright, floating sound common in film music (**I–II**). Phrygian lends ♭II, D♭maj7, which slides down a half step to the tonic (**♭IImaj7–I**). In a minor key, the same chord is the Neapolitan. Each brings notes from outside the key, B♭, F♯, or D♭ and A♭, and those notes give the chord its color, while the tonic stays the same.
 
 借りられるのは同主短調からだけではありません。同じ主音の上のどのモードからも和音を借りられます（[チャーチ・モード](/church-modes)を参照）。長音階の7度を下げたミクソリディアンからは♭VII、CではB♭を借ります。**I–♭VII–IV–I**はロックの定番です（[ノンダイアトニックなコード進行の例](/non-diatonic-progressions)を参照）。4度を上げたリディアンからはメジャーのII、C上のDを借り、映画音楽でよく聞かれる、明るく浮遊するような響きになります（**I–II**）。フリジアンからは♭II、D♭maj7を借り、半音下のトニックへ滑り降ります（**♭IImaj7–I**）。短調では、同じ和音がナポリの和音になります。どれも調の外の音（B♭、F♯、あるいはD♭とA♭）を持ち込み、その音が和音の色になります。トニックは変わりません。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=subdominant-minor&example=mixolydian,lydian,phrygian&key" title="Borrowing from other modes" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=subdominant-minor&example=mixolydian,lydian,phrygian&key" title="Borrowing from other modes" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>

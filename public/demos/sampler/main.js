@@ -2,7 +2,7 @@ import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
 import { SAMPLE_SOURCES, loadSample, SliceLooper } from '../../lib/audio/sampler.js';
 import { EffectChain } from '../../lib/audio/effects.js';
 import { SampleView } from '../../lib/demo/SampleView.js';
-import { addRange, addSelect, addRecordButton, addEffectControls, unwrap } from '../../lib/demo/controls.js';
+import { addRange, addSelect, addCheckbox, addDivider, addRecordButton, addEffectControls, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
 // A recording (a file or the microphone) played slice by slice through effects.
@@ -50,8 +50,7 @@ addRecordButton(controls, {
     select, status, maxSeconds: MAX_RECORDING,
     onRecorded: buffer => { recorded = buffer; useSource('recording'); },
 });
-const divider = () => { const d = document.createElement('div'); d.className = 'dp-divider'; controls.append(d); };
-divider();
+addDivider(controls);
 
 const slider = (label, key, opts) => addRange(controls, {
     label, value: looper[key], ...opts,
@@ -69,21 +68,11 @@ if (skip) {
     slider('Attack', 'attack', { min: 0.001, max: 2, step: 0.001, unit: 's', scale: 'log' });
     slider('Release', 'release', { min: 0.001, max: 2, step: 0.001, unit: 's', scale: 'log' });
     slider('Slices', 'slices', { min: 1, max: 16, step: 1 });
-    const toggle = (label, key) => {
-        const button = document.createElement('button');
-        button.className = 'dp-toggle';
-        button.textContent = label;
-        button.addEventListener('click', () => {
-            looper[key] = looper[key] ? 0 : 1;
-            button.classList.toggle('active', Boolean(looper[key]));
-        });
-        controls.append(button);
-    };
-    divider();
+    const toggle = (label, key) => addCheckbox(controls, { label, onChange: on => { looper[key] = on ? 1 : 0; } });
     toggle('Reverse', 'reverse');
     toggle('Shuffle', 'jump');
 }
-divider();
+addDivider(controls);
 addEffectControls(controls, chain, { collapsed: true });
 unwrap(controls);
 

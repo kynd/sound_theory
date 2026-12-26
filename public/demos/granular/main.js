@@ -1,7 +1,7 @@
 import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
 import { GranularSource, GRAIN_SOURCES } from '../../lib/audio/granular.js';
 import { Scope } from '../../lib/demo/Scope.js';
-import { addRange, addSelect, addRecordButton, unwrap } from '../../lib/demo/controls.js';
+import { addRange, addSelect, addCheckbox, addRecordButton, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
 const master = new MasterBus();
@@ -47,12 +47,7 @@ addRange(controls, {
     label: 'Overlap', min: 0.005, max: 0.2, step: 0.001, value: grains.overlap, unit: 's', scale: 'log',
     onChange: v => { grains.overlap = v; },
 });
+addCheckbox(controls, { label: 'Reverse', onChange: on => { grains.reverse = on; } });
 unwrap(controls);
-
-const reverse = document.getElementById('reverse');
-reverse.addEventListener('click', () => {
-    grains.reverse = !grains.reverse;
-    reverse.classList.toggle('active', grains.reverse);
-});
 
 wirePlayButton(document.getElementById('play'), grains, startAudio);

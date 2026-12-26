@@ -1,12 +1,13 @@
 import { Viewport } from './viewport.js';
-import { COLORS } from './colors.js';
+import { COLORS, voiceColor } from './colors.js';
+import { playhead } from './CanvasView.js';
 import { compHits, riffNotes } from '../audio/chords.js';
 
 const GRID = 16;           // the demos' base grid
 const INSET = 2 * GRID;    // space around the drawing
 const LINE = GRID;         // one line of text
 const ROW = 2 * GRID;      // one part per row, at most
-const TICK = 4;            // width of a stroke
+const TICK = 6;            // width of a stroke
 const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
 const BASS_SOUNDS = ['synth-bass', 'sub-808', 'bass', 'contrabass'];
 
@@ -14,21 +15,21 @@ const BASS_SOUNDS = ['synth-bass', 'sub-808', 'bass', 'contrabass'];
  * A progression's groove, for comparing styles by their timing: one row per part, time
  * running left to right across the whole progression, and every stroke a short
  * vertical bar where it starts, regardless of its pitch or how many notes it has. The
- * chords are the top row (yellow), the bass below it (dark green), then the drum
- * pattern (`drums`, see rhythm.js), one row per drum it uses, repeated through the
- * progression (butter, pale enough that a sounding red stroke stands out). A bar's height follows its loudness, for the drums. Rows are labeled on the
+ * chords are the top row (secondary), the bass below it (third), then the drum pattern
+ * (`drums`, see rhythm.js), one row per drum it uses, repeated through the progression
+ * (primary). A bar's height follows its loudness, for the drums. Rows are labeled on the
  * left, in a column as wide as the longest label, rounded up to the grid; the chord
  * symbols sit on a line above, and bar lines (every `bar` beats of the progression, four
  * by default) are thin and pale.
  *
  * Rows are 32 px tall (less only when the stage is too short), so the drawing needs
- * 96 px plus 32 px per row; a page sizes the demo's frame to that, so nothing is left
+ * 32 px plus 32 px per row; a page sizes the demo's frame to that, so nothing is left
  * empty between the rows and the keyboard below.
  *
  * The bass row is the riff (`riffNotes`), or the melody when it is played on a bass
  * sound (a tumbao, an 808), or else each chord's bass note where the chord starts.
  *
- * Strokes turn red while they sound. The view follows `position()`, a function giving
+ * Strokes are lit while they sound, and a black line shows where playback is. The view follows `position()`, a function giving
  * the playing position in beats from the start of the progression (null when stopped),
  * and redraws every frame while it plays; the player's callbacks (`setChord`, `setHit`,
  * `setNote`, `setBass`) only start that. Same `update(progression, voicings)` as
@@ -66,13 +67,13 @@ export class GrooveView {
 
         // Chords: every hit of the comp (or the chord where it starts), as one stroke.
         const hits = compHits(progression, voicings);
-        const chordRow = { label: 'Chords', color: COLORS.yellow, events: [] };
+        const chordRow = { label: 'Chords', voice: 'secondary', events: [] };
         hits.forEach((list, i) => list.forEach(hit => {
             if (hit.part !== 'bass') chordRow.events.push({ at: starts[i] + hit.at, beats: hit.beats, velocity: 1 });
         }));
 
         // Bass: the riff, a melody on a bass sound, or the bass note of each chord.
-        const bassRow = { label: 'Bass', color: COLORS.darkGreen, events: [] };
+        const bassRow = { label: 'Bass', voice: 'third', events: [] };
         const riff = riffNotes(progression, voicings);
         if (riff.length) {
             bassRow.events = riff.map(n => ({ at: n.at, beats: n.beats, velocity: 1 }));
@@ -93,7 +94,7 @@ export class GrooveView {
         if (drums) {
             const step = 1 / drums.stepsPerBeat;
             for (const track of drums.tracks) {
-                const row = { label: track.label, color: COLORS.butter, events: [] };
+                const row = { label: track.label, voice: 'primary', events: [] };
                 const cycle = track.steps.length * step;
                 for (let start = 0; start < this.length - 1e-6; start += cycle) {
                     track.steps.forEach((velocity, k) => {
@@ -174,15 +175,16 @@ export class GrooveView {
             ctx.textAlign = 'left';
             ctx.fillText(row.label, INSET, y + rowH / 2);
             for (const event of row.events) {
-                // A stroke is red from where it starts for as long as it sounds, at most
+                // A stroke is lit from where it starts for as long as it sounds, at most
                 // half a beat, so quick ones still show.
                 const lit = position !== null && position >= event.at && position < event.at + Math.max(0.15, Math.min(event.beats, 0.5));
                 const height = (rowH - 8) * (0.4 + 0.6 * event.velocity);
-                ctx.fillStyle = lit ? COLORS.red : row.color;
+                ctx.fillStyle = voiceColor(row.voice, lit);
                 ctx.beginPath();
                 ctx.roundRect(xOf(event.at) - TICK / 2, y + (rowH - height) / 2, TICK, height, TICK / 2);
                 ctx.fill();
             }
         });
+        if (position !== null) playhead(ctx, xOf(position), top, bottom - top);
     }
 }

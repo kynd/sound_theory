@@ -41,6 +41,9 @@ function slug(text) {
 // with a white edge like the system's.
 const ARROW = [[0, 0], [0, 17], [4.5, 13], [7.5, 20], [10.2, 19], [7.3, 12.2], [12.5, 12.2]];
 
+// Space around the demo in the video, in CSS pixels: with the frame's own margins, 32 on every side.
+const MARGIN = { x: 28, y: 16 };
+
 /**
  * Composes the recorded video of one demo, once per screen frame: the captured frame
  * of the demo, then the demo's canvases drawn over it as they are right now (on the
@@ -55,9 +58,12 @@ class FrameComposer {
         this.scale = window.devicePixelRatio || 1;
         this.canvas = document.createElement('canvas');
         // H.264 needs even sizes.
-        this.canvas.width = 2 * Math.round(iframe.clientWidth * this.scale / 2);
-        this.canvas.height = 2 * Math.round(iframe.clientHeight * this.scale / 2);
-        this.ctx = this.canvas.getContext('2d');
+        this.canvas.width = 2 * Math.round((iframe.clientWidth + 2 * MARGIN.x) * this.scale / 2);
+        this.canvas.height = 2 * Math.round((iframe.clientHeight + 2 * MARGIN.y) * this.scale / 2);
+        // Opaque (no alpha), for the colors: from a canvas with alpha, Chrome writes the first
+        // frame in video levels (16 to 235) and the later ones in full levels (0 to 255) under
+        // the first one's label, so players stretch the contrast and pale grays turn white.
+        this.ctx = this.canvas.getContext('2d', { alpha: false });
         this.video = Object.assign(document.createElement('video'), { muted: true, playsInline: true, srcObject: stream });
         // Ready once the captured video has its first frame, so the recording does not
         // open on the background alone.
@@ -89,8 +95,8 @@ class FrameComposer {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.fillStyle = background;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        const f = canvas.width / width;   // CSS pixels to video pixels
-        ctx.setTransform(f, 0, 0, f, 0, 0);
+        const f = canvas.width / (width + 2 * MARGIN.x);   // CSS pixels to video pixels
+        ctx.setTransform(f, 0, 0, f, f * MARGIN.x, f * MARGIN.y);
 
         // The captured demo: the part of the iframe inside the window.
         const box = iframe.getBoundingClientRect();
@@ -107,13 +113,20 @@ class FrameComposer {
         }
         if (!doc) return;
 
-        // The demo's canvases, as they are now.
+        // The demo's canvases, as they are now, each where its picture shows (a drawing may be larger than its box).
         for (const c of doc.querySelectorAll('canvas')) {
             const r = c.getBoundingClientRect();
             if (!r.width || !r.height || !c.width || !c.height) continue;
+            const box = c.closest('.dp-drawing')?.getBoundingClientRect() ?? r;
+            const top = Math.max(0, box.top), bottom = Math.min(height, box.bottom);
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(Math.max(0, box.left), top, Math.min(width, box.right) - Math.max(0, box.left), bottom - top);
+            ctx.clip();
             ctx.fillStyle = background;
             ctx.fillRect(r.left, r.top, r.width, r.height);
             ctx.drawImage(c, r.left, r.top, r.width, r.height);
+            ctx.restore();
         }
 
         // The pointer.
@@ -156,7 +169,6 @@ class DemoRecorder {
 
     _render() {
         const recording = !!this.recorder;
-        this.button.parentElement.classList.toggle('recording', recording);
         this.button.replaceChildren(
             document.createTextNode(recording ? 'stop' : 'record'),
             Object.assign(document.createElement('span'), {

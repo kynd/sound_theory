@@ -20,11 +20,11 @@ function place(name) {
  * A melody as a score: a treble staff with the chord symbols over it, wrapped onto as many
  * lines as its bars need, as large as fits. `update(progression)` draws its `evenMelody` (or `melody`), whose
  * notes carry their spelling (`name`, "C♯5"); eighths are beamed four at a time and an
- * accidental lasts for its bar. `setNote(i)` marks note `i` as sounding, in red.
+ * accidental lasts for its bar. `setNote(i)` marks note `i` as sounding, lit.
  *
- * Notes with a `role` are marked. A 'chord' tone is pink, with its `label` (its place in the
- * chord) under the staff. An enclosure has its target in the same pink, the notes leading to it ('above',
- * 'below') yellow, with a pale pink band at the target's height running between them, so
+ * Notes with a `role` are marked. A 'chord' tone is in the secondary color, with its `label` (its place in the
+ * chord) under the staff. An enclosure has its target in the same color, the notes leading to it ('above',
+ * 'below') in the third, with a pale band at the target's height running between them, so
  * one sits over it and one under. Under the staff, arrows point the way each one leads. Where a line ends between them, the band runs to its end and
  * a pale notehead there shows the target to come.
  */
@@ -33,7 +33,8 @@ export class ScoreView extends CanvasView {
     constructor(canvas) {
         super(canvas);
         this.bars = [];
-        this.note = -1;
+        this.note = this.chord = -1;
+        this.inset = INSET;   // space around the music
         // The clef and accidentals come from a web font; draw again once it is ready.
         document.fonts?.load(`48px ${MUSIC_FONT}`, '𝄞♯♭♮').then(() => this.invalidate());
     }
@@ -62,6 +63,12 @@ export class ScoreView extends CanvasView {
     /** Marks note `i` as sounding, or none with -1. */
     setNote(i) { this.note = i; this.invalidate(); }
 
+    /** Marks the chord symbol of bar `i` as sounding, in a view whose `colors` have a `chord`. */
+    setChord(i) { this.chord = i; this.invalidate(); }
+
+    /** The colors of the marks, by what they mean. */
+    get colors() { return { ink: COLORS.ink, sounding: COLORS.primaryLit, target: COLORS.secondaryLit, approach: COLORS.thirdLit }; }
+
     /** The room a run of bars takes besides its notes, and how many eighths wide those are. */
     _measure(bars, space) {
         const notes = bars.flatMap(b => b.notes);
@@ -87,19 +94,20 @@ export class ScoreView extends CanvasView {
 
     draw(ctx, w, h) {
         if (!this.bars.length) return;
-        const width = w - 2 * INSET;
+        const width = w - 2 * this.inset;
         // The largest staff that takes the fewest lines.
         const fits = SPACES.map(space => ({ space, lines: this._lines(width, space) }));
         const { space, lines } = fits.reduce((a, b) => (b.lines.length < a.lines.length ? b : a));
         const tall = 2 * LABEL + (ABOVE + 4 + BELOW) * space;
-        const gap = lines.length > 1 ? Math.max(tall, Math.min(1.35 * tall, (h - 2 * INSET - tall) / (lines.length - 1))) : 0;
+        const gap = lines.length > 1 ? Math.max(tall, Math.min(1.35 * tall, (h - 2 * this.inset - tall) / (lines.length - 1))) : 0;
         lines.forEach((bars, i) => {
             const next = lines[i + 1]?.[0].notes[0];
-            this._drawLine(ctx, INSET, INSET + LABEL + ABOVE * space + i * gap, width, space, bars, next, i === lines.length - 1);
+            this._drawLine(ctx, this.inset, this.inset + LABEL + ABOVE * space + i * gap, width, space, bars, next, i === lines.length - 1);
         });
     }
 
     _drawLine(ctx, x0, top, width, space, bars, next, last) {
+        const { colors } = this;
         const bottom = top + 4 * space;                                   // the E4 line
         const yOf = position => bottom - (position - 2) * space / 2;      // position: C4 = 0
         const { fixed, units } = this._measure(bars, space);
@@ -121,7 +129,7 @@ export class ScoreView extends CanvasView {
         }
 
         // The bands between approach notes and target, under everything else.
-        ctx.fillStyle = COLORS.pink;
+        ctx.fillStyle = colors.target;
         ctx.globalAlpha = 0.3;
         const band = (from, to, position) => {
             ctx.beginPath();
@@ -135,13 +143,13 @@ export class ScoreView extends CanvasView {
             if (target) band(n.x - space, target.x + space, target.position);
             else if (next?.role === 'target') {
                 band(n.x - space, x0 + width, next.position);
-                this._head(ctx, x0 + width - space, yOf(next.position), space, COLORS.pink);
+                this._head(ctx, x0 + width - space, yOf(next.position), space, colors.target);
             }
         });
         ctx.globalAlpha = 1;
 
         // Staff, bar lines, and clef.
-        ctx.fillStyle = COLORS.ink;
+        ctx.fillStyle = colors.ink;
         for (let i = 0; i < 5; i++) ctx.fillRect(x0, Math.round(top + i * space), width, 1);
         barLines.forEach((bx, i) => {
             const end = i === barLines.length - 1;
@@ -156,7 +164,7 @@ export class ScoreView extends CanvasView {
             for (let from = 0; from < 4; from += 2) this._beam(ctx, bar.notes.filter(n => n.beats <= 0.5 && n.at >= from && n.at < from + 2), space);
         }
         for (const n of heads) {
-            ctx.fillStyle = COLORS.ink;
+            ctx.fillStyle = colors.ink;
             for (let p = 0; p >= n.position; p -= 2) ctx.fillRect(n.x - space, Math.round(yOf(p)), 2 * space, 1);
             for (let p = 12; p <= n.position; p += 2) ctx.fillRect(n.x - space, Math.round(yOf(p)), 2 * space, 1);
             if (n.sign) {
@@ -165,16 +173,26 @@ export class ScoreView extends CanvasView {
                 ctx.textBaseline = 'middle';
                 ctx.fillText(n.sign, n.x - 0.8 * space, n.y);
             }
-            const color = n.index === this.note ? COLORS.red : n.role === 'target' || n.role === 'chord' ? COLORS.pink : n.role ? COLORS.yellow : COLORS.ink;
+            const color = n.index === this.note ? colors.sounding : n.role === 'target' || n.role === 'chord' ? colors.target : n.role ? colors.approach : colors.ink;
             this._head(ctx, n.x, n.y, space, color, n.beats >= 4);
         }
 
         // Chord symbols over the staff; arrows and the targets' names under it.
         ctx.font = FONT;
-        ctx.fillStyle = COLORS.ink;
+        ctx.fillStyle = colors.ink;
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'left';
-        for (const bar of bars) ctx.fillText(bar.symbol, Math.min(bar.x, x0 + width - ctx.measureText(bar.symbol).width), top - ABOVE * space - LABEL + GRID / 2);
+        for (const bar of bars) {
+            const wide = ctx.measureText(bar.symbol).width, x = Math.min(bar.x, x0 + width - wide), y = top - ABOVE * space - LABEL + GRID / 2;
+            if (colors.chord && bar === this.bars[this.chord]) {
+                ctx.fillStyle = colors.chord;
+                ctx.beginPath();
+                ctx.roundRect(x - 6, y - 12, wide + 12, 24, 4);
+                ctx.fill();
+                ctx.fillStyle = colors.ink;
+            }
+            ctx.fillText(bar.symbol, x, y);
+        }
         ctx.textAlign = 'center';
         const under = bottom + BELOW * space + LABEL - GRID / 2;
         for (const n of heads) {
@@ -194,6 +212,7 @@ export class ScoreView extends CanvasView {
 
     /** Stems for a group of eighths and the beam that joins them, on the side with room. */
     _beam(ctx, notes, space) {
+        const { colors } = this;
         if (!notes.length) return;
         const up = notes.reduce((sum, n) => sum + n.position, 0) / notes.length < 6;
         const side = up ? -1 : 1;
@@ -204,7 +223,7 @@ export class ScoreView extends CanvasView {
         // Far enough out that the shortest stem is still long enough.
         const level = side * Math.max(...notes.map((n, i) => side * (n.y - slope * (xs[i] - xs[0])))) + side * (STEM - 0.6) * space;
         const yAt = x => level + slope * (x - xs[0]);
-        ctx.fillStyle = COLORS.ink;
+        ctx.fillStyle = colors.ink;
         notes.forEach((n, i) => {
             const end = yAt(xs[i]);
             ctx.fillRect(xs[i] - 0.6, Math.min(n.y, end), 1.2, Math.abs(end - n.y));

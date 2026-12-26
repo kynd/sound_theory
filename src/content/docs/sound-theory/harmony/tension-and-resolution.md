@@ -17,12 +17,12 @@ In the demo, compare **V–I** with **V7–I**. Adding F to the G major chord cr
 
 デモでは、**V–I**と**V7–I**を比べてみましょう。GメジャーのコードにFを加えるとトライトーンが生まれ、Cメジャーへの引力が強まります。**V7–i**では、G7はCメジャーではなくCマイナーに解決します。この場合も、Bは半音上のCへ進み、Fは全音下のE♭へ下がります。ピアノロールでBとFの動きを見てみましょう。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=dominant-motion&key" title="Dominant motion" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=dominant-motion&key" title="Dominant motion" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Two-Five
 # ツー・ファイブ
 
-The dominant V is often preceded by ii; together, they form a two-five (ii–V). The ii chord serves a subdominant function (see [Functional Harmony](/functional-harmony)), setting up V, which then leads to I. In Dm7–G7–Cmaj7, the roots descend by fifths: D to G, then G to C. The voice leading is smooth as well: C in Dm7 moves down a half step to B in G7, while F remains in place.
+The dominant V is often preceded by ii. Together, they form a two-five (ii–V). The ii chord serves a subdominant function (see [Functional Harmony](/functional-harmony)), setting up V, which then leads to I. In Dm7–G7–Cmaj7, the roots descend by fifths: D to G, then G to C. The voice leading is smooth as well: C in Dm7 moves down a half step to B in G7, while F remains in place.
 
 ドミナントのVの前には、iiが置かれることがよくあります。このii–Vの組み合わせをツー・ファイブと呼びます。iiはサブドミナント機能を持ち（[機能和声](/functional-harmony)を参照）、Vへの流れを整え、VがIへと導きます。Dm7–G7–Cmaj7では、ルートが5度ずつ下がり、DからGへ、さらにGからCへ進みます。声部の動きも滑らかです。Dm7のCは半音下がってG7のBへ進み、Fはそのまま保たれます。
 
@@ -34,7 +34,7 @@ In the demo, **Descending ii–Vs** moves from C major to B♭ major. In a Roman
 
 デモの**Descending ii–Vs**はCメジャーからB♭メジャーへ進みます。ローマ数字のスラッシュは、進行先のコードを示します。ii7/♭VIIは、B♭maj7へ向かうiiコードです。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=two-five&key" title="Two-five" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=two-five&key" title="Two-five" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Other Ways to Resolve
 # ほかの解決のしかた
@@ -43,7 +43,7 @@ A dominant doesn’t have to move down a fifth to create a sense of resolution. 
 
 ドミナントが5度下へ進むことだけが、解決感を生む方法ではありません。ほかの一般的な方法を見てみましょう。
 
-For example, we can alter the dominant. A **tritone substitute** replaces G7 with D♭7. Both chords contain the same-sounding tritone—F and B (spelled C♭ in D♭7)—but D♭7’s root moves down a half step to C (see [Tritone Substitution](/tritone-substitution)). A **suspension** adds tension within the dominant: in G7sus4–G7–C, the fourth moves down to the third before the dominant resolves.
+For example, we can alter the dominant. A **tritone substitute** replaces G7 with D♭7. Both chords contain the same-sounding tritone, F and B (spelled C♭ in D♭7), but D♭7’s root moves down a half step to C (see [Tritone Substitution](/tritone-substitution)). A **suspension** adds tension within the dominant: in G7sus4–G7–C, the fourth moves down to the third before the dominant resolves.
 
 たとえば、ドミナントを変化させる方法があります。**Tritone substitute**（裏コード）では、G7をD♭7に置き換えます。どちらのコードにも、FとB（D♭7ではC♭と表記）からなる同じ響きのトライトーンが含まれますが、D♭7のルートは半音下がってCに進みます（[裏コード](/tritone-substitution)を参照）。**Suspension**（サスペンション）は、ドミナントの中に緊張感を加える方法です。G7sus4–G7–Cでは、ドミナントが解決する前に、4度が3度へ下がります。
 
@@ -51,9 +51,9 @@ A **deceptive** cadence moves from the dominant to a chord other than the expect
 
 偽終止（**deceptive** cadence）は、ドミナントから、期待されるトニック以外のコードへ進むことです。たとえば、G7–Cの代わりにG7–Am7と進む形がよく使われます。緊張は和らぎますが、期待されるCへの到着は先延ばしになります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=resolution&example=tritone-substitute,suspension,deceptive&key" title="Changing the dominant" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=resolution&example=tritone-substitute,suspension,deceptive&key" title="Changing the dominant" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
-Some resolutions omit the dominant. In the **half-step** example, Cmaj7–D♭maj7–Cmaj7, each voice descends by a half step on the return, making Cmaj7 feel like an arrival. **Chromatic mediants**—such as A♭ or E major in relation to C major—have roots a third apart and share one note with the C major triad. When moving from A♭ back to C, the shared note C can stay in place, while A♭ moves down a half step to G and E♭ moves up a half step to E.
+Some resolutions omit the dominant. In the **half-step** example, Cmaj7–D♭maj7–Cmaj7, each voice descends by a half step on the return, making Cmaj7 feel like an arrival. **Chromatic mediants**, such as A♭ or E major in relation to C major, have roots a third apart and share one note with the C major triad. When moving from A♭ back to C, the shared note C can stay in place, while A♭ moves down a half step to G and E♭ moves up a half step to E.
 
 ドミナントを使わない解決法もあります。**Half step**の例であるCmaj7–D♭maj7–Cmaj7では、戻る際にそれぞれの声部が半音ずつ下がり、Cmaj7に到着した感覚が生まれます。**Chromatic mediants**（クロマティック・メディアント）は、ルートが3度離れたコードです。たとえば、Cメジャーに対するA♭メジャーやEメジャーのトライアドは、Cメジャーのトライアドと1音を共有します。A♭からCへ戻る場合、共通音のCはそのまま保たれ、A♭は半音下のGへ、E♭は半音上のEへ動きます。
 
@@ -65,4 +65,4 @@ Notice how the voices move in the piano roll. Smaller movements between notes ca
 
 ピアノロールで声部の動きに注目しましょう。音から音への動きが小さいほど、進行はなめらかに感じられます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=resolution&example=half-step,chromatic-mediants,plagal&key" title="Resolving without a dominant" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=resolution&example=half-step,chromatic-mediants,plagal&key" title="Resolving without a dominant" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>

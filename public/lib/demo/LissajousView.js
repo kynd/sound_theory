@@ -13,9 +13,9 @@ function square(viewport) {
 
 /**
  * A Lissajous figure: a point that swings `p` times across while it swings `q` times up
- * and down, drawn in red. `phase` (0–1 of a vertical swing) sets where the vertical swing
+ * and down, drawn in black. `phase` (0–1 of a vertical swing) sets where the vertical swing
  * starts. `drift` turns the phase by that many vertical swings per second, as when the two
- * tones are not quite in tune, and the figures it has just passed through follow in yellow.
+ * tones are not quite in tune, and the figures it has just passed through follow in the secondary color.
  */
 export class LissajousView extends CanvasView {
     constructor(canvas, { p = 2, q = 3, phase = 0.25, drift = 0 } = {}) {
@@ -40,11 +40,11 @@ export class LissajousView extends CanvasView {
         if (this.drift) {
             for (let k = GHOSTS; k >= 1; k--) {
                 ctx.globalAlpha = (1 - k / (GHOSTS + 1)) * 0.8;
-                strokePath(ctx, figure(now - k * GHOST_GAP * this.drift), COLORS.yellow, 1.5);
+                strokePath(ctx, figure(now - k * GHOST_GAP * this.drift), COLORS.secondaryLit, 1.5);
             }
             ctx.globalAlpha = 1;
         }
-        strokePath(ctx, figure(now), COLORS.red, 2.5);
+        strokePath(ctx, figure(now), COLORS.ink, 2.5);
     }
 }
 
@@ -53,7 +53,7 @@ export class LissajousView extends CanvasView {
  * a stop. `across` and `along` are lists of pendulums `{ frequency, amplitude, phase }` (in
  * swings per second of the picture, amplitudes adding up to 1 at most, phase 0–1), and
  * `fade` is the time in seconds for a swing to shrink to a third. `begin()` starts a new
- * sheet; the pen then draws for `length` seconds, in red.
+ * sheet; the pen then draws for `length` seconds.
  */
 export class HarmonographView extends CanvasView {
     constructor(canvas, { across, along, fade = 12, length = 40 }) {
@@ -97,7 +97,7 @@ export class HarmonographView extends CanvasView {
         const points = this._points.map(([x, y]) => [cx + r * x, cy - r * y]);
         if (points.length < 2) return;
         // The line itself is thin, since a drawing crosses itself hundreds of times.
-        strokePath(ctx, points, COLORS.red, 0.9);
-        if (this.running) dot(ctx, ...points[points.length - 1], COLORS.ink, 5);
+        strokePath(ctx, points, COLORS.ink, 0.8);
+        if (this.running) dot(ctx, ...points[points.length - 1], COLORS.primaryLit, 7);
     }
 }

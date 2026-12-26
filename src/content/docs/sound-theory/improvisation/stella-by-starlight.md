@@ -1,12 +1,12 @@
 ---
-title: "Analyzing a Song: Stella by Starlight 曲の分析：星影のステラ"
+title: "Analyzing a Song 曲の分析"
 slug: stella-by-starlight
 ---
 Analyzing a song means asking what each chord is doing: which key it points to, where it is going, and what it borrows. The answers are not facts written in the music but ways of hearing it, and the same chords can often be heard in more than one way. Each way suggests different notes to a soloist and a different sense of where the music is. This page walks through "[Stella by Starlight](https://www.youtube.com/watch?v=XGx1HvLV_NQ)", eight bars at a time, and offers two readings of each section. They are common readings, not the only possible ones: players, teachers, and books disagree, and finding your own hearing is part of the point.
 
 曲を分析するとは、それぞれの和音が何をしているのかを問うことです。どの調を指しているのか、どこへ向かっているのか、何を借りているのか。その答えは音楽に書かれた事実ではなく聞き方であり、同じ和音を複数の聞き方で聞けることもよくあります。聞き方が違えば、ソリストが選ぶ音も、音楽がいまどこにいるかという感覚も変わります。このページでは「[Stella by Starlight](https://www.youtube.com/watch?v=XGx1HvLV_NQ)」を8小節ずつたどり、それぞれの部分について2つの読み方を示します。これはよくある読み方であって、ありうる唯一の読み方ではありません。ミュージシャンも教師も本も意見が分かれますし、自分なりの聞き方を見つけることも大切なのです。
 
-"Stella by Starlight" was written by Victor Young for the film *The Uninvited* (1944) and became one of the most played jazz standards after recordings by Charlie Parker, Miles Davis, and many others. It is in B♭, but it begins far from B♭, on Em7♭5, and reaches B♭ only now and then; much of the tune moves through ii–Vs that lead somewhere other than where they seem to point. That makes it a favorite for analysis and a challenge for improvisers. The chords below are the changes as commonly played; published versions differ in small details.
+"Stella by Starlight" was written by Victor Young for the film *The Uninvited* (1944) and became one of the most played jazz standards after recordings by Charlie Parker, Miles Davis, and many others. It is in B♭, but it begins far from B♭, on Em7♭5, and reaches B♭ only now and then. Much of the tune moves through ii–Vs that lead somewhere other than where they seem to point. That makes it a favorite for analysis and a challenge for improvisers. The chords below are the changes as commonly played. Published versions differ in small details.
 
 「Stella by Starlight」は、ヴィクター・ヤングが映画『The Uninvited』（1944年）のために書いた曲で、チャーリー・パーカー、マイルス・デイヴィスをはじめ多くのミュージシャンが録音したあと、最もよく演奏されるジャズ・スタンダードのひとつになりました。調はB♭ですが、B♭から遠いEm7♭5で始まり、B♭にはときどきしか着きません。曲の多くは、指しているように見えるところとは別の場所へ向かうii–Vを通って動きます。そのため、分析の題材として好まれ、即興演奏者にとっては難題になっています。下の和音はよく演奏されるコード進行で、出版されている譜面によって細部が少しずつ違います。
 
@@ -23,11 +23,19 @@ In every demo, choose an **Example** to pick a reading. The Roman numerals under
 
 **経過する調のii–V。** 和音の組はどれもii–Vで、それぞれが別の調を指しています。Em7♭5–A7はDマイナーへの短調のii–Vですが、Dマイナーの代わりに、主調B♭のii–VであるCm7–F7が来ます。これも解決しません。Fm7–B♭7はE♭のii–Vで、こちらはB♭のIVであるE♭maj7に着きます。そして♭VII7であるA♭7が、バックドア・ドミナントとして9小節目のB♭へ戻ります（[緊張と解決](/tension-and-resolution)を参照）。こう聞くと、ソリストは組ごとに調を変えます。EロクリアンとAフリジアン・ドミナント（Dのハーモニック・マイナー（和声的短音階）から）、CドリアンとFミクソリディアン、FドリアンとB♭ミクソリディアン、そしてバックドアの和音にはA♭リディアン・ドミナントです。
 
-**All from B♭.** The same bars can be heard without leaving B♭. Em7♭5 is the ♯ivø7, a chord that often opens a phrase away from the tonic (the E♮ is the Lydian ♯4 of B♭); A7 is VII7, a dominant leaning toward Dm7 (iii), played altered; Cm7–F7 are ii and V; Fm7 and A♭7 are borrowed from B♭ minor (see [Subdominant Minor](/subdominant-minor)), and B♭7 is the tonic turned into a dominant on its way to IV. The audible differences are over A7, now altered instead of Phrygian dominant, and over A♭7, now plain Mixolydian with its D♭ from B♭ minor instead of the Lydian dominant's D.
+**All from B♭.** The same bars can be heard without leaving B♭. Em7♭5 is the ♯ivø7, a chord that often opens a phrase away from the tonic (the E♮ is the Lydian ♯4 of B♭). A7 is VII7, a dominant leaning toward Dm7 (iii), played altered. Cm7–F7 are ii and V. Fm7 and A♭7 are borrowed from B♭ minor (see [Subdominant Minor](/subdominant-minor)), and B♭7 is the tonic turned into a dominant on its way to IV. The audible differences are over A7, now altered instead of Phrygian dominant, and over A♭7, now plain Mixolydian with its D♭ from B♭ minor instead of the Lydian dominant's D.
 
 **すべてB♭から。** 同じ小節を、B♭を離れずに聞くこともできます。Em7♭5は♯ivø7で、主和音から離れたところでフレーズを始めることの多い和音です（E♮はB♭のリディアンの♯4）。A7はVII7で、Dm7（iii）へ傾くドミナントとして、オルタードで弾きます。Cm7–F7はiiとV、Fm7とA♭7はB♭マイナーから借りた和音（[サブドミナント・マイナー](/subdominant-minor)を参照）で、B♭7は主和音がIVへ向かうためにドミナントになったものです。耳で聞き分けられる違いは、A7の上（フリジアン・ドミナントの代わりにオルタード）と、A♭7の上（リディアン・ドミナントのDの代わりに、B♭マイナーから来たD♭を持つふつうのミクソリディアン）です。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=a-chain,a-home&key" title="Stella by Starlight, bars 1–8" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=a-chain,a-home&key" title="Stella by Starlight, bars 1–8" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 1 - saxophone]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=a-chain,a-home&key&palette=sax-quartet" title="Stella by Starlight, bars 1–8" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 5 - motifs, trumpet and organ]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=a-chain,a-home&motifs&key&backing&bars=4&palette=trumpet-organ" title="A solo with motifs, bars 1–8" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Bars 9–16
 # 9〜16小節
@@ -46,7 +54,15 @@ The tune reaches B♭ at last, and this time Em7♭5–A7 does resolve, to Dm7, 
 
 **だまされたA♭のii–V。** あるいは、B♭m7–E♭7は単純にB♭の♭VIIであるA♭のii–Vで、Fmaj7は驚き、B♭のVへの偽終止です（B♭のE♮を保つFリディアン）。この場合、E♭7の上ではA♭を含むE♭ミクソリディアンを弾き、そのあとのドミナントの上ではオルタード・スケールを使います。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=a2-backdoor,a2-deceptive&key" title="Stella by Starlight, bars 9–16" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=a2-backdoor,a2-deceptive&key" title="Stella by Starlight, bars 9–16" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 2 - vibraphone]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=a2-backdoor,a2-deceptive&key&palette=vibes-trio" title="Stella by Starlight, bars 9–16" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 6 - motifs, mist synth]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=a2-backdoor,a2-deceptive&motifs&key&backing&bars=4&palette=mist" title="A solo with motifs, bars 9–16" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Bars 17–24
 # 17〜24小節
@@ -65,7 +81,15 @@ The middle of the tune slows the harmony down to two bars per chord, and its cli
 
 **全音音階と借用和音。** コード・シンボルの♯5は、ナチュラルの9度を保ち、より夢のような漂う響きを与える全音音階にも合います。そしてA♭7は、B♭マイナーから借りた和音として、短調の色であるD♭を含むA♭ミクソリディアンで聞くことができ、そのあとのB♭maj7を、この読み方ではリディアンで明るくします。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=b-backdoor,b-borrowed&key" title="Stella by Starlight, bars 17–24" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=b-backdoor,b-borrowed&key" title="Stella by Starlight, bars 17–24" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 3 - flute and piano]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=b-backdoor,b-borrowed&key&palette=flute-piano" title="Stella by Starlight, bars 17–24" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 7 - motifs, halo synth and electric grand]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=b-backdoor,b-borrowed&motifs&key&backing&bars=4&palette=halo-grand" title="A solo with motifs, bars 17–24" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Bars 25–32
 # 25〜32小節
@@ -80,11 +104,19 @@ The ending is a chain of minor ii–Vs falling by whole steps, toward D minor, t
 
 **ハーモニック・マイナー。** それぞれのii–Vを、その調のハーモニック・マイナーで聞きます。ハーフ・ディミニッシュの上ではロクリアン、ドミナントの上ではフリジアン・ドミナントで、m7♭5の上には暗い♭2が、7の和音の上には♭9とナチュラルの3度があります。
 
-**Melodic minor.** Or each is heard through melodic minor, the more modern jazz sound: Locrian ♮2 over the half-diminished chords, which softens the ♭2 to a natural 9th, and the altered scale over the dominants, with every tension altered.
+**Melodic minor.** Or each is heard through melodic minor, the more modern sound: Locrian ♮2 over the half-diminished chords, which softens the ♭2 to a natural 9th, and the altered scale over the dominants, with every tension altered.
 
-**メロディック・マイナー（旋律的短音階）。** あるいは、より現代的なジャズの響きであるメロディック・マイナーを通して聞きます。ハーフ・ディミニッシュの上では♭2をナチュラル9度にやわらげるロクリアン♮2、ドミナントの上ではすべてのテンションを変化させたオルタード・スケールです。
+**メロディック・マイナー（旋律的短音階）。** あるいは、より現代的な響きのメロディック・マイナーを通して聞きます。ハーフ・ディミニッシュの上では♭2をナチュラル9度にやわらげるロクリアン♮2、ドミナントの上ではすべてのテンションを変化させたオルタード・スケールです。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=c-harmonic,c-melodic&key" title="Stella by Starlight, bars 25–32" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=c-harmonic,c-melodic&key" title="Stella by Starlight, bars 25–32" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 4 - organ and guitar]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=c-harmonic,c-melodic&key&palette=organ-trio" title="Stella by Starlight, bars 25–32" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+[ALT 8 - motifs, electric band, Moog and electric piano]
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=stella&example=c-harmonic,c-melodic&motifs&key&backing&bars=4&palette=funk-rhodes" title="A solo with motifs, bars 25–32" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 <aside>
   <div class="aside-body">

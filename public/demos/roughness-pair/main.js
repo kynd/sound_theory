@@ -2,35 +2,44 @@ import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
 import { pairRoughness } from '../../lib/audio/roughness.js';
 import { SineBank } from '../../lib/audio/player.js';
 import { CurveView } from '../../lib/demo/RoughnessView.js';
-import { addRange, setRange, unwrap } from '../../lib/demo/controls.js';
+import { addChoice, addRange, setRange, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
-// Two sine waves, the upper one 0 to 300 Hz above the lower, over the curve of how rough
-// they sound together.
-const SPAN = 300, POINTS = 300;
-let low = 440, gap = 15;
+// Two sine waves, the lower fixed at A4, the upper from a unison to a fifth above it, over
+// the curve of how rough they sound together. Under it, the piano's notes and, below them,
+// the simple ratios.
+const BASE = 440, MOST = 1.5, STEP = 0.001, POINTS = 500;
+const NOTES = ['A', 'A♯', 'B', 'C', 'C♯', 'D', 'D♯', 'E'];   // a semitone apart
+const RATIOS = [[1, 1], [6, 5], [5, 4], [4, 3], [3, 2]];
+let ratio = 1.01, heard = 'both';
 
-const pair = () => [{ frequency: low, amplitude: 0.5 }, { frequency: low + gap, amplitude: 0.5 }];
+const atOf = r => (r - 1) / (MOST - 1);
+const ratioAt = at => 1 + at * (MOST - 1);
+const pair = () => [['lower', BASE], ['upper', BASE * ratio]].map(([note, frequency]) =>
+    ({ frequency, amplitude: heard === 'both' || heard === note ? 0.5 : 0 }));
 const master = new MasterBus();
 const tones = new SineBank(pair()).connect(master.input);
 const view = new CurveView(document.getElementById('canvas'), {
-    at: gap / SPAN,
-    marks: [0, 50, 100, 150, 200, 250].map(hz => ({ at: hz / SPAN, label: `${hz}` })).concat({ at: 1, label: 'Hz' }),
-    onChange: at => { gap = Math.round(at * SPAN); setRange(slider, gap); tones.set(pair()); },
+    at: atOf(ratio),
+    marks: [
+        ...NOTES.map((label, i) => ({ at: atOf(2 ** (i / 12)), label, row: 0 })),
+        ...RATIOS.map(([p, q]) => ({ at: atOf(p / q), label: `${p}:${q}`, row: 1 })),
+    ],
+    onChange: at => { ratio = Math.round(ratioAt(at) / STEP) * STEP; setRange(slider, ratio); tones.set(pair()); },
 });
+view.setCurve(Array.from({ length: POINTS + 1 }, (_, i) => pairRoughness(BASE, 1, BASE * ratioAt(i / POINTS), 1)));
 
-const drawCurve = () => view.setCurve(Array.from({ length: POINTS + 1 }, (_, i) => pairRoughness(low, 1, low + (i / POINTS) * SPAN, 1)));
-
-const controls = document.getElementById('controls');
+const controls = document.getElementById('controls'), play = document.getElementById('play');
+// One note alone, or both; choosing one also starts the sound.
+addChoice(controls, {
+    options: [{ value: 'lower', label: 'Lower' }, { value: 'both', label: 'Both' }, { value: 'upper', label: 'Upper' }],
+    value: heard,
+    onChange: v => { heard = v; tones.set(pair()); if (!tones.playing) play.click(); },
+});
 const slider = addRange(controls, {
-    label: 'Gap', min: 0, max: SPAN, step: 1, value: gap, unit: 'Hz',
-    onChange: v => { gap = v; view.setAt(gap / SPAN); tones.set(pair()); },
-});
-addRange(controls, {
-    label: 'Lower', min: 110, max: 1760, step: 1, value: low, unit: 'Hz', scale: 'log',
-    onChange: v => { low = v; drawCurve(); tones.set(pair()); },
+    label: 'Ratio', min: 1, max: MOST, step: STEP, value: ratio,
+    onChange: v => { ratio = v; view.setAt(atOf(ratio)); tones.set(pair()); },
 });
 unwrap(controls);
 
-drawCurve();
-wirePlayButton(document.getElementById('play'), tones, startAudio);
+wirePlayButton(play, tones, startAudio);

@@ -36,7 +36,7 @@ In the demo, each beat plays one triad as a triplet, climbing through the triads
 
 デモでは、1拍ごとにひとつのトライアドを3連符で弾き、トライアドをたどって上ってから下りてきます。それぞれの拍の下のラベルは、和音のルートから数えたトライアドのルートを示します。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=triad-pairs&key" title="Triad pairs" allow="autoplay" loading="lazy" style="height: 512px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=triad-pairs&key" title="Triad pairs" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 <aside>
   <div class="aside-body">

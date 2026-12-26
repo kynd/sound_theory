@@ -3,7 +3,7 @@ import { INSTRUMENTS, SYNTH_ENGINES, SynthEngine, createInstrument } from '../..
 import { EffectChain } from '../../lib/audio/effects.js';
 import { Keyboard } from '../../lib/demo/Keyboard.js';
 import { Scope } from '../../lib/demo/Scope.js';
-import { addSelect, addEngineControls, addEffectControls, unwrap } from '../../lib/demo/controls.js';
+import { addChoice, addSelect, addEngineControls, addEffectControls, unwrap } from '../../lib/demo/controls.js';
 
 // What to offer: ?engine= names one synth engine or several (comma-separated, offered
 // in a select) with sliders for their parameters; ?presets offers the instrument
@@ -69,17 +69,16 @@ if (params.has('presets')) {
     });
 }
 unwrap(soundControls);
-if (!effectIds.length) document.getElementById('effects-divider').remove();
 const effectControls = document.getElementById('effect-controls');
 addEffectControls(effectControls, effects, { collapsed: effectIds.length > 2 });
 unwrap(effectControls);
 
-document.querySelectorAll('[data-mode]').forEach(button => {
-    button.addEventListener('click', () => {
-        scope.mode = button.dataset.mode;
-        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b === button));
-    });
+const modeControls = document.getElementById('mode-controls');
+addChoice(modeControls, {
+    options: [{ value: 'wave', label: 'Wave' }, { value: 'spectrum', label: 'Spectrum' }], value: scope.mode,
+    onChange: mode => { scope.mode = mode; },
 });
+unwrap(modeControls);
 
 if (engineIds.length) useEngine(engineIds[0]);
 else use(createInstrument('guitar'));

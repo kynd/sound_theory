@@ -1,0 +1,156 @@
+---
+// The Release Plan page: the order the pages go out in, where each stands, and what to post.
+// Made on every load from the pages, release/plan.json, and release/state.json (see
+// docs/release.md). It stays in this repo. The docs entry of the same slug puts it in the sidebar.
+import { getCollection } from 'astro:content';
+import DocLayout from '../layouts/DocLayout.astro';
+import PostIdeas from '../components/PostIdeas.astro';
+import { firstOf, linksIn, loadPages, loadPlan, loadSections, loadState, pagesOf, reviewOf, sectionsOf, statusOf, topStatusOf, waitingLinks } from '../../scripts/release/lib.mjs';
+
+const { data } = (await getCollection('docs')).find(d => d.slug === 'release-plan')!;
+const pages = loadPages(), plan = loadPlan(), state = loadState(), waiting = waitingLinks(state);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const title = (slug: string) => pages.get(slug)?.en ?? slug;
+
+const row = (page: any) => {
+  const at = plan.findIndex((p: any) => p.slug === page.slug), post = plan[at], out = state.pages[page.slug];
+  const links = [...new Set(linksIn(page.text).map(l => l.slug))]
+    .filter(slug => slug !== page.slug && pages.get(slug)?.kind === 'page' && !state.pages[slug]);
+  const status = statusOf(page, state), review = reviewOf(page, state);
+  // Two labels while a page still has choices or needs a section; otherwise the status says it all.
+  const labels = [status, ...(!review.done && ['choices', 'draft'].includes(status.id) ? [{ id: 'review', label: review.label }] : [])];
+  return { page, post, order: at < 0 ? null : at + 1, status, labels, links: out ? out.held : links,
+    out: Boolean(out), waited: waiting.get(page.slug) ?? [], section: pages.get('sound-theory') && [...pages.values()].find(p => p.file === `${page.section}/index.md`) };
+};
+// The top pages, of the series and of each category: they go out with their first page.
+const posts = loadSections();
+const top = (page: any) => {
+  const status = topStatusOf(page, pages, plan, state);
+  return { page, post: posts.find((p: any) => p.slug === page.slug), order: 'Top', status, labels: [status], links: [], waited: [], out: ['released', 'ported'].includes(status.id),
+    section: { en: page.kind === 'series' ? 'Top page of the series' : 'Category top page' } };
+};
+const tops = [pages.get('sound-theory'), ...sectionsOf(pages).filter((p: any) => pagesOf(pages, p.section).some((q: any) => plan.some((r: any) => r.slug === q.slug)))].map(top);
+const topsWith = (slug: string) => tops.filter((t: any) => firstOf(t.page, pages, plan)?.slug === slug);
+const planned = plan.map((p: any) => row(pages.get(p.slug)));
+const next = planned.filter((r: any) => !r.out).slice(0, 5), upcoming = new Set(next.map((r: any) => r.page.slug));
+const sections = sectionsOf(pages).map((section: any) => ({ section, rows: pagesOf(pages, section.section).filter((p: any) => p.kind === 'page').map(row) }))
+  .filter((s: any) => s.rows.length);
+const COUNTS = [['released', 'released'], ['ported', 'ported'], ['ready', 'ready'], ['review', 'to review'], ['choices', 'with [ALT]s to choose'], ['draft', 'in Working Draft']];
+const all = [...tops, ...sections.flatMap((s: any) => s.rows)];
+const count = (id: string) => all.filter((r: any) => r.labels.some((l: any) => l.id === id || (id === 'released' && l.id === 'changed'))).length;
+const waits = [...waiting].filter(([slug]) => pages.get(slug)?.kind === 'page');
+const groups = [
+  { id: 'contents', name: 'Contents', parts: [{ name: '', rows: tops.slice(0, 1) }, ...sections.map((s: any) => ({ name: s.section.title, rows: [...tops.filter((t: any) => t.page === s.section), ...s.rows] }))] },
+  { id: 'order', name: 'Release order', parts: [{ name: '', rows: planned.flatMap((r: any) => [...topsWith(r.page.slug), r]) }] },
+];
+---
+
+<DocLayout title={data.title} slug="release-plan" filePath="sound-theory/release-plan">
+  <h1 class="page-title"><span class="title-en">Release Plan</span><span class="title-ja">公開計画</span></h1>
+
+  <p class="plan-counts">
+    {COUNTS.map(([id, words]) => <span><b>{count(id)}</b> {words}</span>)}
+  </p>
+
+  <h1>Next 5</h1>
+  <ol class="plan-next">
+    {next.map(({ page, post, order, labels, section, links }: any) => (
+      <li>
+        <div class="plan-head">
+          <span class="plan-number">{order}</span>
+          <a href={`${base}/${page.slug}`}>{page.title}</a>
+          <span class="plan-labels">{labels.map((l: any) => <span class={`plan-status ${l.id}`}>{l.label}</span>)}</span>
+        </div>
+        <p class="plan-meta">{section?.en}{links.length > 0 && ` · links to hold: ${links.map(title).join(', ')}`}</p>
+        <PostIdeas post={post} />
+        {topsWith(page.slug).filter((t: any) => !t.out).map((t: any) => (
+          <div class="plan-with">
+            <span>With it: <a href={`${base}/${t.page.slug}`}>{t.page.title}</a></span>
+            <span class={`plan-status ${t.status.id}`}>{t.status.label}</span>
+          </div>
+        ))}
+      </li>
+    ))}
+  </ol>
+
+  <h1>All pages</h1>
+  <div class="plan-tabs" role="tablist">
+    {groups.map(({ id, name }, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-tab={id}>{name}</button>)}
+  </div>
+  {groups.map(({ id, parts }, i) => (
+    <div class="plan-list" id={`plan-${id}`} hidden={i > 0}>
+      {parts.map(({ name, rows }: any) => (
+        <>
+          {name && <h2>{name}</h2>}
+          {rows.map(({ page, post, order, status, labels, section, links, out, waited }: any) => (
+            <details class:list={{ upcoming: upcoming.has(page.slug) }}>
+              <summary>
+                <span class="plan-number">{order ?? '–'}</span>
+                <span class="plan-title">{page.title}{id === 'order' && <small>{section?.en}</small>}</span>
+                <span class="plan-labels">{labels.map((l: any) => <span class={`plan-status ${l.id}`}>{l.label}</span>)}</span>
+              </summary>
+              <div class="plan-body">
+                <p class="plan-meta">
+                  <a href={`${base}/${page.slug}`}>Open the page</a>
+                  {status.detail && ` · ${status.detail}`}
+                  {links.length > 0 && ` · ${out ? 'links held' : 'links to hold'}: ${links.map(title).join(', ')}`}
+                  {waited.length > 0 && ` · will be linked from: ${waited.map(title).join(', ')}`}
+                </p>
+                {post && <PostIdeas post={post} />}
+              </div>
+            </details>
+          ))}
+        </>
+      ))}
+    </div>
+  ))}
+
+  <h1>Links waiting</h1>
+  {waits.length === 0
+    ? <p>None yet. When a published page mentions one that is not out, the link is held here and put back when that page is ported.</p>
+    : <ul>{waits.map(([slug, from]) => <li><b>{title(slug)}</b>, mentioned on {from.map(title).join(', ')}</li>)}</ul>}
+</DocLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+  tabs.forEach(tab => tab.addEventListener('click', () => tabs.forEach(t => {
+    t.setAttribute('aria-selected', String(t === tab));
+    document.getElementById(`plan-${t.dataset.tab}`)!.hidden = t !== tab;
+  })));
+</script>
+
+<style>
+  .plan-counts { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+  .plan-counts b { font-size: 1.5rem; margin-right: 0.15rem; }
+  .plan-next { list-style: none; padding: 0; margin: 0; }
+  .plan-next li { padding: 0; margin: 0 0 2rem; }
+  .plan-head, summary { display: flex; align-items: baseline; gap: 0.75rem; }
+  .plan-head a, .plan-title { flex: 1; min-width: 0; }
+  .plan-title small { display: block; color: var(--fg-muted); font-size: 0.8rem; }
+  .plan-number { flex: 0 0 1.75rem; text-align: right; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+  .plan-labels { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem; }
+  .plan-with { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 0.75rem 0 0 2.5rem; font-size: 0.875rem; }
+  .plan-status { flex: none; font-size: 0.75rem; line-height: 1.6; padding: 0 0.6rem; border-radius: 1rem; background: #eeeeee; color: #343434; white-space: nowrap; }
+  .plan-status.released { background: #343434; color: #ffffff; }
+  .plan-status.changed, .plan-status.ported { background: #cfdcf7; }
+  .plan-status.ready { background: #cdebd3; }
+  .plan-status.choices { background: #fbe9b3; }
+  .plan-status.review { background: #f8d9d0; }
+  .plan-meta { margin: 0.35rem 0 0.35rem 2.5rem; font-size: 0.8rem; color: var(--fg-muted); }
+  button { font: inherit; font-size: 0.8rem; line-height: 1.5rem; padding: 0.15rem 0.85rem; border: 0; border-radius: 1rem; background: #eeeeee; color: inherit; cursor: pointer; }
+  button:hover { background: #e0e0e0; }
+  .plan-tabs { display: flex; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+  .plan-tabs [aria-selected='true'] { background: #343434; color: #ffffff; }
+  .plan-list details { border: 0; margin: 0; padding: 0; }
+  .plan-list summary { list-style: none; cursor: pointer; padding: 0.35rem 0; font-weight: 400; }
+  summary::-webkit-details-marker { display: none; }
+  .upcoming .plan-number { color: inherit; font-weight: 700; }
+  .upcoming .plan-title { font-weight: 700; }
+  .plan-body { padding-bottom: 1rem; }
+  @media (max-width: 645px) {
+    .plan-head, summary { gap: 0.5rem; }
+    .plan-number { flex-basis: 1.4rem; }
+    .plan-meta, .plan-with { margin-left: 0; }
+    .plan-labels { flex-direction: column; align-items: flex-end; }
+  }
+</style>

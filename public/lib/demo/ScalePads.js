@@ -10,8 +10,8 @@ const pcOf = name => ((parseNote(name).semitones % 12) + 12) % 12;
 /**
  * Square pads for improvising on a scale: one octave of the scale per row, low to high
  * from the bottom row, so every pad is a note of the scale and the root starts each row,
- * under the scale's name. Several scales are stacked, the first on top. Played pads turn
- * pink, and pads of the sounding chord can be lit in yellow (`setLit`). Played with a pointer (several at once; a drag in any direction glides from pad
+ * under the scale's name. Several scales are stacked, the first on top. Played pads take
+ * the primary color, and pads of the sounding chord the secondary (`setLit`). Played with a pointer (several at once; a drag in any direction glides from pad
  * to pad, across the gaps and from one scale to another) or the computer keyboard (see
  * KEY_ROWS). It only reports notes as MIDI numbers through `onNoteOn` and `onNoteOff`; a
  * note held on two pads sounds once and stops when the last lets go.

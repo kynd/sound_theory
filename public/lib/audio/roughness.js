@@ -14,11 +14,12 @@ export function pairRoughness(f1, a1, f2, a2) {
 /**
  * The partials of a tone on `frequency`: `count` of them, each 0.88 as strong as the last.
  * `octave` stretches them: 2 gives true harmonics, 2.1 puts the second partial at 2.1
- * times the first, and the others in proportion.
+ * times the first, and the others in proportion. `ratios`, a list of multiples, sets the
+ * partials instead, for a bar or a bell (as many as it has, at most `count`).
  */
-export function tonePartials(frequency, { count = 6, falloff = 0.88, octave = 2 } = {}) {
-    return Array.from({ length: count }, (_, i) => ({
-        frequency: frequency * Math.pow(octave, Math.log2(i + 1)),
+export function tonePartials(frequency, { count = 6, falloff = 0.88, octave = 2, ratios = null } = {}) {
+    return Array.from({ length: Math.min(count, ratios?.length ?? count) }, (_, i) => ({
+        frequency: frequency * (ratios ? ratios[i] : Math.pow(octave, Math.log2(i + 1))),
         amplitude: Math.pow(falloff, i),
     }));
 }

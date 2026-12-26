@@ -3,10 +3,12 @@ import { COLORS } from './colors.js';
 
 const INSET = 32;   // px from the edges, on the 16px grid
 
+const GAP = 2;      // px between slices
+
 /**
- * Draws a recording as its waveform, a red line across the plot (the lowest and
- * highest sample under each pixel), cut into `slices` equal parts. The slice that is
- * sounding is filled yellow behind the wave, and butter when it plays backward.
+ * Draws a recording as its waveform in black (the lowest and highest sample under each
+ * pixel) over `slices` equal wells. The well of the slice that is sounding takes the primary
+ * color, or the secondary when it plays backward.
  */
 export class SampleView {
     /** @param {HTMLCanvasElement} canvas  inside a `.canvas-wrap`. */
@@ -69,14 +71,16 @@ export class SampleView {
         if (!this.buffer?.loaded) return;
         const left = INSET, width = Math.max(1, Math.floor(w - 2 * INSET));
         const top = INSET, height = h - 2 * INSET, mid = top + height / 2;
-        const scale = height * 0.35;   // the wave at 70% of the height, so the slice shows around it
-        if (this.slice >= 0) {
-            const sw = width / this.slices;
-            ctx.fillStyle = this.reversed ? COLORS.butter : COLORS.yellow;
-            ctx.fillRect(left + this.slice * sw, top, sw, height);
+        const scale = height * 0.4;   // the wave at 80% of the height, so the slice shows around it
+        const step = (width + GAP) / this.slices;
+        for (let i = 0; i < this.slices; i++) {
+            ctx.fillStyle = i !== this.slice ? COLORS.well : this.reversed ? COLORS.secondary : COLORS.primary;
+            ctx.beginPath();
+            ctx.roundRect(left + i * step, top, step - GAP, height, 6);
+            ctx.fill();
         }
         if (!this._peaks || this._peaks.length !== width) this._peaks = this._measure(width);
-        ctx.strokeStyle = COLORS.red;
+        ctx.strokeStyle = COLORS.ink;
         ctx.lineWidth = 1;
         ctx.beginPath();
         this._peaks.forEach(([lo, hi], x) => {

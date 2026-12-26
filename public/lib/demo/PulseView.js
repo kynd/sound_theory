@@ -3,15 +3,15 @@ import { COLORS } from './colors.js';
 
 const GRID = 16;           // the demos' base grid
 const INSET = 2 * GRID;    // space around the drawing
-const TRACK = 16;          // thickness of the white track
-const DOT = 14;            // radius of a full hit
-const SPACING = 4 * GRID;  // distance between beats
+const TRACK = 2 * GRID;    // thickness of the track
+const DOT = 2 * GRID;      // radius of a full hit
+const SPACING = 6 * GRID;  // distance between beats
 
 /**
- * Draws a pulse as a line of beats scrolling from right to left along a white track,
- * one beat every SPACING pixels. Each beat sounds as it reaches the middle and turns red
+ * Draws a pulse as a line of beats scrolling from right to left along a track,
+ * one beat every SPACING pixels. Each beat sounds as it reaches the middle and lights up
  * for the first half of its beat; then it moves on and leaves at the left. The faster
- * the tempo, the faster the beats move. A beat is a yellow dot whose size follows its
+ * the tempo, the faster the beats move. A beat is a dot whose size follows its
  * velocity.
  *
  * Driven by the audio clock rather than by when callbacks happen to run: `addBeat` takes
@@ -110,7 +110,7 @@ export class PulseView {
 
         const left = INSET, right = w - INSET;
         const cx = w / 2, cy = h / 2;
-        ctx.fillStyle = COLORS.white;
+        ctx.fillStyle = COLORS.well;
         ctx.fillRect(left, cy - TRACK / 2, right - left, TRACK);
 
         // Beats enter and leave at the ends of the track.
@@ -128,7 +128,7 @@ export class PulseView {
             const x = cx + (j - pos) * SPACING;
             const v = Math.min(1, this._velocity(j));
             const since = pos - j;
-            ctx.fillStyle = playing && since >= 0 && since < 0.5 ? COLORS.red : COLORS.yellow;
+            ctx.fillStyle = playing && since >= 0 && since < 0.5 ? COLORS.primaryLit : COLORS.primary;
             ctx.beginPath();
             ctx.arc(x, cy, DOT * (0.4 + 0.6 * v), 0, 2 * Math.PI);
             ctx.fill();

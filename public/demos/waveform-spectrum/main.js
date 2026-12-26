@@ -1,5 +1,5 @@
 import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
-import { INSTRUMENTS, createInstrument } from '../../lib/audio/instruments.js';
+import { INSTRUMENTS, MODELED_INSTRUMENTS, createInstrument } from '../../lib/audio/instruments.js';
 import { Keyboard } from '../../lib/demo/Keyboard.js';
 import { Scope } from '../../lib/demo/Scope.js';
 import { addSelect, addRange, unwrap } from '../../lib/demo/controls.js';
@@ -34,15 +34,15 @@ async function useInstrument(id) {
     }
 }
 
-// Recorded and synthesized instruments, and noise: sounds whose spectra are worth
-// comparing. The plain waveforms have their own demos on the page.
-const GROUPS = ['Sampled', 'Drums', 'Noise'];
+// A few sounds whose spectra are worth comparing: recorded instruments, a voice and a
+// bell from the sound models, drums, and noise. The plain waveforms have their own demos.
+const IDS = ['piano', 'guitar', 'violin', 'trumpet', 'flute', 'clarinet', 'voice', 'bell', 'drums', 'white-noise', 'pink-noise'];
+const PRESETS = IDS.map(id => [...INSTRUMENTS, ...MODELED_INSTRUMENTS].find(d => d.id === id));
 const soundControls = document.getElementById('sound-controls');
 addSelect(soundControls, {
     label: 'Preset',
-    options: INSTRUMENTS.filter(d => GROUPS.includes(d.group))
-        .map(({ id, label, group }) => ({ value: id, label, group })),
-    value: 'piano',
+    options: PRESETS.map(({ id, label }) => ({ value: id, label })),
+    value: IDS[0],
     onChange: useInstrument,
 });
 addRange(soundControls, {
@@ -52,4 +52,4 @@ addRange(soundControls, {
 
 unwrap(soundControls);
 
-useInstrument('piano');
+useInstrument(IDS[0]);

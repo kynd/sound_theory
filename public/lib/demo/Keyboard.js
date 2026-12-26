@@ -87,7 +87,7 @@ export class Keyboard {
 
     /**
      * Lights keys for notes played from elsewhere (a chord from a progression), in the
-     * same yellow as pressed keys, or none with an empty list. Keys outside the range
+     * secondary color, or none with an empty list. Keys outside the range
      * are ignored.
      */
     setLit(midis) {
@@ -97,7 +97,7 @@ export class Keyboard {
 
     /**
      * Marks keys for notes the user is playing, here or on another input (ScalePads), in
-     * pink, so they stand apart from the yellow of a backing's chord (setLit).
+     * the primary color, so they stand apart from a backing's chord (setLit).
      */
     setPlayed(midis) {
         this._played = new Set(midis);

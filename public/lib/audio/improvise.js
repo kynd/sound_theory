@@ -60,7 +60,8 @@ const LOOP_EARLY = 0.4;         // how often a pass of a loop starts half a beat
  * beat, or with a pickup into the second. A chord is a bar of four beats, or half of one (a
  * phrase never ends in those); one that lasts longer is given bar by bar. `low` and `high` are where the line turns back
  * (approach notes may go a little past them), and `floor` the lowest note it may have at all,
- * to leave room for chords under it.
+ * to leave room for chords under it. The last chord may be a bar with two: `then` is the one
+ * that takes over on its third beat, where the phrase ends.
  *
  * A chord may also have `cells`: short written figures (MIDI notes in eighths, played in
  * whichever octave is near) that the line works in, on a beat, when they fit: from the
@@ -68,7 +69,7 @@ const LOOP_EARLY = 0.4;         // how often a pass of a loop starts half a beat
  * class every line must have (the note a bebop scale adds, say).
  */
 export function improviseLine(chords, range = {}) {
-    return improviseAbove(chords, range).line;
+    return withDynamics(improviseAbove(chords, range).line);
 }
 
 /**
@@ -83,9 +84,46 @@ export function improviseLoop(chords, range = {}) {
     let from = {};
     return () => {
         const { line, last, held } = improviseAbove(chords, { loop: true, ...range, ...from });
+        // A first note held over from the pass before has had its accent already.
+        const begun = from.held > 0;
         from = { last, held };
-        return line;
+        return withDynamics(line, { begun });
     };
+}
+
+/**
+ * A melody (`[{ midi, beats }]`, rests included) with a loudness (`velocity`) for each note, as a
+ * player would lean on some and pass over others. A rest of a beat or more parts two phrases.
+ * Each starts strongly, or now and then softly, swells a little toward its middle, and ends
+ * strongly or fades. Jumps, the highest note, and long notes get a light accent, notes inside a
+ * triplet less, and every note a little chance. With `begun` the first phrase is already under way.
+ */
+export function withDynamics(melody, { begun = false } = {}) {
+    const phrases = [[]];
+    melody.forEach((note, i) => {
+        if (note.midi !== null) phrases.at(-1).push(i);
+        else if (note.beats > 1 - 1e-6 && phrases.at(-1).length) phrases.push([]);
+    });
+    const velocity = new Map();
+    phrases.filter(phrase => phrase.length).forEach((phrase, p) => {
+        const first = begun && p === 0 ? 0 : chance(0.7) ? 0.13 : -0.07;
+        const last = phrase.length < 3 ? 0 : chance(0.5) ? 0.1 : -0.15;
+        const top = Math.max(...phrase.map(i => melody[i].midi));
+        let topped = false;
+        phrase.forEach((i, k) => {
+            const { midi, beats } = melody[i], leap = k ? Math.abs(midi - melody[phrase[k - 1]].midi) : 0;
+            let v = 0.7 + 0.06 * Math.sin(Math.PI * k / Math.max(1, phrase.length - 1)) + (Math.random() + Math.random() - 1) * 0.07;
+            if (k === 0) v += first;
+            else if (k === phrase.length - 1) v += last;
+            else if (last < 0 && k === phrase.length - 2) v += last / 2;
+            if (leap >= 5) v += 0.08;
+            if (midi === top && !topped && k > 0) { v += 0.05; topped = true; }
+            if (beats >= 1) v += 0.04;
+            else if (beats < 0.4) v -= 0.04;
+            velocity.set(i, Math.round(Math.min(1, Math.max(0.45, v)) * 100) / 100);
+        });
+    });
+    return melody.map((note, i) => (velocity.has(i) ? { ...note, velocity: velocity.get(i) } : note));
 }
 
 /** `improvise`, rolled again until no note is below `floor` and one is `include`, if given (most lines pass the first time). */
@@ -222,14 +260,14 @@ function improvise(chords, { loop = false, low = LOW, high = HIGH, last = low + 
             beat: chance(0.8) ? 2 : 3,
             hold: pick([BEAT, BEAT + EIGHTH]), drop: pick([1, 1, 2]),
         };
-        const at = start + shape.beat * BEAT;
+        const at = start + shape.beat * BEAT, under = chord.then ?? chord;
         fill(chord, at - BEAT);
-        const target = nearest(chord.guides[shape.guide]);
-        approach(chord, target, at, shape.kind === 'turn' ? 'turn' : 'enclosure');
+        const target = nearest(under.guides[shape.guide]);
+        approach(under, target, at, shape.kind === 'turn' ? 'turn' : 'enclosure');
         if (shape.kind === 'bebop') {
             add(target, EIGHTH);
             let drop = target;
-            for (let i = 0; i === 0 || (i < shape.drop && drop > low); i++) drop = neighbor(drop, -1, chord.tones);
+            for (let i = 0; i === 0 || (i < shape.drop && drop > low); i++) drop = neighbor(drop, -1, under.tones);
             add(drop, EIGHTH, { gate: 0.5 });
         } else {
             // From beat 4 there is room for one beat only.
