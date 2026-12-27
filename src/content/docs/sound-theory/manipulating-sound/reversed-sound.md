@@ -2,9 +2,9 @@
 title: "Reverse 逆再生"
 slug: reversed-sound
 ---
-Playing a recording backward takes no skill at all, yet it gives sounds that no instrument can make. The Beatles used it for the guitar solo in "I'm Only Sleeping" (1966), and a reversed cymbal that swells into the next section is still common in pop and electronic music. It also shows how much we rely on the direction of time to recognize a sound.
+Playing a recording backward takes no skill at all, yet it gives sounds that no instrument can make. The Beatles used it for the guitar solo in "I'm Only Sleeping", and a reversed cymbal that swells into the next section is still common in pop and electronic music. It also shows how much we rely on the direction of time to recognize a sound.
 
-録音を逆から再生するのに、特別な技術は要りません。それでも、どんな楽器にも出せない音が生まれます。ビートルズは「I'm Only Sleeping」（1966年）のギター・ソロに使いました。逆再生したシンバルが膨らんで次の場面へつながる音は、今もポップスや電子音楽でよく聞かれます。逆再生は、私たちが音を聞き分けるのに、時間の向きをどれほど頼りにしているかも教えてくれます。
+録音を逆から再生するのに、特別な技術は要りません。それでも、どんな楽器にも出せない音が生まれます。ビートルズは「I'm Only Sleeping」のギター・ソロに使いました。逆再生したシンバルが膨らんで次の場面へつながる音は、今もポップスや電子音楽でよく聞かれます。逆再生は、私たちが音を聞き分けるのに、時間の向きをどれほど頼りにしているかも教えてくれます。
 
 Most sounds around us start fast and end slowly: a string is struck and then fades. Played backward, the fade comes first. The sound grows from nothing, rushes toward the attack, and stops. It contains the same frequencies as before, but no physical object behaves this way, so we stop hearing a cause.
 

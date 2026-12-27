@@ -2,7 +2,7 @@
   "reviewed": {
     "sound-theory": {
       "date": "2026-12-26",
-      "source": "0d3d105164a983c1"
+      "source": "82d8fd4195d09f40"
     },
     "sound-and-timbre": {
       "date": "2026-12-26",
@@ -27,6 +27,22 @@
     "syncopation": {
       "date": "2026-12-26",
       "source": "ed2fcee0767d7218"
+    },
+    "chords": {
+      "date": "2026-12-26",
+      "source": "448e256983871d91"
+    },
+    "synthesizers-and-instruments": {
+      "date": "2026-12-26",
+      "source": "83aafc537e8190df"
+    },
+    "waveforms": {
+      "date": "2026-12-27",
+      "source": "1715d462a76a928f"
+    },
+    "diatonic-chords": {
+      "date": "2026-12-27",
+      "source": "e3f8f543970128e7"
     }
   },
   "pages": {},

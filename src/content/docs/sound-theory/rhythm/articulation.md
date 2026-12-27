@@ -17,9 +17,9 @@ Legato links notes smoothly, without gaps. Staccato shortens them, leaving space
 
 レガートは音を切らずになめらかにつなぎ、スタッカートは音を短く切って、そのあいだに間を作ります。アクセントは一部の音をほかより大きくし、その位置がフレーズの形を左右します。強拍を強調すると、旋律は力強く、行進曲のように聞こえます。強弱はフレーズ全体を形づくります。たとえば、クレッシェンドで頂点に向かって盛り上げ、デクレッシェンドでその後に力を抜くと、歌い手が息づかいで自然にフレーズを形づくるような表現になります。
 
-The demo plays the opening of Beethoven's "[Ode to Joy](https://www.youtube.com/watch?v=fzyO3fLV5O0)" (1824) in four ways, using the same notes each time. The **Accents** version emphasizes beats 1 and 3, while **Swell** builds toward the middle of the phrase, then fades. In the piano roll, each note is drawn to reflect its duration and volume.
+The demo plays the opening of Beethoven's "[Ode to Joy](https://www.youtube.com/watch?v=fzyO3fLV5O0)" in four ways, using the same notes each time. The **Accents** version emphasizes beats 1 and 3, while **Swell** builds toward the middle of the phrase, then fades. In the piano roll, each note is drawn to reflect its duration and volume.
 
-デモでは、ベートーヴェンの「[Ode to Joy](https://www.youtube.com/watch?v=fzyO3fLV5O0)」（1824年）の冒頭を、同じ音で4通りに聴けます。**Accents**は1拍目と3拍目を強調し、**Swell**はフレーズの中ほどに向かって大きくなったあと、小さくなります。ピアノロールでは、音符の長さと太さが、それぞれ実際の音の長さと音量を表します。
+デモでは、ベートーヴェンの「[Ode to Joy](https://www.youtube.com/watch?v=fzyO3fLV5O0)」の冒頭を、同じ音で4通りに聴けます。**Accents**は1拍目と3拍目を強調し、**Swell**はフレーズの中ほどに向かって大きくなったあと、小さくなります。ピアノロールでは、音符の長さと太さが、それぞれ実際の音の長さと音量を表します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=articulation&example=ode-legato,ode-staccato,ode-accents,ode-swell&key" title="Length and loudness" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 

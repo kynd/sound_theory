@@ -67,9 +67,9 @@ A common jazz blues adds a ii–V before each landmark. Bar 4 becomes Gm7–C7, 
 
 よくあるジャズ・ブルースは、それぞれの目印の前にii–Vを加えます。4小節目はGm7–C7となり、F7へ向かうii–Vになります。6小節目にはF♯dim7が加わり、F7からCへと上っていく経過和音になります。8小節目にはDm7のドミナントであるA7が加わり、9〜10小節目はV–IVの代わりにii–VのDm7–G7になります。最後の2小節は、冒頭へ戻るターンアラウンド、C7–A7–Dm7–G7になります。
 
-Charlie Parker ("Bird") went further in "[Blues for Alice](https://www.youtube.com/watch?v=G7USMqAH8qk)" (1951), whose changes are known as the Bird blues. It starts on a major seventh chord and falls through a chain of ii–Vs: Bm7♭5–E7 to Am7, D7, then Gm7–C7 into F7 in bar 5. From bar 6, another chain falls by half steps, Fm7–B♭7, Em7–A7, E♭m7–A♭7, landing on the ii–V in bars 9 and 10. There is hardly a bar of plain I, IV, or V left, yet it is still a blues: the landmarks arrive on time, and a melody over it still bends toward the blue notes.
+Charlie Parker ("Bird") went further in "[Blues for Alice](https://www.youtube.com/watch?v=G7USMqAH8qk)", whose changes are known as the Bird blues. It starts on a major seventh chord and falls through a chain of ii–Vs: Bm7♭5–E7 to Am7, D7, then Gm7–C7 into F7 in bar 5. From bar 6, another chain falls by half steps, Fm7–B♭7, Em7–A7, E♭m7–A♭7, landing on the ii–V in bars 9 and 10. There is hardly a bar of plain I, IV, or V left, yet it is still a blues: the landmarks arrive on time, and a melody over it still bends toward the blue notes.
 
-チャーリー・パーカー（「バード」）は「[Blues for Alice](https://www.youtube.com/watch?v=G7USMqAH8qk)」（1951年）でさらに先へ進み、そのコード進行はバード・ブルースとして知られています。メジャー・セブンスの和音で始まり、ii–Vの連鎖で下っていきます。Bm7♭5–E7からAm7、D7へ、そしてGm7–C7から5小節目のF7へ。6小節目からは別の連鎖がFm7–B♭7、Em7–A7、E♭m7–A♭7と半音ずつ下り、9〜10小節目のii–Vにたどり着きます。ただのI、IV、Vの小節はほとんど残っていませんが、それでもブルースです。目印は時間どおりに現れ、その上のメロディは今もブルー・ノートへと揺れます。
+チャーリー・パーカー（「バード」）は「[Blues for Alice](https://www.youtube.com/watch?v=G7USMqAH8qk)」でさらに先へ進み、そのコード進行はバード・ブルースとして知られています。メジャー・セブンスの和音で始まり、ii–Vの連鎖で下っていきます。Bm7♭5–E7からAm7、D7へ、そしてGm7–C7から5小節目のF7へ。6小節目からは別の連鎖がFm7–B♭7、Em7–A7、E♭m7–A♭7と半音ずつ下り、9〜10小節目のii–Vにたどり着きます。ただのI、IV、Vの小節はほとんど残っていませんが、それでもブルースです。目印は時間どおりに現れ、その上のメロディは今もブルー・ノートへと揺れます。
 
 The Roman numerals in the demo follow [Tension and Resolution](/tension-and-resolution): V7/ii is the dominant of ii, and ii7/IV the ii of a ii–V that leads to IV.
 

@@ -18,7 +18,6 @@ Moving a chord's lowest note to the top creates an inversion (see [Diatonic Chor
 和音の最低音を最上声に移すと、転回形になります（[ダイアトニック・コード](/diatonic-chords)を参照）。Cメジャーは、基本形ではC、E、G、第1転回形ではE、G、C、第2転回形ではG、C、Eとなります。転回形は最低音によって名付けられるため、E、C、Gも第1転回形です。7の和音には、7度を最低音に置く第3転回形もあります。構成音が同じでも、ベース音が変わると和音の安定感は変化します。基本形は最も安定した響きで、転回形はより軽やかで、動きを感じさせます。
 
 <aside>
-  <span class="aside-icon">💡</span>
   <div class="aside-body">
     <p>Naming inversions by the lowest note is a convention. The order of the notes above the bass does not change the inversion's name, but it still affects the sound.</p>
     <p>最低音による転回形の呼び方はあくまで慣習です。ベースより上の音の並びは転回形の名称を変えませんが、響きには影響します。</p>
@@ -97,7 +96,6 @@ In the demo below, **Root position** plays every chord stacked on its root, and 
 # コード・シンボルを解釈する
 
 <aside>
-  <span class="aside-icon">💡</span>
   <div class="aside-body">
     <p>This section mentions some concepts that have not yet been fully explained. Follow the links to learn more about them.</p>
     <p>このセクションでは、まだ詳しく説明していない概念も取り上げます。詳しくはリンク先のページを読んでみてください。</p>

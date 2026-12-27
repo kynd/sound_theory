@@ -44,7 +44,6 @@ A bar free at both ends, such as a xylophone or glockenspiel bar, does not vibra
 木琴や鉄琴の音板のように両端が自由な棒は、長さを単純な分数に分けた部分ごとには振動しません。そのため、その倍音は基音の整数倍にはならず、均一な棒では基音周波数の約2.76倍、5.40倍、8.93倍に現れます。鐘やゴングも同様に、倍音は基音の整数倍にはなりません。マリンバでは、音板の裏側を削って最初の倍音が基音の4倍（2オクターブ）になるように調整します。木琴では、最初の倍音が基音の3倍（1オクターブと5度）になるように調整します。こうして、主な上音の周波数を基音の整数倍に近づけます。どの比がなめらかに聞こえるかは、楽器の倍音によって異なります。そのため、インドネシアのガムランのように金属製の旋律打楽器を中心とする音楽では、異なる音律が使われるのかもしれません。
 
 <aside>
-  <span class="aside-icon">💡</span>
   <div class="aside-body">
     <p class="aside-title"><strong>Overtones, harmonics, and the harmonic series</strong></p>
     <p>An <strong>overtone</strong> is any component above the fundamental frequency. A <strong>harmonic</strong> is a component at a whole-number multiple of the fundamental. The fundamental itself is the first harmonic. Overtones can be harmonic or inharmonic, so the first overtone is not necessarily the second harmonic. The <strong>harmonic series</strong> is the sequence of whole-number multiples: 1, 2, 3, 4, … times the fundamental.</p>

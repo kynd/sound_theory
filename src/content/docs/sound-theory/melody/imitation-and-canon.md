@@ -23,9 +23,9 @@ The demo plays a German folk tune sung as a round in Japan, "かえるの合唱"
 
 <div class="demo-wrap"><iframe src="/writing/demos/counterpoint/index.html?example=round&voices=marimba,string,vibraphone,harpsichord" title="A round on four instruments" allow="autoplay" loading="lazy" style="height: 304px"></iframe></div>
 
-Pachelbel's "[Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0)" works the same way. Three violins play the same part, two bars apart, over a bass line that repeats throughout, so any part of the melody fits with any other. In pop, "[God Only Knows](https://www.youtube.com/watch?v=NADx3-qRxek)" (The Beach Boys, 1966) ends with voices circling in a round.
+Pachelbel's "[Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0)" works the same way. Three violins play the same part, two bars apart, over a bass line that repeats throughout, so any part of the melody fits with any other. In pop, "[God Only Knows](https://www.youtube.com/watch?v=NADx3-qRxek)" (The Beach Boys) ends with voices circling in a round.
 
-パッヘルベルの「[Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0)」も同じ仕組みです。3つのヴァイオリンが同じパートを2小節ずつ遅れて弾き、その下で同じベースラインがずっと繰り返されるので、メロディのどの部分も、ほかの部分と合います。ポップスでは、ビーチ・ボーイズの「[God Only Knows](https://www.youtube.com/watch?v=NADx3-qRxek)」（1966年）が、輪唱のようにめぐる声で終わります。
+パッヘルベルの「[Canon in D](https://www.youtube.com/watch?v=lgh68Swuak0)」も同じ仕組みです。3つのヴァイオリンが同じパートを2小節ずつ遅れて弾き、その下で同じベースラインがずっと繰り返されるので、メロディのどの部分も、ほかの部分と合います。ポップスでは、ビーチ・ボーイズの「[God Only Knows](https://www.youtube.com/watch?v=NADx3-qRxek)」が、輪唱のようにめぐる声で終わります。
 
 # Transforming a Phrase
 # フレーズを変形する
@@ -81,9 +81,9 @@ Not every phrase allows this. This one was chosen by a small search program, fro
 
 どんなフレーズでもこうなるわけではありません。このフレーズは、4通りの組み合わせのどれでも、協和するか、不協和を通り過ぎるだけになるものを、小さな探索プログラムで選びました。作曲家は同じことを、耳と技術で行います。重ねたときのことを考えながら、フレーズを形づくるのです。
 
-J. S. Bach was the master of these puzzles. The "[Canon cancrizans](https://www.youtube.com/watch?v=29YwFjE2b1A)" (crab canon) from *The Musical Offering* (1747) is a single line played forward and backward at once. In "[Contrapunctus VII](https://www.youtube.com/watch?v=jOrfBgYRGeU)" from *The Art of Fugue*, the theme appears at three speeds, both upright and upside down.
+J. S. Bach was the master of these puzzles. The "[Canon cancrizans](https://www.youtube.com/watch?v=29YwFjE2b1A)" (crab canon) from *The Musical Offering* is a single line played forward and backward at once. In "[Contrapunctus VII](https://www.youtube.com/watch?v=jOrfBgYRGeU)" from *The Art of Fugue*, the theme appears at three speeds, both upright and upside down.
 
-こうしたパズルの達人が、J.S.バッハです。『The Musical Offering』（1747年）の「[Canon cancrizans](https://www.youtube.com/watch?v=29YwFjE2b1A)」（蟹のカノン）は、1本の線を前からと後ろから同時に演奏する曲です。『The Art of Fugue』の「[Contrapunctus VII](https://www.youtube.com/watch?v=jOrfBgYRGeU)」では、主題が3つの速さで、そのままの形と上下逆さの形の両方で現れます。
+こうしたパズルの達人が、J.S.バッハです。『The Musical Offering』の「[Canon cancrizans](https://www.youtube.com/watch?v=29YwFjE2b1A)」（蟹のカノン）は、1本の線を前からと後ろから同時に演奏する曲です。『The Art of Fugue』の「[Contrapunctus VII](https://www.youtube.com/watch?v=jOrfBgYRGeU)」では、主題が3つの速さで、そのままの形と上下逆さの形の両方で現れます。
 
 # In a Real Piece
 # 実際の曲では

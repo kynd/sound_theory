@@ -11,7 +11,6 @@ Making music, or even just making noise (there's no essential difference between
 音楽を奏でること、あるいはただ音を出すこと（この2つに本質的な違いはありません）は、喜びです。楽しく、心と体の両方を深く使う営みでもあります。私は優れたミュージシャンではありませんが、それは問題ではありません。自分で学び、ものを作る過程にこそ最大の喜びがあるので、何が起きても、音楽業界がどう変わっても、生涯にわたって楽しめると思います。
 
 <aside>
-  <span class="aside-icon">💡</span>
   <div class="aside-body">
     <p>I sometimes do sound design for presentations and demos, make music with friends, or help with their projects. My most widely heard work may be an alarm sound for Nest devices.</p>
     <p>ときどき、プレゼンやデモのサウンドデザインを手がけたり、友人と音楽を演奏したり、プロジェクトを手伝ったりしています。最も多くの人に聴かれた作品は、Nestデバイスのアラーム音かもしれません。</p>
@@ -31,7 +30,6 @@ This is not a textbook. It's a collection of things I know about and find intere
 これは教科書ではありません。音と音楽について、私が知っていることや面白いと感じることを集め、書き留めることで、それらをより深く理解し、整理しようとする試みです。扱うのは多岐にわたるテーマで、音高、音程、音階、和音、リズム、和声などの音楽理論から、音の物理や知覚、音の合成や加工まで雑多に含みます。それぞれのテーマにはインタラクティブなデモがあり、音程や音階を耳で確かめ、その背後にある波形を目で見ることができます。これが、ほかの人にとっても興味深いものになればと思います。
 
 <aside>
-  <span class="aside-icon">💡</span>
   <div class="aside-body">
     <p>I used many different methods to make the sounds in the demos, from synthesizing them to using recorded samples. The instrument samples include <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano</a> by Alexander Holm and <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a> by Nicholas Brosowsky (both <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</p>
     <p>デモの音は、音の合成から録音したサンプルまで、さまざまな方法で作りました。楽器のサンプルには、Alexander Holmの<a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano</a>と、Nicholas Brosowskyの<a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a>（いずれも<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>）を使っています。</p>

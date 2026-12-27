@@ -11,10 +11,9 @@ This page plays backing tracks in several styles. Each pattern is a simplified e
 このページでは、さまざまなスタイルの伴奏を再生できます。それぞれのパターンは、そのスタイルでよく見られる演奏法を簡略化した一例です。ジャンルには数えきれないほどのバリエーションがあり、境界も流動的です。ここでの目的は、こうした音楽的な語彙の違いに気づく手助けをすることであり、それぞれのパターンが特に優れている、あるいは代表的だと示すことではありません。実際、Tone.jsですぐに作れる音色を使っているため、家庭用キーボードのプリセットのように、少し安っぽく聞こえる例も多いかもしれません。
 
 <aside>
-  <span class="aside-icon">💡</span>
   <div class="aside-body">
-    <p>But a sound that seems like a "cheap keyboard preset" can define a genre. For example, the iconic riddim (the backing rhythm) in Wayne Smith's "<a href="https://www.youtube.com/watch?v=H_STPoI_eoM">Under Mi Sleng Teng</a>" (1985) came from a preset on a <a href="https://en.wikipedia.org/wiki/Casiotone_MT-40">Casio keyboard</a> and helped launch dancehall's digital era.</p>
-    <p>ただし、「安っぽいキーボードのプリセット」のような音が、ジャンルを特徴づけることもあります。たとえば、ウェイン・スミスの「<a href="https://www.youtube.com/watch?v=H_STPoI_eoM">Under Mi Sleng Teng</a>」（1985年）の伴奏のリズム、リディムは、<a href="https://ja.wikipedia.org/wiki/カシオトーン・MT-40">カシオのキーボード</a>のプリセットから生まれました。</p>
+    <p>But a sound that seems like a "cheap keyboard preset" can define a genre. For example, the iconic riddim (the backing rhythm) in Wayne Smith's "<a href="https://www.youtube.com/watch?v=H_STPoI_eoM">Under Mi Sleng Teng</a>" came from a preset on a <a href="https://en.wikipedia.org/wiki/Casiotone_MT-40">Casio keyboard</a> and helped launch dancehall's digital era.</p>
+    <p>ただし、「安っぽいキーボードのプリセット」のような音が、ジャンルを特徴づけることもあります。たとえば、ウェイン・スミスの「<a href="https://www.youtube.com/watch?v=H_STPoI_eoM">Under Mi Sleng Teng</a>」の伴奏のリズム、リディムは、<a href="https://ja.wikipedia.org/wiki/カシオトーン・MT-40">カシオのキーボード</a>のプリセットから生まれました。</p>
   </div>
 </aside>
 

@@ -83,9 +83,9 @@ A few habits help two lines stay independent:
 -   **反進行を優先する。** 重要な音へ向かうところでは特に効果的です。
 -   **強拍を確かめる。** そこで協和していれば、あいだの音はかなり自由に動けます。
 
-None of this belongs only to classical music. A bass line that sings against the tune, a horn riff behind a vocal, or a second guitar part is counterpoint, too. In "[Scarborough Fair/Canticle](https://www.youtube.com/watch?v=-Jj4s9I-53g)" (1966), Simon & Garfunkel weave a second song, with its own words, around an old folk melody.
+None of this belongs only to classical music. A bass line that sings against the tune, a horn riff behind a vocal, or a second guitar part is counterpoint, too. In "[Scarborough Fair/Canticle](https://www.youtube.com/watch?v=-Jj4s9I-53g)", Simon & Garfunkel weave a second song, with its own words, around an old folk melody.
 
-これはクラシック音楽だけのものではありません。メロディに対して歌うように動くベースライン、ボーカルの後ろのホーンのリフ、2本目のギターのパートも対位法です。サイモン＆ガーファンクルの「[Scarborough Fair/Canticle](https://www.youtube.com/watch?v=-Jj4s9I-53g)」（1966年）では、古い民謡のメロディの周りに、別の歌詞を持つもうひとつの歌が織り込まれています。
+これはクラシック音楽だけのものではありません。メロディに対して歌うように動くベースライン、ボーカルの後ろのホーンのリフ、2本目のギターのパートも対位法です。サイモン＆ガーファンクルの「[Scarborough Fair/Canticle](https://www.youtube.com/watch?v=-Jj4s9I-53g)」では、古い民謡のメロディの周りに、別の歌詞を持つもうひとつの歌が織り込まれています。
 
 [Imitation and Canon](/imitation-and-canon) goes on to make the second line out of the first.
 

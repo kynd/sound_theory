@@ -13,9 +13,9 @@ Syncopation shifts emphasis to positions less expected in relation to the pulse 
 # Syncopation
 # シンコペーション
 
-To show the difference, let's use the chorus of "[Honeysuckle Rose](https://www.youtube.com/watch?v=-7zm8v9reDo)" by [Fats Waller](https://en.wikipedia.org/wiki/Fats_Waller) (1929). The **As written** version follows the melody as it appears in the [sheet music](https://archive.org/details/carner_43_2103). In the **Syncopated** version, the long notes are delayed to begin on offbeats, giving them a clear accent. **Syncopated 2** instead delays the start of phrases, lending the melody a gentle hesitation. The shifted notes are highlighted in purple.
+To show the difference, let's use the chorus of "[Honeysuckle Rose](https://www.youtube.com/watch?v=-7zm8v9reDo)" by [Fats Waller](https://en.wikipedia.org/wiki/Fats_Waller). The **As written** version follows the melody as it appears in the [sheet music](https://archive.org/details/carner_43_2103). In the **Syncopated** version, the long notes are delayed to begin on offbeats, giving them a clear accent. **Syncopated 2** instead delays the start of phrases, lending the melody a gentle hesitation. The shifted notes are highlighted in purple.
 
-その違いを示すために、[ファッツ・ウォーラー](https://ja.wikipedia.org/wiki/ファッツ・ウォーラー)の「[Honeysuckle Rose](https://www.youtube.com/watch?v=-7zm8v9reDo)」（1929年）のコーラスを例に見てみましょう。**As written**では、[楽譜](https://archive.org/details/carner_43_2103)に記されたメロディどおりに演奏します。**Syncopated**では、長い音符を遅らせて裏拍から始め、はっきりとアクセントを付けます。**Syncopated 2**では、代わりにフレーズの頭をところどころで遅らせ、メロディに軽いためらいを加えます。移動した音は紫色で示しています。
+その違いを示すために、[ファッツ・ウォーラー](https://ja.wikipedia.org/wiki/ファッツ・ウォーラー)の「[Honeysuckle Rose](https://www.youtube.com/watch?v=-7zm8v9reDo)」のコーラスを例に見てみましょう。**As written**では、[楽譜](https://archive.org/details/carner_43_2103)に記されたメロディどおりに演奏します。**Syncopated**では、長い音符を遅らせて裏拍から始め、はっきりとアクセントを付けます。**Syncopated 2**では、代わりにフレーズの頭をところどころで遅らせ、メロディに軽いためらいを加えます。移動した音は紫色で示しています。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=syncopation&example=honeysuckle-written,honeysuckle-syncopated,honeysuckle-syncopated-2&key&bars=2" title="Honeysuckle Rose, as written and syncopated" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 

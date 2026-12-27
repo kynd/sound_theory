@@ -87,6 +87,9 @@ Follow `documentation.md`. In short:
   katakana or translated title (「レット・イット・ビー」, 「枯葉」, 『カインド・オブ・ブルー』).
   Titles that are Japanese, or written in kanji, to begin with stay so (「さくら」,
   「丸の内サディスティック」, 『易経』).
+- A song, piece, or album is credited without its year: "[Blue Bossa](…)" (Kenny Dorham), never
+  (Kenny Dorham, 1963), and no parentheses at all when there is only the year. Dates stay for people, periods,
+  films, books, and instruments, and in a sentence that is about when something happened.
 - Every song link must play. Check new YouTube links with the oEmbed endpoint for the uploader
   and the watch page's `playabilityStatus` (`OK`, not `UNPLAYABLE`); prefer the label's own
   upload (a "Topic" or VEVO channel) when it plays.
@@ -115,6 +118,8 @@ Follow `documentation.md`. In short:
   section adds the English heading's id, in Japanese too (`/syncopation#anticipation`): the
   page renames the Japanese headings' ids to `section`, `section-2`, and so on. Raw HTML
   `href`/`src` need the full prefix (`/writing/...`).
+- Callouts (`<aside>`) have no icon: no 💡 and no `aside-icon` span, despite what `documentation.md` shows.
+  Text pasted from Notion brings the light bulb along, so leave it out.
 - Embed a demo with:
 
   ```html

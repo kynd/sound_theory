@@ -9,9 +9,9 @@ Not all harmony is about tension pulling toward a tonic. Much music treats chord
 # Modes and Pedals
 # モードと保続音
 
-Instead of relying on chord progressions to drive the music, modal music can stay within a single mode, letting its distinctive sound color the music (see [Church Modes](/church-modes) and [Modal Harmony](/modal-harmony)). Modal approaches have a long history in musical traditions around the world, predating Western functional harmony. In jazz, Miles Davis helped bring modal playing to wider attention with albums such as *Kind of Blue* (1959), influencing musicians far beyond jazz.
+Instead of relying on chord progressions to drive the music, modal music can stay within a single mode, letting its distinctive sound color the music (see [Church Modes](/church-modes) and [Modal Harmony](/modal-harmony)). Modal approaches have a long history in musical traditions around the world, predating Western functional harmony. In jazz, Miles Davis helped bring modal playing to wider attention with albums such as *Kind of Blue*, influencing musicians far beyond jazz.
 
-コード進行で音楽を進める代わりに、モード的な音楽では、ひとつのモードに留まり、その特徴的な響きで音楽に色をつけることができます（[チャーチ・モード](/church-modes)、[モーダル・ハーモニー](/modal-harmony)を参照）。モード的な音楽は世界中の伝統の中で長い歴史を持ち、西洋の機能和声よりも古くから存在しています。ジャズでは、マイルス・デイヴィスが『Kind of Blue』（1959年）などを通じてモード的な演奏を広く知らしめ、ジャズの外にも影響を与えました。
+コード進行で音楽を進める代わりに、モード的な音楽では、ひとつのモードに留まり、その特徴的な響きで音楽に色をつけることができます（[チャーチ・モード](/church-modes)、[モーダル・ハーモニー](/modal-harmony)を参照）。モード的な音楽は世界中の伝統の中で長い歴史を持ち、西洋の機能和声よりも古くから存在しています。ジャズでは、マイルス・デイヴィスが『Kind of Blue』などを通じてモード的な演奏を広く知らしめ、ジャズの外にも影響を与えました。
 
 One approach is to repeat a pattern that includes the mode's characteristic note. In the **Dorian vamp**, Dm13 contains B, the characteristic major 6th of D Dorian, while the walking bass returns to D to establish the center. In the **Lydian vamp**, Fmaj9(♯11) contains B, the characteristic raised 4th of F Lydian.
 
@@ -32,13 +32,13 @@ A **pedal point** holds or repeats one bass note while the chords above it chang
 # Parallel Motion
 # 平行移動
 
-**Planing** moves one chord shape in parallel. In the demo, the chords move beyond a single key. Debussy used it throughout his music. "[La cathédrale engloutie](https://www.youtube.com/watch?v=YIAm3AvG5ok)" (1910) rises in parallel fifths at the start and later moves whole chords, even dominant sevenths, as blocks, so none of them pulls toward a resolution.
+**Planing** moves one chord shape in parallel. In the demo, the chords move beyond a single key. Debussy used it throughout his music. "[La cathédrale engloutie](https://www.youtube.com/watch?v=YIAm3AvG5ok)" rises in parallel fifths at the start and later moves whole chords, even dominant sevenths, as blocks, so none of them pulls toward a resolution.
 
-**Planing**（平行和音）は、ひとつの和音の形を平行に動かします。デモの例では、和音はひとつの調に収まりません。ドビュッシーはこれを多くの曲で使いました。「[La cathédrale engloutie](https://www.youtube.com/watch?v=YIAm3AvG5ok)」（1910年）は、冒頭で平行する5度を重ねて上がり、のちには和音全体を、ドミナント・セブンスでさえ塊のまま動かすので、どの和音も解決へ向かって引かれません。
+**Planing**（平行和音）は、ひとつの和音の形を平行に動かします。デモの例では、和音はひとつの調に収まりません。ドビュッシーはこれを多くの曲で使いました。「[La cathédrale engloutie](https://www.youtube.com/watch?v=YIAm3AvG5ok)」は、冒頭で平行する5度を重ねて上がり、のちには和音全体を、ドミナント・セブンスでさえ塊のまま動かすので、どの和音も解決へ向かって引かれません。
 
-**Constant structure** applies the same idea to richer chords: one chord type moves freely. In the example, it is a minor seventh chord with a bass note a fifth below its root (Am7/D, or D9sus4). Herbie Hancock's "[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)" (1965) is built on suspended chords like these and is often heard as a modal piece. Because a sus chord replaces the 3rd with a 4th, it contains no tritone and creates no pull toward resolution. Players can therefore improvise using a mode that fits each chord. For example, Am7/D can be interpreted as D Mixolydian.
+**Constant structure** applies the same idea to richer chords: one chord type moves freely. In the example, it is a minor seventh chord with a bass note a fifth below its root (Am7/D, or D9sus4). Herbie Hancock's "[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)" is built on suspended chords like these and is often heard as a modal piece. Because a sus chord replaces the 3rd with a 4th, it contains no tritone and creates no pull toward resolution. Players can therefore improvise using a mode that fits each chord. For example, Am7/D can be interpreted as D Mixolydian.
 
-**Constant structure**（コンスタント・ストラクチャー）は、同じ考え方をより豊かな和音に応用し、同じ種類の和音を自由に動かすものです。例では、ルートの5度下の音をベースに置いたマイナー・セブンス（Am7/D、つまりD9sus4）を動かしています。ハービー・ハンコックの「[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)」（1965年）は、こうしたサスペンデッド・コードでできており、モード的な曲として聴かれることもよくあります。3度の代わりに4度を置くサスペンデッド・コードにはトライトーンがなく、解決へ向かう力もありません。そのため奏者は、それぞれの和音に合うモードを使って即興演奏できます。たとえば、Am7/DはDミクソリディアンとして解釈できます。
+**Constant structure**（コンスタント・ストラクチャー）は、同じ考え方をより豊かな和音に応用し、同じ種類の和音を自由に動かすものです。例では、ルートの5度下の音をベースに置いたマイナー・セブンス（Am7/D、つまりD9sus4）を動かしています。ハービー・ハンコックの「[Maiden Voyage](https://www.youtube.com/watch?v=EWC5x9G45yo)」は、こうしたサスペンデッド・コードでできており、モード的な曲として聴かれることもよくあります。3度の代わりに4度を置くサスペンデッド・コードにはトライトーンがなく、解決へ向かう力もありません。そのため奏者は、それぞれの和音に合うモードを使って即興演奏できます。たとえば、Am7/DはDミクソリディアンとして解釈できます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=non-functional&example=planing,constant-structure&key" title="Parallel motion" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
@@ -79,30 +79,30 @@ Chords do not have to be stacked in thirds. We have already looked at quartal ch
 
 和音は、3度で積まなくてもかまいません。4度を積み重ねた4度堆積和音（クォータル・コード）は、上の「モードと保続音」ですでに見ました。長でも短でもなく、開いた、あいまいな響きで、ジョン・コルトレーンのカルテットでのマッコイ・タイナーのピアノの響きです（[4度と音程的な旋律](/fourths)を参照）。5度を積み重ねた**Quintal chords**（5度堆積和音）は、さらに広く、よく響きます。
 
-**Polychords** sound two chords at once. D major over C major gives a bright Lydian color, close to the upper structures pianists play over a chord (see [Upper Structure Triads](/upper-structure-triads)). C major with F♯ major, a tritone away, is the Petrushka chord, from Stravinsky's ballet "[Petrushka](https://www.youtube.com/watch?v=iEOomOMOauQ)" (1911), where the two keys clash.
+**Polychords** sound two chords at once. D major over C major gives a bright Lydian color, close to the upper structures pianists play over a chord (see [Upper Structure Triads](/upper-structure-triads)). C major with F♯ major, a tritone away, is the Petrushka chord, from Stravinsky's ballet "[Petrushka](https://www.youtube.com/watch?v=iEOomOMOauQ)", where the two keys clash.
 
-**Polychords**（ポリコード）は、2つの和音を同時に鳴らします。Cメジャーの上にDメジャーを重ねると明るいリディアンの色になり、ピアニストが和音の上に重ねるアッパー・ストラクチャーに近い響きです（[アッパー・ストラクチャー・トライアド](/upper-structure-triads)を参照）。全音3つ離れたCメジャーとF♯メジャーを重ねたものはペトルーシュカ和音と呼ばれ、ストラヴィンスキーのバレエ「[Petrushka](https://www.youtube.com/watch?v=iEOomOMOauQ)」（1911年）では、2つの調がぶつかり合います。
+**Polychords**（ポリコード）は、2つの和音を同時に鳴らします。Cメジャーの上にDメジャーを重ねると明るいリディアンの色になり、ピアニストが和音の上に重ねるアッパー・ストラクチャーに近い響きです（[アッパー・ストラクチャー・トライアド](/upper-structure-triads)を参照）。全音3つ離れたCメジャーとF♯メジャーを重ねたものはペトルーシュカ和音と呼ばれ、ストラヴィンスキーのバレエ「[Petrushka](https://www.youtube.com/watch?v=iEOomOMOauQ)」では、2つの調がぶつかり合います。
 
-**Clusters** strike neighboring notes together. Henry Cowell, who named them, played them with his forearms in pieces such as "[The Tides of Manaunaun](https://www.youtube.com/watch?v=gbrdHKEpnZk)" (1917). The dissonance acts as color and weight more than as tension that needs resolving. Softer clusters of a few seconds give many chord voicings their rich inner rubs (see [Voicing](/chord-voicing)).
+**Clusters** strike neighboring notes together. Henry Cowell, who named them, played them with his forearms in pieces such as "[The Tides of Manaunaun](https://www.youtube.com/watch?v=gbrdHKEpnZk)". The dissonance acts as color and weight more than as tension that needs resolving. Softer clusters of a few seconds give many chord voicings their rich inner rubs (see [Voicing](/chord-voicing)).
 
-**Clusters**（トーン・クラスター）は、隣り合う音を同時に鳴らします。この名をつけたヘンリー・カウエルは、「[The Tides of Manaunaun](https://www.youtube.com/watch?v=gbrdHKEpnZk)」（1917年）などの曲で、前腕でクラスターを弾きました。ここでの不協和は、解決を求める緊張というより、色や重さとして働きます。いくつかの2度を含む柔らかなクラスターは、和音のボイシングに豊かなこすれ合いを与えます（[ボイシング](/chord-voicing)を参照）。
+**Clusters**（トーン・クラスター）は、隣り合う音を同時に鳴らします。この名をつけたヘンリー・カウエルは、「[The Tides of Manaunaun](https://www.youtube.com/watch?v=gbrdHKEpnZk)」などの曲で、前腕でクラスターを弾きました。ここでの不協和は、解決を求める緊張というより、色や重さとして働きます。いくつかの2度を含む柔らかなクラスターは、和音のボイシングに豊かなこすれ合いを与えます（[ボイシング](/chord-voicing)を参照）。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=non-functional&example=quintal,polychords,clusters&key" title="Beyond thirds" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Symmetry and Systems
 # 対称性と体系
 
-Some systems leave no home at all. Symmetrical scales divide the octave into equal parts, so no note weighs more than another. The **whole-tone** scale has six notes a whole step apart. Debussy's "[Voiles](https://www.youtube.com/watch?v=7jIwKYDwUw0)" (1910) is built almost entirely on it, and Thelonious Monk loved its runs. The octatonic, or diminished, scale alternates half and whole steps, and Stravinsky and Messiaen used it widely (see [Other Scales](/other-scales) and [Using Diminished Sevenths](/using-diminished-sevenths)).
+Some systems leave no home at all. Symmetrical scales divide the octave into equal parts, so no note weighs more than another. The **whole-tone** scale has six notes a whole step apart. Debussy's "[Voiles](https://www.youtube.com/watch?v=7jIwKYDwUw0)" is built almost entirely on it, and Thelonious Monk loved its runs. The octatonic, or diminished, scale alternates half and whole steps, and Stravinsky and Messiaen used it widely (see [Other Scales](/other-scales) and [Using Diminished Sevenths](/using-diminished-sevenths)).
 
-体系の中には、家をまったく持たないものもあります。対称的な音階はオクターブを等しい部分に分けるので、どの音もほかの音より重くなりません。**Whole-tone**（全音音階）は全音ずつ離れた6つの音からなり、ドビュッシーの「[Voiles](https://www.youtube.com/watch?v=7jIwKYDwUw0)」（1910年）はほぼ全体がこの音階でできています。セロニアス・モンクも、この音階のパッセージを好みました。半音と全音を交互に並べるオクタトニック（ディミニッシュ・スケール）は、ストラヴィンスキーやメシアンが多く使いました（[その他の音階](/other-scales)、[ディミニッシュ・セブンスの使い方](/using-diminished-sevenths)を参照）。
+体系の中には、家をまったく持たないものもあります。対称的な音階はオクターブを等しい部分に分けるので、どの音もほかの音より重くなりません。**Whole-tone**（全音音階）は全音ずつ離れた6つの音からなり、ドビュッシーの「[Voiles](https://www.youtube.com/watch?v=7jIwKYDwUw0)」はほぼ全体がこの音階でできています。セロニアス・モンクも、この音階のパッセージを好みました。半音と全音を交互に並べるオクタトニック（ディミニッシュ・スケール）は、ストラヴィンスキーやメシアンが多く使いました（[その他の音階](/other-scales)、[ディミニッシュ・セブンスの使い方](/using-diminished-sevenths)を参照）。
 
 In the 1920s Arnold Schoenberg devised a method meant to avoid any tonic at all. A piece is built from a row, an order of all twelve pitch classes, each used once, and from its transformations (transposed, backward, upside down). Since no note returns before the others have sounded, none becomes home. Melody and harmony both come from the row: the **Twelve-tone row** example plays a row as a line, then its four groups of three notes as chords. **Retrograde** plays the same row backward, and **Inversion** turns its intervals upside down: where the row rises, the inversion falls by the same amount. Later composers extended the idea to rhythm and dynamics (serialism).
 
 1920年代、アルノルト・シェーンベルクは、トニックをまったく持たないための方法を考案しました。曲は、12の音をそれぞれ一度ずつ使って並べた音列（セリー）と、その変形（移高、逆行、反行）からつくられます。ほかのすべての音が鳴るまで同じ音が戻らないので、どの音も家にはなりません。旋律も和声も音列から生まれます。**Twelve-tone row**の例は、音列をまず線として鳴らし、次にその3音ずつの4つのまとまりを和音として鳴らします。**Retrograde**は同じ音列を逆から鳴らし、**Inversion**は音程を上下逆さにします。音列が上がるところで、反行は同じだけ下がります。のちの作曲家たちは、この考え方をリズムや強弱にも広げました（セリー主義）。
 
-Later theory generalized this into pitch-class sets: a composer can work with a small cell of three or four notes, transposed and inverted freely, without using all twelve. Anton Webern built the row of his Concerto, Op. 24 (1934), entirely from one such cell, a half step and a major third. The **Three-note cell** example moves that cell up a major third, turns it upside down, and moves it again.
+Later theory generalized this into pitch-class sets: a composer can work with a small cell of three or four notes, transposed and inverted freely, without using all twelve. Anton Webern built the row of his Concerto, Op. 24, entirely from one such cell, a half step and a major third. The **Three-note cell** example moves that cell up a major third, turns it upside down, and moves it again.
 
-のちの理論は、これをピッチクラス・セットとして一般化しました。作曲家は、12の音すべてを使わなくても、3つか4つの音の小さなセルを自由に移高し、反行させて曲をつくれます。アントン・ヴェーベルンは、「Concerto, Op. 24」（1934年）の音列を、半音と長3度からなるひとつのセルだけで組み立てました。**Three-note cell**の例は、そのセルを長3度上に動かし、上下逆さにし、また動かします。
+のちの理論は、これをピッチクラス・セットとして一般化しました。作曲家は、12の音すべてを使わなくても、3つか4つの音の小さなセルを自由に移高し、反行させて曲をつくれます。アントン・ヴェーベルンは、「Concerto, Op. 24」の音列を、半音と長3度からなるひとつのセルだけで組み立てました。**Three-note cell**の例は、そのセルを長3度上に動かし、上下逆さにし、また動かします。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=non-functional&example=whole-tone,cell,tone-row,retrograde,inversion&key" title="Symmetry and systems" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 

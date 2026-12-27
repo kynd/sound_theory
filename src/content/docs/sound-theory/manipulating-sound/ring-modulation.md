@@ -34,7 +34,7 @@ Every partial of the piano is split in two this way. The new frequencies have no
 
 <aside>
   <div class="aside-body">
-    <p>The name comes from the analog circuit, which has four diodes arranged in a ring. Karlheinz Stockhausen used ring modulators on a live orchestra in "Mixtur" (1964) and on two pianos in "Mantra" (1970).</p>
-    <p>名前は、4つのダイオードを輪のように並べたアナログ回路に由来します。カールハインツ・シュトックハウゼンは、「Mixtur」（1964年）でオーケストラの生演奏に、「Mantra」（1970年）で2台のピアノにリング・モジュレーターを使いました。</p>
+    <p>The name comes from the analog circuit, which has four diodes arranged in a ring. Karlheinz Stockhausen used ring modulators on a live orchestra in "Mixtur" and on two pianos in "Mantra".</p>
+    <p>名前は、4つのダイオードを輪のように並べたアナログ回路に由来します。カールハインツ・シュトックハウゼンは、「Mixtur」でオーケストラの生演奏に、「Mantra」で2台のピアノにリング・モジュレーターを使いました。</p>
   </div>
 </aside>

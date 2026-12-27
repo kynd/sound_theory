@@ -32,7 +32,6 @@ const top = (page: any) => {
 const tops = [pages.get('sound-theory'), ...sectionsOf(pages).filter((p: any) => pagesOf(pages, p.section).some((q: any) => plan.some((r: any) => r.slug === q.slug)))].map(top);
 const topsWith = (slug: string) => tops.filter((t: any) => firstOf(t.page, pages, plan)?.slug === slug);
 const planned = plan.map((p: any) => row(pages.get(p.slug)));
-const next = planned.filter((r: any) => !r.out).slice(0, 5), upcoming = new Set(next.map((r: any) => r.page.slug));
 const sections = sectionsOf(pages).map((section: any) => ({ section, rows: pagesOf(pages, section.section).filter((p: any) => p.kind === 'page').map(row) }))
   .filter((s: any) => s.rows.length);
 const COUNTS = [['released', 'released'], ['ported', 'ported'], ['ready', 'ready'], ['review', 'to review'], ['choices', 'with [ALT]s to choose'], ['draft', 'in Working Draft']];
@@ -40,8 +39,8 @@ const all = [...tops, ...sections.flatMap((s: any) => s.rows)];
 const count = (id: string) => all.filter((r: any) => r.labels.some((l: any) => l.id === id || (id === 'released' && l.id === 'changed'))).length;
 const waits = [...waiting].filter(([slug]) => pages.get(slug)?.kind === 'page');
 const groups = [
-  { id: 'contents', name: 'Contents', parts: [{ name: '', rows: tops.slice(0, 1) }, ...sections.map((s: any) => ({ name: s.section.title, rows: [...tops.filter((t: any) => t.page === s.section), ...s.rows] }))] },
   { id: 'order', name: 'Release order', parts: [{ name: '', rows: planned.flatMap((r: any) => [...topsWith(r.page.slug), r]) }] },
+  { id: 'contents', name: 'Contents', parts: [{ name: '', rows: tops.slice(0, 1) }, ...sections.map((s: any) => ({ name: s.section.title, rows: [...tops.filter((t: any) => t.page === s.section), ...s.rows] }))] },
 ];
 ---
 
@@ -51,27 +50,6 @@ const groups = [
   <p class="plan-counts">
     {COUNTS.map(([id, words]) => <span><b>{count(id)}</b> {words}</span>)}
   </p>
-
-  <h1>Next 5</h1>
-  <ol class="plan-next">
-    {next.map(({ page, post, order, labels, section, links }: any) => (
-      <li>
-        <div class="plan-head">
-          <span class="plan-number">{order}</span>
-          <a href={`${base}/${page.slug}`}>{page.title}</a>
-          <span class="plan-labels">{labels.map((l: any) => <span class={`plan-status ${l.id}`}>{l.label}</span>)}</span>
-        </div>
-        <p class="plan-meta">{section?.en}{links.length > 0 && ` · links to hold: ${links.map(title).join(', ')}`}</p>
-        <PostIdeas post={post} />
-        {topsWith(page.slug).filter((t: any) => !t.out).map((t: any) => (
-          <div class="plan-with">
-            <span>With it: <a href={`${base}/${t.page.slug}`}>{t.page.title}</a></span>
-            <span class={`plan-status ${t.status.id}`}>{t.status.label}</span>
-          </div>
-        ))}
-      </li>
-    ))}
-  </ol>
 
   <h1>All pages</h1>
   <div class="plan-tabs" role="tablist">
@@ -83,7 +61,7 @@ const groups = [
         <>
           {name && <h2>{name}</h2>}
           {rows.map(({ page, post, order, status, labels, section, links, out, waited }: any) => (
-            <details class:list={{ upcoming: upcoming.has(page.slug) }}>
+            <details>
               <summary>
                 <span class="plan-number">{order ?? '–'}</span>
                 <span class="plan-title">{page.title}{id === 'order' && <small>{section?.en}</small>}</span>
@@ -122,14 +100,11 @@ const groups = [
 <style>
   .plan-counts { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
   .plan-counts b { font-size: 1.5rem; margin-right: 0.15rem; }
-  .plan-next { list-style: none; padding: 0; margin: 0; }
-  .plan-next li { padding: 0; margin: 0 0 2rem; }
-  .plan-head, summary { display: flex; align-items: baseline; gap: 0.75rem; }
-  .plan-head a, .plan-title { flex: 1; min-width: 0; }
+  summary { display: flex; align-items: baseline; gap: 0.75rem; }
+  .plan-title { flex: 1; min-width: 0; }
   .plan-title small { display: block; color: var(--fg-muted); font-size: 0.8rem; }
   .plan-number { flex: 0 0 1.75rem; text-align: right; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
   .plan-labels { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem; }
-  .plan-with { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 0.75rem 0 0 2.5rem; font-size: 0.875rem; }
   .plan-status { flex: none; font-size: 0.75rem; line-height: 1.6; padding: 0 0.6rem; border-radius: 1rem; background: #eeeeee; color: #343434; white-space: nowrap; }
   .plan-status.released { background: #343434; color: #ffffff; }
   .plan-status.changed, .plan-status.ported { background: #cfdcf7; }
@@ -144,13 +119,11 @@ const groups = [
   .plan-list details { border: 0; margin: 0; padding: 0; }
   .plan-list summary { list-style: none; cursor: pointer; padding: 0.35rem 0; font-weight: 400; }
   summary::-webkit-details-marker { display: none; }
-  .upcoming .plan-number { color: inherit; font-weight: 700; }
-  .upcoming .plan-title { font-weight: 700; }
   .plan-body { padding-bottom: 1rem; }
   @media (max-width: 645px) {
-    .plan-head, summary { gap: 0.5rem; }
+    summary { gap: 0.5rem; }
     .plan-number { flex-basis: 1.4rem; }
-    .plan-meta, .plan-with { margin-left: 0; }
+    .plan-meta { margin-left: 0; }
     .plan-labels { flex-direction: column; align-items: flex-end; }
   }
 </style>

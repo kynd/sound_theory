@@ -4,8 +4,8 @@ Pages are written here and published from the writing repo (`~/Documents/Writing
 a few at a time. This repo stays the source: a released page is changed here and ported again,
 never edited in the writing repo.
 
-The dashboard is the Release Plan page (`/release-plan`, on the dev server only): the next five
-pages, every page with its status and ideas for a post, and the links waiting for a page.
+The dashboard is the Release Plan page (`/release-plan`, on the dev server only): every page
+with its status and ideas for a post, in release order or by category, and the links waiting for a page.
 
 ## Review
 

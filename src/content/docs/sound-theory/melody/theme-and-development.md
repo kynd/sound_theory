@@ -34,9 +34,9 @@ A theme has several features, and you can change one while keeping the others:
 # Development
 # 展開
 
-The most thorough use of this idea is development: take a theme apart and build something new from the pieces. The famous example is the first movement of Beethoven's [Symphony No. 5](https://www.youtube.com/watch?v=-_yxrs9oD2o) (1808), which begins with only four notes: three short, one long.
+The most thorough use of this idea is development: take a theme apart and build something new from the pieces. The famous example is the first movement of Beethoven's [Symphony No. 5](https://www.youtube.com/watch?v=-_yxrs9oD2o), which begins with only four notes: three short, one long.
 
-この考え方を最も徹底して使うのが展開です。主題を分解し、その断片から新しいものを組み立てます。有名な例が、ベートーヴェンの「[Symphony No. 5](https://www.youtube.com/watch?v=-_yxrs9oD2o)」（1808年）の第1楽章です。短い音3つと長い音1つ、たった4つの音で始まります。
+この考え方を最も徹底して使うのが展開です。主題を分解し、その断片から新しいものを組み立てます。有名な例が、ベートーヴェンの「[Symphony No. 5](https://www.youtube.com/watch?v=-_yxrs9oD2o)」の第1楽章です。短い音3つと長い音1つ、たった4つの音で始まります。
 
 The demo shows three moments, simplified. The opening states the motif and repeats it a step lower. Then the strings pass it around, overlapping, so that four notes become a long phrase. Later a horn call uses the same rhythm to introduce the second theme, stretching the falling third into wide leaps. The pitches keep changing, but the rhythm makes every entry recognizable.
 
@@ -55,9 +55,9 @@ A set of variations keeps the whole theme instead. It is played from beginning t
 
 一方、変奏曲は主題の全体を保ちます。主題を通して演奏し、そのたびに何かを変えながら何度も繰り返します。
 
-A variation can also hide its source. Paganini's [Caprice No. 24](https://www.youtube.com/watch?v=MFvdjfPIeDA) has a theme built on a quick five-note figure. In the [18th variation](https://www.youtube.com/watch?v=Ni70oNgaOI0) of his *Rhapsody on a Theme of Paganini* (1934), Rachmaninoff turned that figure upside down, slowed it, and moved it to a major key, and it became one of his best-loved melodies. The demo plays the figure, simplified, and then the same five notes transformed.
+A variation can also hide its source. Paganini's [Caprice No. 24](https://www.youtube.com/watch?v=MFvdjfPIeDA) has a theme built on a quick five-note figure. In the [18th variation](https://www.youtube.com/watch?v=Ni70oNgaOI0) of his *Rhapsody on a Theme of Paganini*, Rachmaninoff turned that figure upside down, slowed it, and moved it to a major key, and it became one of his best-loved melodies. The demo plays the figure, simplified, and then the same five notes transformed.
 
-変奏は、元の姿を隠すこともできます。パガニーニの「[Caprice No. 24](https://www.youtube.com/watch?v=MFvdjfPIeDA)」の主題は、すばやい5つの音の音型でできています。ラフマニノフは『Rhapsody on a Theme of Paganini』（1934年）の[第18変奏](https://www.youtube.com/watch?v=Ni70oNgaOI0)で、この音型を上下逆さにし、テンポを落とし、長調に移しました。こうして生まれたのが、彼の最も愛されている旋律のひとつです。デモでは、簡略化した音型に続けて、同じ5つの音を変形したものを鳴らします。
+変奏は、元の姿を隠すこともできます。パガニーニの「[Caprice No. 24](https://www.youtube.com/watch?v=MFvdjfPIeDA)」の主題は、すばやい5つの音の音型でできています。ラフマニノフは『Rhapsody on a Theme of Paganini』の[第18変奏](https://www.youtube.com/watch?v=Ni70oNgaOI0)で、この音型を上下逆さにし、テンポを落とし、長調に移しました。こうして生まれたのが、彼の最も愛されている旋律のひとつです。デモでは、簡略化した音型に続けて、同じ5つの音を変形したものを鳴らします。
 
 <div class="demo-wrap"><iframe src="/writing/demos/counterpoint/index.html?example=upside-down" title="Paganini's figure, upside down and slower" allow="autoplay" loading="lazy" style="height: 304px"></iframe></div>
 
@@ -66,15 +66,15 @@ A variation can also hide its source. Paganini's [Caprice No. 24](https://www.yo
 
 A pop song has only a few minutes, so its hook must be learned quickly. It is repeated more often and changed less. These examples were written for this page to show four common ways of doing it:
 
--   **New ending:** the start stays the same (blue), and the ending changes (yellow). The riff of "[Smoke on the Water](https://www.youtube.com/watch?v=Q2FzZSBD5LE)" (Deep Purple, 1972) starts the same way three times and continues differently each time.
--   **New chords:** one figure continues, and a few of its notes move to fit each chord. The piano in "[Clocks](https://www.youtube.com/watch?v=d020hcWA_Wg)" (Coldplay, 2002) works this way.
+-   **New ending:** the start stays the same (blue), and the ending changes (yellow). The riff of "[Smoke on the Water](https://www.youtube.com/watch?v=Q2FzZSBD5LE)" (Deep Purple) starts the same way three times and continues differently each time.
+-   **New chords:** one figure continues, and a few of its notes move to fit each chord. The piano in "[Clocks](https://www.youtube.com/watch?v=d020hcWA_Wg)" (Coldplay) works this way.
 -   **Same rhythm:** the notes are new, but the rhythm holds the hook together.
 -   **Sequence:** the whole shape moves down a step at a time, as in "[Autumn Leaves](https://www.youtube.com/watch?v=CpB7-8SGlJ0)."
 
 ポップスの曲は数分しかないので、フックはすぐに覚えてもらう必要があります。そのため、より多く繰り返し、変化は控えめにします。次の例は、よくある4つの方法を示すために、このページ用に書いたものです。
 
--   **New ending**（終わりを変える）。始まり（青）は同じで、終わり（黄色）が変わります。「[Smoke on the Water](https://www.youtube.com/watch?v=Q2FzZSBD5LE)」（ディープ・パープル、1972年）のリフは、3回同じように始まり、続きが毎回変わります。
--   **New chords**（和音を変える）。同じ音型が続き、和音に合わせていくつかの音だけが動きます。「[Clocks](https://www.youtube.com/watch?v=d020hcWA_Wg)」（コールドプレイ、2002年）のピアノがこの方法です。
+-   **New ending**（終わりを変える）。始まり（青）は同じで、終わり（黄色）が変わります。「[Smoke on the Water](https://www.youtube.com/watch?v=Q2FzZSBD5LE)」（ディープ・パープル）のリフは、3回同じように始まり、続きが毎回変わります。
+-   **New chords**（和音を変える）。同じ音型が続き、和音に合わせていくつかの音だけが動きます。「[Clocks](https://www.youtube.com/watch?v=d020hcWA_Wg)」（コールドプレイ）のピアノがこの方法です。
 -   **Same rhythm**（リズムを保つ）。音は新しくなりますが、リズムがフックをひとつにまとめます。
 -   **Sequence**（ゼクエンツ）。「[Autumn Leaves](https://www.youtube.com/watch?v=CpB7-8SGlJ0)」のように、形全体が1音ずつ下がっていきます。
 
@@ -84,9 +84,9 @@ A pop song has only a few minutes, so its hook must be learned quickly. It is re
 
 <div class="demo-wrap"><iframe src="/writing/demos/counterpoint/index.html?band=city" title="Four ways to repeat a hook, on synthesizers" allow="autoplay" loading="lazy" style="height: 416px"></iframe></div>
 
-Pop also develops ideas through arrangement. "[Seven Nation Army](https://www.youtube.com/watch?v=0J2QdDbelmY)" (The White Stripes, 2003) keeps one riff almost throughout and builds the song by changing how it is played: low and quiet under the verses, then loud and distorted. In a produced track, a filter, a dropped beat, or a new sound on the same hook does the same work.
+Pop also develops ideas through arrangement. "[Seven Nation Army](https://www.youtube.com/watch?v=0J2QdDbelmY)" (The White Stripes) keeps one riff almost throughout and builds the song by changing how it is played: low and quiet under the verses, then loud and distorted. In a produced track, a filter, a dropped beat, or a new sound on the same hook does the same work.
 
-ポップスでは、アレンジによってもアイデアを展開します。「[Seven Nation Army](https://www.youtube.com/watch?v=0J2QdDbelmY)」（ザ・ホワイト・ストライプス、2003年）は、ほぼ全体で同じリフを使い、弾き方を変えることで曲を組み立てています。歌の下では低く静かに、その後は大きく歪ませて弾きます。打ち込みの曲では、同じフックにフィルターをかける、ビートを抜く、新しい音色に替えるといった方法が、同じ役割を果たします。
+ポップスでは、アレンジによってもアイデアを展開します。「[Seven Nation Army](https://www.youtube.com/watch?v=0J2QdDbelmY)」（ザ・ホワイト・ストライプス）は、ほぼ全体で同じリフを使い、弾き方を変えることで曲を組み立てています。歌の下では低く静かに、その後は大きく歪ませて弾きます。打ち込みの曲では、同じフックにフィルターをかける、ビートを抜く、新しい音色に替えるといった方法が、同じ役割を果たします。
 
 # In Improvisation
 # 即興では
@@ -117,9 +117,9 @@ In the demo, **One motif** makes up a new motif, one or two bars long, for every
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=motif&example=one-motif,unrelated,mixed&key&backing&bars=4&palette=funk-vocoder" title="Improvising from one motif" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
-Sonny Rollins is the player most often linked with this approach. In a well-known 1958 essay, Gunther Schuller argued that Rollins's solo on "[Blue 7](https://www.youtube.com/watch?v=-QtwXvu1uGA)" (1956) grows from the motifs of its theme. Later writers have questioned how deliberate that was, but the solo rewards listening for ideas that return. In "[Acknowledgement](https://www.youtube.com/watch?v=Dmx2WuUPVcs)," from *A Love Supreme* (1965), John Coltrane takes one short motif through all twelve keys before it becomes the chant that gives the album its name.
+Sonny Rollins is the player most often linked with this approach. In a well-known 1958 essay, Gunther Schuller argued that Rollins's solo on "[Blue 7](https://www.youtube.com/watch?v=-QtwXvu1uGA)" grows from the motifs of its theme. Later writers have questioned how deliberate that was, but the solo rewards listening for ideas that return. In "[Acknowledgement](https://www.youtube.com/watch?v=Dmx2WuUPVcs)," from *A Love Supreme*, John Coltrane takes one short motif through all twelve keys before it becomes the chant that gives the album its name.
 
-この方法とともに最もよく語られるのが、ソニー・ロリンズです。ガンサー・シュラーは1958年の有名な論文で、「[Blue 7](https://www.youtube.com/watch?v=-QtwXvu1uGA)」（1956年）でのロリンズのソロが、テーマの動機から育っていると論じました。どこまで意図的だったのかについては、のちに疑問も出されていますが、戻ってくるアイデアに耳を澄ませて聴く価値のあるソロです。ジョン・コルトレーンは、『A Love Supreme』（1965年）の「[Acknowledgement](https://www.youtube.com/watch?v=Dmx2WuUPVcs)」で、短い動機ひとつを12のすべての調で演奏します。その動機は、やがてアルバムの題名を唱える声になります。
+この方法とともに最もよく語られるのが、ソニー・ロリンズです。ガンサー・シュラーは1958年の有名な論文で、「[Blue 7](https://www.youtube.com/watch?v=-QtwXvu1uGA)」でのロリンズのソロが、テーマの動機から育っていると論じました。どこまで意図的だったのかについては、のちに疑問も出されていますが、戻ってくるアイデアに耳を澄ませて聴く価値のあるソロです。ジョン・コルトレーンは、『A Love Supreme』の「[Acknowledgement](https://www.youtube.com/watch?v=Dmx2WuUPVcs)」で、短い動機ひとつを12のすべての調で演奏します。その動機は、やがてアルバムの題名を唱える声になります。
 
 To practice, take the first few notes of a song you know and play only those for a whole chorus, changing one thing at a time. The limit is the point: when you cannot reach for a new idea, you start to hear how much is in the one you have.
 

@@ -4,14 +4,14 @@ import { demo, LINE, WELL, BLUE, blue, TAU } from '../lib/demo.js';
 // straight lines and jumps, over a fixed stretch of time, so a higher pitch shows more cycles.
 const exact = new URLSearchParams(location.search).has('exact');
 const DUTY = 1 / 8; // of a cycle that the pulse stays high
-const amp = { // strength of harmonic n
-  sine: (n) => (n === 1 ? 1 : 0), sawtooth: (n) => 1 / n, square: (n) => (n % 2 ? 1 / n : 0),
+const amp = { // strength of harmonic n (the minus makes the sawtooth rise)
+  sine: (n) => (n === 1 ? 1 : 0), sawtooth: (n) => -1 / n, square: (n) => (n % 2 ? 1 / n : 0),
   triangle: (n) => (n % 2 ? ((n - 1) / 2 % 2 ? -1 : 1) / n ** 2 : 0), pulse: (n) => Math.sin(n * Math.PI * DUTY) / n,
 };
 const phase = (shape, n) => (shape === 'pulse' ? TAU / 4 - n * Math.PI * DUTY : 0); // every other shape is all sines
 const SHAPES = { // one cycle as corners, [place in the cycle, height]
   sine: Array.from({ length: 65 }, (_, i) => [i / 64, Math.sin(i / 64 * TAU)]), triangle: [[0, 0], [0.25, 1], [0.75, -1], [1, 0]],
-  square: [[0, 1], [0.5, 1], [0.5, -1], [1, -1]], sawtooth: [[0, 1], [1, -1]], pulse: [[0, 1], [DUTY, 1], [DUTY, -1], [1, -1]],
+  square: [[0, 1], [0.5, 1], [0.5, -1], [1, -1]], sawtooth: [[0, -1], [1, 1]], pulse: [[0, 1], [DUTY, 1], [DUTY, -1], [1, -1]],
 };
 const SPAN = 3 / 110; // seconds across the exact picture
 const ALL = 1024;     // harmonics of an exact wave; the browser leaves out those too high to play

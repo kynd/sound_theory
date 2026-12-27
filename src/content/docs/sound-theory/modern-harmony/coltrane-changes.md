@@ -24,9 +24,9 @@ Second, lead into each tonic with its own dominant seventh. Before G comes D7, b
 
 次に、それぞれのトニックの前に、そのドミナント・セブンスを置きます。Gの前にD7、E♭の前にB♭7、Bの前にF♯7です。Bmaj7–D7–Gmaj7–B♭7–E♭maj7–F♯7–Bmaj7となります。どのドミナントもいつもどおり5度下へ解決するので、どの到着も説得力がありますが、調は長3度ずつ跳び続けます。これが曲の前半のめぐり方です。最後に、それぞれのドミナントをii–Vにします。Gへ向かうAm7–D7、Bへ向かうC♯m7–F♯7、E♭へ向かうFm7–B♭7です。「Giant Steps」の後半はこの形で進み、ii–Vが調のあいだの跳躍をさらになめらかにします。
 
-Where the idea came from is debated. Writers often point to the bridge of Rodgers and Hart's "[Have You Met Miss Jones?](https://www.youtube.com/watch?v=CJv3ILHXlXM)" (1937), which moves through keys a major third apart, and to Nicolas Slonimsky's *Thesaurus of Scales and Melodic Patterns* (1947), which Coltrane is known to have studied and which divides the octave into equal parts in many ways. Coltrane also drew circle-of-fifths diagrams marked with these symmetrical divisions.
+Where the idea came from is debated. Writers often point to the bridge of Rodgers and Hart's "[Have You Met Miss Jones?](https://www.youtube.com/watch?v=CJv3ILHXlXM)", which moves through keys a major third apart, and to Nicolas Slonimsky's *Thesaurus of Scales and Melodic Patterns* (1947), which Coltrane is known to have studied and which divides the octave into equal parts in many ways. Coltrane also drew circle-of-fifths diagrams marked with these symmetrical divisions.
 
-このアイデアがどこから来たのかについては、議論があります。よく挙げられるのは、長3度離れた調を通るロジャース＆ハートの「[Have You Met Miss Jones?](https://www.youtube.com/watch?v=CJv3ILHXlXM)」（1937年）のブリッジと、コルトレーンが学んでいたことで知られる、オクターブをさまざまに等分するニコラス・スロニムスキーの『Thesaurus of Scales and Melodic Patterns』（1947年）です。コルトレーン自身も、こうした対称的な分割を書き込んだ5度圏の図を描いていました。
+このアイデアがどこから来たのかについては、議論があります。よく挙げられるのは、長3度離れた調を通るロジャース＆ハートの「[Have You Met Miss Jones?](https://www.youtube.com/watch?v=CJv3ILHXlXM)」のブリッジと、コルトレーンが学んでいたことで知られる、オクターブをさまざまに等分するニコラス・スロニムスキーの『Thesaurus of Scales and Melodic Patterns』（1947年）です。コルトレーン自身も、こうした対称的な分割を書き込んだ5度圏の図を描いていました。
 
 The demo plays the three steps, each chord spelled with the 1-2-3-5 pattern (described below).
 
@@ -41,9 +41,9 @@ The demo plays the three steps, each chord spelled with the 1-2-3-5 pattern (des
 # The Coltrane Substitution
 # コルトレーンの代理
 
-Coltrane also used the cycle in place of an ordinary ii–V–I. Instead of Dm7–G7–Cmaj7, the substitution passes through the two other keys a major third away before arriving: Dm7, E♭7, A♭maj7, B7, Emaj7, G7, Cmaj7. It starts and ends where the ii–V–I does, so it can replace one in a standard tune. He used it this way in "[Countdown](https://www.youtube.com/watch?v=RPS9nDFBeIE)" (1959), over the changes of "[Tune Up](https://www.youtube.com/watch?v=_qg38SZtaDI)", and in his reharmonization of standards such as "[But Not for Me](https://www.youtube.com/watch?v=Ll3NK0usuQ0)".
+Coltrane also used the cycle in place of an ordinary ii–V–I. Instead of Dm7–G7–Cmaj7, the substitution passes through the two other keys a major third away before arriving: Dm7, E♭7, A♭maj7, B7, Emaj7, G7, Cmaj7. It starts and ends where the ii–V–I does, so it can replace one in a standard tune. He used it this way in "[Countdown](https://www.youtube.com/watch?v=RPS9nDFBeIE)", over the changes of "[Tune Up](https://www.youtube.com/watch?v=_qg38SZtaDI)", and in his reharmonization of standards such as "[But Not for Me](https://www.youtube.com/watch?v=Ll3NK0usuQ0)".
 
-コルトレーンはこのめぐり方を、ふつうのii–V–Iの代わりにも使いました。Dm7–G7–Cmaj7の代わりに、長3度離れたほかの2つの調を通ってから着きます。Dm7、E♭7、A♭maj7、B7、Emaj7、G7、Cmaj7です。ii–V–Iと同じ場所で始まり、同じ場所で終わるので、スタンダード曲の中でii–V–Iと置き換えられます。彼は「[Tune Up](https://www.youtube.com/watch?v=_qg38SZtaDI)」のコード進行の上に書いた「[Countdown](https://www.youtube.com/watch?v=RPS9nDFBeIE)」（1959年）や、「[But Not for Me](https://www.youtube.com/watch?v=Ll3NK0usuQ0)」のようなスタンダードのリハーモナイズで、このように使いました。
+コルトレーンはこのめぐり方を、ふつうのii–V–Iの代わりにも使いました。Dm7–G7–Cmaj7の代わりに、長3度離れたほかの2つの調を通ってから着きます。Dm7、E♭7、A♭maj7、B7、Emaj7、G7、Cmaj7です。ii–V–Iと同じ場所で始まり、同じ場所で終わるので、スタンダード曲の中でii–V–Iと置き換えられます。彼は「[Tune Up](https://www.youtube.com/watch?v=_qg38SZtaDI)」のコード進行の上に書いた「[Countdown](https://www.youtube.com/watch?v=RPS9nDFBeIE)」や、「[But Not for Me](https://www.youtube.com/watch?v=Ll3NK0usuQ0)」のようなスタンダードのリハーモナイズで、このように使いました。
 
 In the demo, **ii–V–I** is the plain progression, one chord a bar. **Coltrane substitution** moves at two beats a chord.
 

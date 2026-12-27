@@ -38,7 +38,6 @@ Diminished and augmented chords can sound a little awkward on their own, but the
 ディミニッシュやオーギュメントのコードは単独では少し不自然に聞こえることがありますが、ほかのコードをつなぐためにうまく使うと、美しく響くこともあります。Passing diminishedでは、ダイアトニック・コードの間にディミニッシュ・コードを挟み、ベースが半音ずつ上がります。Augmented lineでは、ほかの音がそのまま残る中、1声部だけがG、G♯、A、B♭と動き、その後、進行はFへつながります。ディミニッシュやオーギュメントのコードが、前後のコードを滑らかに橋渡ししていることに注目してみましょう。
 
 <aside>
-  <span class="aside-icon">💡</span>
   <div class="aside-body">
     <p>In jazz and pop, a chord written as dim or ° (C♯dim, C♯°) is often played as a diminished seventh, C♯dim7 (C♯, E, G, B♭), rather than as the triad. In classical harmony, and in the demos on this site, dim means the triad, and the four-note chord is written dim7 (see "The Diminished Seventh" on <a href="/writing/seventh-chords">Sevenths and Tensions</a>, and <a href="/writing/using-diminished-sevenths">Using Diminished Sevenths</a>). For how players read plain triads in general, see "Interpreting Chord Symbols" on <a href="/writing/chord-voicing">Voicing</a>.</p>
     <p>ジャズやポップスでは、dimや°と書かれた和音（C♯dim、C♯°）を、トライアドではなくディミニッシュ・セブンスのC♯dim7（C♯、E、G、B♭）として弾くことがよくあります。クラシックの和声や、このサイトのデモでは、dimはトライアドを表し、4音の和音はdim7と書きます（<a href="/writing/seventh-chords">7の和音とテンション</a>の「ディミニッシュ・セブンス」と、<a href="/writing/using-diminished-sevenths">ディミニッシュ・セブンスの使い方</a>を参照）。トライアドだけの表記が一般にどう読まれるかは、<a href="/writing/chord-voicing">ボイシング</a>の「コード・シンボルを解釈する」を参照してください。</p>
