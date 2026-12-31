@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en" data-demo-theme="playing"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Theme and Development 主題と展開</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=link"><script async src="//www.instagram.com/embed.js"></script><script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script><script>
+    (function() {
+      var f = localStorage.getItem('font-mode') || 'serif';
+      document.documentElement.setAttribute('data-font', f);
+      // Set sidebar state before first paint to prevent flash of wrong state
+      if (localStorage.getItem('sidebar-open') === 'true') {
+        document.documentElement.classList.add('sidebar-open');
+      }
+    })();
+  </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&family=Google+Sans+Code:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/writing/assets/_slug_.CtWeTZtO.css"><script type="module" src="/writing/assets/hoisted.Dd96ru1Z.js"></script></head> <body> <header class="topbar"> <div class="topbar-controls topbar-controls-left"> <button class="topbar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"> <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"> <line x1="0" y1="1" x2="18" y2="1"></line> <line x1="0" y1="7" x2="18" y2="7"></line> <line x1="0" y1="13" x2="18" y2="13"></line> </svg> </button> </div> <div class="topbar-search-wrap" id="topbar-search-wrap"> <input id="q" class="search-input" type="text" autocomplete="off" placeholder="Search…" data-base="/writing" aria-label="Search pages"> </div> <div class="topbar-controls topbar-controls-right"> <div class="topbar-font-switcher"> <button class="font-opt" id="font-btn-serif" style="font-family:'Lora','Noto Serif JP',serif">Serif</button> <span class="font-sep">|</span> <button class="font-opt" id="font-btn-sans" style="font-family:'Sora','Noto Sans JP',sans-serif">Sans</button> </div> </div> </header> <div class="shell" id="app-shell"> <div class="sidebar-backdrop" id="sidebar-backdrop"></div> <nav class="sidebar" aria-label="Site navigation"> <a href="/writing" class="sl sidebar-home" style="padding-left:36px; margin-bottom:0.25rem">kynd.info/writing/</a> <ul class="sc open" style="padding-left:0"> <li class="si active"> <button class="st active" data-path="sound-theory" aria-expanded="true" style="padding-left:14px"> <span class="sa">−</span> <a href="/writing/study-of-sound" class="sl">Study of Sound 音の研究</a> </button> <ul class="sc open">
+        <li class="si">
+          <button class="st" data-path="sound-theory/sound" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/sound-and-timbre" class="sl">Sound and Timbre 音と音色</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/sound-waves" class="sl" style="padding-left:64px">Sound Waves 音の波</a></li><li class="si"><a href="/writing/building-waveforms" class="sl" style="padding-left:64px">Building Waveforms 波形を組み立てる</a></li><li class="si"><a href="/writing/ripple-tank" class="sl" style="padding-left:64px">Ripple Tank リップルタンク</a></li><li class="si"><a href="/writing/vibrating-strings" class="sl" style="padding-left:64px">Vibrating Strings 振動する弦</a></li><li class="si"><a href="/writing/chladni-plates" class="sl" style="padding-left:64px">Chladni Plates and Drumheads クラドニ図形と太鼓の膜</a></li><li class="si"><a href="/writing/rays-in-a-room" class="sl" style="padding-left:64px">Rays in a Room 部屋の中の音線</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/pitch" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/pitch-and-scales" class="sl">Pitch and Scales 音高と音階</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/tuning-systems" class="sl" style="padding-left:64px">Tuning Systems 音律</a></li><li class="si"><a href="/writing/consonance-map" class="sl" style="padding-left:64px">The Consonance Map 協和の地図</a></li><li class="si"><a href="/writing/lissajous" class="sl" style="padding-left:64px">Lissajous and the Harmonograph リサージュ図形とハーモノグラフ</a></li><li class="si"><a href="/writing/scales" class="sl" style="padding-left:64px">Scales 音階</a></li><li class="si"><a href="/writing/church-modes" class="sl" style="padding-left:64px">Church Modes チャーチ・モード</a></li><li class="si"><a href="/writing/minor-scales" class="sl" style="padding-left:64px">Minor Scales マイナー・スケール</a></li><li class="si"><a href="/writing/tetrachords" class="sl" style="padding-left:64px">Tetrachords テトラコード</a></li><li class="si"><a href="/writing/other-scales" class="sl" style="padding-left:64px">Other Scales その他の音階</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/synthesizers-and-instruments" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/synthesizers-and-instruments" class="sl">Synthesizers and Instruments シンセサイザーと楽器</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/synthesis" class="sl" style="padding-left:64px">How a Synthesizer Works シンセサイザーの仕組み</a></li><li class="si"><a href="/writing/waveforms" class="sl" style="padding-left:64px">Waveforms 波形</a></li><li class="si"><a href="/writing/noise-as-sound" class="sl" style="padding-left:64px">Noise ノイズ</a></li><li class="si"><a href="/writing/envelopes" class="sl" style="padding-left:64px">Envelopes エンベロープ</a></li><li class="si"><a href="/writing/subtractive-synthesis" class="sl" style="padding-left:64px">Subtractive Synthesis 減算合成</a></li><li class="si"><a href="/writing/additive-synthesis" class="sl" style="padding-left:64px">Additive Synthesis 加算合成</a></li><li class="si"><a href="/writing/frequency-modulation" class="sl" style="padding-left:64px">Frequency Modulation 周波数変調</a></li><li class="si"><a href="/writing/fm-arrows" class="sl" style="padding-left:64px">FM as Spinning Arrows 回る矢印で見るFM</a></li><li class="si"><a href="/writing/karplus-strong" class="sl" style="padding-left:64px">Plucked String 弦をはじく</a></li><li class="si"><a href="/writing/struck-objects" class="sl" style="padding-left:64px">Struck Objects 叩いて鳴らすもの</a></li><li class="si"><a href="/writing/blown-tube" class="sl" style="padding-left:64px">Blown Tube 吹いて鳴らす管</a></li><li class="si"><a href="/writing/formant-voice" class="sl" style="padding-left:64px">Formant Voice フォルマントの声</a></li><li class="si"><a href="/writing/sound-toys" class="sl" style="padding-left:64px">Sound Toys 音のおもちゃ</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/transforming-sound" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/transforming-sound" class="sl">Transforming Sound 音を変化させる</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/sound-as-material" class="sl" style="padding-left:64px">Sound as Material 素材としての音</a></li><li class="si"><a href="/writing/sampling" class="sl" style="padding-left:64px">Sampling サンプリング</a></li><li class="si"><a href="/writing/tape-speed" class="sl" style="padding-left:64px">Tape Speed テープの速度</a></li><li class="si"><a href="/writing/reversed-sound" class="sl" style="padding-left:64px">Reverse 逆再生</a></li><li class="si"><a href="/writing/chopping-samples" class="sl" style="padding-left:64px">Chopping チョップ</a></li><li class="si"><a href="/writing/granular-synthesis" class="sl" style="padding-left:64px">Granular Synthesis グラニュラー合成</a></li><li class="si"><a href="/writing/grains-in-time-and-frequency" class="sl" style="padding-left:64px">Grains in Time and Frequency 時間と周波数の粒</a></li><li class="si"><a href="/writing/time-stretching" class="sl" style="padding-left:64px">Time Stretching タイム・ストレッチ</a></li><li class="si"><a href="/writing/spectral-freeze" class="sl" style="padding-left:64px">Spectral Freeze スペクトルを止める</a></li><li class="si"><a href="/writing/effects" class="sl" style="padding-left:64px">Effects エフェクト</a></li><li class="si"><a href="/writing/feedback-delay" class="sl" style="padding-left:64px">Feedback Delay フィードバック・ディレイ</a></li><li class="si"><a href="/writing/sound-convolution" class="sl" style="padding-left:64px">Convolution 畳み込み</a></li><li class="si"><a href="/writing/ring-modulation" class="sl" style="padding-left:64px">Ring Modulation リング・モジュレーション</a></li><li class="si"><a href="/writing/distortion" class="sl" style="padding-left:64px">Distortion and Bit Reduction ディストーションとビット・リダクション</a></li><li class="si"><a href="/writing/resonators" class="sl" style="padding-left:64px">Resonators レゾネーター</a></li><li class="si"><a href="/writing/cross-synthesis" class="sl" style="padding-left:64px">Cross-Synthesis クロス・シンセシス</a></li><li class="si"><a href="/writing/layering" class="sl" style="padding-left:64px">Layering レイヤー</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/rhythm" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/rhythm-and-time" class="sl">Rhythm and Time リズムと時間</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/pulse-and-cycles" class="sl" style="padding-left:64px">Pulse and Cycles 拍と周期</a></li><li class="si"><a href="/writing/time-signatures" class="sl" style="padding-left:64px">Time Signatures 拍子記号</a></li><li class="si"><a href="/writing/rhythm-and-feel" class="sl" style="padding-left:64px">Rhythm and Feel リズムとフィール</a></li><li class="si"><a href="/writing/syncopation" class="sl" style="padding-left:64px">Syncopation and Anticipation シンコペーションとアンティシペーション</a></li><li class="si"><a href="/writing/rhythm-patterns" class="sl" style="padding-left:64px">Rhythm Patterns リズム・パターン</a></li><li class="si"><a href="/writing/polyrhythm" class="sl" style="padding-left:64px">Polyrhythm ポリリズム</a></li><li class="si"><a href="/writing/polymeter" class="sl" style="padding-left:64px">Polymeter ポリメーター</a></li><li class="si"><a href="/writing/articulation" class="sl" style="padding-left:64px">Articulation and Expression アーティキュレーションと表現</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/chords" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/chords" class="sl">Chords 和音</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/diatonic-chords" class="sl" style="padding-left:64px">Diatonic Chords ダイアトニック・コード</a></li><li class="si"><a href="/writing/chord-types" class="sl" style="padding-left:64px">Other Chords その他の和音</a></li><li class="si"><a href="/writing/seventh-chords" class="sl" style="padding-left:64px">Sevenths and Tensions 7の和音とテンション</a></li><li class="si"><a href="/writing/minor-key-chords" class="sl" style="padding-left:64px">Chords in Minor Keys 短調の和音</a></li><li class="si"><a href="/writing/chord-notation" class="sl" style="padding-left:64px">Writing Chords コードの書き方</a></li><li class="si"><a href="/writing/chord-voicing" class="sl" style="padding-left:64px">Voicing ボイシング</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/harmony" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/harmony-and-progressions" class="sl">Harmony and Progressions 和声とコード進行</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/functional-harmony" class="sl" style="padding-left:64px">Functional Harmony 機能和声</a></li><li class="si"><a href="/writing/diatonic-progressions" class="sl" style="padding-left:64px">Diatonic Progression Examples ダイアトニックなコード進行の例</a></li><li class="si"><a href="/writing/tension-and-resolution" class="sl" style="padding-left:64px">Tension and Resolution 緊張と解決</a></li><li class="si"><a href="/writing/secondary-dominants" class="sl" style="padding-left:64px">Secondary Dominants セカンダリー・ドミナント</a></li><li class="si"><a href="/writing/tritone-substitution" class="sl" style="padding-left:64px">Tritone Substitution 裏コード</a></li><li class="si"><a href="/writing/subdominant-minor" class="sl" style="padding-left:64px">Subdominant Minor サブドミナント・マイナー</a></li><li class="si"><a href="/writing/using-diminished-sevenths" class="sl" style="padding-left:64px">Using Diminished Sevenths ディミニッシュ・セブンスの使い方</a></li><li class="si"><a href="/writing/non-diatonic-progressions" class="sl" style="padding-left:64px">Non-Diatonic Progression Examples ノンダイアトニックなコード進行の例</a></li><li class="si"><a href="/writing/reharmonization" class="sl" style="padding-left:64px">Reharmonization リハーモナイズ</a></li><li class="si"><a href="/writing/blues" class="sl" style="padding-left:64px">Blues ブルース</a></li></ul>
+        </li>
+        <li class="si active">
+          <button class="st active" data-path="sound-theory/melody" aria-expanded="true" style="padding-left:28px">
+            <span class="sa">−</span><a href="/writing/melody-and-phrasing" class="sl">Melody and Phrasing 旋律とフレーズ</a>
+          </button>
+          <ul class="sc open"><li class="si"><a href="/writing/pentatonic-improvisation" class="sl" style="padding-left:64px">Improvising with Pentatonics ペンタトニックで即興する</a></li><li class="si"><a href="/writing/melody-in-one-key" class="sl" style="padding-left:64px">Creating a Melody in One Key ひとつの調でメロディを作る</a></li><li class="si cur"><a href="/writing/theme-and-development" class="sl current" style="padding-left:64px">Theme and Development 主題と展開</a></li><li class="si"><a href="/writing/counterpoint" class="sl" style="padding-left:64px">Counterpoint 対位法</a></li><li class="si"><a href="/writing/imitation-and-canon" class="sl" style="padding-left:64px">Imitation and Canon 模倣とカノン</a></li><li class="si"><a href="/writing/bass-lines" class="sl" style="padding-left:64px">Bass Lines ベースライン</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/improvisation" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/advanced-improvising" class="sl">Advanced Ideas for Improvising 即興のための発展的なアイデア</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/outlining-changes" class="sl" style="padding-left:64px">Outlining the Changes コード進行を描き出す</a></li><li class="si"><a href="/writing/walking-bass" class="sl" style="padding-left:64px">Walking Bass ウォーキング・ベース</a></li><li class="si"><a href="/writing/bebop-scale" class="sl" style="padding-left:64px">Barry Harris's Bebop Scale バリー・ハリスのビバップ・スケール</a></li><li class="si"><a href="/writing/minor-chord-scales" class="sl" style="padding-left:64px">Minor Chord Scales マイナーのコード・スケール</a></li><li class="si"><a href="/writing/two-five-improvisation" class="sl" style="padding-left:64px">Improvising on Two-Fives ツー・ファイブで即興する</a></li><li class="si"><a href="/writing/improvising-on-other-chords" class="sl" style="padding-left:64px">Improvising on Other Chords ほかの和音で即興する</a></li><li class="si"><a href="/writing/stella-by-starlight" class="sl" style="padding-left:64px">Analyzing a Song 曲の分析</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/modern-harmony" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/modern-harmony" class="sl">Modern Harmony and Lines モダンな和声と旋律</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/non-functional-harmony" class="sl" style="padding-left:64px">Beyond Functional Harmony 機能和声の外へ</a></li><li class="si"><a href="/writing/modal-harmony" class="sl" style="padding-left:64px">Modal Harmony モーダル・ハーモニー</a></li><li class="si"><a href="/writing/upper-structure-triads" class="sl" style="padding-left:64px">Upper Structure Triads アッパー・ストラクチャー・トライアド</a></li><li class="si"><a href="/writing/triads-in-scales" class="sl" style="padding-left:64px">Triads Inside Scales スケールの中のトライアド</a></li><li class="si"><a href="/writing/pentatonics-on-other-roots" class="sl" style="padding-left:64px">Pentatonics on Other Roots ほかの根音のペンタトニック</a></li><li class="si"><a href="/writing/playing-outside" class="sl" style="padding-left:64px">Playing Outside アウトサイド</a></li><li class="si"><a href="/writing/fourths" class="sl" style="padding-left:64px">Fourths and Intervallic Lines 4度と音程的な旋律</a></li><li class="si"><a href="/writing/coltrane-changes" class="sl" style="padding-left:64px">Coltrane Changes コルトレーン・チェンジ</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/miscellany" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/miscellany" class="sl">Miscellany 雑記</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/choice-and-possibility" class="sl" style="padding-left:64px">Choice and Possibility 選択と可能性</a></li><li class="si"><a href="/writing/outside-equal-temperament" class="sl" style="padding-left:64px">Outside Equal Temperament 平均律の外の音楽</a></li><li class="si"><a href="/writing/idioms" class="sl" style="padding-left:64px">Musical Idioms 音楽のイディオム</a></li><li class="si"><a href="/writing/breaking-conventions" class="sl" style="padding-left:64px">Breaking Conventions 慣習を破る</a></li><li class="si"><a href="/writing/minimal-music" class="sl" style="padding-left:64px">Minimal Music ミニマル・ミュージック</a></li></ul>
+        </li><li class="si"><a href="/writing/sound-credits" class="sl" style="padding-left:50px">Credits クレジット</a></li><li class="si"><a href="/writing/release-plan" class="sl" style="padding-left:50px">Release Plan 公開計画</a></li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/working-draft" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/working-draft" class="sl">Working Draft 下書き</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/proposed-contents" class="sl" style="padding-left:64px">Proposed Contents 構成の提案</a></li><li class="si"><a href="/writing/melodic-idioms" class="sl" style="padding-left:64px">Melodic Idioms 旋律のイディオム</a></li><li class="si"><a href="/writing/jazz-history" class="sl" style="padding-left:64px">A Short History of Jazz ジャズ小史</a></li><li class="si"><a href="/writing/contemporary-jazz" class="sl" style="padding-left:64px">Contemporary Jazz 現代のジャズ</a></li><li class="si"><a href="/writing/sound-sources" class="sl" style="padding-left:64px">Sound Sources 音源</a></li><li class="si"><a href="/writing/demo-style" class="sl" style="padding-left:64px">Demo Style デモのスタイル</a></li></ul>
+        </li></ul> </li> </ul> <!-- Global styles so they apply to both JSX-rendered and set:html content -->   </nav> <div id="search-view" hidden></div> <main class="main-wrap" id="page-view"> <div class="main-inner"> <article class="prose"> <nav class="content-breadcrumb" aria-label="Breadcrumb"> <span style="display:contents">  <a href="/writing">Home</a> </span><span style="display:contents"> <span class="cb-sep">/</span> <a href="/writing/study-of-sound">Study of Sound 音の研究</a> </span><span style="display:contents"> <span class="cb-sep">/</span> <a href="/writing/melody-and-phrasing">Melody and Phrasing 旋律とフレーズ</a> </span> </nav>  <h1 class="page-title"> <span class="title-en">Theme and Development</span> <span class="title-ja">主題と展開</span> </h1> <p>Music needs repetition to be memorable and change to stay interesting. Working with a theme gives you both. State a short idea, repeat it so the listener remembers it, change it while keeping something recognizable, and bring it back. Much of the world’s music, from symphonies to pop hooks to jazz solos, is built this way.</p>
+<p>音楽は、繰り返しがなければ記憶に残らず、変化がなければ飽きてしまいます。主題を使えば、その両方が手に入ります。短いアイデアを示し、覚えてもらえるように繰り返し、どこかに面影を残しながら変え、また元に戻します。交響曲からポップスのフック、ジャズのソロまで、世界の多くの音楽がこのようにつくられています。</p>
+<p>Two words are useful here. A motif is the smallest idea that can be recognized: a few notes with a clear rhythm and shape. A theme is longer, a complete melody, often made of motifs.</p>
+<p>ここで役立つ言葉が2つあります。動機（モチーフ）は、それとわかる最小のアイデアで、はっきりしたリズムと形を持つ数個の音です。主題（テーマ）はもっと長い、ひとまとまりの旋律で、多くは動機からできています。</p>
+<h1 id="what-can-change">What Can Change</h1>
+<h1 id="何を変えられるか">何を変えられるか</h1>
+<p>A theme has several features, and you can change one while keeping the others:</p>
+<ul>
+<li><strong>Pitch:</strong> move it, turn it upside down, or widen its intervals (see <a href="/writing/imitation-and-canon#transforming-a-phrase">Transforming a Phrase</a>).</li>
+<li><strong>Rhythm:</strong> stretch it, squeeze it, shift it to another beat, or change the meter.</li>
+<li><strong>Detail:</strong> fill it with extra notes, or strip it to its skeleton.</li>
+<li><strong>Length:</strong> extend the ending, or break off a fragment and repeat that.</li>
+<li><strong>Harmony:</strong> put other chords under it, or move it from major to minor.</li>
+<li><strong>Sound:</strong> give it to another instrument or register, or change its loudness or texture.</li>
+</ul>
+<p>主題にはいくつもの側面があり、ほかを保ったままひとつだけを変えられます。</p>
+<ul>
+<li><strong>音の高さ。</strong> 移動する、上下を逆さにする、音程を広げる（<a href="/writing/imitation-and-canon#transforming-a-phrase">フレーズを変形する</a>を参照）。</li>
+<li><strong>リズム。</strong> 引き伸ばす、縮める、別の拍にずらす、拍子を変える。</li>
+<li><strong>細部。</strong> 音を足して飾る、または骨組みだけにする。</li>
+<li><strong>長さ。</strong> 終わりを延ばす、または一部を切り出して繰り返す。</li>
+<li><strong>和声。</strong> 別の和音をつける、または長調から短調に移す。</li>
+<li><strong>響き。</strong> 別の楽器や音域に移す、音量やテクスチャーを変える。</li>
+</ul>
+<h1 id="development">Development</h1>
+<h1 id="展開">展開</h1>
+<p>The most thorough use of this idea is development: take a theme apart and build something new from the pieces. The famous example is the first movement of Beethoven’s <a href="https://www.youtube.com/watch?v=-_yxrs9oD2o" target="_blank" rel="noopener noreferrer">Symphony No. 5</a>, which begins with only four notes: three short, one long.</p>
+<p>この考え方を最も徹底して使うのが展開です。主題を分解し、その断片から新しいものを組み立てます。有名な例が、ベートーヴェンの「<a href="https://www.youtube.com/watch?v=-_yxrs9oD2o" target="_blank" rel="noopener noreferrer">Symphony No. 5</a>」の第1楽章です。短い音3つと長い音1つ、たった4つの音で始まります。</p>
+<p>The demo shows three moments, simplified. The opening states the motif and repeats it a step lower. Then the strings pass it around, overlapping, so that four notes become a long phrase. Later a horn call uses the same rhythm to introduce the second theme, stretching the falling third into wide leaps. The pitches keep changing, but the rhythm makes every entry recognizable.</p>
+<p>デモでは、3つの場面を簡略化して示します。冒頭は動機を示し、1音下で繰り返します。続いて弦楽器がそれを重ねながら受け渡し、4つの音が長いフレーズに育ちます。のちに現れるホルンの呼びかけは、同じリズムを使って第2主題を導き、下行する3度を大きな跳躍へと広げます。音の高さは変わり続けますが、リズムのおかげで、どれも同じ動機だとわかります。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/counterpoint/index.html?example=four-notes" title="Beethoven&#x27;s four notes" allow="autoplay" loading="lazy" style="height: 304px"></iframe></div>
+<p>Whole movements are planned this way. In sonata form, the themes are presented (exposition), broken up and carried through distant keys (development), and then return at home (recapitulation). Coming back is part of the design: after a long journey, the same notes feel like an arrival.</p>
+<p>楽章全体も、このように設計されます。ソナタ形式では、主題を提示し（提示部）、分解しながら遠い調へ運び（展開部）、最後に元の調で戻ってきます（再現部）。戻ることも設計の一部です。長い旅のあとでは、同じ音が到着のように感じられます。</p>
+<h1 id="theme-and-variations">Theme and Variations</h1>
+<h1 id="主題と変奏">主題と変奏</h1>
+<p>A set of variations keeps the whole theme instead. It is played from beginning to end, then again and again, with something different each time.</p>
+<p>一方、変奏曲は主題の全体を保ちます。主題を通して演奏し、そのたびに何かを変えながら何度も繰り返します。</p>
+<p>A variation can also hide its source. Paganini’s <a href="https://www.youtube.com/watch?v=MFvdjfPIeDA" target="_blank" rel="noopener noreferrer">Caprice No. 24</a> has a theme built on a quick five-note figure. In the <a href="https://www.youtube.com/watch?v=Ni70oNgaOI0" target="_blank" rel="noopener noreferrer">18th variation</a> of his <em>Rhapsody on a Theme of Paganini</em>, Rachmaninoff turned that figure upside down, slowed it, and moved it to a major key, and it became one of his best-loved melodies. The demo plays the figure, simplified, and then the same five notes transformed.</p>
+<p>変奏は、元の姿を隠すこともできます。パガニーニの「<a href="https://www.youtube.com/watch?v=MFvdjfPIeDA" target="_blank" rel="noopener noreferrer">Caprice No. 24</a>」の主題は、すばやい5つの音の音型でできています。ラフマニノフは『Rhapsody on a Theme of Paganini』の<a href="https://www.youtube.com/watch?v=Ni70oNgaOI0" target="_blank" rel="noopener noreferrer">第18変奏</a>で、この音型を上下逆さにし、テンポを落とし、長調に移しました。こうして生まれたのが、彼の最も愛されている旋律のひとつです。デモでは、簡略化した音型に続けて、同じ5つの音を変形したものを鳴らします。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/counterpoint/index.html?example=upside-down" title="Paganini&#x27;s figure, upside down and slower" allow="autoplay" loading="lazy" style="height: 304px"></iframe></div>
+<h1 id="in-pop-music">In Pop Music</h1>
+<h1 id="ポップスでは">ポップスでは</h1>
+<p>A pop song has only a few minutes, so its hook must be learned quickly. It is repeated more often and changed less. These examples were written for this page to show four common ways of doing it:</p>
+<ul>
+<li><strong>New ending:</strong> the start stays the same (blue), and the ending changes (yellow). The riff of “<a href="https://www.youtube.com/watch?v=Q2FzZSBD5LE" target="_blank" rel="noopener noreferrer">Smoke on the Water</a>” (Deep Purple) starts the same way three times and continues differently each time.</li>
+<li><strong>New chords:</strong> one figure continues, and a few of its notes move to fit each chord. The piano in “<a href="https://www.youtube.com/watch?v=d020hcWA_Wg" target="_blank" rel="noopener noreferrer">Clocks</a>” (Coldplay) works this way.</li>
+<li><strong>Same rhythm:</strong> the notes are new, but the rhythm holds the hook together.</li>
+<li><strong>Sequence:</strong> the whole shape moves down a step at a time, as in “<a href="https://www.youtube.com/watch?v=CpB7-8SGlJ0" target="_blank" rel="noopener noreferrer">Autumn Leaves</a>.”</li>
+</ul>
+<p>ポップスの曲は数分しかないので、フックはすぐに覚えてもらう必要があります。そのため、より多く繰り返し、変化は控えめにします。次の例は、よくある4つの方法を示すために、このページ用に書いたものです。</p>
+<ul>
+<li><strong>New ending</strong>（終わりを変える）。始まり（青）は同じで、終わり（黄色）が変わります。「<a href="https://www.youtube.com/watch?v=Q2FzZSBD5LE" target="_blank" rel="noopener noreferrer">Smoke on the Water</a>」（ディープ・パープル）のリフは、3回同じように始まり、続きが毎回変わります。</li>
+<li><strong>New chords</strong>（和音を変える）。同じ音型が続き、和音に合わせていくつかの音だけが動きます。「<a href="https://www.youtube.com/watch?v=d020hcWA_Wg" target="_blank" rel="noopener noreferrer">Clocks</a>」（コールドプレイ）のピアノがこの方法です。</li>
+<li><strong>Same rhythm</strong>（リズムを保つ）。音は新しくなりますが、リズムがフックをひとつにまとめます。</li>
+<li><strong>Sequence</strong>（ゼクエンツ）。「<a href="https://www.youtube.com/watch?v=CpB7-8SGlJ0" target="_blank" rel="noopener noreferrer">Autumn Leaves</a>」のように、形全体が1音ずつ下がっていきます。</li>
+</ul>
+<div class="demo-wrap"><iframe src="/writing/demos/counterpoint/index.html?example=hook-ending,hook-chords,hook-rhythm,hook-sequence" title="Four ways to repeat a hook" allow="autoplay" loading="lazy" style="height: 336px"></iframe></div>
+<p>[ALT - city pop]</p>
+<div class="demo-wrap"><iframe src="/writing/demos/counterpoint/index.html?band=city" title="Four ways to repeat a hook, on synthesizers" allow="autoplay" loading="lazy" style="height: 416px"></iframe></div>
+<p>Pop also develops ideas through arrangement. “<a href="https://www.youtube.com/watch?v=0J2QdDbelmY" target="_blank" rel="noopener noreferrer">Seven Nation Army</a>” (The White Stripes) keeps one riff almost throughout and builds the song by changing how it is played: low and quiet under the verses, then loud and distorted. In a produced track, a filter, a dropped beat, or a new sound on the same hook does the same work.</p>
+<p>ポップスでは、アレンジによってもアイデアを展開します。「<a href="https://www.youtube.com/watch?v=0J2QdDbelmY" target="_blank" rel="noopener noreferrer">Seven Nation Army</a>」（ザ・ホワイト・ストライプス）は、ほぼ全体で同じリフを使い、弾き方を変えることで曲を組み立てています。歌の下では低く静かに、その後は大きく歪ませて弾きます。打ち込みの曲では、同じフックにフィルターをかける、ビートを抜く、新しい音色に替えるといった方法が、同じ役割を果たします。</p>
+<h1 id="in-improvisation">In Improvisation</h1>
+<h1 id="即興では">即興では</h1>
+<p>The random lines on <a href="/writing/outlining-changes#random-rolls">Outlining the Changes</a> follow the chords, but their phrases have nothing to do with each other. Developing a motif is one way to fix that. Instead of looking for a new idea in every bar, play one, listen to it, and let it suggest the next.</p>
+<ul>
+<li><strong>Start small.</strong> A few notes with a clear rhythm are enough, in one bar or two. Leave space after them.</li>
+<li><strong>Lean on the rhythm.</strong> Start off the beat, play a downbeat an eighth early (see <a href="/writing/syncopation">Syncopation</a>), or fit in a triplet. A rhythm like that is easy to recognize, even when all its notes change.</li>
+<li><strong>Repeat it.</strong> The listener needs to hear it twice to know that it matters.</li>
+<li><strong>Fit it to the next chord.</strong> Keep the rhythm and shape, and move the notes that clash. Often a half step is enough.</li>
+<li><strong>Change one thing at a time:</strong> the starting note, the direction, or the ending.</li>
+<li><strong>Break it up to build intensity.</strong> Repeat a fragment, closer together and higher.</li>
+<li><strong>Come back,</strong> and then stop for a moment.</li>
+</ul>
+<p><a href="/writing/outlining-changes#random-rolls">コード進行を描き出す</a>のランダムな旋律は、和音には合っていますが、フレーズ同士につながりがありません。それを補う方法のひとつが、動機の展開です。小節ごとに新しいアイデアを探すのではなく、ひとつ弾き、それを聴き、次に何をするかをそこから引き出します。</p>
+<ul>
+<li><strong>小さく始める。</strong> はっきりしたリズムがあれば、1〜2小節の中のいくつかの音で十分です。そのあとに間を置きます。</li>
+<li><strong>リズムに特徴を持たせる。</strong> 裏拍から始めたり、小節の頭の音を8分音符ひとつ分早く弾いたり（<a href="/writing/syncopation">シンコペーション</a>を参照）、3連符を入れたりします。そうしたリズムは、音がすべて変わっても聴き分けられます。</li>
+<li><strong>繰り返す。</strong> 2回聴いてはじめて、それが大切なものだと伝わります。</li>
+<li><strong>次の和音に合わせる。</strong> リズムと形を保ち、ぶつかる音だけを動かします。半音動かすだけで足りることもよくあります。</li>
+<li><strong>一度に変えるのはひとつだけ。</strong> 始める音、向き、終わりのどれかを変えます。</li>
+<li><strong>細かく分けて盛り上げる。</strong> 断片を、間隔を詰め、高さを上げながら繰り返します。</li>
+<li><strong>戻ってくる。</strong> そして、少し休みます。</li>
+</ul>
+<p>In the demo, <strong>One motif</strong> makes up a new motif, one or two bars long, for every eight bars and develops it by these rules. The words under the chords say what happens to it in each bar, and “…” marks a bar that continues the one before. The program chooses where to place it so that its important notes are chord tones. <strong>Unrelated phrases</strong> uses the random method from the other page, over the same chords. Neither knows anything about melody, but the first tends to sound more intentional. <strong>Mixed</strong> goes back and forth: it repeats a new motif over a few bars, plays freely, and then finds another motif. Any of them can start in any bar.</p>
+<p>デモの<strong>One motif</strong>は、8小節ごとに1〜2小節の新しい動機をつくり、このルールで展開します。和音の下の言葉は、その小節で動機をどう変えているかを示し、「…」は前の小節の続きを表します。重要な音が和音の構成音になるように、置く位置をプログラムが選んでいます。<strong>Unrelated phrases</strong>は、同じ和音の上で、先ほどのページのランダムな方法を使います。どちらも旋律のことは何も知りませんが、前者のほうが意図を感じさせることが多いはずです。<strong>Mixed</strong>は、その2つを行き来します。新しい動機を数小節繰り返し、自由に弾き、また別の動機を見つけます。どれも、どの小節からでも始まります。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=motif&#x26;example=one-motif,unrelated,mixed&#x26;key&#x26;backing&#x26;bars=4&#x26;palette=funk-vocoder" title="Improvising from one motif" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<p>Sonny Rollins is the player most often linked with this approach. In a well-known 1958 essay, Gunther Schuller argued that Rollins’s solo on “<a href="https://www.youtube.com/watch?v=-QtwXvu1uGA" target="_blank" rel="noopener noreferrer">Blue 7</a>” grows from the motifs of its theme. Later writers have questioned how deliberate that was, but the solo rewards listening for ideas that return. In “<a href="https://www.youtube.com/watch?v=Dmx2WuUPVcs" target="_blank" rel="noopener noreferrer">Acknowledgement</a>,” from <em>A Love Supreme</em>, John Coltrane takes one short motif through all twelve keys before it becomes the chant that gives the album its name.</p>
+<p>この方法とともに最もよく語られるのが、ソニー・ロリンズです。ガンサー・シュラーは1958年の有名な論文で、「<a href="https://www.youtube.com/watch?v=-QtwXvu1uGA" target="_blank" rel="noopener noreferrer">Blue 7</a>」でのロリンズのソロが、テーマの動機から育っていると論じました。どこまで意図的だったのかについては、のちに疑問も出されていますが、戻ってくるアイデアに耳を澄ませて聴く価値のあるソロです。ジョン・コルトレーンは、『A Love Supreme』の「<a href="https://www.youtube.com/watch?v=Dmx2WuUPVcs" target="_blank" rel="noopener noreferrer">Acknowledgement</a>」で、短い動機ひとつを12のすべての調で演奏します。その動機は、やがてアルバムの題名を唱える声になります。</p>
+<p>To practice, take the first few notes of a song you know and play only those for a whole chorus, changing one thing at a time. The limit is the point: when you cannot reach for a new idea, you start to hear how much is in the one you have.</p>
+<p>練習するなら、知っている曲の最初の数音を取り出し、1コーラスのあいだ、それだけを少しずつ変えながら弾いてみましょう。この制限にこそ意味があります。新しいアイデアに頼れないとき、手元のアイデアにどれだけの可能性があるかが聞こえてきます。</p>
+<aside>
+  <div class="aside-body">
+    <p>Most demos on this site play notes mechanically, without human nuances such as subtle timing shifts, articulation, accents, touch, and tone. They are intended only to illustrate concepts. We strongly recommend listening to real recordings of the music discussed here.</p>
+    <p>このサイトのデモの多くは、微妙なタイミングの揺れ、アーティキュレーション、アクセント、タッチ、音色といった人間らしいニュアンスなしに、機械的に音を鳴らしています。これらはあくまで概念を説明するためのものなので、ここで取り上げている音楽の実際の録音を、ぜひ聴いてみてください。</p>
+  </div>
+</aside>  </article> <footer class="site-footer"> <div class="site-footer-left"> <a href="/writing">kynd.info/writing/</a> <a href="/writing/faq">FAQs</a> <a href="https://github.com/kynd/writing/discussions" target="_blank" rel="noopener">Feedback</a> </div> <div class="site-footer-right"> <a href="https://www.kynd.info/" target="_blank" rel="noopener">kynd.info</a> <a href="https://www.instagram.com/kyndinfo/" target="_blank" rel="noopener">Instagram</a> <a href="https://vimeo.com/kynd" target="_blank" rel="noopener">Vimeo</a> <a href="https://bsky.app/profile/kyndinfo.bsky.social" target="_blank" rel="noopener">Bluesky</a> <a href="https://www.threads.net/@kyndinfo" target="_blank" rel="noopener">Threads</a> <a href="https://twitter.com/kyndinfo" target="_blank" rel="noopener">Twitter</a> </div> </footer> </div> </main> </div>     <!-- Sound theory demos: a record button under each embedded demo. --> <script type="module" src="/writing/lib/page/demoRecorder.js"></script> <!-- And the link that opens each demo, for phones. --> <script type="module" src="/writing/lib/page/demoLink.js"></script> </body> </html>

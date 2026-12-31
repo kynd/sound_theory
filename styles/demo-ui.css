@@ -1,0 +1,350 @@
+/*
+ * sound theory - the style of every demo (see the Demo Style page, slug demo-style).
+ *
+ *   - White everywhere, on a 16px grid. Flat fills, no borders or shadows.
+ *   - Each kind of control has its own shape, so it is known before its label is read.
+ *     Small pieces are rounded; pictures as a whole keep square corners.
+ *   - All text is black and one size, so every fill is bright enough to carry it.
+ *   - Colors are roles, never values: a theme fills the roles in. Drawings read the same
+ *     roles from lib/demo/colors.js.
+ *   - A highlight goes one step up. What is empty or white at rest (a pad, a slice, a white
+ *     key, a chord's name) takes a voice's resting color; what already has that color takes
+ *     the lit one. So a large area is never lit. Small marks among black ones (a notehead, a
+ *     black key, a thin line) are lit at once, or they would be lost.
+ *   - Color says what a thing is; ink says exactly where it is (a slider's knob, a
+ *     playhead, a wave, the knob of a switch).
+ *   - No titles or explanations: the page's text gives those.
+ *
+ * Every demo links this file and builds its panel from these parts. Anything more than one
+ * demo needs belongs here, not in a demo.
+ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Roles and themes ────────────────────────────────────────────────────── */
+
+:root {
+  --ground: #ffffff;   /* the background: the same in every theme */
+  --ink:    #111111;   /* text, scores, waves, playheads, black keys: the same in every theme */
+  --record: #ff6b57;   /* recording, and nothing else: the same in every theme */
+  --fourth: #c4c4cb; --fourth-lit: #92929b;   /* a gray, only for four parts that cross */
+
+  --grid:  16px;
+  --row:   32px;       /* a button or a menu */
+  --line:  24px;       /* a slider or a switch */
+  --gap:   8px;        /* between controls of one group; groups are one --grid apart */
+  --space: 32px;       /* between the parts of a demo */
+  --edge:  4px;        /* at the sides: room for a focus ring; the page sets the frame 4px wider at each side, so a demo still lines up with the text */
+  --round: 6px;        /* small pieces: keys, pads, steps, menus */
+  --label: 80px;       /* the column of names; tracks, switches, and boxes start after it */
+  --plot:  128px;      /* a wave or a spectrum */
+  --bleed: 32px;       /* the margin a drawing keeps inside its canvas */
+  --panel: 256px;
+  --font:  'Google Sans Code', ui-monospace, monospace;
+}
+/* well: an empty or idle part, a gray that leans slightly toward the theme. Then three voices, each at rest and lit. */
+:root, [data-theme='sound'] {
+  --well: #efeff1;
+  --primary:   #7fe3a0; --primary-lit:   #1fc85f;
+  --secondary: #b4c0ff; --secondary-lit: #7b92ff;
+  --third:     #ffe07a; --third-lit:     #ffc21a;
+}
+[data-theme='harmony'] {
+  --well: #f0eef3;
+  --primary:   #ffa07a; --primary-lit:   #ff6a3a;
+  --secondary: #ffdc6b; --secondary-lit: #ffbe0a;
+  --third:     #8fdcbc; --third-lit:     #36c08c;
+}
+[data-theme='rhythm'] {
+  --well: #f2f1ea;
+  --primary:   #ff9fd0; --primary-lit:   #ff55ab;
+  --secondary: #86dfda; --secondary-lit: #25c5be;
+  --third:     #c3b5ff; --third-lit:     #9880ff;
+}
+[data-theme='playing'] {
+  --well: #edf0f3;
+  --primary:   #8accff; --primary-lit:   #2fa8ff;
+  --secondary: #ffb5a5; --secondary-lit: #ff8068;
+  --third:     #ffe07a; --third-lit:     #ffc21a;
+}
+
+html, body { width: 100%; height: 100%; }
+/* Embedded, the frame fits the demo (lib/demo/frame.js). By itself, the window scrolls. */
+:root[data-embedded], [data-embedded] body { overflow: hidden; }
+body { background: var(--ground); color: var(--ink); }
+body, button, select, input { font: 400 13px/16px var(--font); color: var(--ink); }
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+
+/*
+ * A picture and a panel at its right. `.stacked` has an input across the whole width below,
+ * and `.under` a picture across the whole width with its controls in columns below. The
+ * picture takes the height that is left; a plot, a step grid, and an input keep their own.
+ */
+.demo-layout {
+  display: grid; gap: var(--space);
+  grid-template: minmax(min-content, 1fr) / minmax(0, 1fr) var(--panel);
+  width: 100%; height: 100%; padding: 16px var(--edge);
+}
+.demo-layout.stacked { grid-template-rows: minmax(min-content, 1fr); grid-auto-rows: auto; }
+.demo-layout.stacked > :not(.stage-row) { grid-column: 1 / -1; }
+.stage-row { display: contents; }
+.stage-col { display: flex; flex-direction: column; gap: var(--space); min-width: 0; }
+
+/* A canvas draws with a margin of its own, which reaches past its box, so that the drawing
+   lines up with what is around it and nothing at its edge is cut. */
+.canvas-wrap { position: relative; min-width: 0; min-height: var(--least, 128px); }
+.canvas-wrap > canvas {
+  position: absolute; inset: calc(-1 * var(--bleed));
+  width: calc(100% + 2 * var(--bleed)); height: calc(100% + 2 * var(--bleed)); display: block;
+}
+.stage-col > .canvas-wrap { flex: 1 1 auto; }
+/* Plots of a wave or a spectrum (Scope, PartialsView) are the same height in every demo.
+   `.dp-plots-2` stacks two. The plot classes add these themselves. */
+.canvas-wrap.dp-plot { flex: none; align-self: start; width: 100%; height: var(--plot); min-height: 0; }
+.canvas-wrap.dp-plot.dp-plots-2 { height: calc(2 * var(--plot) + var(--space)); }
+/* Small pictures side by side. */
+.dp-minis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space); }
+.dp-minis > .canvas-wrap { height: 96px; min-height: 0; }
+/* A step grid sets its own height and draws up to its edges. */
+.canvas-wrap.dp-strip { --bleed: 0px; flex: none; min-height: 0; }
+
+/* The drawings of demos/sound-maker, which set their own height and keep other margins. */
+.canvas-wrap.dp-drawing { min-height: 0; align-self: start; overflow: hidden; }
+.canvas-wrap.dp-drawing > canvas { position: static; width: calc(100% + 40px); max-width: none; height: auto; margin: -32px -20px -14px; }
+
+/* A picture across the whole width, with Play at the left of three columns of controls. */
+.demo-layout.under { grid-template: minmax(min-content, 1fr) auto / minmax(0, 1fr); }
+.demo-layout.under > .dp-panel {
+  --label: 64px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) 32px;
+  align-items: center; align-content: center;
+  position: relative; min-height: 64px; padding-left: 96px;
+}
+.demo-layout.under .dp-group { display: contents; }
+.demo-layout.under .dp-play { position: absolute; left: 0; top: 0; margin: 0; }
+
+/* A picture and a keyboard across the whole width, and a long panel below in three columns: its
+   last group (the sections of the effects) takes two of them, two sections in each. */
+@media (min-width: 601px) {
+  .demo-layout.columns { grid-template: auto auto / minmax(0, 1fr); align-content: start; }
+  .demo-layout.columns > .dp-panel { grid-template: auto auto 1fr / repeat(3, minmax(0, 1fr)); gap: var(--grid) 32px; }
+  .demo-layout.columns > .dp-panel > .dp-group:last-child { grid-area: 1 / 2 / span 3 / span 2; display: grid; grid-template: auto auto / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; gap: var(--grid) 32px; align-content: start; }
+  .demo-layout.columns > .dp-panel .dp-section { margin: 0; align-content: start; }
+  .demo-layout.columns.many > .dp-panel > .dp-group:last-child { grid-template: none / repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
+}
+
+/* A keyboard with pads under it, and the panel beside the pads. */
+.demo-layout:has(.dp-pad-row) { grid-template-rows: 32px auto; align-content: start; --least: 32px; }
+/* With a piano roll of the chords in place of their names alone. */
+.demo-layout.roll:has(.dp-pad-row) { grid-template-rows: 192px auto; }
+.dp-pad-row { display: grid; grid-template-columns: minmax(0, 1fr) var(--panel); gap: var(--space); }
+
+/* What is beside or below a picture lies over the margin its canvas reaches into. */
+.dp-panel, .dp-keyboard, .dp-pad-row { position: relative; z-index: 1; }
+
+/* ── Panel ───────────────────────────────────────────────────────────────── */
+
+.dp-panel { display: grid; gap: var(--grid); align-self: start; align-content: start; min-width: 0; white-space: nowrap; user-select: none; -webkit-user-select: none; }
+.dp-group { display: flex; flex-wrap: wrap; gap: var(--gap) var(--grid); min-width: 0; }
+.dp-group > *, .dp-group > .dp-run > * { flex: 1 1 100%; min-width: 0; }
+.dp-group:empty { display: none; }
+/* Neighbors of one kind, sliders or switches: a phone sets them two to a row. */
+.dp-run { display: contents; }
+/* Two groups of controls in one mount are one --grid apart, like groups of the panel. */
+.dp-divider { height: 0; }
+.dp-group > .dp-section:not(:first-child) { margin-top: var(--gap); }
+
+button { border: 0; background: none; cursor: pointer; }
+
+/* Focus, from the Tab key: always the same black ring, 2px outside the shape that is pressed,
+   and above its neighbors. A control whose shape is a part of it hands the ring to that part. */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 2; }
+:is(.dp-toggle, .dp-choice > button, .dp-track > input, .dp-select > select):focus-visible { outline: none; }
+.dp-toggle:focus-visible::after, :is(.dp-choice, .dp-select):has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* Its gap is filled, so that the bar does not run through it. */
+.dp-track:has(:focus-visible)::after { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--ink); }
+
+/* Button: a pill with its name in the middle. Something happens once. */
+.dp-btn { touch-action: manipulation; height: var(--row); padding: 0 16px; border-radius: 99px; background: var(--well); text-align: center; width: 100%; }
+.dp-btn:is(:active, .held) { background: var(--primary); }
+.dp-btn:disabled { opacity: 0.4; pointer-events: none; }
+/* Buttons that belong together, side by side. */
+.dp-btn-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--gap); }
+
+/* Play: a big circle in the primary color with a sign and no text (its name is still there
+   for a screen reader). Lit while pressing it stops the sound. It stands in the top right
+   corner of a panel beside a picture, two grid units above the controls. */
+.dp-play {
+  --size: 64px; position: relative; justify-self: end;
+  width: var(--size); height: var(--size); margin-bottom: var(--grid); padding: 0; border-radius: 50%;
+  background: var(--primary); font-size: 0; color: transparent;
+}
+/* The sign is placed on the circle itself, whatever the text does. A triangle's weight is
+   nearer its flat side, so it stands 3px to the right of the middle. */
+.dp-play::before { content: ''; position: absolute; inset: 0; margin: auto; width: 20px; height: 24px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); transform: translateX(3px); }
+.dp-play.playing { background: var(--primary-lit); }
+.dp-play.playing::before { width: 18px; height: 18px; border-radius: 3px; clip-path: none; transform: none; }
+
+/* Record: a red pill with a dot. */
+.dp-record { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--record); }
+.dp-record::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+
+/* Toggle: a switch that starts where the sliders' tracks do. The knob's side says on or off,
+   besides the color. */
+.dp-toggle { display: grid; grid-template-columns: minmax(var(--label), max-content) 40px; align-items: center; height: var(--line); text-align: left; width: 100%; }
+.dp-toggle.long { column-gap: 16px; }   /* a name longer than its column pushes the switch along */
+.dp-toggle::after {
+  content: ''; height: 24px; border-radius: 99px;
+  background: radial-gradient(circle at center, var(--ink) 7px, transparent 7.5px) no-repeat -8px 0 / 40px 100%, var(--well);
+}
+.dp-toggle[aria-checked='true']::after { background-position: 8px 0, 0 0; background-color: var(--primary); }
+
+/* Choice: options side by side in one trough, the chosen one a filled pill. */
+.dp-choice { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px; height: var(--row); border-radius: 99px; background: var(--well); }
+.dp-choice > button { border-radius: 99px; }
+.dp-choice > button[aria-checked='true'] { background: var(--primary); }
+
+/* Slider: name, thin track, value. The fill is the amount, the round black knob the exact place. */
+.dp-slider { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) 56px; align-items: center; height: var(--line); }
+.dp-slider > output { text-align: right; }
+/* A slider that has nothing to do in the chosen mode goes unseen but keeps its place, so that the
+   picture and the other controls stay where they are, unless a later one can move up into it. */
+.dp-slider[hidden] { visibility: hidden; }
+.dp-slider[hidden]:has(~ .dp-slider:not([hidden])) { display: none; }
+.dp-track { --knob: 14px; --bar: 4px; --at: calc((100% - var(--knob)) * var(--share)); position: relative; height: 24px; }
+.dp-track::before {
+  content: ''; position: absolute; inset: calc(50% - var(--bar) / 2) 0 auto; height: var(--bar); border-radius: 99px;
+  background: linear-gradient(to right, var(--voice, var(--primary)) calc(var(--at) + var(--knob) / 2), var(--well) 0);
+}
+.dp-track::after { content: ''; position: absolute; top: calc(50% - var(--knob) / 2); left: var(--at); width: var(--knob); height: var(--knob); border-radius: 50%; background: var(--ink); pointer-events: none; }
+.dp-track > input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; touch-action: pan-y; }
+.dp-track > input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); }
+.dp-track > input::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; }
+
+/* Beat split (addBeatSplit): one beat as a track in four parts, with two knobs for where a
+   pair of notes falls in it. The parts are spaced, not ruled. */
+.dp-split-row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; height: var(--line); }
+.dp-split { position: relative; height: var(--line); cursor: pointer; touch-action: pan-y; }
+.dp-split-part { position: absolute; top: calc(50% - 4px); height: 8px; background: var(--well); border-radius: 4px; }
+.dp-split-handle { position: absolute; top: calc(50% - 7px); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--ink); }
+
+/* Menu: a box with nearly square corners and a colored end that holds the arrow. Where its
+   longest option does not fit beside the name, the box goes below the name. */
+.dp-menu { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+.dp-menu > :first-child { flex: 0 0 var(--label); }
+.dp-select { flex: 1 1 calc(var(--longest, 0ch) + 44px); min-width: 0; position: relative; height: var(--row); border-radius: var(--round); overflow: hidden; background: linear-gradient(to left, var(--secondary) var(--row), var(--well) var(--row)); }
+.dp-select::after { content: ''; position: absolute; right: 11px; top: calc(50% - 3px); border-top: 7px solid var(--ink); border-inline: 5px solid transparent; pointer-events: none; }
+.dp-select > select { width: 100%; height: 100%; padding: 0 36px 0 8px; border: 0; border-radius: var(--round); background: none; appearance: none; -webkit-appearance: none; text-overflow: ellipsis; cursor: pointer; }
+
+/* Section: text only, its arrow before the name; a press folds the controls below it. */
+.dp-heading { display: flex; align-items: center; gap: 8px; height: var(--line); padding: 0 4px 0 0; border-radius: 4px; }
+.dp-group > .dp-heading { flex: none; margin-right: auto; }
+.dp-heading::before { content: ''; border-top: 5px solid var(--ink); border-inline: 3.5px solid transparent; }
+.dp-group.folded > :not(.dp-heading) { display: none; }
+.dp-group.folded > .dp-heading::before { transform: rotate(-90deg); }
+
+/* A live value: a name and text. */
+.dp-readout { display: flex; align-items: center; justify-content: space-between; gap: var(--grid); height: var(--line); }
+.dp-readout > :last-child { overflow: hidden; text-overflow: ellipsis; }
+
+/* A status line (such as "Loading samples…"), shown only while it has text. Where there is a
+   Play button it stands at its left, and otherwise under the controls, so that nothing moves. */
+.dp-note { white-space: normal; order: 9; }
+.dp-note:empty { display: none; }
+.dp-panel:has(> .dp-play) > .dp-note { grid-area: 1 / 1; width: calc(100% - 80px); align-self: start; }
+.dp-panel:has(> .dp-play) > .dp-play { grid-area: 1 / 1; }
+.demo-layout.under > .dp-panel > :is(.dp-note, .dp-play) { grid-area: auto; width: auto; }
+.demo-layout.under > .dp-panel > .dp-play { width: var(--size); }
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+
+/* Keyboard (Keyboard.js). A chord or a backing is lit in the secondary color, what is played
+   in the primary. */
+.dp-keyboard { position: relative; height: 128px; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.dp-key { position: absolute; top: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; cursor: pointer; background-clip: padding-box; white-space: nowrap; }
+.dp-key.white { height: 100%; background-color: var(--well); border-inline: 1px solid transparent; border-radius: 0 0 var(--round) var(--round); }
+.dp-key.black { height: 60%; background-color: var(--ink); z-index: 1; border-radius: 0 0 4px 4px; }
+/* The root of a scale is marked, so that the home note stays visible. */
+.dp-key.root, .dp-key.lit { background-color: var(--secondary); }
+.dp-key:is(.active, .played) { background-color: var(--primary); }
+.dp-key.black.lit { background-color: var(--secondary-lit); }
+.dp-key.black:is(.active, .played) { background-color: var(--primary-lit); }
+/* Pads in place of keys, for sounds without pitch. */
+.dp-keyboard.pads { display: flex; gap: var(--gap); }
+/* More pads than fit in a row. */
+.dp-keyboard.pads.many { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); height: auto; }
+.dp-keyboard.pads.many > .dp-key.pad { height: 40px; align-items: center; padding: 0; }
+.dp-key.pad { position: relative; flex: 1; height: 100%; background-color: var(--well); border-radius: var(--round); }
+.dp-key.pad.active { background-color: var(--primary); }
+
+/* Scale pads (ScalePads.js): for each scale its name, then a row of pads per octave. */
+.dp-pads { min-width: 0; user-select: none; -webkit-user-select: none; touch-action: none; }
+.dp-pads-name { height: 24px; }
+.dp-pads-grid + .dp-pads-name { margin-top: 16px; }
+.dp-pads-grid { display: grid; gap: 4px; grid-template-columns: repeat(var(--columns, 5), minmax(0, 1fr)); }
+.dp-pad { display: flex; align-items: center; justify-content: center; height: 64px; background: var(--well); cursor: pointer; border-radius: var(--round); }
+.dp-pad.lit { background: var(--secondary); }
+.dp-pad.root { background: var(--third); }
+.dp-pad.active { background: var(--primary); }
+.dp-pad.lit.active { background: var(--primary-lit); }
+/* Tall pads: where one is held counts, and a line shows it (--at, 0 at the bottom to 1 at the top). */
+.dp-pads.tall .dp-pad { --tall: 228px; position: relative; height: var(--tall); align-items: flex-end; padding-bottom: 16px; overflow: hidden; }
+.dp-pads.tall .dp-pad.active::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: var(--ink); top: calc((1 - var(--at, 0.5)) * (100% - 2px)); }
+
+/* ── Many controls ───────────────────────────────────────────────────────── */
+
+/* over: a wide demo with many controls or long names. A slider has its name and value over
+   its track, and each kind of control starts a new row of three. A menu has its name over its box, too. */
+.demo-layout.over > .dp-panel { --label: 0px; }
+.dp-drawing + .dp-panel .dp-choice { grid-column: 1 / -1; }
+.demo-layout.over .dp-run { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) 32px; align-items: end; }
+.demo-layout.over .dp-slider { grid-template: 20px 20px / minmax(0, 1fr) auto; height: 40px; }
+.demo-layout.over .dp-slider > output { grid-area: 1 / 2; }
+.demo-layout.over .dp-track { grid-column: 1 / -1; height: 20px; }
+.demo-layout.over .dp-toggle { column-gap: 16px; }
+.demo-layout.over .dp-menu > * { flex-basis: 100%; }
+
+/* ── Phones ──────────────────────────────────────────────────────────────── */
+
+/*
+ * On a phone-wide window every demo is one column as tall as it needs, and the window
+ * scrolls: the picture, the keyboard right below it, then the panel. (On a page, the demo is
+ * a thumbnail that opens in a tab of its own; see DocLayout.) Sliders stand two to a row, and
+ * so do switches, never one beside the other; a slider has its name and value over its track;
+ * everything is taller, for a finger. A picture that takes the height that is left elsewhere
+ * is `--stage` tall here, set on the `.demo-layout` where the default does not suit it.
+ */
+@media (max-width: 600px) {
+  :root { --edge: 16px; --space: 16px; --row: 40px; --line: 40px; --plot: 96px; }
+  html { height: auto; }
+  :root[data-embedded] { overflow: hidden auto; }
+  body, [data-embedded] body { height: auto; overflow: visible; }
+  .demo-layout, .demo-layout:is(.stacked, .under) { display: flex; flex-direction: column; height: auto; overflow-x: clip; }
+  .stage-col { display: contents; }
+  .canvas-wrap, .stage-col > .canvas-wrap { flex: none; height: var(--stage, 208px); min-height: 0; }
+  .canvas-wrap.dp-drawing { height: auto; align-self: stretch; }
+  /* A picture that needs the width is square. */
+  .demo-layout.fold { --stage: calc(100vw - 2 * var(--edge)); }
+  .demo-layout.under { --stage: 240px; }
+  .demo-layout:has(.dp-pad-row) { --stage: 24px; }
+  .demo-layout.roll:has(.dp-pad-row) { --stage: 192px; }
+  .dp-pad-row { order: 2; display: flex; flex-direction: column; }
+  .dp-keyboard { order: 1; height: 80px; }
+  .dp-panel { order: 2; align-self: stretch; }
+  .dp-keyboard:not(.pads, .named) .dp-key { padding: 0; font-size: 0; }
+  .dp-pad { height: 56px; }
+
+  .dp-play, .demo-layout.under .dp-play { position: relative; justify-self: center; margin: 0 auto; }
+  .dp-panel:has(> .dp-play) > .dp-play { grid-area: auto; }
+  .dp-panel:has(> .dp-play) > .dp-note { grid-area: auto; width: auto; order: 9; }
+  .demo-layout.under > .dp-panel { --label: 80px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid); padding: 0; }
+  .demo-layout.under .dp-group { display: flex; }
+  .dp-run, .demo-layout.over .dp-run { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) var(--grid); }
+  .dp-run > .dp-slider:last-child:nth-child(odd), .dp-run > :is(.dp-menu, .dp-btn-row) { grid-column: 1 / -1; }
+  .demo-layout .dp-run:has(> .long) { grid-template-columns: minmax(0, 1fr); }
+  .dp-slider { grid-template: 20px 20px / minmax(0, 1fr) auto; }
+  .dp-slider > output { grid-area: 1 / 2; }
+  .dp-track { grid-column: 1 / -1; --knob: 18px; height: 20px; }
+  .dp-heading { height: 24px; }
+}

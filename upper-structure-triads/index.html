@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en" data-demo-theme="harmony"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Upper Structure Triads アッパー・ストラクチャー・トライアド</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=link"><script async src="//www.instagram.com/embed.js"></script><script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script><script>
+    (function() {
+      var f = localStorage.getItem('font-mode') || 'serif';
+      document.documentElement.setAttribute('data-font', f);
+      // Set sidebar state before first paint to prevent flash of wrong state
+      if (localStorage.getItem('sidebar-open') === 'true') {
+        document.documentElement.classList.add('sidebar-open');
+      }
+    })();
+  </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&family=Google+Sans+Code:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/writing/assets/_slug_.CtWeTZtO.css"><script type="module" src="/writing/assets/hoisted.Dd96ru1Z.js"></script></head> <body> <header class="topbar"> <div class="topbar-controls topbar-controls-left"> <button class="topbar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"> <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"> <line x1="0" y1="1" x2="18" y2="1"></line> <line x1="0" y1="7" x2="18" y2="7"></line> <line x1="0" y1="13" x2="18" y2="13"></line> </svg> </button> </div> <div class="topbar-search-wrap" id="topbar-search-wrap"> <input id="q" class="search-input" type="text" autocomplete="off" placeholder="Search…" data-base="/writing" aria-label="Search pages"> </div> <div class="topbar-controls topbar-controls-right"> <div class="topbar-font-switcher"> <button class="font-opt" id="font-btn-serif" style="font-family:'Lora','Noto Serif JP',serif">Serif</button> <span class="font-sep">|</span> <button class="font-opt" id="font-btn-sans" style="font-family:'Sora','Noto Sans JP',sans-serif">Sans</button> </div> </div> </header> <div class="shell" id="app-shell"> <div class="sidebar-backdrop" id="sidebar-backdrop"></div> <nav class="sidebar" aria-label="Site navigation"> <a href="/writing" class="sl sidebar-home" style="padding-left:36px; margin-bottom:0.25rem">kynd.info/writing/</a> <ul class="sc open" style="padding-left:0"> <li class="si active"> <button class="st active" data-path="sound-theory" aria-expanded="true" style="padding-left:14px"> <span class="sa">−</span> <a href="/writing/study-of-sound" class="sl">Study of Sound 音の研究</a> </button> <ul class="sc open">
+        <li class="si">
+          <button class="st" data-path="sound-theory/sound" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/sound-and-timbre" class="sl">Sound and Timbre 音と音色</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/sound-waves" class="sl" style="padding-left:64px">Sound Waves 音の波</a></li><li class="si"><a href="/writing/building-waveforms" class="sl" style="padding-left:64px">Building Waveforms 波形を組み立てる</a></li><li class="si"><a href="/writing/ripple-tank" class="sl" style="padding-left:64px">Ripple Tank リップルタンク</a></li><li class="si"><a href="/writing/vibrating-strings" class="sl" style="padding-left:64px">Vibrating Strings 振動する弦</a></li><li class="si"><a href="/writing/chladni-plates" class="sl" style="padding-left:64px">Chladni Plates and Drumheads クラドニ図形と太鼓の膜</a></li><li class="si"><a href="/writing/rays-in-a-room" class="sl" style="padding-left:64px">Rays in a Room 部屋の中の音線</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/pitch" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/pitch-and-scales" class="sl">Pitch and Scales 音高と音階</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/tuning-systems" class="sl" style="padding-left:64px">Tuning Systems 音律</a></li><li class="si"><a href="/writing/consonance-map" class="sl" style="padding-left:64px">The Consonance Map 協和の地図</a></li><li class="si"><a href="/writing/lissajous" class="sl" style="padding-left:64px">Lissajous and the Harmonograph リサージュ図形とハーモノグラフ</a></li><li class="si"><a href="/writing/scales" class="sl" style="padding-left:64px">Scales 音階</a></li><li class="si"><a href="/writing/church-modes" class="sl" style="padding-left:64px">Church Modes チャーチ・モード</a></li><li class="si"><a href="/writing/minor-scales" class="sl" style="padding-left:64px">Minor Scales マイナー・スケール</a></li><li class="si"><a href="/writing/tetrachords" class="sl" style="padding-left:64px">Tetrachords テトラコード</a></li><li class="si"><a href="/writing/other-scales" class="sl" style="padding-left:64px">Other Scales その他の音階</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/synthesizers-and-instruments" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/synthesizers-and-instruments" class="sl">Synthesizers and Instruments シンセサイザーと楽器</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/synthesis" class="sl" style="padding-left:64px">How a Synthesizer Works シンセサイザーの仕組み</a></li><li class="si"><a href="/writing/waveforms" class="sl" style="padding-left:64px">Waveforms 波形</a></li><li class="si"><a href="/writing/noise-as-sound" class="sl" style="padding-left:64px">Noise ノイズ</a></li><li class="si"><a href="/writing/envelopes" class="sl" style="padding-left:64px">Envelopes エンベロープ</a></li><li class="si"><a href="/writing/subtractive-synthesis" class="sl" style="padding-left:64px">Subtractive Synthesis 減算合成</a></li><li class="si"><a href="/writing/additive-synthesis" class="sl" style="padding-left:64px">Additive Synthesis 加算合成</a></li><li class="si"><a href="/writing/frequency-modulation" class="sl" style="padding-left:64px">Frequency Modulation 周波数変調</a></li><li class="si"><a href="/writing/fm-arrows" class="sl" style="padding-left:64px">FM as Spinning Arrows 回る矢印で見るFM</a></li><li class="si"><a href="/writing/karplus-strong" class="sl" style="padding-left:64px">Plucked String 弦をはじく</a></li><li class="si"><a href="/writing/struck-objects" class="sl" style="padding-left:64px">Struck Objects 叩いて鳴らすもの</a></li><li class="si"><a href="/writing/blown-tube" class="sl" style="padding-left:64px">Blown Tube 吹いて鳴らす管</a></li><li class="si"><a href="/writing/formant-voice" class="sl" style="padding-left:64px">Formant Voice フォルマントの声</a></li><li class="si"><a href="/writing/sound-toys" class="sl" style="padding-left:64px">Sound Toys 音のおもちゃ</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/transforming-sound" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/transforming-sound" class="sl">Transforming Sound 音を変化させる</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/sound-as-material" class="sl" style="padding-left:64px">Sound as Material 素材としての音</a></li><li class="si"><a href="/writing/sampling" class="sl" style="padding-left:64px">Sampling サンプリング</a></li><li class="si"><a href="/writing/tape-speed" class="sl" style="padding-left:64px">Tape Speed テープの速度</a></li><li class="si"><a href="/writing/reversed-sound" class="sl" style="padding-left:64px">Reverse 逆再生</a></li><li class="si"><a href="/writing/chopping-samples" class="sl" style="padding-left:64px">Chopping チョップ</a></li><li class="si"><a href="/writing/granular-synthesis" class="sl" style="padding-left:64px">Granular Synthesis グラニュラー合成</a></li><li class="si"><a href="/writing/grains-in-time-and-frequency" class="sl" style="padding-left:64px">Grains in Time and Frequency 時間と周波数の粒</a></li><li class="si"><a href="/writing/time-stretching" class="sl" style="padding-left:64px">Time Stretching タイム・ストレッチ</a></li><li class="si"><a href="/writing/spectral-freeze" class="sl" style="padding-left:64px">Spectral Freeze スペクトルを止める</a></li><li class="si"><a href="/writing/effects" class="sl" style="padding-left:64px">Effects エフェクト</a></li><li class="si"><a href="/writing/feedback-delay" class="sl" style="padding-left:64px">Feedback Delay フィードバック・ディレイ</a></li><li class="si"><a href="/writing/sound-convolution" class="sl" style="padding-left:64px">Convolution 畳み込み</a></li><li class="si"><a href="/writing/ring-modulation" class="sl" style="padding-left:64px">Ring Modulation リング・モジュレーション</a></li><li class="si"><a href="/writing/distortion" class="sl" style="padding-left:64px">Distortion and Bit Reduction ディストーションとビット・リダクション</a></li><li class="si"><a href="/writing/resonators" class="sl" style="padding-left:64px">Resonators レゾネーター</a></li><li class="si"><a href="/writing/cross-synthesis" class="sl" style="padding-left:64px">Cross-Synthesis クロス・シンセシス</a></li><li class="si"><a href="/writing/layering" class="sl" style="padding-left:64px">Layering レイヤー</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/rhythm" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/rhythm-and-time" class="sl">Rhythm and Time リズムと時間</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/pulse-and-cycles" class="sl" style="padding-left:64px">Pulse and Cycles 拍と周期</a></li><li class="si"><a href="/writing/time-signatures" class="sl" style="padding-left:64px">Time Signatures 拍子記号</a></li><li class="si"><a href="/writing/rhythm-and-feel" class="sl" style="padding-left:64px">Rhythm and Feel リズムとフィール</a></li><li class="si"><a href="/writing/syncopation" class="sl" style="padding-left:64px">Syncopation and Anticipation シンコペーションとアンティシペーション</a></li><li class="si"><a href="/writing/rhythm-patterns" class="sl" style="padding-left:64px">Rhythm Patterns リズム・パターン</a></li><li class="si"><a href="/writing/polyrhythm" class="sl" style="padding-left:64px">Polyrhythm ポリリズム</a></li><li class="si"><a href="/writing/polymeter" class="sl" style="padding-left:64px">Polymeter ポリメーター</a></li><li class="si"><a href="/writing/articulation" class="sl" style="padding-left:64px">Articulation and Expression アーティキュレーションと表現</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/chords" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/chords" class="sl">Chords 和音</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/diatonic-chords" class="sl" style="padding-left:64px">Diatonic Chords ダイアトニック・コード</a></li><li class="si"><a href="/writing/chord-types" class="sl" style="padding-left:64px">Other Chords その他の和音</a></li><li class="si"><a href="/writing/seventh-chords" class="sl" style="padding-left:64px">Sevenths and Tensions 7の和音とテンション</a></li><li class="si"><a href="/writing/minor-key-chords" class="sl" style="padding-left:64px">Chords in Minor Keys 短調の和音</a></li><li class="si"><a href="/writing/chord-notation" class="sl" style="padding-left:64px">Writing Chords コードの書き方</a></li><li class="si"><a href="/writing/chord-voicing" class="sl" style="padding-left:64px">Voicing ボイシング</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/harmony" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/harmony-and-progressions" class="sl">Harmony and Progressions 和声とコード進行</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/functional-harmony" class="sl" style="padding-left:64px">Functional Harmony 機能和声</a></li><li class="si"><a href="/writing/diatonic-progressions" class="sl" style="padding-left:64px">Diatonic Progression Examples ダイアトニックなコード進行の例</a></li><li class="si"><a href="/writing/tension-and-resolution" class="sl" style="padding-left:64px">Tension and Resolution 緊張と解決</a></li><li class="si"><a href="/writing/secondary-dominants" class="sl" style="padding-left:64px">Secondary Dominants セカンダリー・ドミナント</a></li><li class="si"><a href="/writing/tritone-substitution" class="sl" style="padding-left:64px">Tritone Substitution 裏コード</a></li><li class="si"><a href="/writing/subdominant-minor" class="sl" style="padding-left:64px">Subdominant Minor サブドミナント・マイナー</a></li><li class="si"><a href="/writing/using-diminished-sevenths" class="sl" style="padding-left:64px">Using Diminished Sevenths ディミニッシュ・セブンスの使い方</a></li><li class="si"><a href="/writing/non-diatonic-progressions" class="sl" style="padding-left:64px">Non-Diatonic Progression Examples ノンダイアトニックなコード進行の例</a></li><li class="si"><a href="/writing/reharmonization" class="sl" style="padding-left:64px">Reharmonization リハーモナイズ</a></li><li class="si"><a href="/writing/blues" class="sl" style="padding-left:64px">Blues ブルース</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/melody" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/melody-and-phrasing" class="sl">Melody and Phrasing 旋律とフレーズ</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/pentatonic-improvisation" class="sl" style="padding-left:64px">Improvising with Pentatonics ペンタトニックで即興する</a></li><li class="si"><a href="/writing/melody-in-one-key" class="sl" style="padding-left:64px">Creating a Melody in One Key ひとつの調でメロディを作る</a></li><li class="si"><a href="/writing/theme-and-development" class="sl" style="padding-left:64px">Theme and Development 主題と展開</a></li><li class="si"><a href="/writing/counterpoint" class="sl" style="padding-left:64px">Counterpoint 対位法</a></li><li class="si"><a href="/writing/imitation-and-canon" class="sl" style="padding-left:64px">Imitation and Canon 模倣とカノン</a></li><li class="si"><a href="/writing/bass-lines" class="sl" style="padding-left:64px">Bass Lines ベースライン</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/improvisation" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/advanced-improvising" class="sl">Advanced Ideas for Improvising 即興のための発展的なアイデア</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/outlining-changes" class="sl" style="padding-left:64px">Outlining the Changes コード進行を描き出す</a></li><li class="si"><a href="/writing/walking-bass" class="sl" style="padding-left:64px">Walking Bass ウォーキング・ベース</a></li><li class="si"><a href="/writing/bebop-scale" class="sl" style="padding-left:64px">Barry Harris's Bebop Scale バリー・ハリスのビバップ・スケール</a></li><li class="si"><a href="/writing/minor-chord-scales" class="sl" style="padding-left:64px">Minor Chord Scales マイナーのコード・スケール</a></li><li class="si"><a href="/writing/two-five-improvisation" class="sl" style="padding-left:64px">Improvising on Two-Fives ツー・ファイブで即興する</a></li><li class="si"><a href="/writing/improvising-on-other-chords" class="sl" style="padding-left:64px">Improvising on Other Chords ほかの和音で即興する</a></li><li class="si"><a href="/writing/stella-by-starlight" class="sl" style="padding-left:64px">Analyzing a Song 曲の分析</a></li></ul>
+        </li>
+        <li class="si active">
+          <button class="st active" data-path="sound-theory/modern-harmony" aria-expanded="true" style="padding-left:28px">
+            <span class="sa">−</span><a href="/writing/modern-harmony" class="sl">Modern Harmony and Lines モダンな和声と旋律</a>
+          </button>
+          <ul class="sc open"><li class="si"><a href="/writing/non-functional-harmony" class="sl" style="padding-left:64px">Beyond Functional Harmony 機能和声の外へ</a></li><li class="si"><a href="/writing/modal-harmony" class="sl" style="padding-left:64px">Modal Harmony モーダル・ハーモニー</a></li><li class="si cur"><a href="/writing/upper-structure-triads" class="sl current" style="padding-left:64px">Upper Structure Triads アッパー・ストラクチャー・トライアド</a></li><li class="si"><a href="/writing/triads-in-scales" class="sl" style="padding-left:64px">Triads Inside Scales スケールの中のトライアド</a></li><li class="si"><a href="/writing/pentatonics-on-other-roots" class="sl" style="padding-left:64px">Pentatonics on Other Roots ほかの根音のペンタトニック</a></li><li class="si"><a href="/writing/playing-outside" class="sl" style="padding-left:64px">Playing Outside アウトサイド</a></li><li class="si"><a href="/writing/fourths" class="sl" style="padding-left:64px">Fourths and Intervallic Lines 4度と音程的な旋律</a></li><li class="si"><a href="/writing/coltrane-changes" class="sl" style="padding-left:64px">Coltrane Changes コルトレーン・チェンジ</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/miscellany" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/miscellany" class="sl">Miscellany 雑記</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/choice-and-possibility" class="sl" style="padding-left:64px">Choice and Possibility 選択と可能性</a></li><li class="si"><a href="/writing/outside-equal-temperament" class="sl" style="padding-left:64px">Outside Equal Temperament 平均律の外の音楽</a></li><li class="si"><a href="/writing/idioms" class="sl" style="padding-left:64px">Musical Idioms 音楽のイディオム</a></li><li class="si"><a href="/writing/breaking-conventions" class="sl" style="padding-left:64px">Breaking Conventions 慣習を破る</a></li><li class="si"><a href="/writing/minimal-music" class="sl" style="padding-left:64px">Minimal Music ミニマル・ミュージック</a></li></ul>
+        </li><li class="si"><a href="/writing/sound-credits" class="sl" style="padding-left:50px">Credits クレジット</a></li><li class="si"><a href="/writing/release-plan" class="sl" style="padding-left:50px">Release Plan 公開計画</a></li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/working-draft" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/working-draft" class="sl">Working Draft 下書き</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/proposed-contents" class="sl" style="padding-left:64px">Proposed Contents 構成の提案</a></li><li class="si"><a href="/writing/melodic-idioms" class="sl" style="padding-left:64px">Melodic Idioms 旋律のイディオム</a></li><li class="si"><a href="/writing/jazz-history" class="sl" style="padding-left:64px">A Short History of Jazz ジャズ小史</a></li><li class="si"><a href="/writing/contemporary-jazz" class="sl" style="padding-left:64px">Contemporary Jazz 現代のジャズ</a></li><li class="si"><a href="/writing/sound-sources" class="sl" style="padding-left:64px">Sound Sources 音源</a></li><li class="si"><a href="/writing/demo-style" class="sl" style="padding-left:64px">Demo Style デモのスタイル</a></li></ul>
+        </li></ul> </li> </ul> <!-- Global styles so they apply to both JSX-rendered and set:html content -->   </nav> <div id="search-view" hidden></div> <main class="main-wrap" id="page-view"> <div class="main-inner"> <article class="prose"> <nav class="content-breadcrumb" aria-label="Breadcrumb"> <span style="display:contents">  <a href="/writing">Home</a> </span><span style="display:contents"> <span class="cb-sep">/</span> <a href="/writing/study-of-sound">Study of Sound 音の研究</a> </span><span style="display:contents"> <span class="cb-sep">/</span> <a href="/writing/modern-harmony">Modern Harmony and Lines モダンな和声と旋律</a> </span> </nav>  <h1 class="page-title"> <span class="title-en">Upper Structure Triads</span> <span class="title-ja">アッパー・ストラクチャー・トライアド</span> </h1> <p>An upper structure triad is a simple triad played above a chord’s basic tones, so that its three notes become the chord’s tensions. Over a dominant seventh, pianists often play only the root, 3rd, and 7th in the left hand, a shell (see <a href="/writing/chord-voicing">Voicing</a>), and put a major triad in the right hand. Because the triad is a familiar shape, it is easy to find and sounds clear, yet together with the shell it spells a rich chord with 9ths, 11ths, and 13ths (see <a href="/writing/seventh-chords">Sevenths and Tensions</a>).</p>
+<p>アッパー・ストラクチャー・トライアドは、和音の基本の音の上で弾く単純なトライアドで、その3つの音が和音のテンションになるものです。ドミナント・セブンスでは、ピアニストはよく、左手でルート、3度、7度だけのシェル（<a href="/writing/chord-voicing">ボイシング</a>を参照）を弾き、右手でメジャー・トライアドを重ねます。トライアドはなじみのある形なので見つけやすく、はっきり響きますが、シェルと合わせると、9度、11度、13度を持つ豊かな和音になります（<a href="/writing/seventh-chords">7の和音とテンション</a>を参照）。</p>
+<p>The demo plays the shell of G7, an A major triad, and then the two together.</p>
+<p>デモでは、G7のシェル、Aメジャー・トライアド、そして両方を重ねたものを順に鳴らします。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=layers&#x26;roots" title="A shell and a triad" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<p>[ALT]</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=layers&#x26;roots&#x26;palette=layers" title="A shell and a triad on two instruments" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h1 id="five-common-upper-structures">Five Common Upper Structures</h1>
+<h1 id="よく使われる5つのアッパーストラクチャー">よく使われる5つのアッパー・ストラクチャー</h1>
+<p>Upper structures are named by the root of the triad counted from the chord’s root, often written as a slash chord: the triad over the chord. On G7, with the shell G, F, B:</p>
+<p>アッパー・ストラクチャーは、和音のルートから数えたトライアドのルートで呼ばれ、和音の上のトライアドとして、分数のように書かれることがよくあります。シェルG、F、Bを持つG7の上では、次のようになります。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Upper structure 名前</th><th>Triad トライアド</th><th>Notes over G7 G7に対する音</th><th>Chord 和音</th></tr></thead><tbody><tr><td>II</td><td>A (A, C♯, E)</td><td>9, ♯11, 13</td><td>G13(♯11)</td></tr><tr><td>♭III</td><td>B♭ (B♭, D, F)</td><td>♯9, 5, 7</td><td>G7(♯9)</td></tr><tr><td>♭V</td><td>D♭ (D♭, F, A♭)</td><td>♭5, 7, ♭9</td><td>G7(♭9, ♯11)</td></tr><tr><td>VI</td><td>E (E, G♯, B)</td><td>13, ♭9, 3</td><td>G13(♭9)</td></tr><tr><td>♭VI</td><td>E♭ (E♭, G, B♭)</td><td>♭13, 1, ♯9</td><td>G7(♯5, ♯9)</td></tr></tbody></table>
+<p>Each triad comes from a scale that fits the chord, and each has its own color. In the demos below, the label under a chord names its triad in the same way.</p>
+<p>それぞれのトライアドは、和音に合う音階から来ていて、それぞれに色があります。以下のデモでは、和音の下のラベルが、同じ呼び方でトライアドを示します。</p>
+<h2 id="ii">II</h2>
+<p>II, with its natural 9th, ♯11, and 13th, belongs to the Lydian dominant scale, the bright sound of a dominant that does not resolve down a fifth. Here, G7 moves down a half step to F♯maj9 instead (see <a href="/writing/tritone-substitution">Tritone Substitution</a>).</p>
+<p>ナチュラル9度、♯11、13度を持つIIはリディアン・ドミナント・スケールに属し、5度下へ解決しないドミナントの明るい響きです。ここでは、G7が半音下のF♯maj9へ進みます（<a href="/writing/tritone-substitution">裏コード</a>を参照）。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=ii&#x26;roots" title="II over G7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h2 id="vi">VI</h2>
+<p>VI belongs to the half-whole diminished scale. It is bright like II because of its 13th, but the ♭9 adds tension. It can resolve to major, as here to Cmaj9.</p>
+<p>VIはハーフ・ホール・ディミニッシュ・スケールに属します。13度があるためIIのように明るい一方、♭9が緊張を加えます。ここでのCmaj9のように、メジャーの和音へも解決できます。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=vi&#x26;roots" title="VI over G7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h2 id="v-and-vi">♭V and ♭VI</h2>
+<h2 id="vとvi">♭Vと♭VI</h2>
+<p>♭V and ♭VI both sit inside the altered scale, and they are its two major triads (see <a href="/writing/triads-in-scales">Triads Inside Scales</a>). Dark and tense, they suit a dominant that resolves strongly, especially to minor. The demo plays one after the other and resolves to Cm9.</p>
+<p>♭Vと♭VIはどちらもオルタード・スケールの中にあり、その2つのメジャー・トライアドです（<a href="/writing/triads-in-scales">スケールの中のトライアド</a>を参照）。暗く緊張した響きで、強く解決するドミナント、特に短調への解決に合います。デモでは2つを続けて鳴らし、Cm9へ解決します。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=altered&#x26;roots" title="♭V and ♭VI over G7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h2 id="iii">♭III</h2>
+<p>♭III gives the ♯9 with the natural 5th, a bluesy sound. Here it moves to C9, as it might in a blues.</p>
+<p>♭IIIは、ナチュラル5度とともに♯9を与える、ブルージーな響きです。ここでは、ブルースでよくあるようにC9へ進みます。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=biii&#x26;roots" title="♭III over G7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h1 id="over-other-chords">Over Other Chords</h1>
+<h1 id="ほかの和音の上で">ほかの和音の上で</h1>
+<p>Dominant sevenths are the most common starting point, but the same idea works over other chords. Over a dominant, altered tensions such as ♭9 and ♯9 push toward a resolution. Over major and minor chords, the triad mostly adds color, with 9ths, 11ths, and 13ths, while the chord itself stays stable.</p>
+<p>いちばんよく使われるのはドミナント・セブンスの上ですが、同じ考え方はほかの和音にも使えます。ドミナントの上では、♭9や♯9のような変化したテンションが解決へと向かわせます。メジャーやマイナーの和音の上では、トライアドは主に9度、11度、13度で色を加え、和音そのものは安定したままです。</p>
+<h2 id="major-chords">Major Chords</h2>
+<h2 id="メジャーの和音">メジャーの和音</h2>
+<p>Over a shell of C, E, and B (or C, E, and A for a sixth chord):</p>
+<p>C、E、Bのシェル（シックス・コードならC、E、A）の上では、次のようになります。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Triad トライアド</th><th>Notes over Cmaj7 Cmaj7に対する音</th><th>Chord 和音</th></tr></thead><tbody><tr><td>Em (E, G, B)</td><td>3, 5, 7</td><td>Cmaj7</td></tr><tr><td>G (G, B, D)</td><td>5, 7, 9</td><td>Cmaj9</td></tr><tr><td>Bm (B, D, F♯)</td><td>7, 9, ♯11</td><td>Cmaj9(♯11)</td></tr><tr><td>D (D, F♯, A)</td><td>9, ♯11, 13</td><td>Cmaj13(♯11)</td></tr></tbody></table>
+<p>E minor only doubles notes of the chord, G major adds the 9th, and D major adds three tensions at once, with the ♯11 of the Lydian mode. D minor (D, F, A) is usually avoided, because its F, the natural 11th, clashes with the E a half step below. The demo plays the shell, then G and D over it.</p>
+<p>Eマイナーは和音の音を重ねるだけで、Gメジャーは9度を加えます。Dメジャーは、リディアン・モードの♯11を含む3つのテンションを一度に加えます。Dマイナー（D、F、A）は、ナチュラル11度のFが半音下のEとぶつかるため、ふつうは避けられます。デモでは、シェルのあとに、GとDをその上に重ねます。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=major&#x26;roots" title="Triads over Cmaj7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h2 id="minor-chords">Minor Chords</h2>
+<h2 id="マイナーの和音">マイナーの和音</h2>
+<p>Over a shell of C, E♭, and B♭:</p>
+<p>C、E♭、B♭のシェルの上では、次のようになります。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Triad トライアド</th><th>Notes over Cm7 Cm7に対する音</th><th>Chord 和音</th></tr></thead><tbody><tr><td>B♭ (B♭, D, F)</td><td>♭7, 9, 11</td><td>Cm11</td></tr><tr><td>Dm (D, F, A)</td><td>9, 11, 13</td><td>Cm13</td></tr><tr><td>F (F, A, C)</td><td>11, 13, 1</td><td>Cm7(11, 13)</td></tr></tbody></table>
+<p>B♭ major works in both Dorian and Aeolian, since the two modes share its notes. D minor and F major contain A, the natural 13th, and make the sound Dorian (see <a href="/writing/church-modes">Church Modes</a>). Over a sixth-chord shell (C, E♭, A), G major adds the major 7th (B) and the 9th, the sound of the melodic minor. In the demo, B♭ changes to D minor, and only one note moves: B♭ to A.</p>
+<p>B♭メジャーの音はドリアンとエオリアンに共通なので、どちらでも使えます。DマイナーとFメジャーは、ナチュラル13度のAを含み、響きをドリアンにします（<a href="/writing/church-modes">チャーチ・モード</a>を参照）。マイナー・シックスのシェル（C、E♭、A）の上では、Gメジャーが長7度（B）と9度を加え、メロディック・マイナー（旋律的短音階）の響きになります。デモでは、B♭からDマイナーへ移るとき、動くのはB♭からAへの1音だけです。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=minor&#x26;roots" title="Triads over Cm7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h2 id="sus-chords">Sus Chords</h2>
+<h2 id="サスペンデッドコード">サスペンデッド・コード</h2>
+<p>A C7sus4 chord has no 3rd, so a triad containing F, the 4th, has nothing to clash with. Over just C, G, and B♭, a B♭ major triad (♭7, 9, 4) supplies the 4th itself and gives C9sus4, an open, modal sound. D minor (9, 4, 13) gives C13sus4.</p>
+<p>C7sus4には3度がないので、4度のFを含むトライアドを重ねても、ぶつかる音がありません。C、G、B♭だけの上にB♭メジャー・トライアド（♭7、9、4）を重ねると、トライアドが4度そのものを補い、開放的でモード的な響きのC9sus4になります。Dマイナー（9、4、13）ならC13sus4です。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=sus&#x26;roots" title="Triads over C7sus4" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h2 id="half-diminished-and-diminished-chords">Half-Diminished and Diminished Chords</h2>
+<h2 id="ハーフディミニッシュとディミニッシュ">ハーフ・ディミニッシュとディミニッシュ</h2>
+<p>Over Cm7♭5, the same B♭ major triad adds the 9th and 11th. The natural 9th (D) comes from the Locrian ♮2 scale (see <a href="/writing/minor-chord-scales">Minor Chord Scales</a>).</p>
+<p>Cm7♭5の上では、同じB♭メジャー・トライアドが9度と11度を加えます。ナチュラル9度（D）は、ロクリアン♮2スケールの音です（<a href="/writing/minor-chord-scales">マイナーのコード・スケール</a>を参照）。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=half-diminished&#x26;roots" title="B♭ over Cm7♭5" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<p>Over a diminished seventh chord, a triad can add a dissonance that wants to move. B major over Cdim7 shares two notes with the chord (E♭ and G♭, written D♯ and F♯) and adds B, the major 7th. In the demo, all three notes of the triad then climb a half step, into C major.</p>
+<p>ディミニッシュ・セブンスの上では、トライアドが、動きたがる不協和音を加えることがあります。Cdim7の上のBメジャーは、和音と2つの音を共有し（E♭とG♭。D♯とF♯とも書きます）、長7度のBを加えます。デモでは、そのあとトライアドの3つの音がすべて半音上がり、Cメジャーになります。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=diminished&#x26;roots" title="B over Cdim7" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h2 id="open-fifths-and-pedals">Open Fifths and Pedals</h2>
+<h2 id="空虚5度とペダルポイント">空虚5度とペダル・ポイント</h2>
+<p>A triad can also sit over a single bass note, or over a root and 5th with no 3rd or 7th. With so little below it, the triad decides the color, and changing it shifts the mode without naming a full seventh chord. Over C and G, D major sounds Lydian, while A♭ and B♭ major turn toward minor. Pedals and polychords use the same idea (see <a href="/writing/non-functional-harmony">Beyond Functional Harmony</a>).</p>
+<p>トライアドは、1つのベース音の上や、3度も7度もないルートと5度だけの上にも置けます。下の音が少ないので、色を決めるのはトライアドです。トライアドを変えれば、はっきりした7の和音にせずにモードを移せます。CとGの上で、Dメジャーはリディアンに響き、A♭メジャーとB♭メジャーはマイナーへ傾きます。ペダル・ポイントやポリコードも同じ考え方です（<a href="/writing/non-functional-harmony">機能和声の外へ</a>を参照）。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=upper-structures&#x26;example=open-fifth&#x26;roots" title="Triads over an open fifth" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>  </article> <footer class="site-footer"> <div class="site-footer-left"> <a href="/writing">kynd.info/writing/</a> <a href="/writing/faq">FAQs</a> <a href="https://github.com/kynd/writing/discussions" target="_blank" rel="noopener">Feedback</a> </div> <div class="site-footer-right"> <a href="https://www.kynd.info/" target="_blank" rel="noopener">kynd.info</a> <a href="https://www.instagram.com/kyndinfo/" target="_blank" rel="noopener">Instagram</a> <a href="https://vimeo.com/kynd" target="_blank" rel="noopener">Vimeo</a> <a href="https://bsky.app/profile/kyndinfo.bsky.social" target="_blank" rel="noopener">Bluesky</a> <a href="https://www.threads.net/@kyndinfo" target="_blank" rel="noopener">Threads</a> <a href="https://twitter.com/kyndinfo" target="_blank" rel="noopener">Twitter</a> </div> </footer> </div> </main> </div>     <!-- Sound theory demos: a record button under each embedded demo. --> <script type="module" src="/writing/lib/page/demoRecorder.js"></script> <!-- And the link that opens each demo, for phones. --> <script type="module" src="/writing/lib/page/demoLink.js"></script> </body> </html>

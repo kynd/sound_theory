@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="en" data-demo-theme="harmony"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Writing Chords コードの書き方</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=link"><script async src="//www.instagram.com/embed.js"></script><script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script><script>
+    (function() {
+      var f = localStorage.getItem('font-mode') || 'serif';
+      document.documentElement.setAttribute('data-font', f);
+      // Set sidebar state before first paint to prevent flash of wrong state
+      if (localStorage.getItem('sidebar-open') === 'true') {
+        document.documentElement.classList.add('sidebar-open');
+      }
+    })();
+  </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&family=Google+Sans+Code:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/writing/assets/_slug_.CtWeTZtO.css"><script type="module" src="/writing/assets/hoisted.Dd96ru1Z.js"></script></head> <body> <header class="topbar"> <div class="topbar-controls topbar-controls-left"> <button class="topbar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"> <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"> <line x1="0" y1="1" x2="18" y2="1"></line> <line x1="0" y1="7" x2="18" y2="7"></line> <line x1="0" y1="13" x2="18" y2="13"></line> </svg> </button> </div> <div class="topbar-search-wrap" id="topbar-search-wrap"> <input id="q" class="search-input" type="text" autocomplete="off" placeholder="Search…" data-base="/writing" aria-label="Search pages"> </div> <div class="topbar-controls topbar-controls-right"> <div class="topbar-font-switcher"> <button class="font-opt" id="font-btn-serif" style="font-family:'Lora','Noto Serif JP',serif">Serif</button> <span class="font-sep">|</span> <button class="font-opt" id="font-btn-sans" style="font-family:'Sora','Noto Sans JP',sans-serif">Sans</button> </div> </div> </header> <div class="shell" id="app-shell"> <div class="sidebar-backdrop" id="sidebar-backdrop"></div> <nav class="sidebar" aria-label="Site navigation"> <a href="/writing" class="sl sidebar-home" style="padding-left:36px; margin-bottom:0.25rem">kynd.info/writing/</a> <ul class="sc open" style="padding-left:0"> <li class="si active"> <button class="st active" data-path="sound-theory" aria-expanded="true" style="padding-left:14px"> <span class="sa">−</span> <a href="/writing/study-of-sound" class="sl">Study of Sound 音の研究</a> </button> <ul class="sc open">
+        <li class="si">
+          <button class="st" data-path="sound-theory/sound" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/sound-and-timbre" class="sl">Sound and Timbre 音と音色</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/sound-waves" class="sl" style="padding-left:64px">Sound Waves 音の波</a></li><li class="si"><a href="/writing/building-waveforms" class="sl" style="padding-left:64px">Building Waveforms 波形を組み立てる</a></li><li class="si"><a href="/writing/ripple-tank" class="sl" style="padding-left:64px">Ripple Tank リップルタンク</a></li><li class="si"><a href="/writing/vibrating-strings" class="sl" style="padding-left:64px">Vibrating Strings 振動する弦</a></li><li class="si"><a href="/writing/chladni-plates" class="sl" style="padding-left:64px">Chladni Plates and Drumheads クラドニ図形と太鼓の膜</a></li><li class="si"><a href="/writing/rays-in-a-room" class="sl" style="padding-left:64px">Rays in a Room 部屋の中の音線</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/pitch" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/pitch-and-scales" class="sl">Pitch and Scales 音高と音階</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/tuning-systems" class="sl" style="padding-left:64px">Tuning Systems 音律</a></li><li class="si"><a href="/writing/consonance-map" class="sl" style="padding-left:64px">The Consonance Map 協和の地図</a></li><li class="si"><a href="/writing/lissajous" class="sl" style="padding-left:64px">Lissajous and the Harmonograph リサージュ図形とハーモノグラフ</a></li><li class="si"><a href="/writing/scales" class="sl" style="padding-left:64px">Scales 音階</a></li><li class="si"><a href="/writing/church-modes" class="sl" style="padding-left:64px">Church Modes チャーチ・モード</a></li><li class="si"><a href="/writing/minor-scales" class="sl" style="padding-left:64px">Minor Scales マイナー・スケール</a></li><li class="si"><a href="/writing/tetrachords" class="sl" style="padding-left:64px">Tetrachords テトラコード</a></li><li class="si"><a href="/writing/other-scales" class="sl" style="padding-left:64px">Other Scales その他の音階</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/synthesizers-and-instruments" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/synthesizers-and-instruments" class="sl">Synthesizers and Instruments シンセサイザーと楽器</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/synthesis" class="sl" style="padding-left:64px">How a Synthesizer Works シンセサイザーの仕組み</a></li><li class="si"><a href="/writing/waveforms" class="sl" style="padding-left:64px">Waveforms 波形</a></li><li class="si"><a href="/writing/noise-as-sound" class="sl" style="padding-left:64px">Noise ノイズ</a></li><li class="si"><a href="/writing/envelopes" class="sl" style="padding-left:64px">Envelopes エンベロープ</a></li><li class="si"><a href="/writing/subtractive-synthesis" class="sl" style="padding-left:64px">Subtractive Synthesis 減算合成</a></li><li class="si"><a href="/writing/additive-synthesis" class="sl" style="padding-left:64px">Additive Synthesis 加算合成</a></li><li class="si"><a href="/writing/frequency-modulation" class="sl" style="padding-left:64px">Frequency Modulation 周波数変調</a></li><li class="si"><a href="/writing/fm-arrows" class="sl" style="padding-left:64px">FM as Spinning Arrows 回る矢印で見るFM</a></li><li class="si"><a href="/writing/karplus-strong" class="sl" style="padding-left:64px">Plucked String 弦をはじく</a></li><li class="si"><a href="/writing/struck-objects" class="sl" style="padding-left:64px">Struck Objects 叩いて鳴らすもの</a></li><li class="si"><a href="/writing/blown-tube" class="sl" style="padding-left:64px">Blown Tube 吹いて鳴らす管</a></li><li class="si"><a href="/writing/formant-voice" class="sl" style="padding-left:64px">Formant Voice フォルマントの声</a></li><li class="si"><a href="/writing/sound-toys" class="sl" style="padding-left:64px">Sound Toys 音のおもちゃ</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/transforming-sound" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/transforming-sound" class="sl">Transforming Sound 音を変化させる</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/sound-as-material" class="sl" style="padding-left:64px">Sound as Material 素材としての音</a></li><li class="si"><a href="/writing/sampling" class="sl" style="padding-left:64px">Sampling サンプリング</a></li><li class="si"><a href="/writing/tape-speed" class="sl" style="padding-left:64px">Tape Speed テープの速度</a></li><li class="si"><a href="/writing/reversed-sound" class="sl" style="padding-left:64px">Reverse 逆再生</a></li><li class="si"><a href="/writing/chopping-samples" class="sl" style="padding-left:64px">Chopping チョップ</a></li><li class="si"><a href="/writing/granular-synthesis" class="sl" style="padding-left:64px">Granular Synthesis グラニュラー合成</a></li><li class="si"><a href="/writing/grains-in-time-and-frequency" class="sl" style="padding-left:64px">Grains in Time and Frequency 時間と周波数の粒</a></li><li class="si"><a href="/writing/time-stretching" class="sl" style="padding-left:64px">Time Stretching タイム・ストレッチ</a></li><li class="si"><a href="/writing/spectral-freeze" class="sl" style="padding-left:64px">Spectral Freeze スペクトルを止める</a></li><li class="si"><a href="/writing/effects" class="sl" style="padding-left:64px">Effects エフェクト</a></li><li class="si"><a href="/writing/feedback-delay" class="sl" style="padding-left:64px">Feedback Delay フィードバック・ディレイ</a></li><li class="si"><a href="/writing/sound-convolution" class="sl" style="padding-left:64px">Convolution 畳み込み</a></li><li class="si"><a href="/writing/ring-modulation" class="sl" style="padding-left:64px">Ring Modulation リング・モジュレーション</a></li><li class="si"><a href="/writing/distortion" class="sl" style="padding-left:64px">Distortion and Bit Reduction ディストーションとビット・リダクション</a></li><li class="si"><a href="/writing/resonators" class="sl" style="padding-left:64px">Resonators レゾネーター</a></li><li class="si"><a href="/writing/cross-synthesis" class="sl" style="padding-left:64px">Cross-Synthesis クロス・シンセシス</a></li><li class="si"><a href="/writing/layering" class="sl" style="padding-left:64px">Layering レイヤー</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/rhythm" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/rhythm-and-time" class="sl">Rhythm and Time リズムと時間</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/pulse-and-cycles" class="sl" style="padding-left:64px">Pulse and Cycles 拍と周期</a></li><li class="si"><a href="/writing/time-signatures" class="sl" style="padding-left:64px">Time Signatures 拍子記号</a></li><li class="si"><a href="/writing/rhythm-and-feel" class="sl" style="padding-left:64px">Rhythm and Feel リズムとフィール</a></li><li class="si"><a href="/writing/syncopation" class="sl" style="padding-left:64px">Syncopation and Anticipation シンコペーションとアンティシペーション</a></li><li class="si"><a href="/writing/rhythm-patterns" class="sl" style="padding-left:64px">Rhythm Patterns リズム・パターン</a></li><li class="si"><a href="/writing/polyrhythm" class="sl" style="padding-left:64px">Polyrhythm ポリリズム</a></li><li class="si"><a href="/writing/polymeter" class="sl" style="padding-left:64px">Polymeter ポリメーター</a></li><li class="si"><a href="/writing/articulation" class="sl" style="padding-left:64px">Articulation and Expression アーティキュレーションと表現</a></li></ul>
+        </li>
+        <li class="si active">
+          <button class="st active" data-path="sound-theory/chords" aria-expanded="true" style="padding-left:28px">
+            <span class="sa">−</span><a href="/writing/chords" class="sl">Chords 和音</a>
+          </button>
+          <ul class="sc open"><li class="si"><a href="/writing/diatonic-chords" class="sl" style="padding-left:64px">Diatonic Chords ダイアトニック・コード</a></li><li class="si"><a href="/writing/chord-types" class="sl" style="padding-left:64px">Other Chords その他の和音</a></li><li class="si"><a href="/writing/seventh-chords" class="sl" style="padding-left:64px">Sevenths and Tensions 7の和音とテンション</a></li><li class="si"><a href="/writing/minor-key-chords" class="sl" style="padding-left:64px">Chords in Minor Keys 短調の和音</a></li><li class="si cur"><a href="/writing/chord-notation" class="sl current" style="padding-left:64px">Writing Chords コードの書き方</a></li><li class="si"><a href="/writing/chord-voicing" class="sl" style="padding-left:64px">Voicing ボイシング</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/harmony" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/harmony-and-progressions" class="sl">Harmony and Progressions 和声とコード進行</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/functional-harmony" class="sl" style="padding-left:64px">Functional Harmony 機能和声</a></li><li class="si"><a href="/writing/diatonic-progressions" class="sl" style="padding-left:64px">Diatonic Progression Examples ダイアトニックなコード進行の例</a></li><li class="si"><a href="/writing/tension-and-resolution" class="sl" style="padding-left:64px">Tension and Resolution 緊張と解決</a></li><li class="si"><a href="/writing/secondary-dominants" class="sl" style="padding-left:64px">Secondary Dominants セカンダリー・ドミナント</a></li><li class="si"><a href="/writing/tritone-substitution" class="sl" style="padding-left:64px">Tritone Substitution 裏コード</a></li><li class="si"><a href="/writing/subdominant-minor" class="sl" style="padding-left:64px">Subdominant Minor サブドミナント・マイナー</a></li><li class="si"><a href="/writing/using-diminished-sevenths" class="sl" style="padding-left:64px">Using Diminished Sevenths ディミニッシュ・セブンスの使い方</a></li><li class="si"><a href="/writing/non-diatonic-progressions" class="sl" style="padding-left:64px">Non-Diatonic Progression Examples ノンダイアトニックなコード進行の例</a></li><li class="si"><a href="/writing/reharmonization" class="sl" style="padding-left:64px">Reharmonization リハーモナイズ</a></li><li class="si"><a href="/writing/blues" class="sl" style="padding-left:64px">Blues ブルース</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/melody" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/melody-and-phrasing" class="sl">Melody and Phrasing 旋律とフレーズ</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/pentatonic-improvisation" class="sl" style="padding-left:64px">Improvising with Pentatonics ペンタトニックで即興する</a></li><li class="si"><a href="/writing/melody-in-one-key" class="sl" style="padding-left:64px">Creating a Melody in One Key ひとつの調でメロディを作る</a></li><li class="si"><a href="/writing/theme-and-development" class="sl" style="padding-left:64px">Theme and Development 主題と展開</a></li><li class="si"><a href="/writing/counterpoint" class="sl" style="padding-left:64px">Counterpoint 対位法</a></li><li class="si"><a href="/writing/imitation-and-canon" class="sl" style="padding-left:64px">Imitation and Canon 模倣とカノン</a></li><li class="si"><a href="/writing/bass-lines" class="sl" style="padding-left:64px">Bass Lines ベースライン</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/improvisation" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/advanced-improvising" class="sl">Advanced Ideas for Improvising 即興のための発展的なアイデア</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/outlining-changes" class="sl" style="padding-left:64px">Outlining the Changes コード進行を描き出す</a></li><li class="si"><a href="/writing/walking-bass" class="sl" style="padding-left:64px">Walking Bass ウォーキング・ベース</a></li><li class="si"><a href="/writing/bebop-scale" class="sl" style="padding-left:64px">Barry Harris's Bebop Scale バリー・ハリスのビバップ・スケール</a></li><li class="si"><a href="/writing/minor-chord-scales" class="sl" style="padding-left:64px">Minor Chord Scales マイナーのコード・スケール</a></li><li class="si"><a href="/writing/two-five-improvisation" class="sl" style="padding-left:64px">Improvising on Two-Fives ツー・ファイブで即興する</a></li><li class="si"><a href="/writing/improvising-on-other-chords" class="sl" style="padding-left:64px">Improvising on Other Chords ほかの和音で即興する</a></li><li class="si"><a href="/writing/stella-by-starlight" class="sl" style="padding-left:64px">Analyzing a Song 曲の分析</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/modern-harmony" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/modern-harmony" class="sl">Modern Harmony and Lines モダンな和声と旋律</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/non-functional-harmony" class="sl" style="padding-left:64px">Beyond Functional Harmony 機能和声の外へ</a></li><li class="si"><a href="/writing/modal-harmony" class="sl" style="padding-left:64px">Modal Harmony モーダル・ハーモニー</a></li><li class="si"><a href="/writing/upper-structure-triads" class="sl" style="padding-left:64px">Upper Structure Triads アッパー・ストラクチャー・トライアド</a></li><li class="si"><a href="/writing/triads-in-scales" class="sl" style="padding-left:64px">Triads Inside Scales スケールの中のトライアド</a></li><li class="si"><a href="/writing/pentatonics-on-other-roots" class="sl" style="padding-left:64px">Pentatonics on Other Roots ほかの根音のペンタトニック</a></li><li class="si"><a href="/writing/playing-outside" class="sl" style="padding-left:64px">Playing Outside アウトサイド</a></li><li class="si"><a href="/writing/fourths" class="sl" style="padding-left:64px">Fourths and Intervallic Lines 4度と音程的な旋律</a></li><li class="si"><a href="/writing/coltrane-changes" class="sl" style="padding-left:64px">Coltrane Changes コルトレーン・チェンジ</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/miscellany" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/miscellany" class="sl">Miscellany 雑記</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/choice-and-possibility" class="sl" style="padding-left:64px">Choice and Possibility 選択と可能性</a></li><li class="si"><a href="/writing/outside-equal-temperament" class="sl" style="padding-left:64px">Outside Equal Temperament 平均律の外の音楽</a></li><li class="si"><a href="/writing/idioms" class="sl" style="padding-left:64px">Musical Idioms 音楽のイディオム</a></li><li class="si"><a href="/writing/breaking-conventions" class="sl" style="padding-left:64px">Breaking Conventions 慣習を破る</a></li><li class="si"><a href="/writing/minimal-music" class="sl" style="padding-left:64px">Minimal Music ミニマル・ミュージック</a></li></ul>
+        </li><li class="si"><a href="/writing/sound-credits" class="sl" style="padding-left:50px">Credits クレジット</a></li><li class="si"><a href="/writing/release-plan" class="sl" style="padding-left:50px">Release Plan 公開計画</a></li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/working-draft" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/working-draft" class="sl">Working Draft 下書き</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/proposed-contents" class="sl" style="padding-left:64px">Proposed Contents 構成の提案</a></li><li class="si"><a href="/writing/melodic-idioms" class="sl" style="padding-left:64px">Melodic Idioms 旋律のイディオム</a></li><li class="si"><a href="/writing/jazz-history" class="sl" style="padding-left:64px">A Short History of Jazz ジャズ小史</a></li><li class="si"><a href="/writing/contemporary-jazz" class="sl" style="padding-left:64px">Contemporary Jazz 現代のジャズ</a></li><li class="si"><a href="/writing/sound-sources" class="sl" style="padding-left:64px">Sound Sources 音源</a></li><li class="si"><a href="/writing/demo-style" class="sl" style="padding-left:64px">Demo Style デモのスタイル</a></li></ul>
+        </li></ul> </li> </ul> <!-- Global styles so they apply to both JSX-rendered and set:html content -->   </nav> <div id="search-view" hidden></div> <main class="main-wrap" id="page-view"> <div class="main-inner"> <article class="prose"> <nav class="content-breadcrumb" aria-label="Breadcrumb"> <span style="display:contents">  <a href="/writing">Home</a> </span><span style="display:contents"> <span class="cb-sep">/</span> <a href="/writing/study-of-sound">Study of Sound 音の研究</a> </span><span style="display:contents"> <span class="cb-sep">/</span> <a href="/writing/chords">Chords 和音</a> </span> </nav>  <h1 class="page-title"> <span class="title-en">Writing Chords</span> <span class="title-ja">コードの書き方</span> </h1> <p>In this series, I discuss harmony using chord symbols (Dm7, G7, Cmaj7) and Roman numerals (ii7, V7, Imaj7). These are familiar ways to write music, but they are not the only ones. As far as I know, the chord symbols used today took shape in twentieth-century American popular music and jazz before spreading through music education worldwide. This page summarizes what I found while researching their history, though I may have overlooked details or made mistakes. Treat it as a starting point for further exploration, not a definitive account. The key point is that music can be written and understood in many ways, and today’s commonly used chord symbols are just one of them.</p>
+<p>このシリーズでは、和声をコード・シンボル（Dm7、G7、Cmaj7）とローマ数字（ii7、V7、Imaj7）で表しています。どちらもよく知られた書き方ですが、音楽の記譜法はそれだけではありません。私の知る限り、今日使われているコード・シンボルは20世紀のアメリカのポピュラー音楽やジャズの中で形づくられ、その後、世界中の音楽教育に広まりました。このページでは、その歴史について調べたことをまとめていますが、見落としや誤りがあるかもしれません。決定版ではなく、さらに調べるための出発点として読んでください。大切なのは、音楽にはさまざまな書き方や捉え方があり、今日よく使われるコード・シンボルもそのひとつだということです。</p>
+<h1 id="before-chord-symbols">Before Chord Symbols</h1>
+<h1 id="コードシンボル以前">コード・シンボル以前</h1>
+<p>Shorthand for harmony has been around for centuries. In classical music, composers often wrote each note of a harmony on the staff, but that was not always the whole story. Performers also improvised accompaniments, ornaments, and cadenzas. Some forms of shorthand gave them a framework to work from.</p>
+<p>和声を簡潔に記す方法は、何世紀も前からあります。クラシック音楽では、作曲家が和声をなす音を五線譜に書くことが多くありましたが、それがすべてではありません。奏者は伴奏や装飾音、カデンツァなどを即興で演奏することもありました。そうした演奏の枠組みを示す略記法もあったのです。</p>
+<h2 id="figured-bass">Figured Bass</h2>
+<h2 id="数字付き低音">数字付き低音</h2>
+<p>During the Baroque era (roughly 1600–1750), keyboard and lute players often read <strong>figured bass</strong>: a bass line with small numbers indicating intervals above it. The notes of the key helped determine the remaining notes. Players filled in the harmony themselves, choosing its spacing and rhythm and sometimes adding notes. Like a modern chord symbol, it provided a starting point rather than specifying every note to play. Unlike a chord symbol, it described intervals above the written bass, which was not necessarily the chord’s root. Figured bass was part of a broader practice called <strong>basso continuo</strong>.</p>
+<p>バロック時代（おおよそ1600〜1750年）には、鍵盤楽器やリュートの奏者が<strong>数字付き低音</strong>を読むことがよくありました。ベースラインに小さな数字を添え、その音の上に重ねる音程を示す記譜法です。ほかの音は調にもとづいて補います。奏者は音の配置やリズムを選び、ときには音を加えて和声を組み立てました。現代のコード・シンボルと同じように、弾く音をすべて指定するのではなく、出発点を示します。ただし、コード・シンボルと違い、必ずしも和音のルートではなく、書かれたベース音からの音程を表します。数字付き低音は、<strong>通奏低音</strong>と呼ばれる、より広い演奏実践の一部でした。</p>
+<p>To read it, count up from the bass note along the scale of the key. Intervals that can be taken for granted are left out, so a bass note with no figure means a plain triad. Stacked figures are written here with a slash (6/4). An accidental on its own changes the 3rd.</p>
+<p>読むときは、ベース音から調の音階に沿って上へ数えます。当然含まれる音程は省かれるので、数字のないベース音はふつうのトライアドを意味します。縦に重ねて書く数字は、ここではスラッシュで示します（6/4）。臨時記号だけが書かれているときは、3度の音を変化させます。</p>
+<p>The bass is an ordinary note on the bass staff, with its figures directly below or above it. The chord’s root and name are not written anywhere. If there is a 6 under an E, you play the E and build G and C above it. The notation does not say that the result is a C chord. In the examples below, the note before the colon is the written bass.</p>
+<p>ベースは低音部譜表に書かれたふつうの音符で、数字はそのすぐ下か上に添えます。和音のルートや名前は、どこにも書かれません。Eの下に6とあれば、Eを弾き、その上にGとCを重ねます。結果がCの和音になることは、記譜には示されません。以下の例では、コロンの前の音が、書かれたベース音です。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Figures 数字</th><th>Above the bass ベースの上の音</th><th>Example 例</th><th>Chord symbol コード・シンボル</th></tr></thead><tbody><tr><td>none なし</td><td>3rd, 5th 3度、5度</td><td>C: E G</td><td>C</td></tr><tr><td>6</td><td>3rd, 6th 3度、6度</td><td>E: G C</td><td>C/E</td></tr><tr><td>6/4</td><td>4th, 6th 4度、6度</td><td>G: C E</td><td>C/G</td></tr><tr><td>7</td><td>3rd, 5th, 7th 3度、5度、7度</td><td>G: B D F</td><td>G7</td></tr><tr><td>6/5</td><td>3rd, 5th, 6th 3度、5度、6度</td><td>F: A C D</td><td>Dm7/F</td></tr><tr><td>7–6</td><td>the 7th moves to the 6th 7度が6度に進む</td><td>F: E → D</td><td>Fmaj7 → Dm/F</td></tr><tr><td>♯</td><td>raised 3rd, 5th 半音上げた3度、5度</td><td>E: G♯ B</td><td>E</td></tr></tbody></table>
+<p>The intervals follow the key, because you count scale steps rather than half steps. The same 7 therefore makes a different kind of seventh chord depending on the bass note. In C major:</p>
+<p>数えるのは半音ではなく音階の段階なので、音程は調に従います。そのため、同じ7でも、ベース音によってできる7の和音の種類が変わります。Cメジャー・スケールでは次のようになります。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Bass and figure ベースと数字</th><th>Notes 音</th><th>Chord symbol コード・シンボル</th></tr></thead><tbody><tr><td>7 over C</td><td>C E G B</td><td>Cmaj7</td></tr><tr><td>7 over D</td><td>D F A C</td><td>Dm7</td></tr><tr><td>7 over G</td><td>G B D F</td><td>G7</td></tr><tr><td>7 over B</td><td>B D F A</td><td>Bm7♭5</td></tr></tbody></table>
+<p>A note outside the key needs an accidental next to its figure. In C major, a ♭7 over C asks for B♭ and makes C7.</p>
+<p>調の外の音には、数字の横に臨時記号をつけます。Cメジャー・スケールで、Cの上に♭7とあれば、B♭を加えてC7になります。</p>
+<p>The examples in the demo start with a written bass line alone, followed by three ways to fill it in. The bass notes and figures, shown at the bottom, never change. The last example is a different line in A minor, with a 7–6 and a raised 3rd.</p>
+<p>デモの例は、書かれたベースラインだけのものから始まり、それを埋める3つの弾き方が続きます。下に示したベース音と数字は、どれも変わりません。最後の例はイ短調の別のラインで、7–6と、半音上げた3度が出てきます。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&#x26;example=figured-bass,figured-close,figured-open,figured-broken,figured-minor" title="Figured bass" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<p>[ALT]</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&#x26;example=figured-bass,figured-close,figured-open,figured-broken,figured-minor&#x26;palette=continuo" title="Figured bass on harpsichord and cello" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<p>Around the same time, Italian and Spanish guitar books used <strong>alfabeto</strong>, a system in which letters represented chord shapes to strum.</p>
+<p>同じころ、イタリアやスペインのギター教本では<strong>アルファベート</strong>（alfabeto）が使われていました。文字でかき鳴らすコードの形を示す方法です。</p>
+<p>The letters are labels for shapes, not note names: A is a G major chord, and C is a D major chord. A few of them:</p>
+<p>文字は形につけた記号で、音名ではありません。AはGメジャー、CはDメジャーの和音です。いくつか例を挙げます。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Letter 文字</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>I</th></tr></thead><tbody><tr><td>Chord 和音</td><td>G</td><td>C</td><td>D</td><td>Am</td><td>Dm</td><td>A</td></tr></tbody></table>
+<p>Here is “Villan de Spaña,” from a <a href="https://monicahall.co.uk/wp-content/uploads/2012/03/2-alfabeto.pdf" target="_blank" rel="noopener noreferrer">songbook dated 1599</a>, the <em>Cancionero de Bezon</em>. The numbers say how many times to strum each chord.</p>
+<p>次は、<a href="https://monicahall.co.uk/wp-content/uploads/2012/03/2-alfabeto.pdf" target="_blank" rel="noopener noreferrer">1599年の日付のある歌集</a>『Cancionero de Bezon』にある「Villan de Spaña」です。数字は、それぞれの和音をかき鳴らす回数を示します。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Strums 回数</th><th>4</th><th>2</th><th>1</th><th>4</th><th>2</th><th>1</th></tr></thead><tbody><tr><td>Letter 文字</td><td>C</td><td>A</td><td>C</td><td>C</td><td>I</td><td>C</td></tr><tr><td>Chord 和音</td><td>D</td><td>G</td><td>D</td><td>D</td><td>A</td><td>D</td></tr></tbody></table>
+<p>The letters fix the notes but not their lengths. The first example in the demo follows the rhythm of a version Gaspar Sanz published in 1674. The second plays the same letters with a busier strum.</p>
+<p>文字で音は決まりますが、長さまでは決まりません。デモの1つ目の例は、ガスパル・サンスが1674年に出版した版のリズムに沿っています。2つ目は、同じ文字をより細かいストロークで弾いたものです。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&#x26;example=villano,villano-strum" title="Alfabeto" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h2 id="roman-numerals-and-functions">Roman Numerals and Functions</h2>
+<h2 id="ローマ数字と機能">ローマ数字と機能</h2>
+<p><strong>Roman numeral analysis</strong> names chords by the scale degrees of their roots: ii–V–I can describe the same pattern in any key. Gottfried Weber’s treatises from the 1810s and 1820s helped popularize this way of thinking. Roman numeral analysis developed as a tool for understanding harmony, rather than primarily as instructions for an accompanist.</p>
+<p><strong>ローマ数字による分析</strong>は、和音のルートが音階のどの位置にあるかで和音を表します。ii–V–Iと書けば、どの調でも同じパターンを示せます。1810〜20年代に書かれたゴットフリート・ウェーバーの理論書は、この考え方を広めるのに役立ちました。ローマ数字による分析は、主に伴奏者への指示としてではなく、和声を理解するための道具として発展しました。</p>
+<p>Find the scale degree in the key, then read the rest of the symbol for the kind of chord. These are the conventions on this site. Some writers use uppercase for every chord and write ii7 as IIm7.</p>
+<ul>
+<li>Uppercase is major and lowercase is minor: in C, IV is F and ii is Dm.</li>
+<li>° is diminished and ø is half-diminished: in C, vii° is Bdim and viiø7 is Bm7♭5.</li>
+<li>♭ or ♯ in front moves the root by a half step: in C, ♭VII is B♭.</li>
+<li>A figure borrowed from figured bass shows an inversion: in C, V⁶ is G/B.</li>
+<li>A slash means “of”: V7/V is the V7 of V, which is D7 in C (see <a href="/writing/secondary-dominants">Secondary Dominants</a>). In a chord symbol, a slash gives the bass note instead.</li>
+</ul>
+<p>調の中で音階の度数を見つけ、残りの部分から和音の種類を読み取ります。次はこのサイトでの書き方です。すべての和音を大文字で書き、ii7をIIm7とする流儀もあります。</p>
+<ul>
+<li>大文字はメジャー、小文字はマイナーです。CではIVがF、iiがDmです。</li>
+<li>°はディミニッシュ、øはハーフ・ディミニッシュです。Cではvii°がBdim、viiø7がBm7♭5です。</li>
+<li>前につく♭や♯は、ルートを半音動かします。Cでは♭VIIがB♭です。</li>
+<li>数字付き低音から借りた数字は転回形を示します。CではV⁶がG/Bです。</li>
+<li>スラッシュは「〜の」を意味します。V7/Vは「VのV7」で、CではD7です（<a href="/writing/secondary-dominants">セカンダリー・ドミナント</a>を参照）。コード・シンボルのスラッシュは、これと違ってベース音を示します。</li>
+</ul>
+<p>In the demo, changing the key changes the chord symbols at the top, while the numerals at the bottom stay the same.</p>
+<p>デモで調を変えると、上のコード・シンボルは変わりますが、下のローマ数字は変わりません。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&#x26;example=numerals-inversions,numerals-applied,numerals-minor&#x26;key" title="Roman numerals" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<p>In the late nineteenth century, Hugo Riemann grouped chords by <strong>function</strong>: tonic, subdominant, and dominant (see <a href="/writing/functional-harmony">Functional Harmony</a>). Function describes a chord’s role, not simply its root, so more than one chord can share a function. Both approaches make patterns easier to compare, but leave out details such as voicing and rhythm.</p>
+<p>19世紀末には、フーゴー・リーマンが和音をトニック、サブドミナント、ドミナントという<strong>機能</strong>で分類しました（<a href="/writing/functional-harmony">機能和声</a>を参照）。機能が表すのは単にルートではなく和音の役割なので、複数の和音が同じ機能を持つこともあります。どちらの方法もパターンを比べやすくする一方、ボイシングやリズムなどの細部は示しません。</p>
+<p>Functions are written with the letters T, SD (or S), and D. In a major key, T is usually I or vi, SD is IV or ii, and D is V or vii°. T–SD–D–T therefore leaves room to choose the chords themselves. The demo shows three choices.</p>
+<p>機能は、T、SD（またはS）、Dの文字で書きます。長調では、TはたいていIかvi、SDはIVかii、DはVかvii°です。そのため、T–SD–D–Tと書いても、どの和音を使うかには選択の余地があります。デモでは3通りの選び方を聴けます。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&#x26;example=functions-iv,functions-ii,functions-vi&#x26;key" title="Functions" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h1 id="chord-symbols">Chord Symbols</h1>
+<h1 id="コードシンボル">コード・シンボル</h1>
+<p><strong>Chord symbols</strong> name a chord by its root and quality: Dm7, for example, indicates a D minor seventh chord. They can describe harmonies also found in classical music, even though a classical score often spells out the notes. A symbol does not normally specify their exact placement or rhythm. Players decide how to voice and play the chord.</p>
+<p><strong>コード・シンボル</strong>は、ルートと和音の種類を表します。たとえばDm7はDマイナー・セブンスです。クラシック音楽にも見られる和声を表せますが、クラシックの楽譜では音そのものが書かれることがよくあります。シンボルは通常、音の正確な配置やリズムまでは指定せず、奏者が和音の鳴らし方を決めます。</p>
+<p>The familiar system grew out of American popular music in the early twentieth century. Song sheets printed chord names, often with small diagrams, above the melody for ukulele and guitar players, especially during the ukulele boom of the 1920s. For dance-band and jazz musicians, a melody and its chord changes could be enough. The <strong>lead sheet</strong>, with chord symbols above a melody, became a practical working score. From the 1940s onward, fake books collected hundreds of songs in shorthand form.</p>
+<p>なじみのあるこの表記法は、20世紀初めのアメリカのポピュラー音楽の中で発展しました。歌の楽譜には、ウクレレやギターを弾く人のために、メロディの上にコード名が印刷され、しばしば小さなコード・ダイアグラムも添えられました。1920年代のウクレレ・ブームのころには、特にそうした楽譜が広まりました。ダンス・バンドやジャズのミュージシャンには、メロディとコード進行だけで十分なこともありました。メロディの上にコード・シンボルを記した<strong>リード・シート</strong>は、実用的な演奏用楽譜となりました。1940年代以降、フェイク・ブックには数百曲が簡略な形で収録されました。</p>
+<p>Jazz education helped turn these practices into a system. Berklee College of Music in Boston, founded in 1945, taught chord symbols, Roman numerals for analysis, and chord–scale theory, which pairs chords with scales that can fit over them (see <a href="/writing/other-scales">Other Scales</a>). In the 1970s, Berklee students compiled <em>The Real Book</em>, an unofficial collection of jazz standards that became widely used. Spellings still vary: Cm7, C−7, and Cmi7 can name the same chord, as can Cmaj7 and CΔ7. In Japan, this approach is often called the Berklee method (バークリー・メソッド), or simply chord theory.</p>
+<p>ジャズ教育は、こうした実践を体系化するのに役立ちました。1945年にボストンで創立されたバークリー音楽大学では、コード・シンボル、分析のためのローマ数字、和音に合う音階を組み合わせるコード・スケール理論などが教えられました（<a href="/writing/other-scales">その他の音階</a>を参照）。1970年代には、バークリーの学生たちがジャズ・スタンダードの非公式な曲集『The Real Book』をまとめ、広く使われるようになりました。コードの表記法は今もさまざまで、たとえばCm7、C−7、Cmi7は同じ和音を表し、Cmaj7とCΔ7も同じ和音を表します。日本では、この考え方は「バークリー・メソッド」、あるいは単に「コード理論」と呼ばれることがよくあります。</p>
+<p>Read a symbol from left to right: the root, the kind of chord, any added or altered notes, and, after a slash, the bass note. A letter alone is a major triad. The m lowers the 3rd, while maj refers to the 7th: a plain 7 adds a minor 7th, and maj7 a major 7th.</p>
+<p>シンボルは左から右へ、ルート、和音の種類、加えたり変化させたりする音、そしてスラッシュのあとのベース音の順に読みます。文字だけならメジャー・トライアドです。mは3度を下げる印で、majは7度にかかります。7だけなら短7度を、maj7なら長7度を加えます。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Symbol シンボル</th><th>Meaning 意味</th><th>Notes 音</th></tr></thead><tbody><tr><td>C</td><td>major triad メジャー・トライアド</td><td>C E G</td></tr><tr><td>Cm</td><td>minor triad マイナー・トライアド</td><td>C E♭ G</td></tr><tr><td>Csus4</td><td>4th in place of the 3rd 3度の代わりに4度</td><td>C F G</td></tr><tr><td>C7</td><td>major triad, minor 7th メジャー・トライアドと短7度</td><td>C E G B♭</td></tr><tr><td>Cmaj7</td><td>major triad, major 7th メジャー・トライアドと長7度</td><td>C E G B</td></tr><tr><td>Cm7</td><td>minor triad, minor 7th マイナー・トライアドと短7度</td><td>C E♭ G B♭</td></tr><tr><td>C7(♭9)</td><td>C7 with a ♭9th C7に♭9thを加える</td><td>C E G B♭ D♭</td></tr><tr><td>C/E</td><td>C with E in the bass ベースがEのC</td><td>E G C</td></tr></tbody></table>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&#x26;example=symbols" title="Reading chord symbols" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<p>For more symbols, see <a href="/writing/chord-types">Other Chords</a> and <a href="/writing/seventh-chords">Sevenths and Tensions</a>.</p>
+<p>そのほかのシンボルについては、<a href="/writing/chord-types">その他の和音</a>と<a href="/writing/seventh-chords">7の和音とテンション</a>を参照してください。</p>
+<p>A symbol names the notes, but the player arranges them (see <a href="/writing/chord-voicing">Voicing</a>). The demo plays Dm7–G7–Cmaj7 in five ways. <strong>With tensions</strong> adds 9ths and 13ths that the symbols do not mention.</p>
+<p>シンボルは音の名前を示しますが、それを並べるのは奏者です（<a href="/writing/chord-voicing">ボイシング</a>を参照）。デモでは、Dm7–G7–Cmaj7を5通りに弾きます。<strong>With tensions</strong>は、シンボルにはない9thや13thを加えたものです。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&#x26;example=symbols-root,symbols-shells,symbols-open,symbols-tensions,symbols-bossa&#x26;key" title="One set of chord symbols, five ways" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<h2 id="nashville-numbers">Nashville Numbers</h2>
+<h2 id="ナッシュビルナンバー">ナッシュビル・ナンバー</h2>
+<p>In the late 1950s, Nashville session musicians began using numbers for chords’ scale degrees (1, 4, 5, 6m), a system often credited to Neal Matthews of the Jordanaires. Like Roman numerals, the <strong>Nashville number system</strong> describes chords relative to a key rather than naming a fixed root. A band can therefore change keys for a singer without rewriting the chart. It is useful as performance shorthand, though the musicians still need to know the key and agree on how to play the chords.</p>
+<p>1950年代後半、ナッシュビルのセッション・ミュージシャンたちは、和音を音階上の番号（1、4、5、6m）で表すようになりました。ジョーダネアーズのニール・マシューズが考案したとされることが多い方法です。<strong>ナッシュビル・ナンバー・システム</strong>は、ローマ数字と同じように、固定されたルートではなく調に対する位置で和音を示します。そのため、バンドは譜面を書き直さずに、歌い手に合わせて調を変えられます。演奏に便利な略記法ですが、奏者は調を把握し、和音の弾き方を共有する必要があります。</p>
+<p>Unlike Roman numerals, the numbers are also a chart to play from, so they show time as well. Details vary from one writer to another, but these are common rules:</p>
+<ul>
+<li>A plain number is a major chord lasting one bar.</li>
+<li>A dash or an m makes it minor: 6- or 6m.</li>
+<li>Underlined numbers share a bar.</li>
+<li>A slash gives the bass note, also as a number: in G, 5/7 is D/F♯.</li>
+<li>A diamond around a number means to strike the chord once and let it ring.</li>
+</ul>
+<p>ローマ数字と違い、この番号は演奏のための譜面でもあるので、時間も示します。細部は書く人によって違いますが、よく使われる決まりは次のとおりです。</p>
+<ul>
+<li>番号だけなら、1小節続くメジャー・コードです。</li>
+<li>ダッシュかmをつけるとマイナーになります（6-または6m）。</li>
+<li>下線を引いた番号は、1小節を分け合います。</li>
+<li>スラッシュのあとはベース音で、これも番号で示します。Gでは、5/7はD/F♯です。</li>
+<li>番号を囲むひし形は、和音を1回だけ鳴らして伸ばすことを意味します。</li>
+</ul>
+<p>An eight-bar chart could look like this, with the last 1 in a diamond:</p>
+<p>8小節の譜面は、たとえば次のようになります。最後の1はひし形で囲みます。</p>
+<table class="matrix-table">
+  <tbody>
+    <tr><td>1</td><td>1</td><td>4</td><td>1</td></tr>
+    <tr><td>5/7</td><td>6-</td><td><u>4 5</u></td><td>◇ 1</td></tr>
+  </tbody>
+</table>
+<p>The demo plays this chart in three ways. <strong>Boom-chick</strong> alternates bass notes and chords.</p>
+<p>デモでは、この譜面を3通りに弾きます。<strong>Boom-chick</strong>は、ベース音と和音を交互に鳴らす「ブンチャッ」のリズムです。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&#x26;example=nashville-held,nashville-boom-chick,nashville-strummed&#x26;key&#x26;bars=4" title="Nashville numbers" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<p>The same ii–V–I in C, written in several of these systems. The function row interprets each chord’s role rather than specifying its exact notes:</p>
+<p>Cの同じii–V–Iを、いくつかの方法で表すと次のようになります。機能の行は、正確な音ではなく、それぞれの和音の役割を解釈して示します。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Notation 表記</th><th>ii</th><th>V</th><th>I</th></tr></thead><tbody><tr><td>Chord symbols コード・シンボル</td><td>Dm7</td><td>G7</td><td>Cmaj7</td></tr><tr><td>Roman numerals ローマ数字</td><td>ii7</td><td>V7</td><td>Imaj7</td></tr><tr><td>Nashville numbers ナッシュビル・ナンバー</td><td>2m7</td><td>5⁷</td><td>1maj7</td></tr><tr><td>Functions 機能</td><td>SD</td><td>D</td><td>T</td></tr><tr><td>Figured bass 数字付き低音</td><td>7 over D</td><td>7 over G</td><td>7 over C</td></tr></tbody></table>
+<h1 id="one-way-of-hearing">One Way of Hearing</h1>
+<h1 id="ひとつの聞き方">ひとつの聞き方</h1>
+<p>Today, chord symbols are everywhere: on lead sheets and in songbooks, on guitar-chord websites, in music software’s chord tracks, and in musicians’ conversation (“it’s just a ii–V”). Their success has shaped how people think about music. A chord symbol often names a chord built in thirds above a root, while leaving much to the player: which notes to include, in which octave, in what rhythm, and with what sound. It encourages us to hear music as a series of vertical sonorities, while chord–scale theory offers a way to approach melody by choosing scales that fit the chords. For jazz standards and songs, this is wonderfully efficient. The same symbol allows for different voicings, rhythms, and interpretations, so musicians can make the music their own. But that freedom also means the symbol alone cannot preserve every detail of an arrangement or ensure that everyone will make the same choices.</p>
+<p>今では、コード・シンボルはどこにでもあります。リード・シートや歌本、ギターのコード譜サイト、音楽ソフトのコード・トラック、そしてミュージシャン同士の会話の中にもあります（「ただのツー・ファイブだよ」）。その普及は、人々の音楽の捉え方を形づくってきました。コード・シンボルは、ルートの上に3度を積んだ和音に名前をつけることが多く、どの音を含めるか、どのオクターブでどんなリズムや音色で演奏するかは、奏者に委ねられます。音楽を縦の響きの連なりとして捉えることを促す一方、コード・スケール理論は、和音に合う音階を選んで旋律に取り組む方法を示します。ジャズ・スタンダードや歌には、これはとても効率的です。同じシンボルでも、ボイシングやリズム、解釈を変えられるため、奏者は自分なりの演奏をつくれます。しかし、その自由さゆえに、シンボルだけではアレンジの細部をすべて残せず、全員が同じ選択をするとも限りません。</p>
+<p>But this is only one way of hearing music. Counterpoint, in which the independent lines are central, is hard to see in chord symbols. The same is true of quartal chords and clusters, which do not fit easily into stacks of thirds (see <a href="/writing/non-functional-harmony">Beyond Functional Harmony</a>), and of music built on a drone, microtones, or timbre (see <a href="/writing/sound-as-material">Sound as Material</a>). Many traditions, including Indian classical music, Indonesian gamelan, and much of the world’s folk music, organize sound in ways that do not necessarily center on chords. A notation makes some ideas easy to write and think about, while making others harder to notice. When a piece seems to resist analysis, it is worth asking whether the music is unusual or whether this particular notation makes some of its features hard to see. For more on the symbols themselves, <a href="https://en.wikipedia.org/wiki/Chord_names_and_symbols_%28popular_music%29" target="_blank" rel="noopener noreferrer">Chord names and symbols on Wikipedia</a> is a good starting point.</p>
+<p>しかし、これは数ある音楽の聞き方のひとつにすぎません。独立した複数の旋律線を中心とする対位法は、コード・シンボルでは見えにくくなります。3度の積み重ねに収まりにくい4度堆積和音やクラスター（<a href="/writing/non-functional-harmony">機能和声の外へ</a>を参照）、ドローンや微分音、音色を基盤とする音楽（<a href="/writing/sound-as-material">素材としての音</a>を参照）も同様です。インド古典音楽、インドネシアのガムラン、世界中の多くの民俗音楽など、必ずしも和音を中心に音を組み立てない伝統も数多くあります。記譜法は、ある考えを書きやすく、考えやすくする一方で、別の考えには気づきにくくします。ある曲が分析しにくく感じられたら、その音楽が特殊なのか、それともこの記譜法では特徴が見えにくいのかを考えてみる価値があります。コード・シンボルについては、<a href="https://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%BC%E3%83%89%E3%83%BB%E3%83%8D%E3%83%BC%E3%83%A0" target="_blank" rel="noopener noreferrer">Wikipediaのコード・ネーム</a>が調べ始める際のよい手がかりになります。</p>
+<p>The round “Frère Jacques” is a small example. One chord, C, can accompany the whole song, so a chart of it is a row of Cs. What makes it a round, the second voice entering two bars after the first with the same melody, does not appear in the symbols at all.</p>
+<p>輪唱の「Frère Jacques」は、その小さな例です。伴奏はCの和音1つで最後まで通せるので、コード譜にするとCが並ぶだけになります。2番目の声部が同じメロディで2小節遅れて入るという、輪唱を輪唱にしている部分は、シンボルにはまったく表れません。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=notation&#x26;example=round-chords,round&#x26;bars=5" title="Frère Jacques as chord symbols and as a round" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>  </article> <footer class="site-footer"> <div class="site-footer-left"> <a href="/writing">kynd.info/writing/</a> <a href="/writing/faq">FAQs</a> <a href="https://github.com/kynd/writing/discussions" target="_blank" rel="noopener">Feedback</a> </div> <div class="site-footer-right"> <a href="https://www.kynd.info/" target="_blank" rel="noopener">kynd.info</a> <a href="https://www.instagram.com/kyndinfo/" target="_blank" rel="noopener">Instagram</a> <a href="https://vimeo.com/kynd" target="_blank" rel="noopener">Vimeo</a> <a href="https://bsky.app/profile/kyndinfo.bsky.social" target="_blank" rel="noopener">Bluesky</a> <a href="https://www.threads.net/@kyndinfo" target="_blank" rel="noopener">Threads</a> <a href="https://twitter.com/kyndinfo" target="_blank" rel="noopener">Twitter</a> </div> </footer> </div> </main> </div>     <!-- Sound theory demos: a record button under each embedded demo. --> <script type="module" src="/writing/lib/page/demoRecorder.js"></script> <!-- And the link that opens each demo, for phones. --> <script type="module" src="/writing/lib/page/demoLink.js"></script> </body> </html>

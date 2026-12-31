@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en" data-demo-theme="playing"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Counterpoint 対位法</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css" crossorigin="anonymous"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=link"><script async src="//www.instagram.com/embed.js"></script><script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script><script>
+    (function() {
+      var f = localStorage.getItem('font-mode') || 'serif';
+      document.documentElement.setAttribute('data-font', f);
+      // Set sidebar state before first paint to prevent flash of wrong state
+      if (localStorage.getItem('sidebar-open') === 'true') {
+        document.documentElement.classList.add('sidebar-open');
+      }
+    })();
+  </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&family=Google+Sans+Code:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/writing/assets/_slug_.CtWeTZtO.css"><script type="module" src="/writing/assets/hoisted.Dd96ru1Z.js"></script></head> <body> <header class="topbar"> <div class="topbar-controls topbar-controls-left"> <button class="topbar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"> <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"> <line x1="0" y1="1" x2="18" y2="1"></line> <line x1="0" y1="7" x2="18" y2="7"></line> <line x1="0" y1="13" x2="18" y2="13"></line> </svg> </button> </div> <div class="topbar-search-wrap" id="topbar-search-wrap"> <input id="q" class="search-input" type="text" autocomplete="off" placeholder="Search…" data-base="/writing" aria-label="Search pages"> </div> <div class="topbar-controls topbar-controls-right"> <div class="topbar-font-switcher"> <button class="font-opt" id="font-btn-serif" style="font-family:'Lora','Noto Serif JP',serif">Serif</button> <span class="font-sep">|</span> <button class="font-opt" id="font-btn-sans" style="font-family:'Sora','Noto Sans JP',sans-serif">Sans</button> </div> </div> </header> <div class="shell" id="app-shell"> <div class="sidebar-backdrop" id="sidebar-backdrop"></div> <nav class="sidebar" aria-label="Site navigation"> <a href="/writing" class="sl sidebar-home" style="padding-left:36px; margin-bottom:0.25rem">kynd.info/writing/</a> <ul class="sc open" style="padding-left:0"> <li class="si active"> <button class="st active" data-path="sound-theory" aria-expanded="true" style="padding-left:14px"> <span class="sa">−</span> <a href="/writing/study-of-sound" class="sl">Study of Sound 音の研究</a> </button> <ul class="sc open">
+        <li class="si">
+          <button class="st" data-path="sound-theory/sound" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/sound-and-timbre" class="sl">Sound and Timbre 音と音色</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/sound-waves" class="sl" style="padding-left:64px">Sound Waves 音の波</a></li><li class="si"><a href="/writing/building-waveforms" class="sl" style="padding-left:64px">Building Waveforms 波形を組み立てる</a></li><li class="si"><a href="/writing/ripple-tank" class="sl" style="padding-left:64px">Ripple Tank リップルタンク</a></li><li class="si"><a href="/writing/vibrating-strings" class="sl" style="padding-left:64px">Vibrating Strings 振動する弦</a></li><li class="si"><a href="/writing/chladni-plates" class="sl" style="padding-left:64px">Chladni Plates and Drumheads クラドニ図形と太鼓の膜</a></li><li class="si"><a href="/writing/rays-in-a-room" class="sl" style="padding-left:64px">Rays in a Room 部屋の中の音線</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/pitch" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/pitch-and-scales" class="sl">Pitch and Scales 音高と音階</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/tuning-systems" class="sl" style="padding-left:64px">Tuning Systems 音律</a></li><li class="si"><a href="/writing/consonance-map" class="sl" style="padding-left:64px">The Consonance Map 協和の地図</a></li><li class="si"><a href="/writing/lissajous" class="sl" style="padding-left:64px">Lissajous and the Harmonograph リサージュ図形とハーモノグラフ</a></li><li class="si"><a href="/writing/scales" class="sl" style="padding-left:64px">Scales 音階</a></li><li class="si"><a href="/writing/church-modes" class="sl" style="padding-left:64px">Church Modes チャーチ・モード</a></li><li class="si"><a href="/writing/minor-scales" class="sl" style="padding-left:64px">Minor Scales マイナー・スケール</a></li><li class="si"><a href="/writing/tetrachords" class="sl" style="padding-left:64px">Tetrachords テトラコード</a></li><li class="si"><a href="/writing/other-scales" class="sl" style="padding-left:64px">Other Scales その他の音階</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/synthesizers-and-instruments" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/synthesizers-and-instruments" class="sl">Synthesizers and Instruments シンセサイザーと楽器</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/synthesis" class="sl" style="padding-left:64px">How a Synthesizer Works シンセサイザーの仕組み</a></li><li class="si"><a href="/writing/waveforms" class="sl" style="padding-left:64px">Waveforms 波形</a></li><li class="si"><a href="/writing/noise-as-sound" class="sl" style="padding-left:64px">Noise ノイズ</a></li><li class="si"><a href="/writing/envelopes" class="sl" style="padding-left:64px">Envelopes エンベロープ</a></li><li class="si"><a href="/writing/subtractive-synthesis" class="sl" style="padding-left:64px">Subtractive Synthesis 減算合成</a></li><li class="si"><a href="/writing/additive-synthesis" class="sl" style="padding-left:64px">Additive Synthesis 加算合成</a></li><li class="si"><a href="/writing/frequency-modulation" class="sl" style="padding-left:64px">Frequency Modulation 周波数変調</a></li><li class="si"><a href="/writing/fm-arrows" class="sl" style="padding-left:64px">FM as Spinning Arrows 回る矢印で見るFM</a></li><li class="si"><a href="/writing/karplus-strong" class="sl" style="padding-left:64px">Plucked String 弦をはじく</a></li><li class="si"><a href="/writing/struck-objects" class="sl" style="padding-left:64px">Struck Objects 叩いて鳴らすもの</a></li><li class="si"><a href="/writing/blown-tube" class="sl" style="padding-left:64px">Blown Tube 吹いて鳴らす管</a></li><li class="si"><a href="/writing/formant-voice" class="sl" style="padding-left:64px">Formant Voice フォルマントの声</a></li><li class="si"><a href="/writing/sound-toys" class="sl" style="padding-left:64px">Sound Toys 音のおもちゃ</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/transforming-sound" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/transforming-sound" class="sl">Transforming Sound 音を変化させる</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/sound-as-material" class="sl" style="padding-left:64px">Sound as Material 素材としての音</a></li><li class="si"><a href="/writing/sampling" class="sl" style="padding-left:64px">Sampling サンプリング</a></li><li class="si"><a href="/writing/tape-speed" class="sl" style="padding-left:64px">Tape Speed テープの速度</a></li><li class="si"><a href="/writing/reversed-sound" class="sl" style="padding-left:64px">Reverse 逆再生</a></li><li class="si"><a href="/writing/chopping-samples" class="sl" style="padding-left:64px">Chopping チョップ</a></li><li class="si"><a href="/writing/granular-synthesis" class="sl" style="padding-left:64px">Granular Synthesis グラニュラー合成</a></li><li class="si"><a href="/writing/grains-in-time-and-frequency" class="sl" style="padding-left:64px">Grains in Time and Frequency 時間と周波数の粒</a></li><li class="si"><a href="/writing/time-stretching" class="sl" style="padding-left:64px">Time Stretching タイム・ストレッチ</a></li><li class="si"><a href="/writing/spectral-freeze" class="sl" style="padding-left:64px">Spectral Freeze スペクトルを止める</a></li><li class="si"><a href="/writing/effects" class="sl" style="padding-left:64px">Effects エフェクト</a></li><li class="si"><a href="/writing/feedback-delay" class="sl" style="padding-left:64px">Feedback Delay フィードバック・ディレイ</a></li><li class="si"><a href="/writing/sound-convolution" class="sl" style="padding-left:64px">Convolution 畳み込み</a></li><li class="si"><a href="/writing/ring-modulation" class="sl" style="padding-left:64px">Ring Modulation リング・モジュレーション</a></li><li class="si"><a href="/writing/distortion" class="sl" style="padding-left:64px">Distortion and Bit Reduction ディストーションとビット・リダクション</a></li><li class="si"><a href="/writing/resonators" class="sl" style="padding-left:64px">Resonators レゾネーター</a></li><li class="si"><a href="/writing/cross-synthesis" class="sl" style="padding-left:64px">Cross-Synthesis クロス・シンセシス</a></li><li class="si"><a href="/writing/layering" class="sl" style="padding-left:64px">Layering レイヤー</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/rhythm" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/rhythm-and-time" class="sl">Rhythm and Time リズムと時間</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/pulse-and-cycles" class="sl" style="padding-left:64px">Pulse and Cycles 拍と周期</a></li><li class="si"><a href="/writing/time-signatures" class="sl" style="padding-left:64px">Time Signatures 拍子記号</a></li><li class="si"><a href="/writing/rhythm-and-feel" class="sl" style="padding-left:64px">Rhythm and Feel リズムとフィール</a></li><li class="si"><a href="/writing/syncopation" class="sl" style="padding-left:64px">Syncopation and Anticipation シンコペーションとアンティシペーション</a></li><li class="si"><a href="/writing/rhythm-patterns" class="sl" style="padding-left:64px">Rhythm Patterns リズム・パターン</a></li><li class="si"><a href="/writing/polyrhythm" class="sl" style="padding-left:64px">Polyrhythm ポリリズム</a></li><li class="si"><a href="/writing/polymeter" class="sl" style="padding-left:64px">Polymeter ポリメーター</a></li><li class="si"><a href="/writing/articulation" class="sl" style="padding-left:64px">Articulation and Expression アーティキュレーションと表現</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/chords" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/chords" class="sl">Chords 和音</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/diatonic-chords" class="sl" style="padding-left:64px">Diatonic Chords ダイアトニック・コード</a></li><li class="si"><a href="/writing/chord-types" class="sl" style="padding-left:64px">Other Chords その他の和音</a></li><li class="si"><a href="/writing/seventh-chords" class="sl" style="padding-left:64px">Sevenths and Tensions 7の和音とテンション</a></li><li class="si"><a href="/writing/minor-key-chords" class="sl" style="padding-left:64px">Chords in Minor Keys 短調の和音</a></li><li class="si"><a href="/writing/chord-notation" class="sl" style="padding-left:64px">Writing Chords コードの書き方</a></li><li class="si"><a href="/writing/chord-voicing" class="sl" style="padding-left:64px">Voicing ボイシング</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/harmony" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/harmony-and-progressions" class="sl">Harmony and Progressions 和声とコード進行</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/functional-harmony" class="sl" style="padding-left:64px">Functional Harmony 機能和声</a></li><li class="si"><a href="/writing/diatonic-progressions" class="sl" style="padding-left:64px">Diatonic Progression Examples ダイアトニックなコード進行の例</a></li><li class="si"><a href="/writing/tension-and-resolution" class="sl" style="padding-left:64px">Tension and Resolution 緊張と解決</a></li><li class="si"><a href="/writing/secondary-dominants" class="sl" style="padding-left:64px">Secondary Dominants セカンダリー・ドミナント</a></li><li class="si"><a href="/writing/tritone-substitution" class="sl" style="padding-left:64px">Tritone Substitution 裏コード</a></li><li class="si"><a href="/writing/subdominant-minor" class="sl" style="padding-left:64px">Subdominant Minor サブドミナント・マイナー</a></li><li class="si"><a href="/writing/using-diminished-sevenths" class="sl" style="padding-left:64px">Using Diminished Sevenths ディミニッシュ・セブンスの使い方</a></li><li class="si"><a href="/writing/non-diatonic-progressions" class="sl" style="padding-left:64px">Non-Diatonic Progression Examples ノンダイアトニックなコード進行の例</a></li><li class="si"><a href="/writing/reharmonization" class="sl" style="padding-left:64px">Reharmonization リハーモナイズ</a></li><li class="si"><a href="/writing/blues" class="sl" style="padding-left:64px">Blues ブルース</a></li></ul>
+        </li>
+        <li class="si active">
+          <button class="st active" data-path="sound-theory/melody" aria-expanded="true" style="padding-left:28px">
+            <span class="sa">−</span><a href="/writing/melody-and-phrasing" class="sl">Melody and Phrasing 旋律とフレーズ</a>
+          </button>
+          <ul class="sc open"><li class="si"><a href="/writing/pentatonic-improvisation" class="sl" style="padding-left:64px">Improvising with Pentatonics ペンタトニックで即興する</a></li><li class="si"><a href="/writing/melody-in-one-key" class="sl" style="padding-left:64px">Creating a Melody in One Key ひとつの調でメロディを作る</a></li><li class="si"><a href="/writing/theme-and-development" class="sl" style="padding-left:64px">Theme and Development 主題と展開</a></li><li class="si cur"><a href="/writing/counterpoint" class="sl current" style="padding-left:64px">Counterpoint 対位法</a></li><li class="si"><a href="/writing/imitation-and-canon" class="sl" style="padding-left:64px">Imitation and Canon 模倣とカノン</a></li><li class="si"><a href="/writing/bass-lines" class="sl" style="padding-left:64px">Bass Lines ベースライン</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/improvisation" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/advanced-improvising" class="sl">Advanced Ideas for Improvising 即興のための発展的なアイデア</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/outlining-changes" class="sl" style="padding-left:64px">Outlining the Changes コード進行を描き出す</a></li><li class="si"><a href="/writing/walking-bass" class="sl" style="padding-left:64px">Walking Bass ウォーキング・ベース</a></li><li class="si"><a href="/writing/bebop-scale" class="sl" style="padding-left:64px">Barry Harris's Bebop Scale バリー・ハリスのビバップ・スケール</a></li><li class="si"><a href="/writing/minor-chord-scales" class="sl" style="padding-left:64px">Minor Chord Scales マイナーのコード・スケール</a></li><li class="si"><a href="/writing/two-five-improvisation" class="sl" style="padding-left:64px">Improvising on Two-Fives ツー・ファイブで即興する</a></li><li class="si"><a href="/writing/improvising-on-other-chords" class="sl" style="padding-left:64px">Improvising on Other Chords ほかの和音で即興する</a></li><li class="si"><a href="/writing/stella-by-starlight" class="sl" style="padding-left:64px">Analyzing a Song 曲の分析</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/modern-harmony" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/modern-harmony" class="sl">Modern Harmony and Lines モダンな和声と旋律</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/non-functional-harmony" class="sl" style="padding-left:64px">Beyond Functional Harmony 機能和声の外へ</a></li><li class="si"><a href="/writing/modal-harmony" class="sl" style="padding-left:64px">Modal Harmony モーダル・ハーモニー</a></li><li class="si"><a href="/writing/upper-structure-triads" class="sl" style="padding-left:64px">Upper Structure Triads アッパー・ストラクチャー・トライアド</a></li><li class="si"><a href="/writing/triads-in-scales" class="sl" style="padding-left:64px">Triads Inside Scales スケールの中のトライアド</a></li><li class="si"><a href="/writing/pentatonics-on-other-roots" class="sl" style="padding-left:64px">Pentatonics on Other Roots ほかの根音のペンタトニック</a></li><li class="si"><a href="/writing/playing-outside" class="sl" style="padding-left:64px">Playing Outside アウトサイド</a></li><li class="si"><a href="/writing/fourths" class="sl" style="padding-left:64px">Fourths and Intervallic Lines 4度と音程的な旋律</a></li><li class="si"><a href="/writing/coltrane-changes" class="sl" style="padding-left:64px">Coltrane Changes コルトレーン・チェンジ</a></li></ul>
+        </li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/miscellany" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/miscellany" class="sl">Miscellany 雑記</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/choice-and-possibility" class="sl" style="padding-left:64px">Choice and Possibility 選択と可能性</a></li><li class="si"><a href="/writing/outside-equal-temperament" class="sl" style="padding-left:64px">Outside Equal Temperament 平均律の外の音楽</a></li><li class="si"><a href="/writing/idioms" class="sl" style="padding-left:64px">Musical Idioms 音楽のイディオム</a></li><li class="si"><a href="/writing/breaking-conventions" class="sl" style="padding-left:64px">Breaking Conventions 慣習を破る</a></li><li class="si"><a href="/writing/minimal-music" class="sl" style="padding-left:64px">Minimal Music ミニマル・ミュージック</a></li></ul>
+        </li><li class="si"><a href="/writing/sound-credits" class="sl" style="padding-left:50px">Credits クレジット</a></li><li class="si"><a href="/writing/release-plan" class="sl" style="padding-left:50px">Release Plan 公開計画</a></li>
+        <li class="si">
+          <button class="st" data-path="sound-theory/working-draft" aria-expanded="false" style="padding-left:28px">
+            <span class="sa">+</span><a href="/writing/working-draft" class="sl">Working Draft 下書き</a>
+          </button>
+          <ul class="sc"><li class="si"><a href="/writing/proposed-contents" class="sl" style="padding-left:64px">Proposed Contents 構成の提案</a></li><li class="si"><a href="/writing/melodic-idioms" class="sl" style="padding-left:64px">Melodic Idioms 旋律のイディオム</a></li><li class="si"><a href="/writing/jazz-history" class="sl" style="padding-left:64px">A Short History of Jazz ジャズ小史</a></li><li class="si"><a href="/writing/contemporary-jazz" class="sl" style="padding-left:64px">Contemporary Jazz 現代のジャズ</a></li><li class="si"><a href="/writing/sound-sources" class="sl" style="padding-left:64px">Sound Sources 音源</a></li><li class="si"><a href="/writing/demo-style" class="sl" style="padding-left:64px">Demo Style デモのスタイル</a></li></ul>
+        </li></ul> </li> </ul> <!-- Global styles so they apply to both JSX-rendered and set:html content -->   </nav> <div id="search-view" hidden></div> <main class="main-wrap" id="page-view"> <div class="main-inner"> <article class="prose"> <nav class="content-breadcrumb" aria-label="Breadcrumb"> <span style="display:contents">  <a href="/writing">Home</a> </span><span style="display:contents"> <span class="cb-sep">/</span> <a href="/writing/study-of-sound">Study of Sound 音の研究</a> </span><span style="display:contents"> <span class="cb-sep">/</span> <a href="/writing/melody-and-phrasing">Melody and Phrasing 旋律とフレーズ</a> </span> </nav>  <h1 class="page-title"> <span class="title-en">Counterpoint</span> <span class="title-ja">対位法</span> </h1> <p>Counterpoint is the art of combining melodies. Two or more lines sound at the same time, each makes sense when sung alone, and together they make harmony. The name comes from the Latin <em>punctus contra punctum</em>, “note against note.”</p>
+<p>対位法は、旋律を組み合わせる技法です。2つ以上の旋律線が同時に鳴り、それぞれが単独で歌っても成り立ち、合わさると和声が生まれます。英語のcounterpointは、「音符対音符」を意味するラテン語<em>punctus contra punctum</em>に由来します。</p>
+<p>A melody with chords has one main line and an accompaniment. In counterpoint every line matters, and chords are what we hear when the lines meet. The two views describe the same notes, one from top to bottom and the other from left to right. <a href="/writing/chord-voicing#voice-leading">Voice leading</a> is where they meet: it treats the notes of a chord progression as lines.</p>
+<p>和音で伴奏されたメロディには、主役となる線がひとつあり、残りは伴奏です。対位法ではどの線も大切で、和音は線と線が出会ったところに聞こえるものです。この2つは同じ音の見方の違いで、一方は縦に、もう一方は横に見ています。両者が出会うのが<a href="/writing/chord-voicing#voice-leading">ボイス・リーディング</a>で、コード進行の音を線として扱います。</p>
+<h1 id="four-kinds-of-motion">Four Kinds of Motion</h1>
+<h1 id="4種類の動き">4種類の動き</h1>
+<p>Two voices can move in relation to each other in four ways:</p>
+<ul>
+<li><strong>Parallel:</strong> both move in the same direction by the same distance, so the interval between them stays the same.</li>
+<li><strong>Similar:</strong> both move in the same direction, but by different distances.</li>
+<li><strong>Contrary:</strong> they move in opposite directions.</li>
+<li><strong>Oblique:</strong> one stays while the other moves.</li>
+</ul>
+<p>2つの声部の動き方の関係は、4種類に分けられます。</p>
+<ul>
+<li><strong>平行進行。</strong> 2つが同じ方向へ同じ幅で動き、あいだの音程が変わりません。</li>
+<li><strong>並進行。</strong> 2つが同じ方向へ、違う幅で動きます。</li>
+<li><strong>反進行。</strong> 2つが逆の方向へ動きます。</li>
+<li><strong>斜進行。</strong> 一方がとどまり、もう一方が動きます。</li>
+</ul>
+<p>The number below each pair of notes is the interval between them, counted within an octave: a tenth is shown as 3. A yellow dot marks a dissonance. Try following only the lower voice, then only the upper one. Contrary and oblique motion make this easiest. In parallel motion the two begin to sound like a single, thicker line.</p>
+<p>音の下の数字は、2つの声部のあいだの音程です。オクターブの範囲に直して数えるので、10度は3と表示されます。黄色の丸は不協和音程を示します。下の声部だけ、次に上の声部だけを追って聴いてみましょう。追いやすいのは反進行と斜進行です。平行進行では、2つの声部が1本の太い線のように聞こえてきます。</p>
+<div class="demo-wrap"><iframe src="/writing/demos/counterpoint/index.html?example=parallel,similar,contrary,oblique" title="Four kinds of motion" allow="autoplay" loading="lazy" style="height: 304px"></iframe></div>
+<p>This is why traditional counterpoint avoids parallel fifths and octaves. These intervals blend so well that the voices fuse, and one of them seems to disappear. Parallel thirds and sixths keep the voices apart a little better and are common, in short stretches. The rule serves independence, not beauty: a power chord riff is made of parallel fifths, and it sounds like one powerful line because the notes fuse.</p>
+<p>伝統的な対位法が平行5度と平行8度を避けるのは、このためです。これらの音程はよく溶け合うので、声部がひとつに融合し、片方が消えたように聞こえます。平行3度と平行6度は、もう少し声部を聴き分けやすく、短い範囲でよく使われます。この規則は美しさのためではなく、声部の独立のためのものです。パワーコードのリフは平行5度でできていて、音が融合するからこそ、1本の力強い線に聞こえます。</p>
+<h1 id="consonance-and-dissonance">Consonance and Dissonance</h1>
+<h1 id="協和と不協和">協和と不協和</h1>
+<p>The other concern is what happens when the notes meet. Thirds, sixths, fifths, and octaves are stable. Seconds, sevenths, and tritones are dissonant, and so is a fourth above the lowest voice. Dissonance is not forbidden. It gives the music its pull, as long as the listener can hear where it comes from and where it goes.</p>
+<p>もうひとつの関心事は、音が出会ったときに何が起こるかです。3度、6度、5度、8度は安定しています。2度、7度、トライトーンは不協和で、最も低い声部の上の4度も不協和として扱われます。不協和は禁じられているわけではありません。どこから来てどこへ向かうのかが聴き取れれば、音楽に推進力を与えてくれます。</p>
+<p>Here are three ways to write an upper voice over the same lower one:</p>
+<ul>
+<li><strong>Note against note:</strong> each note has one partner, and every interval is consonant.</li>
+<li><strong>Passing notes:</strong> the upper voice moves twice as fast. A dissonance on a weak beat can fill the gap between two consonances by step.</li>
+<li><strong>Suspensions:</strong> a note is held while the lower voice moves, becomes a dissonance on the strong beat, and then resolves down by step. Listen to the chain of 7–6: every resolution prepares the next tension.</li>
+</ul>
+<p>次のデモでは、同じ下声部に対して、3通りの上声部を書いています。</p>
+<ul>
+<li><strong>Note against note</strong>（1音対1音）。どの音にも相手が1つあり、すべての音程が協和です。</li>
+<li><strong>Passing notes</strong>（経過音）。上声部が2倍の速さで動きます。弱拍の不協和音は、協和音のあいだを順次進行で埋めます。</li>
+<li><strong>Suspensions</strong>（掛留音）。下声部が動くあいだ音を保ち、強拍で不協和になってから、順次下行して解決します。7–6の連鎖を聴いてみましょう。解決するたびに、次の緊張が準備されます。</li>
+</ul>
+<div class="demo-wrap"><iframe src="/writing/demos/counterpoint/index.html?example=note-against-note,passing-notes,suspensions" title="Three upper voices over the same line" allow="autoplay" loading="lazy" style="height: 304px"></iframe></div>
+<p>[ALT]</p>
+<div class="demo-wrap"><iframe src="/writing/demos/counterpoint/index.html?example=note-against-note,passing-notes,suspensions&#x26;voices=singer-low,singer-high" title="Two sung voices" allow="autoplay" loading="lazy" style="height: 304px"></iframe></div>
+<p>These three are among the five “species” that Johann Joseph Fux used to teach counterpoint in <em>Gradus ad Parnassum</em> (1725). Haydn, Mozart, and Beethoven all knew the book, and the method is still taught today.</p>
+<p>この3つは、ヨハン・ヨーゼフ・フックスが『Gradus ad Parnassum』（1725年）で対位法を教えるために用いた、5つの「類」に含まれます。ハイドン、モーツァルト、ベートーヴェンもこの本を知っており、この方法は今日でも教えられています。</p>
+<h1 id="writing-independent-lines">Writing Independent Lines</h1>
+<h1 id="独立した旋律を書く">独立した旋律を書く</h1>
+<p>A few habits help two lines stay independent:</p>
+<ul>
+<li><strong>Trade activity.</strong> When one line moves, let the other hold or rest. A long note is a good place for the other voice to speak.</li>
+<li><strong>Give each a shape.</strong> Mostly steps, with an occasional leap, and one high point. The two should not reach their high points together.</li>
+<li><strong>Favor contrary motion,</strong> especially into an important note.</li>
+<li><strong>Check the strong beats.</strong> If the lines are consonant there, the notes in between have a lot of freedom.</li>
+</ul>
+<p>2つの線の独立を保つには、いくつかのコツがあります。</p>
+<ul>
+<li><strong>動きを交代する。</strong> 一方が動くときは、もう一方を伸ばすか休ませます。長い音は、相手の声部が語る絶好の場所です。</li>
+<li><strong>それぞれに形を与える。</strong> 順次進行を中心に、ときどき跳躍を入れ、頂点を1つつくります。2つの頂点は重ねないようにします。</li>
+<li><strong>反進行を優先する。</strong> 重要な音へ向かうところでは特に効果的です。</li>
+<li><strong>強拍を確かめる。</strong> そこで協和していれば、あいだの音はかなり自由に動けます。</li>
+</ul>
+<p>None of this belongs only to classical music. A bass line that sings against the tune, a horn riff behind a vocal, or a second guitar part is counterpoint, too. In “<a href="https://www.youtube.com/watch?v=-Jj4s9I-53g" target="_blank" rel="noopener noreferrer">Scarborough Fair/Canticle</a>”, Simon &#x26; Garfunkel weave a second song, with its own words, around an old folk melody.</p>
+<p>これはクラシック音楽だけのものではありません。メロディに対して歌うように動くベースライン、ボーカルの後ろのホーンのリフ、2本目のギターのパートも対位法です。サイモン＆ガーファンクルの「<a href="https://www.youtube.com/watch?v=-Jj4s9I-53g" target="_blank" rel="noopener noreferrer">Scarborough Fair/Canticle</a>」では、古い民謡のメロディの周りに、別の歌詞を持つもうひとつの歌が織り込まれています。</p>
+<p><a href="/writing/imitation-and-canon">Imitation and Canon</a> goes on to make the second line out of the first.</p>
+<p>続く<a href="/writing/imitation-and-canon">模倣とカノン</a>では、2つ目の線を1つ目の線からつくります。</p>
+<aside>
+  <div class="aside-body">
+    <p>Most demos on this site play notes mechanically, without human nuances such as subtle timing shifts, articulation, accents, touch, and tone. They are intended only to illustrate concepts. We strongly recommend listening to real recordings of the music discussed here.</p>
+    <p>このサイトのデモの多くは、微妙なタイミングの揺れ、アーティキュレーション、アクセント、タッチ、音色といった人間らしいニュアンスなしに、機械的に音を鳴らしています。これらはあくまで概念を説明するためのものなので、ここで取り上げている音楽の実際の録音を、ぜひ聴いてみてください。</p>
+  </div>
+</aside>  </article> <footer class="site-footer"> <div class="site-footer-left"> <a href="/writing">kynd.info/writing/</a> <a href="/writing/faq">FAQs</a> <a href="https://github.com/kynd/writing/discussions" target="_blank" rel="noopener">Feedback</a> </div> <div class="site-footer-right"> <a href="https://www.kynd.info/" target="_blank" rel="noopener">kynd.info</a> <a href="https://www.instagram.com/kyndinfo/" target="_blank" rel="noopener">Instagram</a> <a href="https://vimeo.com/kynd" target="_blank" rel="noopener">Vimeo</a> <a href="https://bsky.app/profile/kyndinfo.bsky.social" target="_blank" rel="noopener">Bluesky</a> <a href="https://www.threads.net/@kyndinfo" target="_blank" rel="noopener">Threads</a> <a href="https://twitter.com/kyndinfo" target="_blank" rel="noopener">Twitter</a> </div> </footer> </div> </main> </div>     <!-- Sound theory demos: a record button under each embedded demo. --> <script type="module" src="/writing/lib/page/demoRecorder.js"></script> <!-- And the link that opens each demo, for phones. --> <script type="module" src="/writing/lib/page/demoLink.js"></script> </body> </html>
