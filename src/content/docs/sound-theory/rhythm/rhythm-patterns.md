@@ -6,9 +6,9 @@ Each musical style has its own distinctive rhythmic patterns and ways of playing
 
 音楽のスタイルごとに、独自のリズム・パターンや演奏の語法があります。たとえば、ドラムのアクセントの位置、和音を鳴らすタイミング、その間をつなぐベースの動きに、スタイルごとの違いが表れます。
 
-This page includes backing tracks in several styles. Each pattern is a simplified example of a common way to play in that genre. These are just examples: every genre has countless variations, and genre boundaries are fluid. The aim is to help you notice the different musical vocabularies, not to suggest that any pattern is especially good or representative. As with most demos on this site, many use simple sound sources, so some may sound a little cheap, like presets on a home keyboard.
+This page includes backing tracks in several styles. Each pattern is a simplified example of a common way to play in that genre. These are just examples: every genre has countless variations, and genre boundaries are fluid. The aim is to help you notice the different musical vocabularies, not to suggest that any pattern is especially good or representative.
 
-このページでは、さまざまなスタイルの伴奏を聴けます。それぞれのパターンは、そのジャンルでよく見られる演奏法を簡略化した一例です。どのジャンルにも無数のバリエーションがあり、ジャンルの境界も流動的です。ここでの目的は、異なる音楽的な語彙に気づく手助けをすることであり、どれかのパターンが特に優れている、あるいは代表的だと示すことではありません。このサイトのほとんどのデモと同様、多くの例ではシンプルな音源を使っているため、家庭用キーボードのプリセットのように少し安っぽく聞こえるかもしれません。
+このページでは、さまざまなスタイルの伴奏を聴けます。それぞれのパターンは、そのジャンルでよく見られる演奏法を簡略化した一例です。どのジャンルにも無数のバリエーションがあり、ジャンルの境界も流動的です。ここでの目的は、異なる音楽的な語彙に気づく手助けをすることであり、どれかのパターンが特に優れている、あるいは代表的だと示すことではありません。
 
 When listening to music, it can be fun and useful to notice and think about what gives it its distinctive sound. Musicians sometimes draw on these patterns and ways of playing to express their identity, connect with a tradition, or show respect for it. At other times, they change or challenge these conventions to create something new.
 
@@ -16,8 +16,19 @@ When listening to music, it can be fun and useful to notice and think about what
 
 <aside>
   <div class="aside-body">
-    <p>But a sound that seems like a "cheap keyboard preset" can define a genre. For example, the iconic riddim (the backing rhythm) in Wayne Smith's "<a href="https://www.youtube.com/watch?v=H_STPoI_eoM">Under Mi Sleng Teng</a>" came from a preset on a <a href="https://en.wikipedia.org/wiki/Casiotone_MT-40">Casio keyboard</a> and helped launch dancehall's digital era.</p>
-    <p>ただし、「安っぽいキーボードのプリセット」のような音が、ジャンルを特徴づけることもあります。たとえば、ウェイン・スミスの「<a href="https://www.youtube.com/watch?v=H_STPoI_eoM">Under Mi Sleng Teng</a>」の伴奏のリズム、リディムは、<a href="https://ja.wikipedia.org/wiki/カシオトーン・MT-40">カシオのキーボード</a>のプリセットから生まれ、ダンスホールのデジタル時代が始まるきっかけにもなりました。</p>
+
+I always feel nervous talking about genre because some people can become overly protective or hostile when something is given a genre label but doesn't live up to what they expect from that genre. For example, someone might call a piece of music jazz, and others might start an uproar online. To be honest, when it comes to genres I know well, I have plenty to criticize in the examples here.
+
+(But I'm usually against defining genres exclusively or using claims like "This is not X" as a form of criticism unless it's clear and constructive.)
+
+I want to emphasize that I'm not trying to define genres. These examples are just rough sketches meant to help me and others find what's useful.
+
+ジャンルについて話すのは、いつも少し緊張します。ある音楽をジャズと呼んだだけでネットで炎上させる人が出るように、何かを特定のジャンルに分類すると、そのジャンルに期待される水準に達していないと感じた人が、過剰に守ろうとしたり、攻撃的になったりすることがあるからです。正直にいうと、よく知っているジャンルについては、ここに挙げた例にも、指摘したいところや不満がたくさんあります。
+
+（ただ、ジャンルを排他的に定義することや、内容が明確で建設的でない限り、「これはXではない」という表現を批判のために使うことには反対です。）
+
+ここでジャンルを定義しようとしているわけではないことを強調しておきます。ここに挙げた例は、自分やほかの人が役立つものを見つけるための、ざっくりとしたスケッチにすぎません。
+
   </div>
 </aside>
 
