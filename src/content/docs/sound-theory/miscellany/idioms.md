@@ -10,6 +10,16 @@ Idioms are not only melodic. A drum pattern, a way of moving the bass, a chord p
 
 イディオムは旋律だけのものではありません。ドラムのパターン、ベースの動かし方、コード進行、形式、音色もイディオムになり、メロディが始まる前にジャンルがわかることもよくあります。ここではいくつかの例を、実際に聴いたり読んだりできるページへのリンクとともに紹介します。もちろん、これがすべてではありません。ジャンルは重なり合い、時代とともに変わり、互いに影響を与え合います。
 
+<aside>
+  <div class="aside-body">
+
+I'm not trying to define genres. These examples are rough sketches meant to help me and others find useful ideas. For more on this, see the note in [Rhythm Patterns](/rhythm-patterns).
+
+ここでジャンルを定義するつもりはありません。これらの例は、自分やほかの人が役立つアイデアを見つけるための、ざっくりとしたスケッチです。詳しくは[リズム・パターン](/rhythm-patterns)の補足もみてください。
+
+  </div>
+</aside>
+
 # Rhythm
 # リズム
 

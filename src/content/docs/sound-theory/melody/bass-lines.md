@@ -10,9 +10,9 @@ There are a few examples to compare in each style. They're written in the genera
 
 それぞれのスタイルには、聴き比べられる例をいくつか用意しました。特定の曲を採譜したものではなく、そのジャンルのおおまかなスタイルに沿って作っています。
 
-Like the examples in [Rhythm Patterns](/rhythm-patterns), these demos are simplified imitations. Many use simple sounds, so they may sound a little cheap. Try listening to the real recordings linked here and see if you can hear the patterns in them.
+Again, I'm not trying to define genres. These examples are rough sketches meant to help me and others find useful ideas. For more on this, see the note in [Rhythm Patterns](/rhythm-patterns).
 
-[リズム・パターン](/rhythm-patterns)と同じく、ここにあるデモはそれぞれのスタイルを簡略化してまねたものです。シンプルな音源を使っている例も多いので、少し安っぽく聞こえるかもしれません。このページで紹介している実際の録音も聴いて、パターンを探してみましょう。
+繰り返しになりますが、ここでジャンルを定義するつもりはありません。これらの例は、自分やほかの人が役立つアイデアを見つけるための、ざっくりとしたスケッチです。詳しくは[リズム・パターン](/rhythm-patterns)の補足もみてください。
 
 # Start with the Root
 # ルートから始める
