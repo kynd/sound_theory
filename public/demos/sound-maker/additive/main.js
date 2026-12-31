@@ -6,7 +6,7 @@ demo({
   controls: {
     f: { label: 'Fundamental', min: 30, max: 500, value: 98, log: true, unit: 'Hz' },
     drift: { label: 'Level drift', min: 0, max: 1, value: 0.35 },
-    organ: { label: 'Organ', button: true }, hollow: { label: 'Odd only', button: true }, cluster: { label: 'High cluster', button: true }, glass: { label: 'Squares', button: true }, clear: { label: 'Clear', button: true },
+    organ: { label: 'Organ', button: true, setting: true }, hollow: { label: 'Odd only', button: true, setting: true }, cluster: { label: 'High cluster', button: true, setting: true }, glass: { label: 'Squares', button: true, setting: true }, clear: { label: 'Clear', button: true, setting: true },
   },
   start(a, p) {
     const out = a.gain(0.16); gs = []; os = []; for (let i = 0; i < N; i++) { gs[i] = a.gain(0, out); os[i] = a.osc('sine', p.f * (i + 1), gs[i]); }

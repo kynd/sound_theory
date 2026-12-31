@@ -79,6 +79,8 @@ names it. Carry the change over here, then port again. When it is `DocLayout.ast
 
 A new page needs an entry in `plan.json`: the longest `en` and `ja` lines together, with the link, are at most 280 as X counts them
 (a full-width character is 2, a link 23). The order keeps five different topics in any five pages in a row.
+The pages of Advanced Ideas for Improvising and Modern Harmony and Lines come late (from about number 60), in the order
+of their categories' lists, each after the pages it builds on, such as Tritone Substitution before Upper Structure Triads.
 A page with no entry is not planned for release: the dashboard still lists it, with no number.
 
 `en` and `ja` are lists of ideas for a post, three or so each, to pick from or riff on that day. They are hints, not final text,

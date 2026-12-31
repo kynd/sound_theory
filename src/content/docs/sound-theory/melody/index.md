@@ -1,13 +1,13 @@
 ---
-title: "Making Melodies メロディを作る"
-slug: making-melodies
+title: "Melody and Phrasing 旋律とフレーズ"
+slug: melody-and-phrasing
 ---
-Let's look at ways to come up with a melody and shape it, starting with just five notes.
+Let's look at melodies and how they are phrased, from improvising with five notes to combining several lines and writing a bass line.
 
-メロディを思いつき、形にしていく方法を、まずは5つの音から見ていきましょう。
+5つの音での即興から、複数の旋律の組み合わせ、ベースラインまで、旋律とフレーズの作り方を見ていきましょう。
 
 -   [Improvising with Pentatonics ペンタトニックで即興する](/pentatonic-improvisation)
--   [Improvising in One Key ひとつの調で即興する](/diatonic-improvisation)
+-   [Creating a Melody in One Key ひとつの調でメロディを作る](/melody-in-one-key)
 -   [Theme and Development 主題と展開](/theme-and-development)
 -   [Counterpoint 対位法](/counterpoint)
 -   [Imitation and Canon 模倣とカノン](/imitation-and-canon)

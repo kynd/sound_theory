@@ -43,7 +43,7 @@ Borrowed chords can also change how the music approaches the tonic. **Backdoor**
 
 Chords built on the lowered degrees of the minor scale bring a stronger color. **♭VI–♭VII–I** is a rising fanfare heard in rock anthems, film scores, and video game music. The **Neapolitan** comes from classical music: in C minor, D♭ with F in the bass (♭II6) comes before G7, a relative of the subdominant minor with a dramatic half step from D♭ down to the leading tone B.
 
-短音階の下げられた音の上に立つ和音は、より強い色をもたらします。**♭VI–♭VII–I**は、ロックのアンセム、映画音楽、ゲーム音楽で聞かれる、上っていくファンファーレです。**Neapolitan**はクラシック音楽から来た和音で、Cマイナーで、G7の前にベースをFにしたD♭（♭II6）を置きます。D♭から導音Bへの劇的な半音を持つ、サブドミナント・マイナーの親戚です。
+マイナー・スケールの下げられた音の上に立つ和音は、より強い色をもたらします。**♭VI–♭VII–I**は、ロックのアンセム、映画音楽、ゲーム音楽で聞かれる、上っていくファンファーレです。**Neapolitan**はクラシック音楽から来た和音で、Cマイナーで、G7の前にベースをFにしたD♭（♭II6）を置きます。D♭から導音Bへの劇的な半音を持つ、サブドミナント・マイナーの親戚です。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=subdominant-minor&example=flat-six-flat-seven,neapolitan&key" title="Chords on ♭VI, ♭VII, and ♭II" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
@@ -52,6 +52,6 @@ Chords built on the lowered degrees of the minor scale bring a stronger color. *
 
 The parallel minor is not the only source. Any mode on the same tonic can lend a chord (see [Church Modes](/church-modes)). Mixolydian, the major scale with a flat 7th, lends ♭VII, B♭ in C: **I–♭VII–IV–I** is a staple of rock (see [Non-Diatonic Progression Examples](/non-diatonic-progressions)). Lydian, with its raised 4th, lends a major II, D over C, a bright, floating sound common in film music (**I–II**). Phrygian lends ♭II, D♭maj7, which slides down a half step to the tonic (**♭IImaj7–I**). In a minor key, the same chord is the Neapolitan. Each brings notes from outside the key, B♭, F♯, or D♭ and A♭, and those notes give the chord its color, while the tonic stays the same.
 
-借りられるのは同主短調からだけではありません。同じ主音の上のどのモードからも和音を借りられます（[チャーチ・モード](/church-modes)を参照）。長音階の7度を下げたミクソリディアンからは♭VII、CではB♭を借ります。**I–♭VII–IV–I**はロックの定番です（[ノンダイアトニックなコード進行の例](/non-diatonic-progressions)を参照）。4度を上げたリディアンからはメジャーのII、C上のDを借り、映画音楽でよく聞かれる、明るく浮遊するような響きになります（**I–II**）。フリジアンからは♭II、D♭maj7を借り、半音下のトニックへ滑り降ります（**♭IImaj7–I**）。短調では、同じ和音がナポリの和音になります。どれも調の外の音（B♭、F♯、あるいはD♭とA♭）を持ち込み、その音が和音の色になります。トニックは変わりません。
+借りられるのは同主短調からだけではありません。同じ主音の上のどのモードからも和音を借りられます（[チャーチ・モード](/church-modes)を参照）。メジャー・スケールの7度を下げたミクソリディアンからは♭VII、CではB♭を借ります。**I–♭VII–IV–I**はロックの定番です（[ノンダイアトニックなコード進行の例](/non-diatonic-progressions)を参照）。4度を上げたリディアンからはメジャーのII、C上のDを借り、映画音楽でよく聞かれる、明るく浮遊するような響きになります（**I–II**）。フリジアンからは♭II、D♭maj7を借り、半音下のトニックへ滑り降ります（**♭IImaj7–I**）。短調では、同じ和音がナポリの和音になります。どれも調の外の音（B♭、F♯、あるいはD♭とA♭）を持ち込み、その音が和音の色になります。トニックは変わりません。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=subdominant-minor&example=mixolydian,lydian,phrygian&key" title="Borrowing from other modes" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>

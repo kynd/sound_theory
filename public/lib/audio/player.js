@@ -41,6 +41,9 @@ export class BufferPlayer {
         if (at >= 0) this._play(this.loop ? at % this._buffer.duration : 0);
     }
 
+    /** Plays what sounds now `rate` times as fast, and so as high, until the next start. */
+    setRate(rate, glide = 0.02) { this._source?.playbackRate.rampTo(rate, glide); }
+
     start() {
         if (this.render) this._buffer = Tone.ToneAudioBuffer.fromArray(this.render());
         this._play(0);

@@ -2,9 +2,9 @@
 title: "Minimal Music ミニマル・ミュージック"
 slug: minimal-music
 ---
-In the 1960s a group of American composers turned away from the complexity of serial and experimental music toward steady pulse, a few notes, and repetition (see [Breaking Conventions](/breaking-conventions) for the setting). Their music, later called minimal music, changes slowly through simple processes that the listener can hear unfolding. It drew on Indian music, West African drumming, and Balinese gamelan (see [Music Beyond the West](/non-western-music)), and it went on to shape ambient music, techno, and film scores.
+In the 1960s a group of American composers turned away from the complexity of serial and experimental music toward steady pulse, a few notes, and repetition (see [Breaking Conventions](/breaking-conventions) for the setting). Their music, later called minimal music, changes slowly through simple processes that the listener can hear unfolding. It drew on Indian music, West African drumming, and Balinese gamelan (see [Outside Equal Temperament](/outside-equal-temperament)), and it went on to shape ambient music, techno, and film scores.
 
-1960年代、アメリカの作曲家たちのグループは、セリー音楽や実験音楽の複雑さから離れ、安定した拍、わずかな音、反復へと向かいました（背景は[慣習を破る](/breaking-conventions)を参照）。のちにミニマル・ミュージックと呼ばれる彼らの音楽は、聞き手が展開を聞き取れる単純なプロセスによって、ゆっくりと変わっていきます。インドの音楽、西アフリカの太鼓、バリのガムラン（[西洋の外の音楽](/non-western-music)を参照）から学び、のちにアンビエント、テクノ、映画音楽を形づくりました。
+1960年代、アメリカの作曲家たちのグループは、セリー音楽や実験音楽の複雑さから離れ、安定した拍、わずかな音、反復へと向かいました（背景は[慣習を破る](/breaking-conventions)を参照）。のちにミニマル・ミュージックと呼ばれる彼らの音楽は、聞き手が展開を聞き取れる単純なプロセスによって、ゆっくりと変わっていきます。インドの音楽、西アフリカの太鼓、バリのガムラン（[平均律の外の音楽](/outside-equal-temperament)を参照）から学び、のちにアンビエント、テクノ、映画音楽を形づくりました。
 
 # Drones and Patterns
 # ドローンとパターン

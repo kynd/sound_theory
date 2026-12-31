@@ -9,8 +9,9 @@ const INSET = 2 * GRID;   // space around the plot
 const DRAWN_HZ = 48;
 
 /**
- * Draws two sine waves over `seconds`, each as a thin line in the secondary color, and
- * their sum as a thick black line on top.
+ * Draws two sine waves over `seconds` as thin lines, the first in the third color and the
+ * second, the one a control moves, in the primary, and their sum as a thick black line on top.
+ * The two cross all the way along, so they take the colors that are easiest to tell apart.
  *
  * `update(beat)` draws two waves that differ by `beat` hertz, the way a pair of nearly
  * coinciding harmonics sounds. Equal frequencies give a sum of constant size; a
@@ -83,8 +84,8 @@ export class BeatView {
             ctx.stroke();
         };
 
-        trace(a, COLORS.secondaryLit, 1.5);
-        trace(b, COLORS.secondaryLit, 1.5);
+        trace(a, COLORS.thirdLit, 1.5);
+        trace(b, COLORS.primaryLit, 1.5);
         trace(t => a(t) + b(t), COLORS.ink, 2);
     }
 }

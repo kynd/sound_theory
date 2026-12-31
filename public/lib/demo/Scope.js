@@ -89,12 +89,15 @@ export class Scope {
      *                                  default), a level of ±0.5 reaches the plot's
      *                                  edges, since sounds rarely come near full scale.
      *                                  Louder parts are flattened just past the edges.
+     * @param {number[]} [opts.levels]  the spectrum's lowest and highest level, in dB. A narrower
+     *                                  range shows small differences better.
      */
-    constructor(canvas, source, { mode = 'wave', size = 2048, fftSize = 4096, gain = 2 } = {}) {
+    constructor(canvas, source, { mode = 'wave', size = 2048, fftSize = 4096, gain = 2, levels = [-100, -10] } = {}) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
         this.mode = mode;
         this.gain = gain;
+        this.levels = levels;
         canvas.parentElement.classList.add('dp-plot');
         if (mode === 'both') canvas.parentElement.classList.add('dp-plots-2');
         this.viewport = new Viewport(canvas);
@@ -211,7 +214,7 @@ export class Scope {
 
     _drawSpectrum(values, x0, y0, w, h) {
         const { ctx, fft } = this;
-        const fMin = 20, fMax = 20000, dbMin = -100, dbMax = -10;
+        const fMin = 20, fMax = 20000, [dbMin, dbMax] = this.levels;
         const xOf = f => x0 + (Math.log(f / fMin) / Math.log(fMax / fMin)) * w;
         const top = y0, bottom = y0 + h - LABEL;
         const yOf = db => bottom - ((Math.max(dbMin, Math.min(dbMax, db)) - dbMin) / (dbMax - dbMin)) * (bottom - top);

@@ -35,14 +35,16 @@ const view = new CounterpointView(document.getElementById('canvas'), { position:
 function show(example) {
     const parts = band ? bandParts(example, band, DRUM_NOTES) : exampleParts(example);
     const voiceOf = (part, i) => voices[band ? voiceIds.indexOf(part.instrument) : i % voices.length];
+    const wasPlaying = loop.playing;
     loop.stop();
     Object.assign(loop, { notes: parts.flatMap((p, i) => (voices.length > 1 ? p.notes.map(n => ({ ...n, instrument: voiceOf(p, i) })) : p.notes)), beats: example.beats, tempo: band?.tempo ?? example.tempo });
     view.update(parts.filter(p => p.drawn !== false), example);
+    if (wasPlaying) loop.start();
 }
 show(EXAMPLES[0]);
 
 const button = document.getElementById('play');
-const sync = wirePlayButton(button, loop, startAudio);
+wirePlayButton(button, loop, startAudio);
 button.addEventListener('click', () => view.invalidate());
 
 const controls = document.getElementById('controls');
@@ -50,7 +52,7 @@ if (EXAMPLES.length > 1) {
     addSelect(controls, {
         label: 'Example', value: EXAMPLES[0].id,
         options: EXAMPLES.map(({ id, label }) => ({ value: id, label })),
-        onChange: id => { show(EXAMPLES.find(e => e.id === id)); sync(); },
+        onChange: id => show(EXAMPLES.find(e => e.id === id)),
     });
 }
 unwrap(controls);

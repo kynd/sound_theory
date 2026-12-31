@@ -4,7 +4,7 @@ slug: struck-objects
 ---
 Strike a bar, a bell, or a glass, and it goes on ringing by itself. What we hear is the object bending and springing back, many times a second, until its energy runs out. This page imitates that motion, as [Plucked String](/karplus-strong) does with a string.
 
-棒や鐘、グラスを叩くと、そのあともひとりでに鳴り続けます。聞こえているのは、叩かれたものが曲がっては戻る動きです。この動きは1秒に何度も繰り返され、エネルギーがなくなるまで続きます。[撥弦](/karplus-strong)で弦の動きをまねたように、このページではその動きをまねます。
+棒や鐘、グラスを叩くと、そのあともひとりでに鳴り続けます。聞こえているのは、叩かれたものが曲がっては戻る動きです。この動きは1秒に何度も繰り返され、エネルギーがなくなるまで続きます。[弦をはじく](/karplus-strong)で弦の動きをまねたように、このページではその動きをまねます。
 
 A metal bar bends in several ways at once when it is struck. Each way of bending is called a mode, and each has its own frequency and its own time to fade. Add together a few decaying sine waves, one for each mode, and you hear the bar. This is called modal synthesis.
 

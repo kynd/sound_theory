@@ -3,7 +3,7 @@ import { imagePaths, renderPaths } from '../../lib/audio/rooms.js';
 import { BufferPlayer, sampleRate } from '../../lib/audio/player.js';
 import { RoomView } from '../../lib/demo/RoomView.js';
 import { addRange, unwrap } from '../../lib/demo/controls.js';
-import { wirePlayButton } from '../../lib/demo/panel.js';
+import { replayOnRelease, wirePlayButton } from '../../lib/demo/panel.js';
 
 // A clap in a room three wide to two deep, heard by the colored dot along its direct path and
 // every path with up to a few reflections.
@@ -25,10 +25,13 @@ const show = () => view.setPaths(paths(), { width: settings.width, height: (sett
 const view = new RoomView(document.getElementById('canvas'), { source, listener, onMove: show });
 
 const controls = document.getElementById('controls');
-addRange(controls, { label: 'Bounces', min: 0, max: 8, step: 1, value: settings.order, onChange: v => { settings.order = v; show(); } });
-addRange(controls, { label: 'Width', min: 3, max: 60, step: 1, value: settings.width, scale: 'log', onChange: v => { settings.width = v; show(); } });
-addRange(controls, { label: 'Absorb', min: 0, max: 0.9, step: 0.01, value: settings.absorption, onChange: v => { settings.absorption = v; show(); } });
+const sliders = [
+    addRange(controls, { label: 'Bounces', min: 0, max: 8, step: 1, value: settings.order, onChange: v => { settings.order = v; show(); } }),
+    addRange(controls, { label: 'Width', min: 3, max: 60, step: 1, value: settings.width, scale: 'log', onChange: v => { settings.width = v; show(); } }),
+    addRange(controls, { label: 'Absorb', min: 0, max: 0.9, step: 0.01, value: settings.absorption, onChange: v => { settings.absorption = v; show(); } }),
+];
 unwrap(controls);
 
 show();
 const sync = wirePlayButton(document.getElementById('play'), player, startAudio);
+replayOnRelease(player, sync, ...sliders);

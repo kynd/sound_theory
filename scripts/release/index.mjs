@@ -190,8 +190,8 @@ function sync() {
 
     // The site's front page links to the series, after the other pages about sound.
     const home = readFileSync(inWriting(HOME), 'utf8');
-    if (!home.includes('(/sound-theory)')) {
-        const link = `[${pages.get('sound-theory').title}](/sound-theory)`, after = /^\[.*\]\(\/the-secrets-of-sound-for-kids\)$/m;
+    if (!home.includes('(/study-of-sound)')) {
+        const link = `[${pages.get('study-of-sound').title}](/study-of-sound)`, after = /^\[.*\]\(\/the-secrets-of-sound-for-kids\)$/m;
         writeFileSync(inWriting(HOME), after.test(home) ? home.replace(after, m => `${m}\n\n${link}`) : `${home.trimEnd()}\n\n${link}\n`);
         changed.push(HOME);
     }

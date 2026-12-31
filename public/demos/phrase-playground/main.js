@@ -120,6 +120,7 @@ function load(id) {
     if (!phrase.length) { phrase = PHRASE; editor.setNotes(phrase); }
     refresh();
     select(0);
+    if (loop.playing) loop.start();
 }
 
 const button = document.getElementById('play');

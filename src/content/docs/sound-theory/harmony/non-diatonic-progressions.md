@@ -18,7 +18,7 @@ In the demos, chords drawn in green have notes outside the current key.
 
 ♭VII (B♭ in C) is outside the major scale. It can be understood as a chord from a mode such as Mixolydian (see [Church Modes](/church-modes)), or as a chord borrowed from the parallel minor (see [Subdominant Minor](/subdominant-minor)). The verse of "[Sweet Child o' Mine](https://www.youtube.com/watch?v=1w7OgIMMRc4)" (Guns N' Roses) uses this progression. It also appears in "[Sympathy for the Devil](https://www.youtube.com/watch?v=Jwtyn-L-2gQ)" (the Rolling Stones) and in the long coda of "[Hey Jude](https://www.youtube.com/watch?v=A_MjCqQoLLA)" (the Beatles).
 
-♭VII（CではB♭）は長音階に含まれない和音です。ミクソリディアンなどのモードに基づく和音として解釈できるほか（[チャーチ・モード](/church-modes)を参照）、同主短調からの借用和音とも考えられます（[サブドミナント・マイナー](/subdominant-minor)を参照）。「[Sweet Child o' Mine](https://www.youtube.com/watch?v=1w7OgIMMRc4)」（ガンズ・アンド・ローゼズ）のヴァースではこの進行が使われています。「[Sympathy for the Devil](https://www.youtube.com/watch?v=Jwtyn-L-2gQ)」（ローリング・ストーンズ）や「[Hey Jude](https://www.youtube.com/watch?v=A_MjCqQoLLA)」（ビートルズ）の長いコーダにも登場します。
+♭VII（CではB♭）はメジャー・スケールに含まれない和音です。ミクソリディアンなどのモードに基づく和音として解釈できるほか（[チャーチ・モード](/church-modes)を参照）、同主短調からの借用和音とも考えられます（[サブドミナント・マイナー](/subdominant-minor)を参照）。「[Sweet Child o' Mine](https://www.youtube.com/watch?v=1w7OgIMMRc4)」（ガンズ・アンド・ローゼズ）のヴァースではこの進行が使われています。「[Sympathy for the Devil](https://www.youtube.com/watch?v=Jwtyn-L-2gQ)」（ローリング・ストーンズ）や「[Hey Jude](https://www.youtube.com/watch?v=A_MjCqQoLLA)」（ビートルズ）の長いコーダにも登場します。
 
 How you interpret a chord can suggest which notes to add or use in a melody. For example, adding A to make B♭maj7 suits a C Mixolydian interpretation, while adding A♭ to make B♭7 suits a C natural minor interpretation. A plain B♭ specifies neither seventh. The choice depends on context.
 
@@ -31,7 +31,7 @@ How you interpret a chord can suggest which notes to add or use in a melody. For
 
 In this minor-key progression, the bass descends from i to V: A, G, F, E. The progression takes its name from flamenco in Andalusia, southern Spain, where it has been fundamental for centuries. V is a major chord drawn from the harmonic minor (see [Minor Scales](/minor-scales)), so it pulls strongly back to i. "[Hit the Road Jack](https://www.youtube.com/watch?v=uSiHqxgE2d0)" (Ray Charles) and "[Runaway](https://www.youtube.com/watch?v=veRHPL9xFpY)" (Del Shannon) are built on this progression.
 
-短調のこの進行では、ベースがiからVへ、A、G、F、Eと下がっていきます。スペイン南部のアンダルシア地方のフラメンコで何世紀にもわたって重要な役割を果たしてきたことから、この名がつきました。Vはハーモニック・マイナー（和声的短音階）から来るメジャー・コードなので（[短音階](/minor-scales)を参照）、iへ強く戻ろうとする力が生まれます。「[Hit the Road Jack](https://www.youtube.com/watch?v=uSiHqxgE2d0)」（レイ・チャールズ）や「[Runaway](https://www.youtube.com/watch?v=veRHPL9xFpY)」（デル・シャノン）は、この進行をもとにしています。
+短調のこの進行では、ベースがiからVへ、A、G、F、Eと下がっていきます。スペイン南部のアンダルシア地方のフラメンコで何世紀にもわたって重要な役割を果たしてきたことから、この名がつきました。Vはハーモニック・マイナー（和声的短音階）から来るメジャー・コードなので（[マイナー・スケール](/minor-scales)を参照）、iへ強く戻ろうとする力が生まれます。「[Hit the Road Jack](https://www.youtube.com/watch?v=uSiHqxgE2d0)」（レイ・チャールズ）や「[Runaway](https://www.youtube.com/watch?v=veRHPL9xFpY)」（デル・シャノン）は、この進行をもとにしています。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=more&example=andalusian&key=minor&keys" title="i–♭VII–♭VI–V" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 

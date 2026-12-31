@@ -50,13 +50,22 @@ Here's the same line in score form, with the chord tones highlighted in pink and
 # Approach Notes and Enclosures
 # アプローチ・ノートとエンクロージャー
 
-An approach note leads to a chord tone, often from a half step below. An enclosure approaches its target from both sides: a note above and a note below, followed by the target. Enclosures are common in bebop. The 3rd is often a good target because it helps define a chord's character. In this demo, the enclosures lead to the 3rd of each new chord on the first beat of the bar, bringing out the changes.
+Rather than treating each chord separately, we want to connect the chords so that the music flows from one to the next. One way is to end each bar with a note or two that lead into the next chord.
 
-アプローチ・ノートは和音の構成音へ導く音で、多くの場合、その半音下から近づきます。エンクロージャーでは、目標音の上と下に音を置いて囲んでから、目標音に着地します。ビバップの旋律にはエンクロージャーがよく使われます。3度は和音の性格を決める音なので、目標音として適しています。このデモでは、新しい和音の3度に小節の1拍目で着地し、和音の変化を際立たせています。
+和音を1つずつ別々に考えるのではなく、和音どうしをつなげて、音楽が流れるようにしたいところです。その方法の1つは、小節の終わりに、次の和音へ導く音を1つか2つ置くことです。
 
-In this score, the targets, the 3rd of each new chord, are shown in pink and fall on the first beat of each bar. The two yellow notes immediately before each target form its enclosure. The pale band marks the target pitch, making it easy to see that one note is above it and the other below. The arrows show how each note leads to the target.
+An approach note leads to a chord tone, often from a half step below. An enclosure approaches its target from both sides: a note above and a note below, followed by the target. Enclosures are common in bebop. The 3rd is often a good target because it helps define a chord's character.
 
-この楽譜では、目標音（新しい和音の3度）がピンクで示され、小節の1拍目に置かれています。その直前の2つの黄色い音がエンクロージャーを形作ります。淡い帯は目標音の高さを示していて、1つの音がその上に、もう1つの音がその下にあることがわかります。矢印は、それぞれの音が目標音へどう向かうかを示します。
+アプローチ・ノートは和音の構成音へ導く音で、多くの場合、その半音下から近づきます。エンクロージャーでは、目標音の上と下に音を置いて囲んでから、目標音に着地します。ビバップの旋律にはエンクロージャーがよく使われます。3度は和音の性格を決める音なので、目標音として適しています。
+In this demo, each bar starts with one or two chord tones, held or followed by a rest. The yellow notes at the end of the bar connect them to the next chord tone. Turn on **Syncopation** to make many of the chord tones arrive early and hold over the bar line (see [Syncopation and Anticipation](/syncopation)).
+
+このデモでは、それぞれの小節が1つか2つの構成音で始まり、その音を伸ばすか、そのあとに休符を置きます。小節の終わりの黄色い音が、次の構成音へつなぎます。**Syncopation**をオンにすると、構成音の多くが早めに入り、小節線をまたいで伸びます（[シンコペーションとアンティシペーション](/syncopation)を参照）。
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=approaches&key&backing" title="Approach notes connecting the chords" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+In this score, the enclosures lead to the 3rd of each new chord on the first beat of the bar, bringing out the changes. These targets are shown in pink. The two yellow notes immediately before each target form its enclosure. The pale band marks the target pitch, making it easy to see that one note is above it and the other below. The arrows show how each note leads to the target.
+
+この楽譜では、エンクロージャーが新しい和音の3度に小節の1拍目で着地し、和音の変化を際立たせています。この目標音はピンクで示されています。その直前の2つの黄色い音がエンクロージャーを形作ります。淡い帯は目標音の高さを示していて、1つの音がその上に、もう1つの音がその下にあることがわかります。矢印は、それぞれの音が目標音へどう向かうかを示します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/score/index.html?line=enclosures" title="Enclosures into each new chord, as a score" allow="autoplay" loading="lazy" style="height: 256px"></iframe></div>
 
@@ -69,19 +78,11 @@ The next demo uses this technique twice as often. Chord tones fall on beats 1 an
 # Random Rolls
 # ランダムに組み合わせる
 
-This last demo is an experiment that randomly selects and strings together the techniques above, along with others such as triplets, [syncopation](/syncopation), and [anticipations](/syncopation#anticipation). It uses just a few simple rules and a roll of the dice, with no clever AI. The rules ensure that the line lands on a chord tone at every change, most often the 3rd or 7th, and usually approaches it by step or with an enclosure. The result isn't always great, and some moments feel awkward, but it still has a bit of feel.
+This last demo is an experiment that randomly selects and strings together the techniques above, along with others such as triplets. It uses just a few simple rules and a roll of the dice, with no clever AI. The rules ensure that the line lands on a chord tone at every change, most often the 3rd or 7th, and usually approaches it by step or with an enclosure. The result isn't always great, and some moments feel awkward, but it still has a bit of feel.
 
-最後のデモは実験です。ここまでの手法に加え、3連符、[シンコペーション](/syncopation)、[アンティシペーション](/syncopation#anticipation)などもランダムに選んでつなぎます。使っているのは、いくつかの単純なルールとサイコロだけで、賢いAIは使っていません。ルールによって、旋律は和音が変わるたびにその構成音（多くは3度か7度）に着地し、たいてい順次進行かエンクロージャーでそこへ向かいます。いつもうまくいくわけではなく、ぎこちないところもありますが、ある程度の雰囲気は出ています。
+最後のデモは実験です。ここまでの手法に加え、3連符などもランダムに選んでつなぎます。使っているのは、いくつかの単純なルールとサイコロだけで、賢いAIは使っていません。ルールによって、旋律は和音が変わるたびにその構成音（多くは3度か7度）に着地し、たいてい順次進行かエンクロージャーでそこへ向かいます。いつもうまくいくわけではなく、ぎこちないところもありますが、ある程度の雰囲気は出ています。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=random&key&backing&bars=4" title="A random line that combines the techniques" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
-
-[ALT 1 - saxophone]
-
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=random&key&backing&bars=4&palette=sax-quartet" title="A random line that combines the techniques" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
-
-[ALT 2 - organ and guitar]
-
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=chord-tones&example=random&key&backing&bars=4&palette=organ-trio" title="A random line that combines the techniques" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 As you listen, notice what's missing. Two obvious omissions are a relationship between the phrases and an overall musical arc. A real player might repeat and develop an idea, build toward a high point, or deliberately leave space (see [Theme and Development](/theme-and-development#in-improvisation)).
 

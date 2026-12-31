@@ -4,7 +4,7 @@ slug: other-scales
 ---
 Several other scales are commonly used alongside the major scale, church modes, and minor scales. This page introduces scales often used in jazz and pop and commonly taught in schools and textbooks. Many others exist, including scales from different musical traditions and tuning systems, as well as countless combinations of the twelve notes without a commonly used name (see [Scales](/scales)).
 
-長音階、チャーチ・モード、短音階のほかにも、よく使われる音階があります。このページでは、ジャズやポップスでよく使われ、学校や教科書でもよく取り上げられる音階を紹介します。ほかにも、異なる音楽の伝統や音律に基づく音階や、12音のさまざまな組み合わせからなる、一般的な名称のない音階が数多くあります（[音階](/scales)を参照）。
+メジャー・スケール、チャーチ・モード、マイナー・スケールのほかにも、よく使われる音階があります。このページでは、ジャズやポップスでよく使われ、学校や教科書でもよく取り上げられる音階を紹介します。ほかにも、異なる音楽の伝統や音律に基づく音階や、12音のさまざまな組み合わせからなる、一般的な名称のない音階が数多くあります（[音階](/scales)を参照）。
 
 The descriptions below use C as the root, but the same patterns apply from any root.
 
@@ -19,7 +19,7 @@ Cから上行・下降する音階を単独で聴いても、その特徴はつ�
 
 A pentatonic scale contains five notes. The major pentatonic scale (C, D, E, G, A) omits the 4th and 7th degrees of the major scale, while the minor pentatonic scale (C, E♭, F, G, B♭) omits the 2nd and 6th degrees of the natural minor scale. Neither has any half steps, so its notes tend not to clash, and almost any sequence sounds melodic. This makes pentatonic scales a popular starting point for improvisation. The two scales are related like modes: C minor pentatonic uses the same notes as E♭ major pentatonic, but begins on C.
 
-ペンタトニック・スケールは5音で構成されます。C、D、E、G、Aからなるメジャー・ペンタトニック・スケールは、長音階の第4音と第7音を省いたものです。一方、C、E♭、F、G、B♭からなるマイナー・ペンタトニック・スケールは、ナチュラル・マイナー（自然短音階）の第2音と第6音を省いています。どちらにも半音がないため、音同士がぶつかりにくく、どのような順に並べても旋律らしく聞こえます。そのため、ペンタトニック・スケールは即興演奏を始める際によく使われます。この2つの音階はモードのような関係にあります。Cのマイナー・ペンタトニックは、E♭のメジャー・ペンタトニックと同じ音を使い、Cから始まります。
+ペンタトニック・スケールは5音で構成されます。C、D、E、G、Aからなるメジャー・ペンタトニック・スケールは、メジャー・スケールの第4音と第7音を省いたものです。一方、C、E♭、F、G、B♭からなるマイナー・ペンタトニック・スケールは、ナチュラル・マイナー（自然短音階）の第2音と第6音を省いています。どちらにも半音がないため、音同士がぶつかりにくく、どのような順に並べても旋律らしく聞こえます。そのため、ペンタトニック・スケールは即興演奏を始める際によく使われます。この2つの音階はモードのような関係にあります。Cのマイナー・ペンタトニックは、E♭のメジャー・ペンタトニックと同じ音を使い、Cから始まります。
 
 <div class="demo-wrap"><iframe src="/writing/demos/scales/index.html?set=pentatonic&roots" title="Pentatonic scales" allow="autoplay" loading="lazy" style="height: 224px"></iframe></div>
 
@@ -32,7 +32,7 @@ A pentatonic scale contains five notes. The major pentatonic scale (C, D, E, G, 
 
 The familiar six-note blues scale has degrees 1, ♭3, 4, ♭5, 5, and ♭7 relative to the major scale: C, E♭, F, G♭, G, and B♭ in C. The flat third, flat fifth, and flat seventh are commonly called blue notes. The scale omits the major scale's 2nd and 6th degrees, lowers its 3rd and 7th, and adds the flat fifth alongside the perfect fifth, often as a passing note. It contains all the notes of the minor pentatonic scale, plus the flat fifth.
 
-よく知られる6音のブルース・スケールは、長音階を基準にすると、1、♭3、4、♭5、5、♭7の音からなります。Cの場合は、C、E♭、F、G♭、G、B♭です。フラット3度、フラット5度、フラット7度は、一般にブルー・ノートと呼ばれます。この音階は、長音階の第2音と第6音を省き、第3音と第7音を半音下げ、完全5度に加えて、経過音としてよく使われるフラット5度を含みます。つまり、マイナー・ペンタトニック・スケールのすべての音に、フラット5度を加えた音階です。
+よく知られる6音のブルース・スケールは、メジャー・スケールを基準にすると、1、♭3、4、♭5、5、♭7の音からなります。Cの場合は、C、E♭、F、G♭、G、B♭です。フラット3度、フラット5度、フラット7度は、一般にブルー・ノートと呼ばれます。この音階は、メジャー・スケールの第2音と第6音を省き、第3音と第7音を半音下げ、完全5度に加えて、経過音としてよく使われるフラット5度を含みます。つまり、マイナー・ペンタトニック・スケールのすべての音に、フラット5度を加えた音階です。
 
 Rooted in African vocal traditions, blue notes can be played as fixed pitches. In blues, however, they often involve expressive inflections around the 3rd, 5th, and 7th scale degrees, including pitches between the notes of twelve-tone equal temperament. On guitar and other instruments with continuous pitch control, players use bends or slides to reach and shape these in-between pitches. Written notation is a rigid Western approximation of this fluid, vocal sound.
 

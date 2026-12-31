@@ -1,6 +1,7 @@
 import { Viewport } from './viewport.js';
 import { COLORS, voiceColor } from './colors.js';
 import { playhead } from './CanvasView.js';
+import { retune } from '../audio/tuning.js';
 import { compHits, riffNotes, noteContour, chordKeys, outsideKey, keyName } from '../audio/chords.js';
 
 const GRID = 16;           // the demos' base grid
@@ -42,14 +43,18 @@ const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
  * that comes up to half a beat early (an anticipation) counts with the page it leads
  * into. Only chords that show for more than half a beat are labeled.
  *
+ * With `plain`, only the chord names label the roll: no Roman numerals or functions, and a
+ * name stands over the first bar of its stretch, the unnamed chords that follow it included.
+ *
  * A progression with `bar` (beats per bar) gets a thin, pale, see-through line at every
  * bar line, behind the notes, so a note held across one shows it.
  */
 export class ProgressionView {
     /** @param {HTMLCanvasElement} canvas  inside a `.canvas-wrap`. */
-    constructor(canvas, { onPress = () => {}, onRelease = () => {}, pageBeats = null, position = () => null, showKeys = false } = {}) {
+    constructor(canvas, { onPress = () => {}, onRelease = () => {}, pageBeats = null, position = () => null, showKeys = false, plain = false } = {}) {
         this.canvas = canvas;
         this.showKeys = showKeys;
+        this.plain = plain;
         this.keys = null;
         this.outside = [];
         this.position = position;
@@ -206,15 +211,16 @@ export class ProgressionView {
         // written as the melody); it still plays.
         const { chords } = progression;
         const melody = progression.hideMelody ? [] : progression.melody ?? [];
-        const hasRoman = chords.some(c => c.roman);
-        const hasFn = chords.some(c => c.fn);
+        const hasRoman = !this.plain && chords.some(c => c.roman);
+        const hasFn = !this.plain && chords.some(c => c.fn);
 
         // Time: the whole progression (or melody, if longer) across the width.
         const chordBeats = chords.reduce((s, c) => s + c.beats, 0);
         const melodyBeats = melody.reduce((s, n) => s + n.beats, 0);
         // Where playback is, and whether a span (beats) is sounding there; across the loop
         // point too, for a note moved ahead of the start. Null when nothing plays.
-        const pos = this.position();
+        // While a progression rests past its end, nothing sounds and there is no playhead.
+        const now = this.position(), pos = now !== null && now < Math.max(chordBeats, melodyBeats) ? now : null;
         const sounding = (start, beats) => pos !== null && [pos, pos + chordBeats, pos - chordBeats]
             .some(p => p >= start - 1e-6 && p < start + beats - 1e-6);
         // With pages, only `pageBeats` from the current page's start.
@@ -224,14 +230,22 @@ export class ProgressionView {
         const xOf = beat => x0 + ((beat - p0) / beats) * rollWidth;
 
         // Pitch: every note shown, with a semitone of room above and below.
+        // In a tuning of its own, a progression's notes lie between the lines of the keys.
+        const tune = midi => retune(midi, progression.tuning);
         const all = [...this.voicings.flatMap(v => v.notes), ...melody.filter(n => n.midi !== null).map(n => n.midi),
-            ...this.riff.map(n => n.midi)];
+            ...this.riff.map(n => n.midi)].map(tune);
         const low = Math.min(...all) - 1, high = Math.max(...all) + 1;
         // Symbols, and Roman numerals, alternate between two lines when one would run
         // into the next.
         ctx.font = FONT;
-        const crowded = key => chords.some(c => {
-            const room = (c.beats / beats) * rollWidth - GAP;
+        // The beats a chord's name covers.
+        const named = i => {
+            let covers = chords[i].beats;
+            for (let k = i + 1; this.plain && k < chords.length && !chords[k].symbol; k++) covers += chords[k].beats;
+            return this.plain ? Math.min(covers, Math.max(chords[i].beats, progression.bar ?? 4)) : covers;
+        };
+        const crowded = key => chords.some((c, i) => {
+            const room = ((key === 'symbol' ? named(i) : c.beats) / beats) * rollWidth - GAP;
             return c[key] && ctx.measureText(c[key]).width > room;
         });
         const stagger = crowded('symbol'), romanStagger = hasRoman && crowded('roman');
@@ -247,7 +261,7 @@ export class ProgressionView {
         const bar = (x1, x2, midi, color, height = barH) => {
             ctx.fillStyle = color;
             ctx.beginPath();
-            ctx.roundRect(x1, yOf(midi) + (row - height) / 2, Math.max(1, x2 - x1), height, height / 2);
+            ctx.roundRect(x1, yOf(tune(midi)) + (row - height) / 2, Math.max(1, x2 - x1), height, height / 2);
             ctx.fill();
         };
 
@@ -309,7 +323,7 @@ export class ProgressionView {
             if (shown <= 0.5) { at += chord.beats; return; }
             const cx = (Math.max(x1, xOf(p0)) + Math.min(x2, xOf(p1))) / 2;
             ctx.fillStyle = COLORS.ink;
-            if (chord.symbol && this.voicings[i]?.notes.length) ctx.fillText(chord.symbol, cx, INSET + LINE / 2 + (stagger && i % 2 ? LINE : 0));
+            if (chord.symbol && this.voicings[i]?.notes.length) ctx.fillText(chord.symbol, this.plain ? (x1 + xOf(at + named(i)) - GAP / 2) / 2 : cx, INSET + LINE / 2 + (stagger && i % 2 ? LINE : 0));
             let y = bottom + GRID + LINE / 2;
             if (hasRoman) {
                 ctx.fillText(chord.roman ?? '', cx, y + (romanStagger && i % 2 ? LINE : 0));
@@ -360,7 +374,7 @@ export class ProgressionView {
                 const color = voiceColor(note.mark ? 'third' : 'primary', lit);
                 const contour = noteContour(note);
                 if (contour) {
-                    bentBar(x1, x2, contour.map(([t, semitones]) => [xOf(start + t), note.midi + semitones]), color, height);
+                    bentBar(x1, x2, contour.map(([t, semitones]) => [xOf(start + t), tune(note.midi) + semitones]), color, height);
                 } else {
                     bar(x1, x2, note.midi, color, height);
                 }

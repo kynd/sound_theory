@@ -93,12 +93,14 @@ export class GrooveView {
         const drumRows = [];
         if (drums) {
             const step = 1 / drums.stepsPerBeat;
+            // Hits moved off the grid (in seconds, see rhythm.js) are drawn where they sound.
+            const off = (track, k) => ((track.offset ?? 0) + (track.offsets?.[k] ?? 0)) * progression.tempo / 60;
             for (const track of drums.tracks) {
                 const row = { label: track.label, voice: 'primary', events: [] };
                 const cycle = track.steps.length * step;
                 for (let start = 0; start < this.length - 1e-6; start += cycle) {
                     track.steps.forEach((velocity, k) => {
-                        if (velocity > 0) row.events.push({ at: start + k * step, beats: step, velocity: Math.min(1, velocity * (track.gain ?? 1)) });
+                        if (velocity > 0) row.events.push({ at: start + k * step + off(track, k), beats: step, velocity: Math.min(1, velocity * (track.gain ?? 1)) });
                     });
                 }
                 // A drum the pattern does not use gets no row.

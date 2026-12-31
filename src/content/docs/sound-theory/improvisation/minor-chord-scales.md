@@ -4,14 +4,14 @@ slug: minor-chord-scales
 ---
 The major scale gives seven chords and seven modes, one on each of its notes (see [Diatonic Chords](/diatonic-chords) and [Church Modes](/church-modes)). The harmonic minor and the melodic minor, in its ascending form, do the same: harmonized in stacked thirds, each gives seven seventh chords, and started from each of its notes, seven modes. Each is a complete harmonic system of its own, and the word "diatonic" is often stretched to cover them. They are the source of many chord scales, the scales an improviser plays over a chord (see [Writing Chords](/chord-notation) on chord–scale theory). This page builds both systems on C, then shows how their chords and scales are used.
 
-長音階は、それぞれの音の上に7つの和音と7つのモードをつくります（[ダイアトニック・コード](/diatonic-chords)と[チャーチ・モード](/church-modes)を参照）。ハーモニック・マイナー（和声的短音階）と、上行形のメロディック・マイナー（旋律的短音階）も同じです。3度を積んで和声づけすると7つの7の和音が、それぞれの音から始めると7つのモードができます。どちらもそれだけで完結したひとつの和声の体系で、「ダイアトニック」という言葉がこれらにまで広げて使われることもよくあります。これらはコード・スケール、つまり即興演奏者がある和音の上で弾く音階の、大きな供給源です（コード・スケール理論については[コードの書き方](/chord-notation)を参照）。このページでは、2つの体系をCの上に組み立て、その和音と音階がどう使われるかを見ていきます。
+メジャー・スケールは、それぞれの音の上に7つの和音と7つのモードをつくります（[ダイアトニック・コード](/diatonic-chords)と[チャーチ・モード](/church-modes)を参照）。ハーモニック・マイナー（和声的短音階）と、上行形のメロディック・マイナー（旋律的短音階）も同じです。3度を積んで和声づけすると7つの7の和音が、それぞれの音から始めると7つのモードができます。どちらもそれだけで完結したひとつの和声の体系で、「ダイアトニック」という言葉がこれらにまで広げて使われることもよくあります。これらはコード・スケール、つまり即興演奏者がある和音の上で弾く音階の、大きな供給源です（コード・スケール理論については[コードの書き方](/chord-notation)を参照）。このページでは、2つの体系をCの上に組み立て、その和音と音階がどう使われるかを見ていきます。
 
 # The Melodic Minor System
 # メロディック・マイナーの体系
 
 As a source of chord scales, the melodic minor is played the same way up and down: C, D, E♭, F, G, A, B, a major scale with a flat third (see [Minor Scales](/minor-scales)). It has no augmented second, the awkward gap between the 6th and 7th of harmonic minor, and its modes have few notes that clash with their chords, so it is the most used parent scale for rich minor, dominant, and altered sounds.
 
-コード・スケールのもとになる音階としては、メロディック・マイナーを上行も下行も同じ形で弾きます。C、D、E♭、F、G、A、B、つまり3度を下げた長音階です（[短音階](/minor-scales)を参照）。ハーモニック・マイナーの6番目と7番目の音のあいだにある、ぎこちない増2度がなく、モードの中に和音とぶつかる音がほとんどないため、豊かなマイナー、ドミナント、オルタードの響きのための親の音階として、最もよく使われます。
+コード・スケールのもとになる音階としては、メロディック・マイナーを上行も下行も同じ形で弾きます。C、D、E♭、F、G、A、B、つまり3度を下げたメジャー・スケールです（[マイナー・スケール](/minor-scales)を参照）。ハーモニック・マイナーの6番目と7番目の音のあいだにある、ぎこちない増2度がなく、モードの中に和音とぶつかる音がほとんどないため、豊かなマイナー、ドミナント、オルタードの響きのための親の音階として、最もよく使われます。
 
 | Degree 度数 | Mode モード | Notes 音 | Chord 和音 |
 |---|---|---|---|
@@ -25,7 +25,7 @@ As a source of chord scales, the melodic minor is played the same way up and dow
 
 The jazz minor itself is the first choice over a minor tonic, Cm6 or CmMaj7, where its natural 6th and major 7th are stable chord tones. Dorian ♭2 suits suspended dominants with a flat 9th, such as Dsus4(♭9), and modal vamps. Lydian augmented colors a major seventh chord with a raised fifth, or replaces the plain major scale over a static Imaj7 for a more modern sound. Lydian dominant, the Lydian 7th of [Other Scales](/other-scales), fits dominants that do not resolve down a fifth: tritone substitutes, the ♭VII7 that resolves to I, and long static grooves. Mixolydian ♭6 fits a V7 resolving to minor when you want a natural 9th together with a flat 13th. Locrian ♮2 fits a half-diminished chord, the minor key's iiø7, better than plain Locrian, because its natural 9th avoids the minor ninth against the root. The altered scale, the seventh mode, holds every altered tension (♭9, ♯9, ♯11, ♭13) for a V7alt resolving to major or minor.
 
-ジャズ・マイナーそのものは、マイナーのトニック、Cm6やCmMaj7の上で第一の選択肢になります。6番目の音と長7度が、安定した和音の音として響くからです。ドリアン♭2は、Dsus4(♭9)のようなフラット9度を持つサスペンデッドのドミナントや、モード的なヴァンプに合います。リディアン・オーギュメンテッドは、5度を上げたメジャー・セブンスの和音に色を加えたり、動かないImaj7の上で、ふつうの長音階の代わりにより現代的な響きを出したりします。リディアン・ドミナントは、[その他の音階](/other-scales)のリディアン7thで、5度下へ解決しないドミナントに合います。裏コード、Iへ解決する♭VII7、長く続く動かないグルーヴなどです。ミクソリディアン♭6は、短調へ解決するV7の上で、ナチュラル9度とフラット13度を同時にほしいときに合います。ロクリアン♮2は、短調のiiø7である半ディミニッシュ・セブンスに、ふつうのロクリアンよりよく合います。ナチュラル9度が、ルートに対する短9度のぶつかりを避けるからです。7番目のモードであるオルタードは、すべての変化テンション（♭9、♯9、♯11、♭13）を含み、長調にも短調にも解決するV7altのための音階です。
+ジャズ・マイナーそのものは、マイナーのトニック、Cm6やCmMaj7の上で第一の選択肢になります。6番目の音と長7度が、安定した和音の音として響くからです。ドリアン♭2は、Dsus4(♭9)のようなフラット9度を持つサスペンデッドのドミナントや、モード的なヴァンプに合います。リディアン・オーギュメンテッドは、5度を上げたメジャー・セブンスの和音に色を加えたり、動かないImaj7の上で、ふつうのメジャー・スケールの代わりにより現代的な響きを出したりします。リディアン・ドミナントは、[その他の音階](/other-scales)のリディアン7thで、5度下へ解決しないドミナントに合います。裏コード、Iへ解決する♭VII7、長く続く動かないグルーヴなどです。ミクソリディアン♭6は、短調へ解決するV7の上で、ナチュラル9度とフラット13度を同時にほしいときに合います。ロクリアン♮2は、短調のiiø7である半ディミニッシュ・セブンスに、ふつうのロクリアンよりよく合います。ナチュラル9度が、ルートに対する短9度のぶつかりを避けるからです。7番目のモードであるオルタードは、すべての変化テンション（♭9、♯9、♯11、♭13）を含み、長調にも短調にも解決するV7altのための音階です。
 
 # The Harmonic Minor System
 # ハーモニック・マイナーの体系

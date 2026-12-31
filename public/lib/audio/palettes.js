@@ -1,6 +1,8 @@
-import { inflect } from './chords.js';
+import { inflect, LIVE_DRUMS, PROGRESSION_SETS } from './chords.js';
 import { DRUM_NOTES } from './instruments.js';
 import { DRUM_TRACKS } from './rhythm.js';
+import { CITY_GROOVE, GROOVES, STYLE_GROOVES, groovePattern } from './grooves.js';
+import { findPercussion } from './percussion.js';
 
 /**
  * Other sounds for the progressions of chords.js: a palette changes what plays a progression,
@@ -9,7 +11,7 @@ import { DRUM_TRACKS } from './rhythm.js';
  * takes one by name (`?palette=`).
  *
  * The instruments are the modeled ones of the synthesizer pages (MODELED_INSTRUMENTS) and the
- * effects those of Manipulating Sound, where they bring out what a section is about.
+ * effects those of Transforming Sound, where they bring out what a section is about.
  */
 
 const ROOM = { reverb: { decay: 2.5, mix: 0.22 } };
@@ -88,6 +90,9 @@ const haloOver = (chords, level, chordEffects, up = 0) => p => ({
     sounds: { chords, melody: 'halo', levels: { chords: level, melody: -5 } }, chordEffects,
     melodyEffects: { delay: { time: 60 / FUNK_TEMPO, feedback: 0.3, mix: 0.18 }, ...HALL } });
 
+/** Another instrument for the melody alone, over the progression's own chords and bass. */
+const lead = (melody, level, melodyEffects = ROOM) => p => ({ sounds: { ...p.sounds, melody, levels: { ...p.sounds?.levels, melody: level } }, melodyEffects });
+
 /** A drum pattern with some of its pieces at other levels (`{ hat: 0.3 }`), as kits differ in what stands out. */
 const mixed = (drums, gains) => ({ ...drums, tracks: drums.tracks.map(t => ({ ...t, gain: (gains[t.id] ?? 1) * (t.gain ?? 1) })) });
 
@@ -109,7 +114,129 @@ const dealt = (drums, deal) => {
 /** The same instruments over drums from another kit, its pieces mixed to sit under them. */
 const overKit = (kit, gains) => p => ({ drums: mixed(p.drums, gains), sounds: { ...p.sounds, drums: kit }, drumEffects: { reverb: { decay: 0.9, mix: 0.1 } } });
 
+/**
+ * What some styles of Rhythm Patterns play instead, by the id of the backing: the drums of
+ * STYLE_GROOVES on `percussion.js`, where it has them, and other instruments.
+ */
+const MACHINE_DRUMS = { compressor: { threshold: -20, ratio: 4 }, distortion: { drive: 0.2, mix: 0.2 }, reverb: { decay: 0.5, mix: 0.05 } };
+const HAND_ROOM = { compressor: { threshold: -20, ratio: 3 }, reverb: { decay: 1, mix: 0.12 } };
+const SMALL_ROOM = { reverb: { decay: 1.2, mix: 0.12 } };
+const CHORUS = { rate: 0.8, depth: 0.5, mix: 0.35 };
+/** The notes above the bass moved by `semitones`. */
+const raised = (p, semitones) => p.chords.map(c => ({ ...c, notes: c.notes.map((n, i) => (i ? n + semitones : n)) }));
+const STYLE_BANDS = {
+    // The drums, here and in ska: their own chords and bass stay. The funk bass is doubled an octave below.
+    funk: () => ({ bassDouble: -12 }),
+    ska: () => ({}),
+    // The piano's figure in octaves.
+    salsa: p => ({ sounds: { chords: 'piano', melody: 'contrabass' }, chords: p.chords.map(c => ({ ...c, notes: [...c.notes, c.notes[1] + 12] })), chordEffects: SMALL_ROOM, drumEffects: HAND_ROOM }),
+    reggaeton: p => ({ sounds: { chords: 'pizzicato', bass: 'sub-808' }, chords: raised(p, 12), chordEffects: { reverb: { decay: 1.6, mix: 0.2 } }, drumEffects: MACHINE_DRUMS }),
+    // A marimba, and the synth bass an octave lower; the drums stay.
+    'twelve-eight': p => ({ sounds: { chords: 'marimba' }, chordEffects: SMALL_ROOM,
+        chords: p.chords.map(c => ({ ...c, notes: [c.notes[0] - 12, ...c.notes.slice(1)] })) }),
+    // Its own chords stay.
+    trap: () => ({ sounds: { melody: 'sub-808' }, drumEffects: MACHINE_DRUMS }),
+};
+/** How loud each band's parts and drums are, in decibels, from measured loudness, so that the bands match. */
+const STYLE_LEVELS = {
+    ska: { levels: { chords: 1.5, bass: 1.5 }, drums: 1.5 },
+    salsa: { levels: { melody: 3 } },
+    reggaeton: { levels: { bass: -3 }, drums: -1 },
+    'twelve-eight': { levels: { bass: 3 } },
+};
+
+/** What makes the `dusty` drums as loud as the kit's own (measured). */
+const DUSTY = { kick: 0.85, snare: 0.5 };
+
+/**
+ * How far from its place a bass player puts a note, in milliseconds (negative is early), by where
+ * in the bar it falls: `s` in beats. Lines not named here (reggae, the tumbao, and the machines of house and techno) stay on the grid.
+ */
+const BASS_FEEL = {
+    // Straight and driving: the eighths between the beats lean forward.
+    roots: s => (s % 1 ? -6 : 0),
+    // Relaxed after the downbeat, with pickups that catch up on the way to the next one.
+    simple: s => (s === 0 ? 0 : s < 2 ? 14 : 7),
+    country: s => (s % 2 ? -8 : -3),
+    // Behind the beat between the beats, but early into the next root.
+    soul: s => (s % 1 === 0 ? 4 : s >= 3.5 ? -6 : 14),
+    disco: s => (s % 1 === 0 ? 0 : s % 0.5 ? 12 : 7),
+    // On the one exactly, and the sixteenths late.
+    funk: s => (s === 0 ? 0 : s % 0.5 ? 16 : 8),
+    // On the beat, with the sixteenths a touch late.
+    city: s => (s % 0.5 ? 10 : s % 1 ? 6 : 0),
+    riff: s => (s === 0 ? 4 : 12),
+    boogie: s => (s % 1 ? 10 : 4),
+};
+/** Something in a table by a bass line's id, or by the part before the hyphen. */
+const forLine = (table, id) => table[id] ?? table[id.split('-')[0]];
+/** A melody with its notes moved by `feel(place in the bar)` milliseconds. */
+const placed = ({ melody, tempo }, feel) => {
+    let at = 0;
+    return melody.map(note => {
+        const s = Math.round((at % 4) * 1000) / 1000;
+        at += note.beats;
+        return note.midi === null ? note : { ...note, offset: feel(s) * tempo / 60000 };
+    });
+};
+/** A melody that rests at some places in every two bars, in beats. */
+const resting = (melody, places) => {
+    let at = 0;
+    return melody.map(note => { const rest = places.includes(at % 8); at += note.beats; return rest ? { midi: null, beats: note.beats } : note; });
+};
+/** The drums a style has on Rhythm Patterns, and a groove for `percussion` beside the drum kit. */
+const styleDrums = id => { const { drums, drumEffects } = PROGRESSION_SETS.styles.find(p => p.id === id); return { drums, drumEffects }; };
+const onRack = groove => { const pattern = groovePattern(groove); return { ...pattern, tracks: pattern.tracks.map(t => ({ ...t, kit: 'percussion' })) }; };
+const without = (groove, ...sounds) => ({ ...groove, rows: groove.rows.filter(r => !sounds.includes(r.sound)) });
+/** Funk's drums with the hi-hat closed all the way, without the open one at the end of each bar. */
+const closedHat = groove => ({ ...groove, rows: without(groove, 'hat-open').rows.map(r => (r.sound !== 'hat' ? r
+    : { ...r, hits: [...r.hits, ...[3.5, 7.5].map(at => ({ at, v: r.hits.find(hit => hit.at === 0.5).v }))].sort((a, b) => a.at - b.at) })) });
+/** Drums with no effects, a little louder to make up for the compressor. */
+const dryDrums = p => ({ drums: { ...p.drums, tracks: p.drums.tracks.map(t => ({ ...t, gain: 1.25 * (t.gain ?? 1) })) }, drumEffects: undefined });
+const machine = id => ({ drums: onRack(without(GROOVES.find(g => g.id === id), 'block-high')), drumEffects: MACHINE_DRUMS });
+/** The instrument on the chords, how loud it is (measured, against the first one of the page), and what else changes, by bass line. */
+const BASS_BANDS = {
+    roots: p => ({ on: 'pad', level: 5, chordEffects: { chorus: CHORUS, ...HALL }, ...styleDrums('rock') }),
+    // One long chord a bar on strings, with a slow, slight vibrato over the players' own.
+    simple: p => ({ on: 'string-section', level: -6.5, comp: [['upper', 4]], chordEffects: { vibrato: { rate: 3, depth: 0.12, mix: 1 }, ...HALL }, ...dryDrums(p) }),
+    country: p => ({ on: 'piano', level: -2, chordEffects: SMALL_ROOM, ...dryDrums(p) }),
+    soul: p => ({ on: 'reed-piano', level: 4, chordEffects: SMALL_ROOM, ...styleDrums('motown') }),
+    disco: p => ({ on: 'reed-piano', level: 1.5, chordEffects: { chorus: CHORUS, ...SMALL_ROOM }, ...styleDrums('disco') }),
+    funk: p => ({ on: 'clavinet', level: -9, chordEffects: WAH, drums: onRack(closedHat(STYLE_GROOVES.funk)), drumEffects: LIVE_DRUMS }),
+    city: () => ({ on: 'digital-piano', level: -5, chordEffects: { chorus: CHORUS, ...SMALL_ROOM }, drums: onRack(CITY_GROOVE), drumEffects: LIVE_DRUMS }),
+    // A riff whose every second bar keeps only its first and last notes. The organ leaves room there too: a chord of two
+    // bars rests in the second, and the second of two one-bar chords is held for half of it.
+    riff: p => ({ on: 'organ-synth', level: -4, comp: [['upper', 4], [null, 4]],
+        chords: p.chords.map((c, i) => (c.beats === 4 && i % 2 ? { ...c, comp: [['upper', 2], [null, 2]] } : c)), line: resting(p.melody, [5.5, 6]), chordEffects: { chorus: CHORUS, ...SMALL_ROOM }, ...styleDrums('rock') }),
+    'space-reggae': p => ({ on: 'piano', level: 0, ...PALETTES.dub(p) }),
+    'space-tumbao': p => ({ level: 0, ...STYLE_BANDS.salsa(p), drums: onRack(STYLE_GROOVES.salsa), on: 'piano' }),
+    house: p => ({ ...STABS, ...machine('house') }),
+    techno: p => ({ ...STABS, ...machine('techno') }),
+    acid: p => ({ ...STABS, ...machine('techno') }),
+    // Short chords just before beats 2, 3, and 4, between the bass's strong notes, the last one a little longer.
+    boogie: p => ({ on: 'organ-synth', level: 1, comp: [[null, 2 / 3], ['upper', 1 / 3], [null, 2 / 3], ['upper', 1 / 3], [null, 2 / 3], ['upper', 0.5], [null, 5 / 6]],
+        chordEffects: { chorus: CHORUS, ...SMALL_ROOM }, ...dryDrums(p) }),
+};
+/** Three short stabs at the top of the bar, with an echo, so that the bass has the rest of it. */
+const STABS = { on: 'stab', level: 2, comp: [['upper', 0.25], [null, 0.5], ['upper', 0.25], [null, 0.5], ['upper', 0.25], [null, 2.25]],
+    chordEffects: { delay: { time: 0.36, feedback: 0.35, mix: 0.22 }, ...ROOM } };
+const bassBand = p => {
+    const { on, level, line = p.melody, ...fields } = forLine(BASS_BANDS, p.id)(p), feel = forLine(BASS_FEEL, p.id);
+    return { ...fields, sounds: { chords: on, melody: p.sounds.melody, levels: { chords: level } }, melody: feel ? placed({ ...p, melody: line }, feel) : line };
+};
+
 export const PALETTES = {
+    // The Bass Lines page: another instrument on the chords, the drums of Rhythm Patterns, and a bass moved a little off the grid.
+    'bass-band': bassBand,
+
+    // Styles of Rhythm Patterns with other drums and instruments.
+    records: p => {
+        const { levels = {}, drums = 0 } = STYLE_LEVELS[p.id] ?? {}, band = STYLE_BANDS[p.id]?.(p);
+        if (!band) return {};
+        const groove = STYLE_GROOVES[p.id], own = groove ? { drumEffects: LIVE_DRUMS, drums: groovePattern(groove, 10 ** (drums / 20)) } : {};
+        return { ...own, ...band, sounds: { ...p.sounds, ...(groove ? { drums: 'percussion' } : {}), ...band.sounds, levels } };
+    },
+
     // Four parts for four voices, so a part can be followed as one singer moving.
     choir: () => ({ sounds: { chords: 'choir', bass: 'choir', levels: { bass: 2 } }, chordEffects: HALL, comp: undefined }),
 
@@ -127,11 +254,19 @@ export const PALETTES = {
         chords: p.chords.map(chord => ({ ...chord, beats: 4 })),
     }),
 
-    // Dub: the offbeat chord sent round a tape echo, three sixteenths late, in a big room.
+    // The kick and the snare of a worn sampler in place of the kit's; everything else stays.
+    dusty: p => ({ drums: { ...p.drums, tracks: p.drums.tracks.map(t => {
+        const sound = { kick: 'e-kick-dusty', snare: 'e-snare-dusty' }[t.id];
+        return sound ? { ...t, midi: findPercussion(sound).midi, kit: 'rack-drum-machine', gain: (t.gain ?? 1) * DUSTY[t.id] } : t;
+    }) } }),
+
+    // Dub: the offbeat chord with one faint tape echo, an eighth late, in a room.
     dub: p => ({
+        // The rim is the click of a stick, since the kit's own is lost under the kick it falls with.
+        drums: { ...p.drums, tracks: p.drums.tracks.map(t => (t.id === 'rim' ? { ...t, midi: findPercussion('side-stick').midi, kit: 'rack-drum-set', kitLevel: -3 } : t)) },
         chordEffects: { filter: { cutoff: 2200, resonance: 1.5 }, vibrato: { rate: 0.5, depth: 0.06, mix: 1 },
-            delay: { time: 45 / p.tempo, feedback: 0.62, mix: 0.5 }, reverb: { decay: 3.5, mix: 0.25 } },
-        drumEffects: { compressor: { threshold: -24, ratio: 4 }, filter: { cutoff: 5000, resonance: 0.7 }, reverb: { decay: 3, mix: 0.3 } },
+            delay: { time: 30 / p.tempo, feedback: 0.12, mix: 0.12 }, reverb: { decay: 1.6, mix: 0.14 } },
+        drumEffects: { compressor: { threshold: -24, ratio: 4 }, filter: { cutoff: 5000, resonance: 0.7 }, reverb: { decay: 1.4, mix: 0.16 } },
     }),
 
     'hand-drums': p => ({ sounds: { ...p.sounds, drums: 'hand-drums' }, drumEffects: undefined }),
@@ -208,6 +343,12 @@ export const PALETTES = {
     ribbon: () => ({
         sounds: { chords: 'haze', melody: 'ribbon', bass: 'haze', levels: { chords: 1, melody: -3, bass: 1 } }, chordEffects: { chorus: { mix: 0.4 }, ...ROOM },
         melodyEffects: ROOM }),
+
+    // Synthesizers in place of the lead alone. The sawtooth has an echo three sixteenths late.
+    'lead-moog': lead('moog-lead', -2),
+    'lead-saw': p => lead('synth-lead', 0, { delay: { time: 45 / p.tempo, feedback: 0.35, mix: 0.25 }, ...ROOM })(p),
+    'lead-halo': lead('halo', -6, HALL),
+    'lead-ribbon': lead('ribbon', -3),
 
     // Backings alone, in the same rhythm. An electric piano for the chords and the bass, over soft
     // drums made with the mouth.

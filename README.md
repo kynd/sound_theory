@@ -1,4 +1,4 @@
-# sound theory
+# Study of Sound
 
 Notes on how sound works and how music is built from it, with playable demos.
 Mostly music theory, plus the physics of sound, perception, synthesis, and processing.
@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:4321/writing/sound-theory`.
+Open `http://localhost:4321/writing/study-of-sound`.
 
 `npm run build:index` refreshes the search index; `npm run build` writes the static
 site to `dist/`.

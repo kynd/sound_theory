@@ -24,9 +24,9 @@ Almost every convention in this series has been questioned at some point: a tona
 # Noise and Recorded Sound
 # ノイズと録音された音
 
-In 1913 the Futurist Luigi Russolo wrote *The Art of Noises*, arguing that the sounds of machines and cities belonged in music, and built noise-making instruments to play them. Edgard Varèse called music "organized sound". In 1948 Pierre Schaeffer began composing with recordings of trains and everyday sounds, cut and looped on disc and later on tape: musique concrète. In Cologne, Karlheinz Stockhausen and others built music from electronic tones. Later, noise music, from Merzbow in Japan and elsewhere, made pure noise its whole material.
+In 1913 the Futurist Luigi Russolo wrote *The Art of Noises*, arguing that the sounds of machines and cities belonged in music, and built noise-making instruments to play them. Edgard Varèse called music "organized sound". In 1948 Pierre Schaeffer began composing with recordings of trains and everyday sounds, cut and looped on disc and later on tape: musique concrète. In Cologne, Karlheinz Stockhausen and others built music from electronic tones. Later, noise music, from Merzbow in Japan and elsewhere, made pure noise its whole material. Others went toward quiet. Around 2000, improvisers in Tokyo (onkyō, 音響) and Berlin (reductionism) worked with sparse, subtle sounds: a click, a breath, feedback slowly changing shape.
 
-1913年、未来派のルイージ・ルッソロは『The Art of Noises』を書き、機械や都市の音は音楽に属すると主張して、それを奏でるための騒音楽器をつくりました。エドガー・ヴァレーズは音楽を「組織された音」と呼びました。1948年、ピエール・シェフェールは、列車や日常の音の録音をディスク、のちにはテープの上で切り、ループさせて作曲を始めました。ミュジーク・コンクレートです。ケルンでは、カールハインツ・シュトックハウゼンらが電子的な音から音楽をつくりました。のちに、日本のメルツバウなどのノイズ・ミュージックは、純粋なノイズをその素材のすべてにしました。
+1913年、未来派のルイージ・ルッソロは『The Art of Noises』を書き、機械や都市の音は音楽に属すると主張して、それを奏でるための騒音楽器をつくりました。エドガー・ヴァレーズは音楽を「組織された音」と呼びました。1948年、ピエール・シェフェールは、列車や日常の音の録音をディスク、のちにはテープの上で切り、ループさせて作曲を始めました。ミュジーク・コンクレートです。ケルンでは、カールハインツ・シュトックハウゼンらが電子的な音から音楽をつくりました。のちに、日本のメルツバウなどのノイズ・ミュージックは、純粋なノイズをその素材のすべてにしました。反対に、静けさへ向かった人たちもいます。2000年前後、東京の音響系やベルリンのリダクショニズムの即興演奏家たちは、クリック音、息づかい、ゆっくり形を変えるフィードバックといった、まばらでささやかな音を扱いました。
 
 # Chance and Silence
 # 偶然と沈黙

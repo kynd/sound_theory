@@ -1,8 +1,8 @@
 {
   "reviewed": {
-    "sound-theory": {
-      "date": "2026-12-26",
-      "source": "82d8fd4195d09f40"
+    "study-of-sound": {
+      "date": "2026-12-29",
+      "source": "1332f75965700066"
     },
     "sound-and-timbre": {
       "date": "2026-12-26",
@@ -13,20 +13,20 @@
       "source": "10775d25af24b982"
     },
     "pitch-and-scales": {
-      "date": "2026-12-26",
+      "date": "2026-12-29",
       "source": "f98b91f95fb04e26"
     },
     "scales": {
-      "date": "2026-12-26",
-      "source": "becf01fef9bacde9"
+      "date": "2026-12-29",
+      "source": "08b44f5b41d373e8"
     },
     "rhythm-and-time": {
       "date": "2026-12-26",
       "source": "519ba38479149ec5"
     },
     "syncopation": {
-      "date": "2026-12-26",
-      "source": "ed2fcee0767d7218"
+      "date": "2026-12-27",
+      "source": "11d7b7008fef7385"
     },
     "chords": {
       "date": "2026-12-26",
@@ -41,8 +41,76 @@
       "source": "1715d462a76a928f"
     },
     "diatonic-chords": {
+      "date": "2026-12-29",
+      "source": "6dc1b777d1f3e10b"
+    },
+    "sound-as-material": {
       "date": "2026-12-27",
-      "source": "e3f8f543970128e7"
+      "source": "2944b34bb7c8ef39"
+    },
+    "transforming-sound": {
+      "date": "2026-12-27",
+      "source": "b445ad8775a19711"
+    },
+    "tape-speed": {
+      "date": "2026-12-27",
+      "source": "475be837da1442de"
+    },
+    "sound-credits": {
+      "date": "2026-12-27",
+      "source": "f06c68d82804f5e0"
+    },
+    "pentatonic-improvisation": {
+      "date": "2026-12-29",
+      "source": "c13506cff6fece28"
+    },
+    "melody-and-phrasing": {
+      "date": "2026-12-28",
+      "source": "7d6f667cc4402466"
+    },
+    "tuning-systems": {
+      "date": "2026-12-29",
+      "source": "5f779c03db87ddf0"
+    },
+    "harmony-and-progressions": {
+      "date": "2026-12-29",
+      "source": "2ceb88169ebc2458"
+    },
+    "diatonic-progressions": {
+      "date": "2026-12-29",
+      "source": "8c87093c8d58715d"
+    },
+    "melody-in-one-key": {
+      "date": "2026-12-29",
+      "source": "1698eeac0f824e05"
+    },
+    "outlining-changes": {
+      "date": "2026-12-29",
+      "source": "b8e233e166abe188"
+    },
+    "synthesis": {
+      "date": "2026-12-29",
+      "source": "f331290149105bc8"
+    },
+    "chord-types": {
+      "date": "2026-12-30",
+      "source": "8fff7bd423fa99a7"
+    },
+    "reversed-sound": {
+      "date": "2026-12-30",
+      "source": "4925adebc8e9f89c"
+    },
+    "rhythm-patterns": {
+      "date": "2026-12-30",
+      "source": "ac4da78d411ecc93"
+    },
+    "bass-lines": {
+      "date": "2026-12-30",
+      "source": "e97f28b79e0957b6"
+    },
+    "noise-as-sound": {
+      "date": "2026-12-31",
+      "source": "7ae6c6f0772f8055"
     }
   },
   "pages": {},

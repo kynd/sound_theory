@@ -30,14 +30,16 @@ const view = new CurveView(document.getElementById('canvas'), {
 view.setCurve(Array.from({ length: POINTS + 1 }, (_, i) => pairRoughness(BASE, 1, BASE * ratioAt(i / POINTS), 1)));
 
 const controls = document.getElementById('controls'), play = document.getElementById('play');
-// One note alone, or both; choosing one also starts the sound.
+// One note alone, or both.
 addChoice(controls, {
     options: [{ value: 'lower', label: 'Lower' }, { value: 'both', label: 'Both' }, { value: 'upper', label: 'Upper' }],
     value: heard,
-    onChange: v => { heard = v; tones.set(pair()); if (!tones.playing) play.click(); },
+    onChange: v => { heard = v; tones.set(pair()); },
 });
 const slider = addRange(controls, {
     label: 'Ratio', min: 1, max: MOST, step: STEP, value: ratio,
+    // Three decimals: near the unison, a thousandth is half a beat per second.
+    format: v => `×${v.toFixed(3)}`,
     onChange: v => { ratio = v; view.setAt(atOf(ratio)); tones.set(pair()); },
 });
 unwrap(controls);

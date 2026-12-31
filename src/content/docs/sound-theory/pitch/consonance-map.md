@@ -17,7 +17,7 @@ This demo draws on research by Reinier Plomp and Willem Levelt. In 1965, they as
 
 このデモは、レイニエ・プロンプとヴィレム・レヴェルトの研究に基づいています。1965年、2人は聴き手にサイン波のペアを評価してもらい、その結果を[臨界帯域](https://en.wikipedia.org/wiki/Critical_band)と関連づけました。臨界帯域とは、聴覚における、互いに重なり合う周波数の範囲です。同じ臨界帯域内の2つのサイン波は、揺れたり、震えたりして聞こえることがあります。この効果は、2つの波の間隔が臨界帯域幅のおよそ4分の1のとき（デモのグラフのピーク）に最も強くなる傾向があります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/roughness-pair/index.html" title="Roughness of two sine waves" allow="autoplay" loading="lazy" style="height: 288px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/roughness-pair/index.html" title="Perceived vibration of two sine waves" allow="autoplay" loading="lazy" style="height: 288px"></iframe></div>
 
 The lower note is fixed at A (440 Hz), and **Ratio** is the frequency of the upper note divided by that of the lower one. The higher the curve, the stronger the perceived vibration when the two sound together. The letters under the curve are the notes of a piano, and the simple ratios are below them. Start at 1:1 and raise the ratio little by little. The perceived vibration is strongest around A♯, a semitone above A. The result can be different with higher or lower notes. Listen to **Lower** and **Upper** alone too. Each is steady on its own, and the beating appears only when the two sound together.
 
@@ -46,11 +46,11 @@ Here, $f$ and $a$ are the frequencies and strengths of the partials. The scaling
 
 ここで、$f$と$a$は部分音の周波数と強さです。$s$は、臨界帯域の幅に合わせて周波数の間隔を調整する係数で、その値は周波数によって変わります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/roughness-curve/index.html" title="Roughness of an interval" allow="autoplay" loading="lazy" style="height: 336px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/roughness-curve/index.html" title="Perceived vibration of an interval" allow="autoplay" loading="lazy" style="height: 336px"></iframe></div>
 
 [ALT]
 
-<div class="demo-wrap"><iframe src="/writing/demos/roughness-curve/index.html?timbre=objects" title="Roughness of a metal bar and a bell" allow="autoplay" loading="lazy" style="height: 336px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/roughness-curve/index.html?timbre=objects" title="Perceived vibration of a metal bar and a bell" allow="autoplay" loading="lazy" style="height: 336px"></iframe></div>
 
 This time, the curve has dips at the ratios of just intonation: 6:5, 5:4, 4:3, 3:2, 5:3, and 2:1. At each ratio, partials that were rubbing against one another coincide. Lower **Partials** to 1, and the dips disappear one by one.
 
@@ -60,9 +60,9 @@ This time, the curve has dips at the ratios of just intonation: 6:5, 5:4, 4:3, 3
 
 **Stretch**は音そのものを変えます。2では、部分音は正確な倍音です。最初の6つは、基音の1倍、2倍、3倍、4倍、5倍、6倍になります。1倍から2倍、2倍から4倍のように、部分音列の中のオクターブはどれも2の比です。2.1では、そのオクターブがどれも2.1の比に引き伸ばされ、あいだの部分音もそれに合わせて広がります。同じ6つの部分音は、基音のおよそ1倍、2.1倍、3.24倍、4.41倍、5.6倍、6.81倍になります。1つの音を引き伸ばすとどう聞こえるかは、[倍音列から離れる](/additive-synthesis#leaving-the-harmonic-series)を参照してください。
 
-The smooth points shift with the partials. The pure octave, 2:1, now produces stronger perceived vibration, while the slightly wider 2.1:1 sounds steadier. By this measure, consonance depends on timbre as well as interval. Bells, metal bars, and gongs have inharmonic partials. According to Sethares, the scales of [gamelan](https://en.wikipedia.org/wiki/Gamelan) suit the sounds of its instruments (see [Tuning Systems](/tuning-systems)).
+The steady points shift with the partials. The pure octave, 2:1, now produces stronger perceived vibration, while the slightly wider 2.1:1 sounds steadier. By this measure, consonance depends on timbre as well as interval. Bells, metal bars, and gongs have inharmonic partials. According to Sethares, the scales of [gamelan](https://en.wikipedia.org/wiki/Gamelan) suit the sounds of its instruments (see [Tuning Systems](/tuning-systems)).
 
-部分音に合わせて、滑らかな響きが得られる位置も移動します。純正なオクターブの2:1では震えが強くなり、少し広い2.1:1ではより落ち着いた響きになります。この尺度では、協和は音程だけでなく音色にも左右されます。鐘や金属棒、ゴングの部分音は倍音の関係にありません。セサレスによれば、[ガムラン](https://ja.wikipedia.org/wiki/ガムラン)の音階は使われる楽器の響きに合うようにできているそうです（[音律](/tuning-systems)を参照）。
+部分音に合わせて、落ち着いて聞こえる位置も移動します。純正なオクターブの2:1では震えが強くなり、少し広い2.1:1ではより落ち着いた響きになります。この尺度では、協和は音程だけでなく音色にも左右されます。鐘や金属棒、ゴングの部分音は倍音の関係にありません。セサレスによれば、[ガムラン](https://ja.wikipedia.org/wiki/ガムラン)の音階は使われる楽器の響きに合うようにできているそうです（[音律](/tuning-systems)を参照）。
 
 # A Map of Three-Note Chords
 # 3音の和音のマップ

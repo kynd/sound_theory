@@ -1,5 +1,5 @@
 // Sound models from kynd/sound_maker, as pure DSP: no Web Audio, no DOM. The demos of
-// Synthesizers and Instruments and of Manipulating Sound and their AudioWorklets use them, and
+// Synthesizers and Instruments and of Transforming Sound and their AudioWorklets use them, and
 // instruments.js renders some of them note by note (MODELED_INSTRUMENTS).
 
 export const TAU = Math.PI * 2;
@@ -352,6 +352,28 @@ export const HAND_DRUMS = {
   open: (sr) => fadeEdges(noiseHit(sr, { f: 5200, q: 1.1, decay: 0.22, mode: 'band' }), sr, 0.03, 0.02),
   rim: (sr, hard) => struck(sr, 'bar', 640, { hard: 0.3 + 0.5 * hard, decay: 0.09, dur: 0.5 }),
   crash: (sr) => modal(sr, plateModes(420, 40, 5, 1.2), { dur: 1.4, noise: 0.1 }),
+};
+
+/**
+ * A ride cymbal struck on its flat part with the tip of a stick: a short, dry tick, and under it
+ * a dense cloud of partials that rings on.
+ */
+export function rideCymbal(sr, { dur = 2.2, hard = 0.6 } = {}) {
+  // The middle partials, around 3 to 6 kHz, are the strongest; the lowest only a little body.
+  const modes = plateModes(310, 64, 17, 3.4).map(({ f, a, d }) => ({ f, d, a: a * Math.exp(-((Math.log2(f / 4300)) ** 2) / 2.6) * (f > 6000 ? 0.4 + 0.6 * hard : 1) }));
+  return mixDown(sr, [
+    [modal(sr, modes, { dur }), 0.6],
+    [noiseHit(sr, { f: 7200, q: 0.7, decay: 0.035, mode: 'high' }), 0.3 + 0.35 * hard],
+    [noiseHit(sr, { f: 6200, q: 0.6, decay: 0.8, mode: 'band', seed: 8 }), 0.07],
+  ]);
+}
+
+/** A drum set played quietly: a ride, the hi-hat closed with the foot, a stick across the snare's rim, a soft bass drum. */
+export const QUIET_DRUMS = {
+  ride: (sr, hard) => rideCymbal(sr, { hard }),
+  hat: (sr) => mixDown(sr, [[noiseHit(sr, { f: 5600, q: 0.9, decay: 0.05, mode: 'band' }), 1], [modal(sr, plateModes(900, 24, 6, 0.12), { dur: 0.12 }), 0.35]]),
+  rim: (sr) => modal(sr, [{ f: 820, a: 1, d: 0.06 }, { f: 1710, a: 0.6, d: 0.04 }, { f: 2900, a: 0.25, d: 0.025 }], { dur: 0.1, noise: 0.12 }),
+  kick: (sr) => kick(sr, { f: 52, sweep: 60, decay: 0.28, click: 0.04 }),
 };
 
 /** A kit made with the mouth: puffs of air for the drums, hisses for the cymbals (see CONSONANTS). */

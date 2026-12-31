@@ -4,7 +4,7 @@ slug: minor-key-chords
 ---
 A minor key has its own diatonic chords, built just as they are in major: a triad on each scale degree, using only notes from the scale (see [Diatonic Chords](/diatonic-chords)). But the minor scale has three forms: natural, harmonic, and melodic (see [Minor Scales](/minor-scales)). Each produces a slightly different set of chords.
 
-短調にも、長調と同じように、音階のそれぞれの音をルートとして、その音階の音だけを使ってつくるダイアトニック・コードがあります（[ダイアトニック・コード](/diatonic-chords)を参照）。ただし短音階には、ナチュラル・マイナー（自然短音階）、ハーモニック・マイナー（和声的短音階）、メロディック・マイナー（旋律的短音階）の3つの形があり（[短音階](/minor-scales)を参照）、それぞれ少しずつ異なる和音の組み合わせになります。
+短調にも、長調と同じように、音階のそれぞれの音をルートとして、その音階の音だけを使ってつくるダイアトニック・コードがあります（[ダイアトニック・コード](/diatonic-chords)を参照）。ただしマイナー・スケールには、ナチュラル・マイナー（自然短音階）、ハーモニック・マイナー（和声的短音階）、メロディック・マイナー（旋律的短音階）の3つの形があり（[マイナー・スケール](/minor-scales)を参照）、それぞれ少しずつ異なる和音の組み合わせになります。
 
 # Natural Minor
 # ナチュラル・マイナー

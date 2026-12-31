@@ -2,20 +2,20 @@
 title: "Choice and Possibility 選択と可能性"
 slug: choice-and-possibility
 ---
-This series mainly explores ideas from Western music theory as used in classical, pop, and jazz. But here, we pause to consider the many other possibilities sound offers.
+When it comes to music theory, this series mainly explores Western ideas, as used in classical, pop, and jazz. But here, we pause to consider the many other possibilities sound offers.
 
-このシリーズは、クラシック、ポップス、ジャズで用いられる西洋音楽理論の考え方を中心に取り上げていますが、ここでは少し立ち止まり、音が持つさまざまな可能性について考えてみましょう。
+このシリーズの音楽理論のページでは、クラシック、ポップス、ジャズで用いられる西洋音楽理論の考え方を中心に取り上げていますが、ここでは少し立ち止まり、音が持つさまざまな可能性について考えてみましょう。
 
 # No Theory Is Inevitable
 # どんな音楽理論も必然ではない
 
 Music theory did not have to take its present form, and it is not simply a set of rules to follow. It reflects many interacting forces, including history, physical conditions, artistic choices, and chance. Consider the major scale: starting on F and ascending by pure fifths yields F, C, G, D, A, E, and B. Bringing these notes within one octave and reordering them from C gives the note names of C major, though their tuning differs slightly from the equal temperament commonly used today. A pure fifth has a simple frequency ratio of 3:2, and its two notes sound consonant when played together. Greek mathematical traditions, including the Pythagorean tradition, helped establish the importance of such ratios in Western music theory. Twelve-tone equal temperament is a compromise: it slightly adjusts intervals so music can be played consistently in any key (see [Tuning Systems](/tuning-systems)). These choices have good reasons behind them, but they are not the only possibilities.
 
-音楽理論は、必ずしも現在の形になる必要はなく、単に従うべき規則の集まりでもありません。理論は、歴史や物理的条件、芸術上の選択、偶然など、さまざまな要素が関わり合って形づくられています。たとえば長音階を考えてみましょう。Fから純正な5度を重ねていくと、F、C、G、D、A、E、Bの音が得られます。これらを1オクターブ内に収めてCから並べ直すと、音名はCメジャーの音と一致しますが、調律は現在一般的な平均律とはわずかに異なります。純正な5度の周波数比は3:2という単純な比で、2つの音を同時に鳴らすと安定した響きになります。ピタゴラス派を含む古代ギリシャの数学的伝統は、西洋音楽理論でこうした比が重視されるようになった背景の1つです。12音平均律は折衷案です。どの調でも一貫して演奏できるよう、音程を少しずつ調整しています（[音律](/tuning-systems)を参照）。こうした選択には理由がありますが、それだけが可能な方法ではありません。
+音楽理論は、必ずしも現在の形になる必要はなく、単に従うべき規則の集まりでもありません。理論は、歴史や物理的条件、芸術上の選択、偶然など、さまざまな要素が関わり合って形づくられています。たとえばメジャー・スケールを考えてみましょう。Fから純正な5度を重ねていくと、F、C、G、D、A、E、Bの音が得られます。これらを1オクターブ内に収めてCから並べ直すと、音名はCメジャーの音と一致しますが、調律は現在一般的な平均律とはわずかに異なります。純正な5度の周波数比は3:2という単純な比で、2つの音を同時に鳴らすと安定した響きになります。ピタゴラス派を含む古代ギリシャの数学的伝統は、西洋音楽理論でこうした比が重視されるようになった背景の1つです。12音平均律は折衷案です。どの調でも一貫して演奏できるよう、音程を少しずつ調整しています（[音律](/tuning-systems)を参照）。こうした選択には理由がありますが、それだけが可能な方法ではありません。
 
-Musical traditions around the world show that sound can be organized in many other ways. Javanese and Balinese gamelan have their own scales and ways of understanding music, with tunings that vary from one ensemble to another. Arabic maqam is a melodic framework with characteristic phrases and ways of moving between pitches. Some maqamat use pitches outside the twelve-tone equal-tempered system (see [Music Beyond the West](/non-western-music)). Each tradition has its own rich practices and theories.
+Musical traditions around the world show that sound can be organized in many other ways. Javanese and Balinese gamelan have their own scales and ways of understanding music, with tunings that vary from one ensemble to another. Arabic maqam is a melodic framework with characteristic phrases and ways of moving between pitches. Some maqamat use pitches outside the twelve-tone equal-tempered system (see [Outside Equal Temperament](/outside-equal-temperament)). Each tradition has its own rich practices and theories.
 
-世界中の音楽の伝統は、音を組み立てる方法がほかにも数多くあることを示しています。ジャワやバリのガムランには独自の音階や音楽の捉え方があり、調律もアンサンブルごとに異なります。アラブ音楽のマカームは、特徴的な旋律のフレーズや音の動きを含む枠組みで、12音平均律にはない音を使うものもあります（[西洋の外の音楽](/non-western-music)を参照）。それぞれの伝統には、豊かな実践と理論があります。
+世界中の音楽の伝統は、音を組み立てる方法がほかにも数多くあることを示しています。ジャワやバリのガムランには独自の音階や音楽の捉え方があり、調律もアンサンブルごとに異なります。アラブ音楽のマカームは、特徴的な旋律のフレーズや音の動きを含む枠組みで、12音平均律にはない音を使うものもあります（[平均律の外の音楽](/outside-equal-temperament)を参照）。それぞれの伝統には、豊かな実践と理論があります。
 
 # Instruments
 # 楽器
@@ -38,9 +38,9 @@ Sports offer a useful comparison. The rules of soccer or baseball could have dev
 # New Sounds
 # 新しい音
 
-As established standards are refined and passed on, musicians also explore beyond them. Some look for new ways to organize harmony (see [Breaking Conventions](/breaking-conventions)). Others turn their attention to sound itself. Synthesizers became powerful tools for this exploration, enabling musicians to shape timbre and create evolving sounds, textures, and forms that need not be built from conventional notes or chords. Robert Moog used a familiar piano-style keyboard to control his synthesizers, while Don Buchla explored different layouts of touch-sensitive plates, as well as sequencers, inviting different ways of playing. Both approaches could make use of familiar scales and chords or explore other possibilities (see [Synthesizers and Effects](/synthesis)).
+As established standards are refined and passed on, musicians also explore beyond them. Some look for new ways to organize harmony (see [Breaking Conventions](/breaking-conventions)). Others turn their attention to sound itself. Synthesizers became powerful tools for this exploration, enabling musicians to shape timbre and create evolving sounds, textures, and forms that need not be built from conventional notes or chords. Robert Moog used a familiar piano-style keyboard to control his synthesizers, while Don Buchla explored different layouts of touch-sensitive plates, as well as sequencers, inviting different ways of playing. Both approaches could make use of familiar scales and chords or explore other possibilities (see [How a Synthesizer Works](/synthesis)).
 
-確立された標準が磨かれ、受け継がれる一方で、音楽家たちはその枠を超えた可能性も探ってきました。和声を組み立てる新しい方法を探す人もいれば（[慣習を破る](/breaking-conventions)を参照）、音そのものに目を向ける人もいます。シンセサイザーは、こうした探求の強力な道具となりました。音色を形づくり、従来の音符や和音にとらわれない、変化し続ける音や質感、構成を生み出せるようになったのです。ロバート・モーグはシンセサイザーの操作に、なじみのあるピアノ式鍵盤を使いました。一方、ドン・ブックラはタッチセンサー式のプレートのさまざまな配置やシーケンサーを探求し、異なる演奏法を促しました。どちらの方法でも、なじみのある音階や和音を使うことも、別の可能性を探ることもできます（[シンセサイザーとエフェクト](/synthesis)を参照）。
+確立された標準が磨かれ、受け継がれる一方で、音楽家たちはその枠を超えた可能性も探ってきました。和声を組み立てる新しい方法を探す人もいれば（[慣習を破る](/breaking-conventions)を参照）、音そのものに目を向ける人もいます。シンセサイザーは、こうした探求の強力な道具となりました。音色を形づくり、従来の音符や和音にとらわれない、変化し続ける音や質感、構成を生み出せるようになったのです。ロバート・モーグはシンセサイザーの操作に、なじみのあるピアノ式鍵盤を使いました。一方、ドン・ブックラはタッチセンサー式のプレートのさまざまな配置やシーケンサーを探求し、異なる演奏法を促しました。どちらの方法でも、なじみのある音階や和音を使うことも、別の可能性を探ることもできます（[シンセサイザーの仕組み](/synthesis)を参照）。
 
 Recording technology opened other paths. Before the modular synthesizers of the 1960s, John Cage used record players as instruments in "[Imaginary Landscape No. 1](https://www.youtube.com/watch?v=5Xtu31u8Ssc)": performers play test-tone records on two variable-speed turntables, alongside muted piano and cymbal. Later, composers also cut, rearranged, and transformed recordings on tape, making recorded sound itself a material for composition. By the end of the century, sampling had become common in genres such as hip-hop and electronic music, while field recordings had also found their way into many kinds of music.
 
@@ -49,9 +49,9 @@ Recording technology opened other paths. Before the modular synthesizers of the 
 # Beyond Pitch and Duration
 # 音高と音価の先へ
 
-Much of this series focuses on pitch and duration, which Western music theory and notation have developed especially detailed ways to organize. Even before modern measuring technology, people could compare durations and understand relationships between pitches through intervals. This helped musicians develop shared ways to describe and notate them. Rhythm and pitch can be subtle and complex, but their underlying values can be ordered and measured.
+The pages on scales, chords, and rhythm in this series focus on pitch and duration, which Western music theory and notation have developed especially detailed ways to organize. Even before modern measuring technology, people could compare durations and understand relationships between pitches through intervals. This helped musicians develop shared ways to describe and notate them. Rhythm and pitch can be subtle and complex, but their underlying values can be ordered and measured.
 
-このシリーズでは、主に音高と音価（音の長さ）を扱っています。西洋音楽の理論や記譜法では、この2つが特に詳しく体系化されてきました。現代の測定技術が登場する前から、人々は音の長さを比べたり、音程を通じて音高どうしの関係を捉えたりしていました。こうした比較を通じて、それらを記述し、記譜する共通の方法が発展しました。リズムや音高にも微妙さや複雑さがありますが、その基礎となる値は順序づけたり測ったりできます。
+このシリーズの音階、和音、リズムのページでは、主に音高と音価（音の長さ）を扱っています。西洋音楽の理論や記譜法では、この2つが特に詳しく体系化されてきました。現代の測定技術が登場する前から、人々は音の長さを比べたり、音程を通じて音高どうしの関係を捉えたりしていました。こうした比較を通じて、それらを記述し、記譜する共通の方法が発展しました。リズムや音高にも微妙さや複雑さがありますが、その基礎となる値は順序づけたり測ったりできます。
 
 Some qualities are harder to capture precisely. Musicians have long used terms such as *piano* and *forte* to describe loudness, but later technologies made it easier to measure sound levels consistently. Yet perceived loudness depends on more than sound level alone. Timbre and articulation involve many interacting features, and a sound's placement and surroundings also shape how we hear it. Some composers make this relationship part of their work. In R. Murray Schafer's "[Music for Wilderness Lake](https://www.youtube.com/watch?v=L-QbRb2GquM)", twelve trombonists play around a lake, allowing their sounds to interact with the landscape. These qualities are harder to organize into a single, standardized system because they involve so many interacting factors.
 

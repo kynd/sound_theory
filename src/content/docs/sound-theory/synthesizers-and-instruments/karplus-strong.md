@@ -1,5 +1,5 @@
 ---
-title: "Plucked String 撥弦"
+title: "Plucked String 弦をはじく"
 slug: karplus-strong
 ---
 The methods so far shape a sound by its waveform, its harmonics, or its loudness. There is another way: imitate the object that makes the sound, and let the sound follow from how it moves. This is called physical modeling. A plucked string is a good place to begin, because its motion can be imitated with very little.
@@ -18,9 +18,9 @@ In the early 1980s, Kevin Karplus and Alex Strong found that a computer can do t
 y = (line[i] + line[i - 1]) * 0.5 * decay;
 ```
 
-Each pass through the loop is one cycle of the wave, so the length of the buffer sets the pitch. The averaging is a gentle low-pass filter, applied again on every pass, so the high harmonics fade first, as they do on a steel string. Click a string, or drag across them. A real string moves too fast to follow, so the picture shows the blur that the eye sees: the whole space the string sweeps through. To see the motion itself, slowed down, see [Vibrating Strings](/vibrating-strings).
+Each pass through the loop is one cycle of the wave, so the length of the buffer sets the pitch. The averaging is a gentle low-pass filter, applied again on every pass, so the high harmonics fade first, as they do on a steel string. Click a string, or drag across them. A real string moves too fast to follow, so the strings are drawn at 1/100 of the real speed, and the colored area shows how far each one swings. For more on this motion, see [Vibrating Strings](/vibrating-strings).
 
-ループの1周が波の1周期になるので、バッファーの長さが音高を決めます。平均をとることは弱いローパス・フィルターと同じで、それが1周ごとにかかるので、スチール弦と同じように、高い倍音から先に消えていきます。弦を押すか、弦を横切るようにドラッグしてみましょう。実際の弦の動きは速すぎて目で追えないので、図では、目に見えるとおりのぼやけた形、つまり弦が動く範囲全体を描いています。動きそのものをスローモーションで見るには、[振動する弦](/vibrating-strings)を参照してください。
+ループの1周が波の1周期になるので、バッファーの長さが音高を決めます。平均をとることは弱いローパス・フィルターと同じで、それが1周ごとにかかるので、スチール弦と同じように、高い倍音から先に消えていきます。弦を押すか、弦を横切るようにドラッグしてみましょう。実際の弦の動きは速すぎて目で追えないので、100分の1の速さで描き、色のついた部分で、それぞれの弦が振れる範囲を示しています。この動きについて詳しくは、[振動する弦](/vibrating-strings)を参照してください。
 
 <div class="demo-wrap"><iframe src="/writing/demos/sound-maker/plucked-string/index.html" title="Six plucked strings" allow="autoplay; microphone" loading="lazy" style="height: 560px"></iframe></div>
 

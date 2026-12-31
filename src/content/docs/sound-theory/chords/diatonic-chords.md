@@ -48,4 +48,4 @@ Chords also play different roles within a key. Some feel like a comfortable plac
 
 Minor keys have three sets of diatonic chords, one for each form of the minor scale. The natural minor scale produces the same chords as its relative major scale, but with a different tonal center. Learn more in [Chords in Minor Keys](/minor-key-chords).
 
-短調には、短音階の3つの形に対応する3組のダイアトニック・コードがあります。ナチュラル・マイナー（自然短音階）からは、その平行長調と同じコードができますが、調の中心となる音が異なります。詳しくは[短調の和音](/minor-key-chords)をご覧ください。
+短調には、マイナー・スケールの3つの形に対応する3組のダイアトニック・コードがあります。ナチュラル・マイナー（自然短音階）からは、その平行長調と同じコードができますが、調の中心となる音が異なります。詳しくは[短調の和音](/minor-key-chords)をご覧ください。

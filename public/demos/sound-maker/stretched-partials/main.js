@@ -11,7 +11,7 @@ demo({
     mode: { label: 'Playing', options: { drone: 'Drone', notes: 'Notes' }, value: 'drone' },
     stretch: { label: 'Stretch', min: 0.8, max: 1.25, value: 1, step: 0.01 },
     f: { label: 'Fundamental', min: 55, max: 660, value: 165, log: true, unit: 'Hz' },
-    dec: { label: 'Note decay', min: 0.2, max: 5, value: 2.5, log: true, unit: 's' },
+    dec: { label: 'Note decay', min: 0.2, max: 5, value: 2.5, log: true, unit: 's', when: (p) => p.mode === 'notes' },
   },
   restart: ['mode'],
   start(a, p) {

@@ -20,7 +20,7 @@ const row = (page: any) => {
   // Two labels while a page still has choices or needs a section; otherwise the status says it all.
   const labels = [status, ...(!review.done && ['choices', 'draft'].includes(status.id) ? [{ id: 'review', label: review.label }] : [])];
   return { page, post, order: at < 0 ? null : at + 1, status, labels, links: out ? out.held : links,
-    out: Boolean(out), waited: waiting.get(page.slug) ?? [], section: pages.get('sound-theory') && [...pages.values()].find(p => p.file === `${page.section}/index.md`) };
+    out: Boolean(out), waited: waiting.get(page.slug) ?? [], section: pages.get('study-of-sound') && [...pages.values()].find(p => p.file === `${page.section}/index.md`) };
 };
 // The top pages, of the series and of each category: they go out with their first page.
 const posts = loadSections();
@@ -29,18 +29,20 @@ const top = (page: any) => {
   return { page, post: posts.find((p: any) => p.slug === page.slug), order: 'Top', status, labels: [status], links: [], waited: [], out: ['released', 'ported'].includes(status.id),
     section: { en: page.kind === 'series' ? 'Top page of the series' : 'Category top page' } };
 };
-const tops = [pages.get('sound-theory'), ...sectionsOf(pages).filter((p: any) => pagesOf(pages, p.section).some((q: any) => plan.some((r: any) => r.slug === q.slug)))].map(top);
+const tops = [pages.get('study-of-sound'), ...sectionsOf(pages).filter((p: any) => pagesOf(pages, p.section).some((q: any) => plan.some((r: any) => r.slug === q.slug)))].map(top);
 const topsWith = (slug: string) => tops.filter((t: any) => firstOf(t.page, pages, plan)?.slug === slug);
 const planned = plan.map((p: any) => row(pages.get(p.slug)));
 const sections = sectionsOf(pages).map((section: any) => ({ section, rows: pagesOf(pages, section.section).filter((p: any) => p.kind === 'page').map(row) }))
   .filter((s: any) => s.rows.length);
+// Pages beside the sections, such as Credits.
+const loose = [...pages.values()].filter((p: any) => p.kind === 'page' && !p.section).map(row);
 const COUNTS = [['released', 'released'], ['ported', 'ported'], ['ready', 'ready'], ['review', 'to review'], ['choices', 'with [ALT]s to choose'], ['draft', 'in Working Draft']];
-const all = [...tops, ...sections.flatMap((s: any) => s.rows)];
+const all = [...tops, ...loose, ...sections.flatMap((s: any) => s.rows)];
 const count = (id: string) => all.filter((r: any) => r.labels.some((l: any) => l.id === id || (id === 'released' && l.id === 'changed'))).length;
 const waits = [...waiting].filter(([slug]) => pages.get(slug)?.kind === 'page');
 const groups = [
   { id: 'order', name: 'Release order', parts: [{ name: '', rows: planned.flatMap((r: any) => [...topsWith(r.page.slug), r]) }] },
-  { id: 'contents', name: 'Contents', parts: [{ name: '', rows: tops.slice(0, 1) }, ...sections.map((s: any) => ({ name: s.section.title, rows: [...tops.filter((t: any) => t.page === s.section), ...s.rows] }))] },
+  { id: 'contents', name: 'Contents', parts: [{ name: '', rows: [...tops.slice(0, 1), ...loose] }, ...sections.map((s: any) => ({ name: s.section.title, rows: [...tops.filter((t: any) => t.page === s.section), ...s.rows] }))] },
 ];
 ---
 

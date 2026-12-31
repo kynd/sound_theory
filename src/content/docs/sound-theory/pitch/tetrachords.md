@@ -11,7 +11,7 @@ A tetrachord (from the Greek *tetra*, "four," and *chordē*, "string") is a grou
 
 A major scale consists of two identical tetrachords, each following the pattern whole, whole, half (W W H), joined by a whole step. In C major, these are C, D, E, F and G, A, B, C, with a whole step from F to G between them. The fourth from C to F has the same shape as the fourth from G to C.
 
-長音階は、全音、全音、半音（W W H）の並びをもつ同じ形のテトラコード2つからなり、間は全音でつながっています。C長調では、C、D、E、FとG、A、B、Cがそれぞれのテトラコードで、その間はFからGへの全音です。CからFまでの4度とGからCまでの4度は、同じ形をしています。
+メジャー・スケールは、全音、全音、半音（W W H）の並びをもつ同じ形のテトラコード2つからなり、間は全音でつながっています。C長調では、C、D、E、FとG、A、B、Cがそれぞれのテトラコードで、その間はFからGへの全音です。CからFまでの4度とGからCまでの4度は、同じ形をしています。
 
 Starting with C major, use its upper tetrachord (G, A, B, C) as the lower half, then add a major tetrachord a whole step above it: D, E, F♯, G. The result is G major, with one sharp. Repeat this process to get D major, with two sharps, and so on. Each new key starts a fifth above the previous one, revealing the circle of fifths through tetrachords (see [Tuning Systems](/tuning-systems)).
 
@@ -28,9 +28,9 @@ The **Phrygian** tetrachord places the half step first, followed by two whole st
 
 **フリジアン**のテトラコードは、最初に半音があり、そのあとに全音が2つ続く（H W W）並びで、C、D♭、E♭、Fがその例です。**和声的**（ハーモニック）テトラコードでは、2つの半音の間に広い増2度が入り、C、D♭、E、Fと並びます。
 
-Joining any two tetrachords with a whole step between them produces a seven-note scale. Many familiar scales can be built this way: major + major gives the major scale, major + minor gives Mixolydian, minor + minor gives Dorian, minor + Phrygian gives the natural minor scale, Phrygian + Phrygian gives the Phrygian scale, minor + major gives melodic minor, and minor + harmonic gives harmonic minor. The harmonic tetrachord also gives the Middle Eastern Hijaz its characteristic sound (see [Music Beyond the West](/non-western-music)). Harmonic + Phrygian forms the Phrygian dominant, while harmonic + harmonic forms the "double harmonic" scale. Lydian and Locrian cannot be divided this way: one half spans an augmented fourth (C, D, E, F♯ in Lydian), which leaves a half step at the join.
+Joining any two tetrachords with a whole step between them produces a seven-note scale. Many familiar scales can be built this way: major + major gives the major scale, major + minor gives Mixolydian, minor + minor gives Dorian, minor + Phrygian gives the natural minor scale, Phrygian + Phrygian gives the Phrygian scale, minor + major gives melodic minor, and minor + harmonic gives harmonic minor. The harmonic tetrachord also gives the Middle Eastern Hijaz its characteristic sound (see [Outside Equal Temperament](/outside-equal-temperament)). Harmonic + Phrygian forms the Phrygian dominant, while harmonic + harmonic forms the "double harmonic" scale. Lydian and Locrian cannot be divided this way: one half spans an augmented fourth (C, D, E, F♯ in Lydian), which leaves a half step at the join.
 
-任意の2つのテトラコードを全音でつなぐと、7音の音階になります。多くのなじみ深い音階をこの方法で作れます。長調＋長調は長音階、長調＋短調はミクソリディアン、短調＋短調はドリアン、短調＋フリジアはナチュラル・マイナー（自然短音階）、フリジア＋フリジアはフリジアン、短調＋長調はメロディック・マイナー（旋律的短音階）、短調＋和声的はハーモニック・マイナー（和声的短音階）になります。和声的テトラコードは、中東のヒジャーズ特有の響きも生みます（[西洋の外の音楽](/non-western-music)を参照）。和声的＋フリジアはフリジアン・ドミナントを、和声的＋和声的は「ダブル・ハーモニック」音階を作ります。リディアンとロクリアンはこのようには分けられません。片方のテトラコードが増4度にわたるため（リディアンではC、D、E、F♯）、つなぎ目に半音が残るからです。
+任意の2つのテトラコードを全音でつなぐと、7音の音階になります。多くのなじみ深い音階をこの方法で作れます。長調＋長調はメジャー・スケール、長調＋短調はミクソリディアン、短調＋短調はドリアン、短調＋フリジアはナチュラル・マイナー（自然短音階）、フリジア＋フリジアはフリジアン、短調＋長調はメロディック・マイナー（旋律的短音階）、短調＋和声的はハーモニック・マイナー（和声的短音階）になります。和声的テトラコードは、中東のヒジャーズ特有の響きも生みます（[平均律の外の音楽](/outside-equal-temperament)を参照）。和声的＋フリジアはフリジアン・ドミナントを、和声的＋和声的は「ダブル・ハーモニック」音階を作ります。リディアンとロクリアンはこのようには分けられません。片方のテトラコードが増4度にわたるため（リディアンではC、D、E、F♯）、つなぎ目に半音が残るからです。
 
 Choose a **Lower** and an **Upper** tetrachord. If the resulting scale has a familiar name, it appears under **Scale**.
 

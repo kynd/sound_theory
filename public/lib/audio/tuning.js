@@ -35,6 +35,24 @@ export function intervalFactor(interval, system) {
     return system === 'pure' ? p / q : Math.pow(2, interval.semitones / 12);
 }
 
+/**
+ * A MIDI note in another tuning, as a fractional MIDI number. `tuning` is `{ root, cents }`: the
+ * pitch class it is counted from, and where some of the notes above it lie, by semitone
+ * (`{ 4: 386 }` puts the major third at 386 cents). Other notes stay equal-tempered. Or it is
+ * `{ from, step }`, for a scale that does not repeat at the octave: `from` (MIDI) keeps its pitch,
+ * and each key above or below it is one step of `step` cents. `nearest` rounds the result to the
+ * nearest equal-tempered note.
+ */
+export function retune(midi, tuning) {
+    if (!tuning) return midi;
+    if (tuning.step) {
+        const at = tuning.from + (midi - tuning.from) * tuning.step / 100;
+        return tuning.nearest ? Math.round(at) : at;
+    }
+    const above = (((midi - tuning.root) % 12) + 12) % 12;
+    return above in tuning.cents ? midi - above + tuning.cents[above] / 100 : midi;
+}
+
 /** The size of a frequency factor in cents (1200 per octave). */
 export function cents(factor) {
     return 1200 * Math.log2(factor);

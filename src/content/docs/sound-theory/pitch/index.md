@@ -11,6 +11,6 @@ There are countless pitches to choose from, but people have selected particular 
 -   [Lissajous and the Harmonograph リサージュ図形とハーモノグラフ](/lissajous)
 -   [Scales 音階](/scales)
 -   [Church Modes チャーチ・モード](/church-modes)
--   [Minor Scales 短音階](/minor-scales)
+-   [Minor Scales マイナー・スケール](/minor-scales)
 -   [Tetrachords テトラコード](/tetrachords)
 -   [Other Scales その他の音階](/other-scales)

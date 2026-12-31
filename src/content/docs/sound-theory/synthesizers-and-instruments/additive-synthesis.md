@@ -37,6 +37,6 @@ The pale columns mark the whole multiples. At 1 every partial stands on one. As 
 
 淡い柱は、整数倍の位置を示しています。1では、どの部分音も柱の上にあります。**Stretch**を1から離すと、高い部分音ほど早く、大きくずれていきます。**Notes**にすると、音を伸ばす代わりに叩いて鳴らすので、鐘らしさがはっきりします。
 
-Stretching the partials also changes which intervals sound smooth when two such notes are played together. [The Consonance Map](/consonance-map#notes-with-harmonics) shows this with a curve.
+Stretching the partials also changes which intervals sound steady when two such notes are played together. [The Consonance Map](/consonance-map#notes-with-harmonics) shows this with a curve.
 
-部分音を引き伸ばすと、そうした2つの音を同時に鳴らしたときに、どの音程が滑らかに響くかも変わります。[協和の地図](/consonance-map#notes-with-harmonics)では、そのことを曲線で見ることができます。
+部分音を引き伸ばすと、そうした2つの音を同時に鳴らしたときに、どの音程が落ち着いて聞こえるかも変わります。[協和の地図](/consonance-map#notes-with-harmonics)では、そのことを曲線で見ることができます。

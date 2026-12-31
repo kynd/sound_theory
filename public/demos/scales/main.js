@@ -35,14 +35,14 @@ const view = new ScaleView(document.getElementById('canvas'), {
 
 // Up the scale to the octave and back down.
 const sequence = new Sequence(instrument, {
+    rest: 4,
     onStep: (i, midi) => view.setSounding(midi, i < 0 ? null : i),
-    onEnd: () => syncPlay?.(),
 });
 
 let scaleId = SCALES[0].id, root = 'C';
 
-function useScale() {
-    sequence.stop();
+/** Shows and plays the chosen scale; while playing, another scale starts from the bottom, and another root goes on. */
+function useScale({ anew = false } = {}) {
     const base = SCALES.find(s => s.id === scaleId);
     // The Root select moves every scale of the set by the interval from C to the chosen
     // root, so a scale written on another root (the Lydian 7th a tritone above the
@@ -50,6 +50,7 @@ function useScale() {
     const scale = movable && root !== 'C' ? transposeBy(base, 'C', root) : base;
     sequence.notes = scaleRun(scale).map(n => n.midi);
     view.update(scale);
+    if (anew && sequence.playing) sequence.start();
 }
 
 const scaleControls = document.getElementById('scale-controls');
@@ -59,7 +60,7 @@ if (SCALES.length > 1) {
         label: 'Scale',
         options: SCALES.map(({ id, label }) => ({ value: id, label })),
         value: scaleId,
-        onChange: id => { scaleId = id; useScale(); },
+        onChange: id => { scaleId = id; useScale({ anew: true }); },
     });
 }
 if (movable) {
@@ -86,4 +87,4 @@ if (keyed) {
 unwrap(scaleControls);
 
 useScale();
-const syncPlay = wirePlayButton(document.getElementById('play'), sequence, startAudio);
+wirePlayButton(document.getElementById('play'), sequence, startAudio);

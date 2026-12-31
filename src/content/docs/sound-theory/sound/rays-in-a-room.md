@@ -2,9 +2,9 @@
 title: "Rays in a Room 部屋の中の音線"
 slug: rays-in-a-room
 ---
-Clap in an empty room, and you hear the room as much as the clap. The sound reaches you directly, then again from every wall, then from pairs of walls, until it dissolves into reverberation. The [reverb effect](/synthesis) imitates this. To see where it comes from, treat sound like light: straight rays that bounce off the walls.
+Clap in an empty room, and you hear the room as much as the clap. The sound reaches you directly, then again from every wall, then from pairs of walls, until it dissolves into reverberation. The [reverb effect](/effects#delay-reverb-and-distortion) imitates this. To see where it comes from, treat sound like light: straight rays that bounce off the walls.
 
-何もない部屋で手を叩くと、拍手と同じくらい、部屋そのものが聞こえます。音はまず直接届き、次にそれぞれの壁から、さらに2枚の壁を経て届き、やがて残響に溶けていきます。[リバーブ](/synthesis)は、この現象を模倣したエフェクトです。仕組みを見るために、音を光と同じように、壁で跳ね返るまっすぐな線として扱ってみましょう。
+何もない部屋で手を叩くと、拍手と同じくらい、部屋そのものが聞こえます。音はまず直接届き、次にそれぞれの壁から、さらに2枚の壁を経て届き、やがて残響に溶けていきます。[リバーブ](/effects#delay-reverb-and-distortion)は、この現象を模倣したエフェクトです。仕組みを見るために、音を光と同じように、壁で跳ね返るまっすぐな線として扱ってみましょう。
 
 # Mirror Images of a Sound
 # 音の鏡像

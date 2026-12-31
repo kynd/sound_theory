@@ -2,7 +2,7 @@ import { demo, INK, LINE, BLUE, clamp } from '../lib/demo.js';
 
 let sh, cr, pre; const F = { soft: (x) => Math.tanh(x), hard: (x) => clamp(x, -1, 1), fold: (x) => Math.sin(x * 1.57), rect: (x) => Math.abs(Math.tanh(x)) * 2 - 1 };
 demo({
-  sample: 'epiano',
+  sample: 'eguitar',
   controls: {
     kind: { label: 'Curve', options: { soft: 'Soft clip', hard: 'Hard clip', fold: 'Wavefolder', rect: 'Rectifier' }, value: 'fold' }, drive: { label: 'Drive', min: 0.3, max: 40, value: 4, log: true, unit: '×' }, bias: { label: 'Offset', min: 0, max: 1, value: 0.1 },
     bits: { label: 'Bit depth', min: 1, max: 16, value: 16, unit: 'bits', step: 0.1 }, rate: { label: 'Sample rate', min: 300, max: 44100, value: 44100, log: true, unit: 'Hz' },

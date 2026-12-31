@@ -2,9 +2,9 @@
 title: "Subtractive Synthesis 減算合成"
 slug: subtractive-synthesis
 ---
-The raw [waveform](/waveforms) of an oscillator is often too bright and buzzy to use as it is. The usual answer is a filter, which softens the tone by taking some of its frequencies away. Making sounds in this way, by starting with more than we need and removing what is not wanted, is called subtractive synthesis. It is the method of most analog synthesizers (see [Synthesizers and Effects](/synthesis#classic-synthesizers)).
+The raw [waveform](/waveforms) of an oscillator is often too bright and buzzy to use as it is. The usual answer is a filter, which softens the tone by taking some of its frequencies away. Making sounds in this way, by starting with more than we need and removing what is not wanted, is called subtractive synthesis. It is the method of most analog synthesizers (see [How a Synthesizer Works](/synthesis)).
 
-オシレーターの[波形](/waveforms)は、そのまま使うには明るすぎ、ブザーのように聞こえることがよくあります。そこで使うのがフィルターです。フィルターは、周波数の一部を取り除いて音を柔らかくします。このように、必要以上に多くを含む音から始め、いらないものを取り除いて音をつくる方法を、減算合成と呼びます。多くのアナログ・シンセサイザーがこの方法を使っています（[シンセサイザーとエフェクト](/synthesis#classic-synthesizers)を参照）。
+オシレーターの[波形](/waveforms)は、そのまま使うには明るすぎ、ブザーのように聞こえることがよくあります。そこで使うのがフィルターです。フィルターは、周波数の一部を取り除いて音を柔らかくします。このように、必要以上に多くを含む音から始め、いらないものを取り除いて音をつくる方法を、減算合成と呼びます。多くのアナログ・シンセサイザーがこの方法を使っています（[シンセサイザーの仕組み](/synthesis)を参照）。
 
 A sawtooth wave contains every harmonic, so it is a good place to start. The most common filter is the low-pass filter: it lets the low frequencies through and takes away what lies above a point called the cutoff frequency. Moving the cutoff changes the vowel-like color of the sound while the pitch stays the same.
 

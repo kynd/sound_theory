@@ -47,11 +47,8 @@ function usePattern() {
     const pattern = notePartsPattern(parts);
     // The rows come part by part, High first. A struck bar rings for as long as its column.
     if (names) pattern.tracks.forEach((track, r) => { track.voice = String(Math.floor(r / ROWS)); track.held = pattern.tracks[r].steps.length / parts[Math.floor(r / ROWS)].cells[0].length; });
-    const restart = sequencer.playing && cycleLength(pattern) !== steps;
     steps = cycleLength(pattern);
-    sequencer.pattern = pattern;
-    sequencer.tempo = pattern.tempo;
-    if (restart) sequencer.start();
+    sequencer.fit(pattern);
     grid.update(parts);
 }
 

@@ -69,15 +69,21 @@ const keyboard = new Keyboard(document.getElementById('keyboard'), {
 });
 
 let example = EXAMPLES[0];
-function refresh(wasPlaying = player.playing) {
+/** Gives the player the parts' instruments, as the example uses them. */
+function useInstruments() {
     player.instrument = parts.backing.instrument;
     // The walking bass example plays its line on the bass part.
     const bassLine = example.sounds?.melody === BAND_SOUNDS.bass;
     player.melodyInstrument = bassLine ? parts.bass.instrument : parts.melody.instrument;
     player.bassInstrument = bassLine ? null : parts.bass.instrument;
+}
+
+function refresh() {
+    const wasPlaying = player.playing;
+    useInstruments();
     player.setProgression(example);
     view.update(player.progression, player.voicings);
-    if (wasPlaying) { startAudio(); player.start(); syncPlay?.(); }
+    if (wasPlaying) player.start();
 }
 
 const controls = document.getElementById('controls');
@@ -91,8 +97,8 @@ for (const p of Object.values(parts)) {
     addSelect(controls, {
         label: p.name, value: p.id,
         options: PITCHED.map(({ id, label, group }) => ({ value: id, label, group })),
-        // Stop first, so the player releases its notes before the old instrument goes.
-        onChange: id => { const was = player.playing; player.stop(); p.use(id); refresh(was); },
+        // While playing, the new instrument goes on from the same place, with its next note.
+        onChange: id => { p.use(id); useInstruments(); player.swap(example); },
     });
     addRange(controls, {
         label: 'Volume', min: -24, max: 12, step: 1, value: p.db, unit: 'dB',
@@ -103,4 +109,4 @@ for (const p of Object.values(parts)) {
 unwrap(controls);
 
 refresh();
-const syncPlay = wirePlayButton(document.getElementById('play'), player, startAudio);
+wirePlayButton(document.getElementById('play'), player, startAudio);

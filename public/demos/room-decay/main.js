@@ -3,7 +3,7 @@ import { RayRoom, sabineTime, shoebox, renderDecay } from '../../lib/audio/rooms
 import { BufferPlayer, sampleRate } from '../../lib/audio/player.js';
 import { DecayView } from '../../lib/demo/RoomView.js';
 import { addRange, addReadout, unwrap } from '../../lib/demo/controls.js';
-import { wirePlayButton } from '../../lib/demo/panel.js';
+import { replayOnRelease, wirePlayButton } from '../../lib/demo/panel.js';
 
 // A clap in a room of any size, followed as 1500 rays, against Sabine's formula.
 const STEPS = 160;
@@ -32,11 +32,13 @@ function update() {
 }
 
 const controls = document.getElementById('controls');
-const change = () => { if (player.playing) { player.stop(); sync(); } update(); };
-addRange(controls, { label: 'Volume', min: 30, max: 20000, step: 10, value: volume, scale: 'log', onChange: v => { volume = v; change(); } });
-addRange(controls, { label: 'Absorb', min: 0.02, max: 0.9, step: 0.01, value: absorption, scale: 'log', onChange: v => { absorption = v; change(); } });
+const sliders = [
+    addRange(controls, { label: 'Volume', min: 30, max: 20000, step: 10, value: volume, scale: 'log', onChange: v => { volume = v; update(); } }),
+    addRange(controls, { label: 'Absorb', min: 0.02, max: 0.9, step: 0.01, value: absorption, scale: 'log', onChange: v => { absorption = v; update(); } }),
+];
 const readout = addReadout(controls, { label: 'Sabine' });
 unwrap(controls);
 
 update();
 const sync = wirePlayButton(document.getElementById('play'), player, startAudio);
+replayOnRelease(player, sync, ...sliders);

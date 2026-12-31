@@ -103,6 +103,9 @@ body, button, select, input { font: 400 13px/16px var(--font); color: var(--ink)
    `.dp-plots-2` stacks two. The plot classes add these themselves. */
 .canvas-wrap.dp-plot { flex: none; align-self: start; width: 100%; height: var(--plot); min-height: 0; }
 .canvas-wrap.dp-plot.dp-plots-2 { height: calc(2 * var(--plot) + var(--space)); }
+/* Small pictures side by side. */
+.dp-minis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space); }
+.dp-minis > .canvas-wrap { height: 96px; min-height: 0; }
 /* A step grid sets its own height and draws up to its edges. */
 .canvas-wrap.dp-strip { --bleed: 0px; flex: none; min-height: 0; }
 
@@ -128,10 +131,13 @@ body, button, select, input { font: 400 13px/16px var(--font); color: var(--ink)
   .demo-layout.columns > .dp-panel { grid-template: auto auto 1fr / repeat(3, minmax(0, 1fr)); gap: var(--grid) 32px; }
   .demo-layout.columns > .dp-panel > .dp-group:last-child { grid-area: 1 / 2 / span 3 / span 2; display: grid; grid-template: auto auto / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; gap: var(--grid) 32px; align-content: start; }
   .demo-layout.columns > .dp-panel .dp-section { margin: 0; align-content: start; }
+  .demo-layout.columns.many > .dp-panel > .dp-group:last-child { grid-template: none / repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
 }
 
 /* A keyboard with pads under it, and the panel beside the pads. */
 .demo-layout:has(.dp-pad-row) { grid-template-rows: 32px auto; align-content: start; --least: 32px; }
+/* With a piano roll of the chords in place of their names alone. */
+.demo-layout.roll:has(.dp-pad-row) { grid-template-rows: 192px auto; }
 .dp-pad-row { display: grid; grid-template-columns: minmax(0, 1fr) var(--panel); gap: var(--space); }
 
 /* What is beside or below a picture lies over the margin its canvas reaches into. */
@@ -160,8 +166,8 @@ button { border: 0; background: none; cursor: pointer; }
 .dp-track:has(:focus-visible)::after { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--ink); }
 
 /* Button: a pill with its name in the middle. Something happens once. */
-.dp-btn { height: var(--row); padding: 0 16px; border-radius: 99px; background: var(--well); text-align: center; width: 100%; }
-.dp-btn:active { background: var(--primary); }
+.dp-btn { touch-action: manipulation; height: var(--row); padding: 0 16px; border-radius: 99px; background: var(--well); text-align: center; width: 100%; }
+.dp-btn:is(:active, .held) { background: var(--primary); }
 .dp-btn:disabled { opacity: 0.4; pointer-events: none; }
 /* Buttons that belong together, side by side. */
 .dp-btn-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--gap); }
@@ -200,8 +206,12 @@ button { border: 0; background: none; cursor: pointer; }
 .dp-choice > button[aria-checked='true'] { background: var(--primary); }
 
 /* Slider: name, thin track, value. The fill is the amount, the round black knob the exact place. */
-.dp-slider { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) 48px; align-items: center; height: var(--line); }
+.dp-slider { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) 56px; align-items: center; height: var(--line); }
 .dp-slider > output { text-align: right; }
+/* A slider that has nothing to do in the chosen mode goes unseen but keeps its place, so that the
+   picture and the other controls stay where they are, unless a later one can move up into it. */
+.dp-slider[hidden] { visibility: hidden; }
+.dp-slider[hidden]:has(~ .dp-slider:not([hidden])) { display: none; }
 .dp-track { --knob: 14px; --bar: 4px; --at: calc((100% - var(--knob)) * var(--share)); position: relative; height: 24px; }
 .dp-track::before {
   content: ''; position: absolute; inset: calc(50% - var(--bar) / 2) 0 auto; height: var(--bar); border-radius: 99px;
@@ -262,6 +272,9 @@ button { border: 0; background: none; cursor: pointer; }
 .dp-key.black:is(.active, .played) { background-color: var(--primary-lit); }
 /* Pads in place of keys, for sounds without pitch. */
 .dp-keyboard.pads { display: flex; gap: var(--gap); }
+/* More pads than fit in a row. */
+.dp-keyboard.pads.many { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); height: auto; }
+.dp-keyboard.pads.many > .dp-key.pad { height: 40px; align-items: center; padding: 0; }
 .dp-key.pad { position: relative; flex: 1; height: 100%; background-color: var(--well); border-radius: var(--round); }
 .dp-key.pad.active { background-color: var(--primary); }
 
@@ -272,8 +285,12 @@ button { border: 0; background: none; cursor: pointer; }
 .dp-pads-grid { display: grid; gap: 4px; grid-template-columns: repeat(var(--columns, 5), minmax(0, 1fr)); }
 .dp-pad { display: flex; align-items: center; justify-content: center; height: 64px; background: var(--well); cursor: pointer; border-radius: var(--round); }
 .dp-pad.lit { background: var(--secondary); }
+.dp-pad.root { background: var(--third); }
 .dp-pad.active { background: var(--primary); }
 .dp-pad.lit.active { background: var(--primary-lit); }
+/* Tall pads: where one is held counts, and a line shows it (--at, 0 at the bottom to 1 at the top). */
+.dp-pads.tall .dp-pad { --tall: 228px; position: relative; height: var(--tall); align-items: flex-end; padding-bottom: 16px; overflow: hidden; }
+.dp-pads.tall .dp-pad.active::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: var(--ink); top: calc((1 - var(--at, 0.5)) * (100% - 2px)); }
 
 /* ── Many controls ───────────────────────────────────────────────────────── */
 
@@ -311,6 +328,7 @@ button { border: 0; background: none; cursor: pointer; }
   .demo-layout.fold { --stage: calc(100vw - 2 * var(--edge)); }
   .demo-layout.under { --stage: 240px; }
   .demo-layout:has(.dp-pad-row) { --stage: 24px; }
+  .demo-layout.roll:has(.dp-pad-row) { --stage: 192px; }
   .dp-pad-row { order: 2; display: flex; flex-direction: column; }
   .dp-keyboard { order: 1; height: 80px; }
   .dp-panel { order: 2; align-self: stretch; }

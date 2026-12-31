@@ -62,8 +62,9 @@ export function addRange(parent, { label, min, max, value, step = 0.01, unit = '
     const log = scale === 'log';
     const snap = v => Math.min(max, Math.max(min, Math.round(v / step) * step));
     const toShare = v => (log ? Math.log(v / min) / Math.log(max / min) : (v - min) / (max - min));
-    const fromShare = s => snap(log ? min * (max / min) ** s : min + s * (max - min));
-    Object.assign(input, { type: 'range', min: 0, max: 1000, step: log ? 1 : Math.max(1e-3, 1000 * step / (max - min)) });
+    const fromShare = share => { const s = Math.min(1, share); return snap(log ? min * (max / min) ** s : min + s * (max - min)); };
+    // A hair over 1000, or a step that is not a round number (1000 / 75) falls short of the end.
+    Object.assign(input, { type: 'range', min: 0, max: 1000 + 1e-6, step: log ? 1 : Math.max(1e-3, 1000 * step / (max - min)) });
     input.setAttribute('aria-label', label);
     if (voice) node.style.setProperty('--voice', `var(--${voice})`);
     const show = v => {
@@ -181,13 +182,16 @@ export function addSelect(parent, { label, options, value, onChange }) {
 }
 
 /**
- * Appends a button, or with several `{ label, onClick }` a row of them side by side.
+ * Appends a button, or with several `{ label, onClick }` a row of them side by side. One with
+ * `onPress` and `onRelease` instead works like a piano key: pressed as long as it is held, with
+ * the pointer, Space, or Enter.
  * @returns {HTMLButtonElement[]}
  */
 export function addButtons(parent, ...buttons) {
-    const made = buttons.map(({ label, onClick }) => {
+    const made = buttons.map(({ label, onClick, onPress, onRelease }) => {
         const button = el('button', 'dp-btn', label);
-        button.addEventListener('click', e => { onClick(); release(button, e); });
+        if (onPress) holdButton(button, onPress, onRelease);
+        else button.addEventListener('click', e => { onClick(); release(button, e); });
         return button;
     });
     if (made.length === 1) parent.append(made[0]);
@@ -197,6 +201,29 @@ export function addButtons(parent, ...buttons) {
         parent.append(row);
     }
     return made;
+}
+
+function holdButton(button, onPress, onRelease) {
+    const press = () => {
+        if (button.classList.contains('held')) return;
+        button.classList.add('held');
+        onPress();
+    };
+    const letGo = () => {
+        if (!button.classList.contains('held')) return;
+        button.classList.remove('held');
+        onRelease?.();
+    };
+    button.addEventListener('pointerdown', e => {
+        if (e.button > 0) return;
+        e.preventDefault();
+        button.setPointerCapture(e.pointerId);
+        press();
+    });
+    const isKey = e => e.key === ' ' || e.key === 'Enter';
+    button.addEventListener('keydown', e => { if (isKey(e)) { e.preventDefault(); press(); } });
+    button.addEventListener('keyup', e => { if (isKey(e)) letGo(); });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur', 'contextmenu']) button.addEventListener(type, letGo);
 }
 
 /**

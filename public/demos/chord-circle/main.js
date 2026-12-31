@@ -6,7 +6,7 @@ import { addSelect, unwrap } from '../../lib/demo/controls.js';
 import { wirePlayButton } from '../../lib/demo/panel.js';
 
 // The seven triads of C major on the circle of twelve notes: Play steps through them
-// (C4 up to C5), and Chord shows and plays one. Major, minor, and diminished each take
+// (C4 up to C5), and Chord shows one, from which it goes on while playing. Major, minor, and diminished each take
 // their own color (ChordCircle's qualities, in this order).
 const QUALITIES = ['major', 'minor', 'diminished'];
 const MAJOR = [0, 2, 4, 5, 7, 9, 11];
@@ -29,9 +29,8 @@ instrument.ready.then(
 const view = new ChordCircle(document.getElementById('canvas'));
 
 const sequence = new Sequence(instrument, {
-    step: 1.2, gate: 0.9,
+    step: 1.2, gate: 0.9, rest: 1,
     onStep: i => { if (i >= 0) show(i); },
-    onEnd: () => syncPlay?.(),
 });
 sequence.notes = TRIADS.map(t => t.notes);
 
@@ -42,13 +41,8 @@ const select = addSelect(controls, {
     options: TRIADS.slice(0, 7).map((t, i) => ({ value: String(i), label: t.symbol })),
     value: '0',
     onChange: value => {
-        sequence.stop();
-        syncPlay?.();
-        const triad = TRIADS[Number(value)];
-        show(Number(value));
-        startAudio();
-        for (const m of triad.notes) instrument.noteOn(m, 0.8);
-        setTimeout(() => triad.notes.forEach(m => instrument.noteOff(m)), 1000);
+        if (sequence.playing) sequence.start(Number(value));
+        else show(Number(value));
     },
 });
 unwrap(controls);
@@ -59,4 +53,4 @@ function show(i) {
 }
 
 show(0);
-const syncPlay = wirePlayButton(document.getElementById('play'), sequence, startAudio);
+wirePlayButton(document.getElementById('play'), sequence, startAudio);

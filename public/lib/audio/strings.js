@@ -8,6 +8,33 @@ import { normalize } from './vibration.js';
  */
 
 /**
+ * The fundamental of an ideal string, in Hz: `length` in meters, `density` (mass per unit
+ * length) in kg/m, `tension` in newtons.
+ */
+export const stringFrequency = ({ length, density, tension }) => Math.sqrt(tension / density) / (2 * length);
+
+// Extra loss for the high harmonics.
+const SOFTNESS = 0.004;
+
+/**
+ * A plucked string worked out from its harmonics, for a picture: pulled into a corner at `position`
+ * (0-1) and `height`, it moves and fades as a `StringModel` does. `at(x, turns, seconds)` is its height
+ * at a place along it (0-1) after `turns` periods of the fundamental and `seconds` of fading, and
+ * `harmonics(seconds)` how far each harmonic swings by then.
+ */
+export function pluckedString({ position, height, decay = 4, softness = SOFTNESS, count = 40 }) {
+    const strengths = Array.from({ length: count }, (_, i) =>
+        2 * height * Math.sin(Math.PI * (i + 1) * position) / ((Math.PI * (i + 1)) ** 2 * position * (1 - position)));
+    const harmonics = seconds => strengths.map((strength, i) =>
+        strength * Math.exp(-(6.9 / decay + softness * (Math.PI * (i + 1)) ** 2) * seconds));
+    return {
+        harmonics,
+        at: (x, turns, seconds) => harmonics(seconds).reduce((sum, strength, i) =>
+            sum + strength * Math.sin(Math.PI * (i + 1) * x) * Math.cos(2 * Math.PI * (i + 1) * turns), 0),
+    };
+}
+
+/**
  * A string of length 1 held at both ends, as a row of points. Each step moves every point
  * according to its two neighbors (the 1D wave equation by finite differences), with a loss
  * for the whole string and a stronger one for its short wiggles.
@@ -20,7 +47,7 @@ export class StringModel {
      * @param {number} [opts.decay]      seconds for the lowest harmonic to fall by 60 dB.
      * @param {number} [opts.softness]   extra loss for the high harmonics.
      */
-    constructor({ frequency = 110, sampleRate = 48000, decay = 4, softness = 0.004 } = {}) {
+    constructor({ frequency = 110, sampleRate = 48000, decay = 4, softness = SOFTNESS } = {}) {
         const k = 1 / sampleRate, speed = 2 * frequency;
         const loss = 6.9 / decay;
         // The spacing of the points must be no finer than the wave moves in one step.
@@ -56,22 +83,6 @@ export class StringModel {
             next[i] = scale * (2 * u[i] - keep * b[i] + s * bend + m * (bend - bendBefore));
         }
         this._before = u; this.u = next; this._next = b;
-    }
-
-    /** How strongly each of the first `count` harmonics is moving now. */
-    harmonics(count) {
-        const { points, u, _before: b } = this;
-        return Array.from({ length: count }, (_, i) => {
-            const n = i + 1, w = (2 * Math.PI * this.frequency * n) / this.sampleRate;
-            let now = 0, before = 0;
-            for (let j = 1; j < points; j++) {
-                const s = Math.sin((Math.PI * n * j) / points);
-                now += u[j] * s; before += b[j] * s;
-            }
-            // Two moments one step apart give the size of the swing, whatever its phase.
-            const square = (now * now + before * before - 2 * now * before * Math.cos(w)) / Math.sin(w) ** 2;
-            return (2 / points) * Math.sqrt(Math.max(0, square));
-        });
     }
 
     /** Runs the string for `seconds` and returns the motion at `pickup` (0–1) as a signal. */

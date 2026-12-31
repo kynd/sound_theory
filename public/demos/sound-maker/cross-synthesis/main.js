@@ -1,6 +1,6 @@
 import { demo, INK, BLUE, RED, ink, SAMPLES } from '../lib/demo.js';
 
-let n; const O = Object.fromEntries(['voice', 'drums', 'gravel', 'drops', 'guitar', 'glass', 'breath'].map((k) => [k, SAMPLES[k]]));
+let n; const O = Object.fromEntries(['voice', 'djembe', 'gravel', 'drops', 'guitar', 'glass', 'bottle'].map((k) => [k, SAMPLES[k]]));
 demo({
   sample: 'strings', samples: Object.keys(O),
   controls: { shape: { label: 'Shaped by', options: O, value: 'voice' }, amount: { label: 'Amount', min: 0, max: 1, value: 1 }, width: { label: 'Detail', min: 2, max: 60, value: 8, log: true, fmt: (x) => Math.round(x * 2 * 21.5) + ' Hz' } },

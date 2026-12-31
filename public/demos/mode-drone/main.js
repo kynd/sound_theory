@@ -34,7 +34,7 @@ const keyboard = new Keyboard(document.getElementById('keyboard'), {
     low: 60, octaves: 2, whiteOnly: true, onNoteOn: play, onNoteOff: release,
 });
 // The root in the bass, twice a second, until stopped.
-const drone = new Sequence(strings, { step: sings ? 0.85 : 0.5, gate: 0.9, loop: true, velocity: 0.7 });
+const drone = new Sequence(strings, { step: sings ? 0.85 : 0.5, gate: 0.9, velocity: 0.7 });
 
 // The seven modes of the chosen major key, and which one is playing.
 let modes = majorKeyModes('C'), modeId = modes[0].id;

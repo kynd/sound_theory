@@ -54,7 +54,7 @@ Rhythm is often the quickest clue. Play the same chords with a different groove,
 
 -   **Jazz since the 1960s:** wide, open lines built from fourths ([Fourths and Intervallic Lines](/fourths)).
 
--   **Indian classical music:** the characteristic phrases, emphasized notes, and ornaments that belong to each raga ([India: Raga and Tala](/non-western-music#india-raga-and-tala)).
+-   **Indian classical music:** the characteristic phrases, emphasized notes, and ornaments that belong to each raga ([India: Raga and Tala](/outside-equal-temperament#india-raga-and-tala)).
 
 -   **ブルース：** 和音とこすれ合うブルー・ノートと、呼びかけに応えるようなフレーズ（[労働歌とコール・アンド・レスポンス](/blues#work-songs-and-call-and-response)、[ブルースの上で](/pentatonic-improvisation#over-the-blues)）。
 
@@ -62,7 +62,7 @@ Rhythm is often the quickest clue. Play the same chords with a different groove,
 
 -   **1960年代以降のジャズ：** 4度を使った、広く開いた旋律（[4度と音程的な旋律](/fourths)）。
 
--   **インドの古典音楽：** それぞれのラーガに固有の特徴的なフレーズ、強調する音、装飾（[インド：ラーガとターラ](/non-western-music#india-raga-and-tala)）。
+-   **インドの古典音楽：** それぞれのラーガに固有の特徴的なフレーズ、強調する音、装飾（[インド：ラーガとターラ](/outside-equal-temperament#india-raga-and-tala)）。
 
 # Harmony and Form
 # 和声と形式

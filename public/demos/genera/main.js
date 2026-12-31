@@ -34,7 +34,7 @@ const view = new TetrachordView(document.getElementById('canvas'), {
 // Down from the top note to the bottom and back up.
 const ORDER = [3, 2, 1, 0, 1, 2, 3];
 const sequence = new Sequence(instrument, {
-    step: 0.5,
+    step: 0.5, rest: 3,
     onStep: i => view.setSounding(i < 0 ? null : ORDER[i]),
 });
 
@@ -56,6 +56,7 @@ const select = addSelect(controls, {
         setRange(lower, cents[1]);
         setRange(upper, cents[2]);
         apply();
+        if (sequence.playing) sequence.start();
     },
 });
 // The inner notes, in cents above B. They never cross: moving one past the other

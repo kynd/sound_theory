@@ -2,9 +2,9 @@
 title: "FM as Spinning Arrows 回る矢印で見るFM"
 slug: fm-arrows
 ---
-In frequency modulation (FM), one sine wave bends the pitch of another, and out come bells, brass, and electric pianos (see [Synthesizers and Effects](/synthesis)). Where do all those partials come from, when there are only two sine waves? The answer is easier to see with arrows.
+In frequency modulation (FM), one sine wave bends the pitch of another, and out come bells, brass, and electric pianos (see [How a Synthesizer Works](/synthesis)). Where do all those partials come from, when there are only two sine waves? The answer is easier to see with arrows.
 
-周波数変調（FM）では、1つのサイン波がもう1つのサイン波の音高を曲げるだけで、鐘や金管、エレクトリック・ピアノのような音が生まれます（[シンセサイザーとエフェクト](/synthesis)を参照）。サイン波は2つしかないのに、たくさんの部分音はどこから来るのでしょうか。矢印を使うと、答えが見えやすくなります。
+周波数変調（FM）では、1つのサイン波がもう1つのサイン波の音高を曲げるだけで、鐘や金管、エレクトリック・ピアノのような音が生まれます（[シンセサイザーの仕組み](/synthesis)を参照）。サイン波は2つしかないのに、たくさんの部分音はどこから来るのでしょうか。矢印を使うと、答えが見えやすくなります。
 
 # A Sine Wave Is a Spinning Arrow
 # サイン波は回る矢印

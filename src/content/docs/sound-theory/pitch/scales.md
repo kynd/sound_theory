@@ -42,11 +42,11 @@ Choose a **Scale** and press **Play** to hear it ascend from the root to the oct
 
 Scales sound different because of the patterns of intervals between neighboring notes. For example, the major scale follows the pattern whole, whole, half, whole, whole, whole, half (a half step, or semitone, is the smallest interval in twelve-tone equal temperament, and a whole step is two semitones). Starting this pattern on another note produces the same scale in a different key.
 
-音階ごとの響きの違いは、隣り合う音の音程の並びから生まれます。例えば、長音階は全音、全音、半音、全音、全音、全音、半音の順に進みます（十二平均律では、半音が最小の音程で、全音はその2つ分です）。この並びを別の音から始めると、同じ音階を別の調で演奏できます。
+音階ごとの響きの違いは、隣り合う音の音程の並びから生まれます。例えば、メジャー・スケール（長音階）は全音、全音、半音、全音、全音、全音、半音の順に進みます（十二平均律では、半音が最小の音程で、全音はその2つ分です）。この並びを別の音から始めると、同じ音階を別の調で演奏できます。
 
 The major and minor scales are fundamental to Western music. Minor scales come in several forms. The one shown here is the natural minor scale.
 
-長音階と短音階は、西洋音楽の基本的な音階です。短音階にはいくつかの種類があり、ここで示すのはナチュラル・マイナー（自然短音階）です。
+メジャー・スケールとマイナー・スケール（短音階）は、西洋音楽の基本的な音階です。マイナー・スケールにはいくつかの種類があり、ここで示すのはナチュラル・マイナー（自然短音階）です。
 
 The remaining scales come from other traditions. The in scale (陰音階, in onkai, also called 都節音階, miyako-bushi) is a Japanese pentatonic scale with two semitone steps (C to D♭ and G to A♭ when the root is C). It is heard in koto music and songs such as "Sakura." "In" is the Japanese reading of 陰, the yin of yin and yang, and contrasts with yō (陽), the yang. 陽 suggests sunlight or brightness. Yō onkai (陽音階) refers to pentatonic scales without semitone steps. One common example is C–D–F–G–A (**Yo** in the demo), associated with Japanese folk music.
 
@@ -54,4 +54,4 @@ The remaining scales come from other traditions. The in scale (陰音階, in onk
 
 Ryukyu, the scale used in Okinawan folk music, is also pentatonic, but omits the 2nd and 6th notes (D and A when the root is C). Hijaz approximates the Arabic maqam Hijaz, with a wide interval between the 2nd and 3rd notes (D♭ to E when the root is C). In practice, the maqam's intervals differ slightly from these equal-tempered notes. Hungarian minor is a minor scale with a raised 4th and 7th, creating two wide intervals (E♭ to F♯ and A♭ to B when the root is C).
 
-Ryukyuは沖縄民謡で使われる音階で、同じく五音音階ですが、第2音と第6音（主音がCの場合はDとA）を含みません。Hijazはアラブ音楽のマカーム・ヒジャーズを近似した音階で、第2音と第3音の間（主音がCの場合はD♭からE）に広い音程があります。実際のマカームの音程は、ここに示した平均律の音とはわずかに異なります。Hungarian minorは、第4音と第7音を半音上げた短音階で、2つの広い音程（主音がCの場合はE♭からF♯、A♭からB）が生まれます。
+Ryukyuは沖縄民謡で使われる音階で、同じく五音音階ですが、第2音と第6音（主音がCの場合はDとA）を含みません。Hijazはアラブ音楽のマカーム・ヒジャーズを近似した音階で、第2音と第3音の間（主音がCの場合はD♭からE）に広い音程があります。実際のマカームの音程は、ここに示した平均律の音とはわずかに異なります。Hungarian minorは、第4音と第7音を半音上げたマイナー・スケールで、2つの広い音程（主音がCの場合はE♭からF♯、A♭からB）が生まれます。

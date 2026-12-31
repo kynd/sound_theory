@@ -46,11 +46,11 @@ const drawCurve = () => view.setCurve(roughnessCurve(BASE,
     Array.from({ length: POINTS + 1 }, (_, i) => ratioOf((i / POINTS) * SPAN)), timbre));
 
 const controls = document.getElementById('controls'), play = document.getElementById('play');
-// One note alone, or both; choosing one also starts the sound.
+// One note alone, or both.
 addChoice(controls, {
     options: [{ value: 'lower', label: 'Lower' }, { value: 'both', label: 'Both' }, { value: 'upper', label: 'Upper' }],
     value: heard,
-    onChange: v => { heard = v; tones.set(partials()); if (!tones.playing) play.click(); },
+    onChange: v => { heard = v; tones.set(partials()); },
 });
 if (objects) {
     addSelect(controls, {

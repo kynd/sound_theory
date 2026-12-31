@@ -6,15 +6,17 @@ async function preverb(a, b, secs) { // reverse, add reverb, reverse again: the 
   let lp = 0; for (let i = 0; i < d.length; i++) { lp += (Math.random() * 2 - 1 - lp) * 0.45; d[i] = lp * Math.exp(-5.5 * i / d.length); } c.buffer = ir; s.buffer = a.reversed(b); s.connect(c).connect(o.destination); const dry = o.createGain(); dry.gain.value = 0.35; s.connect(dry).connect(o.destination); s.start();
   return a.reversed(await o.startRendering());
 }
-let cur = null, t0 = 0;
+let cur = null, late = null, asked = 0;
 demo({
   sample: 'guitar',
-  controls: { mode: { label: 'Mode', options: { back: 'Backwards', turn: 'Turn back and forth', pre: 'Reversed echo', forward: 'Forwards' }, value: 'back' }, len: { label: 'Turn length', min: 0.06, max: 2, value: 0.45, log: true, unit: 's' }, tail: { label: 'Echo length', min: 0.5, max: 5, value: 2.4, unit: 's' } },
-  restart: ['mode', 'tail'],
+  controls: { mode: { label: 'Mode', options: { back: 'Backwards', turn: 'Turn back and forth', pre: 'Reversed echo', forward: 'Forwards' }, value: 'back' }, len: { label: 'Turn length', min: 0.06, max: 2, value: 0.45, log: true, unit: 's', when: (p) => p.mode === 'turn' }, tail: { label: 'Echo length', min: 0.5, max: 5, value: 2.4, unit: 's', when: (p) => p.mode === 'pre' } },
+  restart: ['mode'],
+  // Another echo is heard from the next repeat.
+  live(a, p, k) { if (k !== 'tail' || p.mode !== 'pre') return; const n = ++asked, secs = p.tail; preverb(a, a.sample, secs).then((b) => { if (n === asked) late = { b, extra: secs }; }); },
   start(a, p) {
-    const S = a.sample; let on = true;
+    late = null; asked++; const S = a.sample; let on = true;
     if (p.mode === 'turn') { let at = 0; a.clock((t, i) => { const L = Math.min(p.len, S.duration / 2), rev = i % 2 === 1; if (!rev && i) at += L * 0.5; if (at + L > S.duration) at = 0; a.play(S, { t, offset: at, dur: L + 0.02, reverse: rev, gain: 0.7, attack: 0.012, release: 0.02 }); a.mark(t, { at, L, rev }); return L; }); return; }
-    const run = (b, extra = 0) => { if (!on) return; cur = b; a.clock((t) => { a.play(b, { t, reverse: p.mode === 'back', gain: 0.75 }); a.mark(t, { at: 0, L: b.duration, rev: p.mode === 'back', extra }); return b.duration + 0.2; }); };
+    const run = (b, extra = 0) => { if (!on) return; cur = b; a.clock((t) => { if (late) { ({ b, extra } = late); cur = b; late = null; } a.play(b, { t, reverse: p.mode === 'back', gain: 0.75 }); a.mark(t, { at: 0, L: b.duration, rev: p.mode === 'back', extra }); return b.duration + 0.2; }); };
     if (p.mode === 'pre') preverb(a, S, p.tail).then((b) => run(b, p.tail)); else run(S);
     return () => { on = false; };
   },

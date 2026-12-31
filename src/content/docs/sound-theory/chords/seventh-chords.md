@@ -16,7 +16,7 @@ Cm7♭5（Cø7やCøとも書きます）は**ハーフ・ディミニッシュ*
 
 In the C major scale, the diatonic seventh chords are Cmaj7, Dm7, Em7, Fmaj7, G7, Am7, and Bm7♭5. In Roman numerals they are Imaj7, ii7, iii7, IVmaj7, V7, vi7, and viiø7, where ø marks a half-diminished chord, as ° marks a diminished one.
 
-Cの長音階に含まれるダイアトニックな7の和音は、Cmaj7、Dm7、Em7、Fmaj7、G7、Am7、Bm7♭5です。ローマ数字ではImaj7、ii7、iii7、IVmaj7、V7、vi7、viiø7と書きます。°がディミニッシュの和音を表すように、øはハーフ・ディミニッシュの和音を表します。
+Cメジャー・スケールに含まれるダイアトニックな7の和音は、Cmaj7、Dm7、Em7、Fmaj7、G7、Am7、Bm7♭5です。ローマ数字ではImaj7、ii7、iii7、IVmaj7、V7、vi7、viiø7と書きます。°がディミニッシュの和音を表すように、øはハーフ・ディミニッシュの和音を表します。
 
 A sixth chord adds a 6th rather than a 7th: C6 (C, E, G, A) and Cm6 (C, E♭, G, A). Like a major seventh chord, C6 adds color without changing the chord's function. Cm6, a minor triad with a major 6th, is a common tonic in minor keys (see [Chords in Minor Keys](/minor-key-chords)). Adding a 9th gives C6/9 (C, E, G, A, D), an open-sounding tonic heard in jazz and bossa nova.
 

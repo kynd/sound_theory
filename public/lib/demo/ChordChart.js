@@ -20,7 +20,7 @@ const FONT = "13px 'Google Sans Code', ui-monospace, monospace";
  * the symbol in the first. Pressing a chord plays it through `onPress(i)` /
  * `onRelease(i)`. With `plain` it shows the chord names alone, with no wells and
  * all on one line, with extra space after every four bars, the sounding one on a small
- * patch of the same color; where the names don't fit (a phone), four bars at a time, turning the page as
+ * patch of the same color (a chord without a name counts as the named one before it, struck again); where the names don't fit (a phone), four bars at a time, turning the page as
  * it plays.
  *
  * Same interface as ProgressionView (`update`, `setChord`, `setNote`, `setHit`), so a demo can
@@ -126,8 +126,11 @@ export class ChordChart {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         let at = 0;
+        // In a plain chart, an unnamed chord belongs to the last named one.
+        let current = this.chord;
+        while (this.plain && current > 0 && !chords[current].symbol) current--;
         chords.forEach((chord, i) => {
-            const sounding = i === this.chord;
+            const sounding = i === current;
             // One piece per bar the chord covers.
             for (let start = at, first = true; start < at + chord.beats - 1e-6; first = false) {
                 const bar = Math.floor(start / BEATS_PER_BAR + 1e-6);
@@ -145,8 +148,12 @@ export class ChordChart {
                     ctx.fill();
                 }
                 if (first) {
-                    const cx = (x1 + x2) / 2;
-                    if (this.plain && sounding) {
+                    let cx = (x1 + x2) / 2;
+                    if (this.plain && chords[i + 1] && !chords[i + 1].symbol) {
+                        // The name sits over the whole bar, whatever rhythm it is struck in.
+                        cx = (x1 + xOf(bar * BEATS_PER_BAR) + barWidth) / 2;
+                    }
+                    if (this.plain && sounding && chord.symbol) {
                         const wide = ctx.measureText(chord.symbol).width + 12;
                         ctx.fillStyle = COLORS.secondary;
                         ctx.beginPath();

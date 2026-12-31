@@ -24,12 +24,10 @@ const sequencer = new StepSequencer(drums, { voices: { notes }, onStep: i => vie
 
 function usePattern() {
     const pattern = polymeterPattern(parts[0].steps, parts[1].steps, { sounds: parts.map(p => p.sound) });
-    const wasPlaying = sequencer.playing;
-    sequencer.stop();
+    // While playing, a loop whose length stays the same goes on from its own place.
     sequencer.pattern = pattern;
     sequencer.tempo = pattern.tempo;
     view.update(pattern);
-    if (wasPlaying) sequencer.start();
 }
 
 const controls = document.getElementById('controls');

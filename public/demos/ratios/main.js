@@ -38,10 +38,11 @@ const select = addSelect(controls, {
     },
 });
 const slider = addRange(controls, {
-    label: 'Upper', min: 1, max: 2, step: 0.001, value: ratio, scale: 'log',
+    label: 'Upper', min: 1, max: 2, step: 0.01, value: ratio, format: v => `×${v.toFixed(2)}`,
     onChange: v => {
-        // A slider value that rounds to a whole-number ratio plays it exactly.
-        const exact = SIMPLE_RATIOS.find(([p, q]) => Math.abs(p / q - v) < 0.0005);
+        // The value shown for a whole-number ratio (×1.33 for 4:3) plays it exactly.
+        const hundredths = x => Math.round(x * 100);
+        const exact = SIMPLE_RATIOS.find(([p, q]) => hundredths(p / q) === hundredths(v));
         select.value = exact ? key(exact) : OTHER;
         apply(exact ? exact[0] / exact[1] : v);
     },

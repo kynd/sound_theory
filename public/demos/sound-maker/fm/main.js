@@ -5,7 +5,7 @@ demo({
   controls: {
     mode: { label: 'Playing', options: { drone: 'Drone', notes: 'Notes' }, value: 'notes' },
     f: { label: 'Carrier', min: 40, max: 1200, value: 220, log: true, unit: 'Hz' }, ratio: { label: 'Modulator ratio', min: 0.1, max: 8, value: 1.41, step: 0.01 },
-    index: { label: 'Modulation index', min: 0, max: 14, value: 3.2 }, dec: { label: 'Note decay', min: 0.08, max: 5, value: 1.6, log: true, unit: 's' },
+    index: { label: 'Modulation index', min: 0, max: 14, value: 3.2 }, dec: { label: 'Note decay', min: 0.08, max: 5, value: 1.6, log: true, unit: 's', when: (p) => p.mode === 'notes' },
   },
   restart: ['mode'],
   start(a, p) {

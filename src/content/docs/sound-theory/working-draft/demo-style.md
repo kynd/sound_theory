@@ -69,10 +69,10 @@ Each theme belongs to a group of topics, so the color tells you where you are on
 
 | Theme テーマ | Pages ページ |
 | --- | --- |
-| Sound: green, periwinkle<br>緑、青紫 | Sound and Timbre, Synthesizers and Instruments, Manipulating Sound |
+| Sound: green, periwinkle<br>緑、青紫 | Sound and Timbre, Synthesizers and Instruments, Transforming Sound |
 | Harmony: orange, yellow<br>オレンジ、黄 | Pitch and Scales, Chords, Harmony and Progressions, Modern Harmony and Lines |
 | Rhythm: pink, turquoise<br>ピンク、青緑 | Rhythm and Time |
-| Playing: sky blue, coral<br>水色、珊瑚色 | Making Melodies, Improvising over Chord Changes, Miscellany |
+| Playing: sky blue, coral<br>水色、珊瑚色 | Melody and Phrasing, Advanced Ideas for Improvising, Miscellany |
 
 Black text has a contrast of at least 6 to 1 on every color here, above the 4.5 to 1 that accessibility guidelines ask for.
 

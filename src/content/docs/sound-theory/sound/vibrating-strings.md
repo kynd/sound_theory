@@ -25,9 +25,9 @@ $$
 u_i^{\text{next}} = 2u_i - u_i^{\text{prev}} + \lambda^2 \left( u_{i+1} - 2u_i + u_{i-1} \right)
 $$
 
-Pull the string in the demo and let go. The sound and the picture come from the same calculation, which also includes a small loss that makes the note fade. **Slowed** sets how many times slower the picture runs. The blue bars show how strong each of the first 16 harmonics is, with the fundamental on the left.
+Pull the string in the demo and let go. The sound comes from this calculation, which also includes a small loss that makes the note fade. The picture shows the same motion slowed down, and fades together with the sound. **Slowed** sets how many times slower it moves. The colored area shows how far the string swings, and the blue bars show how strong each of the first 16 harmonics is, with the fundamental on the left.
 
-デモの弦を引っ張って、放してみましょう。音と映像は同じ計算から生まれています。計算には、音が次第に消えていくように、わずかな損失も加えてあります。**Slowed**は、映像を実際の何分の1の速さで見せるかを決めます。青い棒は、左端の基音から数えて最初の16個の倍音の強さを示しています。
+デモの弦を引っ張って、放してみましょう。音はこの計算から生まれています。計算には、音が次第に消えていくように、わずかな損失も加えてあります。映像は同じ動きをスローモーションで見せ、音と一緒に消えていきます。**Slowed**は、実際の何分の1の速さで見せるかを決めます。色のついた部分は弦が振れる範囲を、青い棒は、左端の基音から数えて最初の16個の倍音の強さを示しています。
 
 <div class="demo-wrap"><iframe src="/writing/demos/string-pluck/index.html" title="Plucked string" allow="autoplay" loading="lazy" style="height: 368px"></iframe></div>
 
@@ -37,4 +37,4 @@ The string does not swing back and forth in a curve, as in many drawings. The co
 
 This way of making sound is called physical modeling: instead of describing a sound, it describes the thing that makes it. [Plucked String](/karplus-strong) imitates a string with far less calculation, using only a short loop of noise.
 
-音をこのようにつくることを、物理モデリングと呼びます。音を記述する代わりに、音を出すものを記述するのです。[撥弦](/karplus-strong)では、短いノイズのループだけを使い、はるかに少ない計算で弦をまねます。
+音をこのようにつくることを、物理モデリングと呼びます。音を記述する代わりに、音を出すものを記述するのです。[弦をはじく](/karplus-strong)では、短いノイズのループだけを使い、はるかに少ない計算で弦をまねます。

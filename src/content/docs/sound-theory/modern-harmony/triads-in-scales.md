@@ -11,7 +11,7 @@ Every seven-note scale contains several triads, built from its own notes. Findin
 
 To find them, take each note of the scale as a root and check whether a major third and a perfect fifth above it (a major triad), or a minor third and a perfect fifth (a minor triad), are also in the scale. In the C major scale this gives the diatonic triads (see [Diatonic Chords](/diatonic-chords)). In other scales it gives more surprising results.
 
-見つけるには、音階のそれぞれの音をルートとして、その長3度上と完全5度上（メジャー・トライアド）、あるいは短3度上と完全5度上（マイナー・トライアド）の音も音階の中にあるかを確かめます。Cの長音階では、これでダイアトニック・コードが得られます（[ダイアトニック・コード](/diatonic-chords)を参照）。ほかの音階では、もっと意外な結果になります。
+見つけるには、音階のそれぞれの音をルートとして、その長3度上と完全5度上（メジャー・トライアド）、あるいは短3度上と完全5度上（マイナー・トライアド）の音も音階の中にあるかを確かめます。Cメジャー・スケールでは、これでダイアトニック・コードが得られます（[ダイアトニック・コード](/diatonic-chords)を参照）。ほかの音階では、もっと意外な結果になります。
 
 | Scale 音階 | Chord 和音 | Major triads メジャー・トライアド | Minor triads マイナー・トライアド |
 |---|---|---|---|

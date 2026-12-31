@@ -36,6 +36,7 @@ function usePattern(id) {
     sequencer.tempo = pattern.tempo;
     setRange(tempo, pattern.tempo);
     grid.update(pattern);
+    if (sequencer.playing) sequencer.start();
 }
 
 usePattern(PATTERNS[0].id);

@@ -18,12 +18,8 @@ const sequencer = new StepSequencer(drums, { onStep: i => view.setStep(i) });
 
 function usePattern() {
     const pattern = polyrhythmPattern(high, low);
-    const wasPlaying = sequencer.playing;
-    sequencer.stop();
-    sequencer.pattern = pattern;
-    sequencer.tempo = pattern.tempo;
+    sequencer.fit(pattern);
     view.update(pattern, sequencer.stepDuration);
-    if (wasPlaying) sequencer.start();
 }
 
 const controls = document.getElementById('controls');

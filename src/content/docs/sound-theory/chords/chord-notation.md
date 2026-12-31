@@ -40,7 +40,7 @@ The bass is an ordinary note on the bass staff, with its figures directly below 
 
 The intervals follow the key, because you count scale steps rather than half steps. The same 7 therefore makes a different kind of seventh chord depending on the bass note. In C major:
 
-数えるのは半音ではなく音階の段階なので、音程は調に従います。そのため、同じ7でも、ベース音によってできる7の和音の種類が変わります。Cの長音階では次のようになります。
+数えるのは半音ではなく音階の段階なので、音程は調に従います。そのため、同じ7でも、ベース音によってできる7の和音の種類が変わります。Cメジャー・スケールでは次のようになります。
 
 | Bass and figure ベースと数字 | Notes 音 | Chord symbol コード・シンボル |
 |---|---|---|
@@ -51,7 +51,7 @@ The intervals follow the key, because you count scale steps rather than half ste
 
 A note outside the key needs an accidental next to its figure. In C major, a ♭7 over C asks for B♭ and makes C7.
 
-調の外の音には、数字の横に臨時記号をつけます。Cの長音階で、Cの上に♭7とあれば、B♭を加えてC7になります。
+調の外の音には、数字の横に臨時記号をつけます。Cメジャー・スケールで、Cの上に♭7とあれば、B♭を加えてC7になります。
 
 The examples in the demo start with a written bass line alone, followed by three ways to fill it in. The bass notes and figures, shown at the bottom, never change. The last example is a different line in A minor, with a 7–6 and a raised 3rd.
 

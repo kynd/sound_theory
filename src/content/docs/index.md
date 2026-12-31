@@ -1,4 +1,4 @@
 ---
 title: "kynd.info/writing/"
 ---
-[Sound Theory 音の理論](/sound-theory)
+[Study of Sound 音の研究](/study-of-sound)

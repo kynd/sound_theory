@@ -2,9 +2,9 @@
 title: "Building Waveforms 波形を組み立てる"
 slug: building-waveforms
 ---
-On [Sound Waves](/sound-waves), adding harmonics to a sine wave changed its shape and its timbre. With the right amplitudes, the sum can take almost any shape, including ones with sharp corners and sudden jumps that look nothing like a sine wave. This page builds three classic waveforms from sine waves, the square, the sawtooth, and the triangle. They are the basic oscillator shapes of synthesizers (see [Synthesizers and Effects](/synthesis)), and each is a simple rule for which harmonics to use and how strong to make them.
+On [Sound Waves](/sound-waves), adding harmonics to a sine wave changed its shape and its timbre. With the right amplitudes, the sum can take almost any shape, including ones with sharp corners and sudden jumps that look nothing like a sine wave. This page builds three classic waveforms from sine waves, the square, the sawtooth, and the triangle. They are the basic oscillator shapes of synthesizers (see [How a Synthesizer Works](/synthesis)), and each is a simple rule for which harmonics to use and how strong to make them.
 
-[音の波](/sound-waves)では、サイン波に倍音を加えると、その形と音色が変わりました。振幅をうまく選べば、和はほとんどどんな形にもなります。鋭い角や急な段差を持つ、サイン波とは似ても似つかない形も含めてです。このページでは、3つの代表的な波形、矩形波、のこぎり波、三角波をサイン波から組み立てます。これらはシンセサイザーの基本的なオシレーターの形で（[シンセサイザーとエフェクト](/synthesis)を参照）、それぞれが、どの倍音をどれくらいの強さで使うかという単純な規則になっています。
+[音の波](/sound-waves)では、サイン波に倍音を加えると、その形と音色が変わりました。振幅をうまく選べば、和はほとんどどんな形にもなります。鋭い角や急な段差を持つ、サイン波とは似ても似つかない形も含めてです。このページでは、3つの代表的な波形、矩形波、のこぎり波、三角波をサイン波から組み立てます。これらはシンセサイザーの基本的なオシレーターの形で（[シンセサイザーの仕組み](/synthesis)を参照）、それぞれが、どの倍音をどれくらいの強さで使うかという単純な規則になっています。
 
 # Fourier Series
 # フーリエ級数

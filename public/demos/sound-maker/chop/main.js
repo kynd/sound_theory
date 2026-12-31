@@ -11,7 +11,7 @@ function analyse(b, p) { // equal slices, or slices at sudden rises of energy
 const seg = (b, i) => [cuts[i], (cuts[i + 1] ?? b.duration) - cuts[i]];
 const fire = (a, p, i, t, dur) => { const [at, L] = seg(a.sample, i), back = Math.random() < p.rev, r = Math.random() < p.oct ? [0.5, 2, 1.5][Math.floor(Math.random() * 3)] : 1, d = Math.min(L / r, dur * p.gate); a.play(a.sample, { t, offset: at, dur: d, rate: r, reverse: back, gain: 0.75, attack: 0.002, release: 0.008 }); a.mark(t, { i, back, d, r }); };
 demo({
-  sample: 'drums', restartOnSample: false,
+  sample: 'djembe', restartOnSample: false,
   controls: {
     cut: { label: 'Cut at', options: { even: 'Equal steps', onset: 'Attacks' }, value: 'even' }, n: { label: 'Slices', min: 2, max: 64, value: 16, step: 1, log: true }, step: { label: 'Step', min: 0.04, max: 0.8, value: 0.15, log: true, unit: 's' },
     shuffle: { label: 'Out of order', min: 0, max: 1, value: 0.35 }, stut: { label: 'Repeat a slice', min: 0, max: 1, value: 0.25 }, rev: { label: 'Reversed', min: 0, max: 1, value: 0.15 }, oct: { label: 'Changed speed', min: 0, max: 1, value: 0.08 }, gate: { label: 'Slice gate', min: 0.05, max: 1, value: 0.95 },

@@ -31,11 +31,14 @@ export class Keyboard {
      *                  home row plays them from the lowest: A = C, S = D, ….
      * @param {boolean} [opts.computerKeys]  false when another input on the page (such
      *                  as ScalePads) has the computer keyboard.
+     * @param {boolean} [opts.octaveNames]  false when the keys are steps of another scale, so
+     *                  their usual names do not hold.
      */
-    constructor(container, { low = 60, octaves = 2, whiteOnly = false, computerKeys = true, onNoteOn = () => {}, onNoteOff = () => {} } = {}) {
+    constructor(container, { low = 60, octaves = 2, whiteOnly = false, computerKeys = true, octaveNames = true, onNoteOn = () => {}, onNoteOff = () => {} } = {}) {
         this.el = container;
         this.low = low;
         this.octaves = octaves;
+        this.octaveNames = octaveNames;
         // The pitch classes shown as a row of equal keys (the white keys, or the notes of
         // a key), with their names, or null for a full keyboard.
         this.only = whiteOnly ? WHITE_PCS : null;
@@ -121,6 +124,7 @@ export class Keyboard {
         this.el.replaceChildren();
         this._keys = new Map();
         this.el.classList.toggle('pads', !!this.pads);
+        this.el.classList.toggle('many', this.pads?.length > 10);
         this.el.classList.toggle('named', !this.pads && !!this.only);
         if (this.pads) {
             for (const { label, midi } of this.pads) {
@@ -159,7 +163,7 @@ export class Keyboard {
             }
             // Octave names on the Cs, which are white keys, so the text stays black.
             // In a row of a scale's notes (the white keys or a key), every key gets its name.
-            if (pc === 0) key.textContent = midiToNote(m);
+            if (pc === 0) key.textContent = this.octaveNames ? midiToNote(m) : '';
             else if (this.only) key.textContent = this.names?.[pc] ?? midiToNote(m).replace(/\d+$/, '');
             if (this.rootPc !== null && pc === this.rootPc) key.classList.add('root');
             if (this._counts.get(m)) key.classList.add('active');

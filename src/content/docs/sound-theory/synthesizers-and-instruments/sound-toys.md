@@ -17,9 +17,9 @@ Some inventors went further, making pictures themselves produce sound. [Evgeny M
 # Drag to Play
 # ドラッグで演奏する
 
-Drag across the canvas. Move left or right to change the pitch, and move from bottom to top to adjust the low-pass filter's cutoff, shifting the sound from dark to bright (see [Synthesizers and Effects](/synthesis)). **Pitch** determines which notes the pitch snaps to. With **Free**, the pitch glides continuously, like a theremin.
+Drag across the canvas. Move left or right to change the pitch, and move from bottom to top to adjust the low-pass filter's cutoff, shifting the sound from dark to bright (see [How a Synthesizer Works](/synthesis)). **Pitch** determines which notes the pitch snaps to. With **Free**, the pitch glides continuously, like a theremin.
 
-キャンバス上をドラッグしてみましょう。左右に動かすと音高が変わり、下から上へ動かすとローパス・フィルターのカットオフが変わり、音が暗い音から明るい音へと変化します（[シンセサイザーとエフェクト](/synthesis)を参照）。**Pitch**では、音高をどの音に合わせるかを選べます。**Free**にすると、テルミンのように音高が連続的に変化します。
+キャンバス上をドラッグしてみましょう。左右に動かすと音高が変わり、下から上へ動かすとローパス・フィルターのカットオフが変わり、音が暗い音から明るい音へと変化します（[シンセサイザーの仕組み](/synthesis)を参照）。**Pitch**では、音高をどの音に合わせるかを選べます。**Free**にすると、テルミンのように音高が連続的に変化します。
 
 <div class="demo-wrap"><iframe src="/writing/demos/xy-pad/index.html" title="Drag to play" allow="autoplay" loading="lazy" style="height: 368px"></iframe></div>
 

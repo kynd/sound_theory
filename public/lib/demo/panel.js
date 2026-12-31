@@ -25,6 +25,21 @@ export function onOtherPlay(callback) {
 onOtherPlay(restAudio);
 
 /**
+ * For a sound that dies away by itself: moving one of `sliders` while it rings plays it again,
+ * with the new setting, when the slider is let go. `sync` is what wirePlayButton returned.
+ */
+export function replayOnRelease(player, sync, ...sliders) {
+    for (const slider of sliders) {
+        let ringing = false;
+        slider.addEventListener('input', () => { ringing ||= player.playing; });
+        slider.addEventListener('change', () => {
+            if (ringing) { player.start(); sync(); }
+            ringing = false;
+        });
+    }
+}
+
+/**
  * Wires a button that starts and stops a continuous source (anything with `start()`,
  * `stop()`, and `playing`): a big circle (`.dp-play`) with a sign for Play or, lit, for Stop,
  * and its name for a screen reader. `startAudio` is called first, since the click is the
@@ -46,6 +61,6 @@ export function wirePlayButton(button, source, startAudio) {
         sync();
     });
     sync();
-    // Returned so a source that stops by itself (a Sequence) can update the label.
+    // Returned so a source that stops by itself (a sound that dies away) can update the label.
     return sync;
 }

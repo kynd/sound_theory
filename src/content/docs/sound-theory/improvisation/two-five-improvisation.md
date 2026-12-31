@@ -29,7 +29,7 @@ The demo pairs a scale with each chord, the way improvisation is often taught. *
 
 The major examples repeat ii–V–I–VI7, and only what happens over V changes. The other scales stay the same: D Dorian over Dm7, C Ionian (the major scale) over Cmaj7, and A Phrygian dominant, from D harmonic minor, over A7. The A7 is the [secondary dominant](/secondary-dominants) of the ii and leads back to it.
 
-長調の例はii–V–I–VI7を繰り返し、変わるのはVの上だけです。ほかの音階はいつも同じで、Dm7の上ではDドリアン、Cmaj7の上ではCイオニアン（長音階）、A7の上ではDのハーモニック・マイナー（和声的短音階）から来るAフリジアン・ドミナントを使います。A7はiiの[セカンダリー・ドミナント](/secondary-dominants)で、iiへ戻る流れを作ります。
+長調の例はii–V–I–VI7を繰り返し、変わるのはVの上だけです。ほかの音階はいつも同じで、Dm7の上ではDドリアン、Cmaj7の上ではCイオニアン（メジャー・スケール）、A7の上ではDのハーモニック・マイナー（和声的短音階）から来るAフリジアン・ドミナントを使います。A7はiiの[セカンダリー・ドミナント](/secondary-dominants)で、iiへ戻る流れを作ります。
 
 **Mixolydian.** The plainest choice: G Mixolydian over G7 stays inside the key. Listen for F, the 7th of G7, falling to E on Cmaj7.
 

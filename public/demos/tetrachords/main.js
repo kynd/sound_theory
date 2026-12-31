@@ -22,8 +22,8 @@ const view = new ScaleView(document.getElementById('canvas'), {
     onNoteOff: midi => instrument.noteOff(midi),
 });
 const sequence = new Sequence(instrument, {
+    rest: 4,
     onStep: (i, midi) => view.setSounding(midi, i < 0 ? null : i),
-    onEnd: () => syncPlay?.(),
 });
 
 let lower = 'major', upper = 'major';
@@ -35,14 +35,11 @@ const showName = addReadout(controls, { label: 'Scale' });
 unwrap(controls);
 
 function useScale() {
-    sequence.stop();
     const scale = joinTetrachords(lower, upper);
     sequence.notes = scaleRun(scale).map(n => n.midi);
     view.update(scale);
     showName(scale.label);
-    syncPlay?.();
 }
 
-let syncPlay = null;
 useScale();
-syncPlay = wirePlayButton(document.getElementById('play'), sequence, startAudio);
+wirePlayButton(document.getElementById('play'), sequence, startAudio);

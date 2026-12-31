@@ -15,9 +15,10 @@ const calm = (color, w) => (w > 6 ? { [BLUE]: COLORS.primary, [RED]: COLORS.seco
 const ROOT = new URL('../', import.meta.url).href;
 const VOLUME = 0.7;
 
+// Recordings from Wikimedia Commons, cut to short clips. The Credits page (/sound-credits) lists where each comes from.
 export const SAMPLES = {
-  guitar: 'Guitar phrase', piano: 'Piano chord', voice: 'Synthetic voice', epiano: 'Electric piano loop', strings: 'String ensemble',
-  bowed: 'Bowed metal', gong: 'Tam-tam', glass: 'Glass', breath: 'Breath in a tube', drops: 'Water drops', gravel: 'Gravel', vinyl: 'Vinyl noise', drums: 'Drum loop',
+  guitar: 'Bossa nova guitar', eguitar: 'Guitar chord', piano: 'Piano chord', strings: 'String quartet', choir: 'Choir', voice: 'Voice', nightingale: 'Nightingale',
+  djembe: 'Djembe', gong: 'Gong', glass: 'Glass', bowed: 'Piano strings', bottle: 'Blown bottle', drops: 'Water drops', gravel: 'Gravel', vinyl: 'Vinyl noise',
 };
 
 // The piano chord is struck on the recorded grand piano of the site's other demos (Salamander, see
@@ -143,16 +144,22 @@ export function demo(spec) {
     ctl[k] = { el: select, set: (x) => { select.value = x; }, options: options.map(([value]) => value) };
   }
   if (spec.sample) recording();
+  // Switches come after the sliders, those with `first` before them.
+  const switches = (first) => { for (const [k, c] of entries) if ('toggle' in c && !!c.first === first) ctl[k] = { ...addCheckbox(mount, { label: c.label, checked: c.value, onChange: (x) => set(k, x) }), toggle: true }; };
+  switches(true);
   for (const [k, c] of entries) {
     if (c.options || c.button || 'toggle' in c) continue;
     c.step ??= (c.max - c.min) / 200;
     const fine = Math.min(1, 10 ** Math.floor(Math.log10(c.min || 1)));
     const input = addRange(mount, { label: c.label, min: c.min, max: c.max, value: c.value, scale: c.log ? 'log' : 'linear', step: c.log ? fine : c.step >= 1 ? c.step : 0.01, format: (x) => shown(c, x), onChange: (x) => set(k, x) });
-    ctl[k] = { set: (x) => setRange(input, x), min: c.min, max: c.max };
+    ctl[k] = { set: (x) => setRange(input, x), min: c.min, max: c.max, node: input.closest('.dp-slider') };
   }
-  for (const [k, c] of entries) if ('toggle' in c) ctl[k] = { ...addCheckbox(mount, { label: c.label, checked: c.value, onChange: (x) => set(k, x) }), toggle: true };
+  switches(false);
   const presses = entries.filter(([, c]) => c.button);
-  if (presses.length) { const r = row(); for (const [k, c] of presses) { const press = async () => { if (!playing) await start(); if (playing) spec.press?.(k, a, p); draw(); }; addButtons(r, { label: c.label, onClick: press }); ctl[k] = { set() {}, press }; } }
+  if (presses.length) { const r = row(); for (const [k, c] of presses) { const press = async () => { if (!playing && !c.setting) await start(); if (playing || c.setting) spec.press?.(k, a, p); draw(); }; addButtons(r, { label: c.label, onClick: press }); ctl[k] = { set() {}, press }; } }
+  // A slider with `when` shows only while the other controls make it matter.
+  const relevant = () => { for (const [k, c] of entries) if (c.when) ctl[k].node.hidden = !c.when(p); };
+  relevant();
   if (!menus.children.length) menus.remove();
   unwrap(mount);
 
@@ -195,7 +202,7 @@ export function demo(spec) {
   }
 
   async function set(k, x) {
-    p[k] = x; ctl[k]?.set(x);
+    p[k] = x; ctl[k]?.set(x); relevant();
     if (k === 'sample' && a) { try { a.sample = await getSample(x); } catch (e) { say('This sound could not be loaded.'); throw e; } }
     if (playing) { if ((spec.restart ?? []).includes(k) || (k === 'sample' && spec.restartOnSample !== false)) { a.end(); stopFn?.(); launch(); } else spec.live?.(a, p, k); }
     draw();

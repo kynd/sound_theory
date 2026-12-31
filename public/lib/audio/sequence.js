@@ -1,11 +1,11 @@
 import { audioNow } from './AudioEngine.js';
 
 /**
- * Plays a list of notes one after another on an instrument, at a fixed pace, once or
- * in a loop (a repeated bass note is a one-note loop). An item may also be an array of
- * MIDI numbers, a chord, whose notes start and stop together. Same start/stop/playing
- * contract as a continuous source, so it works with wirePlayButton; played once, it
- * also stops by itself at the end.
+ * Plays a list of notes one after another on an instrument, at a fixed pace, over and over
+ * until stopped (a repeated bass note is a list of one), with `rest` steps of silence before
+ * each repeat. An item may also be an array of MIDI numbers, a chord, whose notes start and
+ * stop together. `notes` can be replaced while it plays: it goes on from the same place. Same
+ * start/stop/playing contract as a continuous source, so it works with wirePlayButton.
  *
  * Timing uses browser timers rather than Tone's Transport: steps are a few hundred
  * milliseconds apart, so timer jitter of a few milliseconds is not heard, and every
@@ -17,50 +17,47 @@ export class Sequence {
      * @param {object}   [opts]
      * @param {number}   [opts.step]     seconds from one note to the next.
      * @param {number}   [opts.gate]     share of the step a note is held, 0–1.
+     * @param {number}   [opts.rest]     steps of silence before it repeats.
      * @param {Function} [opts.onStep]   called with (index, midi) as each note starts,
-     *                                   and with (-1, null) when the sequence ends.
-     * @param {Function} [opts.onEnd]    called when the sequence ends or is stopped.
-     * @param {boolean}  [opts.loop]     start over at the end until stopped.
+     *                                   and with (-1, null) when it rests or stops.
      * @param {number}   [opts.velocity] 0–1, for every note.
      */
-    constructor(instrument, { step = 0.35, gate = 0.9, onStep = () => {}, onEnd = () => {}, loop = false, velocity = 0.8 } = {}) {
-        this.instrument = instrument;
-        this.notes = [];
-        this.step = step;
-        this.gate = gate;
-        this.loop = loop;
-        this.velocity = velocity;
-        this.onStep = onStep;
-        this.onEnd = onEnd;
-        this._timers = [];
+    constructor(instrument, { step = 0.35, gate = 0.9, rest = 0, onStep = () => {}, velocity = 0.8 } = {}) {
+        Object.assign(this, { instrument, notes: [], step, gate, rest, onStep, velocity });
+        this._timer = this._gate = null;
         this._sounding = null;
     }
 
-    get playing() { return this._timers.length > 0; }
+    get playing() { return this._timer !== null; }
 
-    /** Plays `this.notes` (MIDI numbers, or arrays of them for chords) from the start. */
-    start() {
-        this._timers.forEach(clearTimeout);
-        this._timers = [];
-        this._release();
-        const ms = this.step * 1000;
-        this.notes.forEach((midi, i) => {
-            this._timers.push(setTimeout(() => {
-                this._release();
-                for (const m of [].concat(midi)) this.instrument.noteOn(m, this.velocity);
-                this._sounding = midi;
-                this.onStep(i, midi);
-            }, i * ms));
-            this._timers.push(setTimeout(() => this._release(), (i + this.gate) * ms));
-        });
-        this._timers.push(setTimeout(() => {
-            if (this.loop) this.start(); else this._finish();
-        }, this.notes.length * ms));
+    /** Plays `notes` (MIDI numbers, or arrays of them for chords) from the start, or from note `from`. */
+    start(from = 0) {
+        this._clear();
+        this._at = performance.now();
+        this._play(from);
     }
 
     stop() {
-        if (!this._timers.length) return;
-        this._finish();
+        if (!this.playing) return;
+        this._clear();
+        this.onStep(-1, null);
+    }
+
+    _play(i) {
+        this._release();
+        const ms = this.step * 1000;
+        // Past the end, by its length now: the notes may have changed.
+        const resting = i >= this.notes.length;
+        if (resting && this.rest <= 0) i = 0;
+        if (resting && this.rest > 0) this.onStep(-1, null);
+        else {
+            this._sounding = this.notes[i];
+            for (const m of [].concat(this._sounding)) this.instrument.noteOn(m, this.velocity);
+            this.onStep(i, this._sounding);
+            this._gate = setTimeout(() => this._release(), this._at + this.gate * ms - performance.now());
+        }
+        this._at += resting && this.rest > 0 ? this.rest * ms : ms;
+        this._timer = setTimeout(() => this._play(resting && this.rest > 0 ? 0 : i + 1), this._at - performance.now());
     }
 
     _release() {
@@ -69,12 +66,11 @@ export class Sequence {
         this._sounding = null;
     }
 
-    _finish() {
-        this._timers.forEach(clearTimeout);
-        this._timers = [];
+    _clear() {
+        clearTimeout(this._timer);
+        clearTimeout(this._gate);
+        this._timer = this._gate = null;
         this._release();
-        this.onStep(-1, null);
-        this.onEnd();
     }
 }
 
@@ -85,7 +81,8 @@ const TICK_MS = 25;
  * Plays notes that overlap freely (`[{ at, beats, midi, velocity?, wrapped? }]`, in beats) in a
  * loop of `beats`, on one instrument, or each on its own (`instrument` on a note). `notes`, `beats`, and `tempo` can change while it plays:
  * the loop goes on from where it is. A `wrapped` note, the end of a line that began before the
- * loop's end, is left out of the first pass, which it would open in the middle of a phrase. Two
+ * loop's end, is left out of the first pass, which it would open in the middle of a phrase. A note
+ * may come a little before the loop's start (`at` below 0). Two
  * lines that meet on the same key strike it again, and it sounds until the later one lets go.
  * Same start/stop/playing contract as a continuous source, so it works with wirePlayButton.
  */
@@ -117,8 +114,9 @@ export class NoteLoop {
 
     start() {
         this.stop();
-        this._origin = audioNow() + 0.05;
-        this._until = 0;            // the beat up to which notes have been scheduled
+        const early = this._early();
+        this._origin = audioNow() + 0.05 - early * 60 / this._tempo;
+        this._until = early;        // the beat up to which notes have been scheduled
         this._timer = setInterval(() => this._schedule(), TICK_MS);
         this._schedule();
     }
@@ -128,15 +126,19 @@ export class NoteLoop {
         clearInterval(this._timer);
         this._timer = null;
         const now = audioNow();
-        for (const [instrument, keys] of this._held) for (const midi of keys.keys()) instrument.noteOff(midi, now);
+        for (const [instrument, keys] of this._held) for (const midi of keys.keys()) instrument.cut(midi, now);
         this._held.clear();
     }
 
+    /** How far before the loop's start its first note is, in beats (0 or less). */
+    _early() { return this.notes.reduce((first, { at }) => Math.min(first, at), 0); }
+
     _schedule() {
+        const early = this._early();
         const second = this._tempo / 60, to = this._beat() + AHEAD * second;
         const timeOf = beat => this._origin + beat / second;
         const due = [];
-        for (let pass = Math.floor(this._until / this.beats); pass * this.beats < to; pass++) {
+        for (let pass = Math.max(0, Math.floor(this._until / this.beats)); pass * this.beats + early < to; pass++) {
             for (const note of this.notes) {
                 const beat = pass * this.beats + note.at;
                 if (beat >= this._until && beat < to && !(note.wrapped && pass === 0)) due.push({ note, beat });

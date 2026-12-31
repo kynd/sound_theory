@@ -1,5 +1,5 @@
 [
-  {"slug": "sound-theory",
+  {"slug": "study-of-sound",
    "en": ["I'm writing about sound and music theory, with things to play", "Notes on sound, one page at a time", "Not a textbook"],
    "ja": ["音と音楽理論について書いています。鳴らせるデモつき", "音について、少しずつ", "教科書ではありません"]},
   {"slug": "sound-and-timbre",
@@ -11,7 +11,7 @@
   {"slug": "synthesizers-and-instruments",
    "en": ["Making sounds from nothing", "How do synthesizers work?", "Building strings, bells, and voices"],
    "ja": ["何もないところから音を作る", "シンセのしくみ", "弦や鐘や声を作ってみる"]},
-  {"slug": "manipulating-sound",
+  {"slug": "transforming-sound",
    "en": ["Things to do with a recording", "Slow it down, reverse it, chop it up", "Turning one sound into another"],
    "ja": ["録音した音で遊ぶ", "遅くする、逆にする、切り刻む", "ある音を別の音に変える"]},
   {"slug": "rhythm-and-time",
@@ -23,16 +23,16 @@
   {"slug": "harmony-and-progressions",
    "en": ["Why do chords move the way they do?", "What comes after this chord?", "Chord progressions, familiar and not"],
    "ja": ["和音はなぜそう動くのか", "この和音の次は何？", "コード進行いろいろ"]},
-  {"slug": "making-melodies",
+  {"slug": "melody-and-phrasing",
    "en": ["How do you come up with a melody?", "Improvising, writing, and bass lines", "Starting from five notes"],
    "ja": ["メロディはどうやって思いつくのか", "即興したり、書いたり、ベースを弾いたり", "まずは5つの音から"]},
-  {"slug": "improvising-over-chord-changes",
+  {"slug": "advanced-improvising",
    "en": ["What do you play when the chords keep changing?", "Which scale goes with this chord?", "Getting through the changes"],
    "ja": ["コードがどんどん変わるとき何を弾くか", "この和音にはどの音階？", "コード進行についていく"]},
   {"slug": "modern-harmony",
    "en": ["What came after ii–V–I?", "Modes, fourths, and playing outside", "Modern-sounding harmony, a bit at a time"],
    "ja": ["ii–V–Iのその先", "モード、4度、アウトサイド", "少しモダンな響き"]},
   {"slug": "miscellany",
-   "en": ["Things that didn't fit anywhere else", "Whatever I felt like writing about", "The blues, 4′33″, and other topics"],
-   "ja": ["ほかに入らなかった話", "書きたいことを気ままに", "ブルースから「4′33″」まで"]}
+   "en": ["Things that didn't fit anywhere else", "Whatever I felt like writing about", "Music outside equal temperament, 4′33″, and other topics"],
+   "ja": ["ほかに入らなかった話", "書きたいことを気ままに", "平均律の外の音楽から「4′33″」まで"]}
 ]

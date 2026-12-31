@@ -41,6 +41,7 @@ const EXTRA_TRACKS = [
     { id: 'open',  label: 'Open',  midi: DRUM_NOTES.open },
     { id: 'clap',  label: 'Clap',  midi: DRUM_NOTES.clap },
     { id: 'tom',   label: 'Tom',   midi: DRUM_NOTES.tom },
+    { id: 'ride',  label: 'Ride',  midi: DRUM_NOTES.ride },
 ];
 
 /** Velocities of a full and a soft hit. */
@@ -553,6 +554,22 @@ export class StepSequencer {
         this._draws.forEach(clearTimeout);
         this._draws.clear();
         this.onStep(-1);
+    }
+
+    /**
+     * Changes to a pattern that divides the same cycle into another number of steps, at its own
+     * tempo; while playing, it goes on from the same place in the cycle.
+     */
+    fit(pattern) {
+        const before = this.pattern && cycleLength(this.pattern), steps = cycleLength(pattern);
+        this.pattern = pattern;
+        this.tempo = pattern.tempo;
+        if (!this.playing || before === steps) return;
+        this._draws.forEach(clearTimeout);
+        this._draws.clear();
+        const at = ((this._step % before) / before) * steps;
+        this._step = Math.ceil(at - 1e-6);
+        this._next += (this._step - at) * this.stepDuration;
     }
 
     _schedule() {

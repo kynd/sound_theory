@@ -1,7 +1,8 @@
 import * as Tone from 'tone';
 import { midiToNote, midiToFrequency } from './AudioEngine.js';
 import { pizzicato } from './strings.js';
-import { struck, pluck, sing, choir, bronzePair, gong, spoken, HAND_DRUMS, MOUTH_DRUMS, FOUND_OBJECTS, KITCHEN_OBJECTS, SYLLABLES, piano, reedPiano, digitalPiano, VOWELS } from './models.js';
+import { PERCUSSION, PERCUSSION_GROUPS, findPercussion, renderPercussion } from './percussion.js';
+import { struck, pluck, sing, choir, bronzePair, gong, spoken, HAND_DRUMS, QUIET_DRUMS, MOUTH_DRUMS, FOUND_OBJECTS, KITCHEN_OBJECTS, SYLLABLES, piano, reedPiano, digitalPiano, VOWELS } from './models.js';
 
 /**
  * What Tone is given for a MIDI note: its name for a whole number, its frequency for a
@@ -40,6 +41,9 @@ export class Instrument {
     /** Releases a note started with noteOn. One-shot sounds ignore it. */
     noteOff(midi, time = Tone.now()) {}
 
+    /** Releases a note at `time` even if it was already due to end later, for a player that stops or changes key. */
+    cut(midi, time = Tone.now()) { this.noteOff(midi, time); }
+
     /** Releases every sounding note. */
     releaseAll() {}
 
@@ -51,6 +55,67 @@ export class Instrument {
     bend(midi, toMidi, time = Tone.now(), seconds = 0.1) {}
 
     dispose() { this.output.dispose(); }
+}
+
+/**
+ * One note in three octaves at once: three of the same instrument, playing a note, the one an
+ * octave below, and the one an octave above. `setHeight(y)` mixes them, from the low one alone
+ * at 0, through the note itself at 0.5, to the high one alone at 1, for every note that sounds.
+ */
+export class OctaveBlend extends Instrument {
+    /** @param {() => Instrument} create  makes one of the three. */
+    constructor(create) {
+        super();
+        this.voices = OctaveBlend.OCTAVES.map(semitones => {
+            const voice = create();
+            const gain = new Tone.Gain(0).connect(this.output);
+            voice.connect(gain);
+            return { voice, gain, semitones };
+        });
+        this.ready = Promise.all(this.voices.map(({ voice }) => voice.ready));
+        this.setHeight(0.5);
+    }
+
+    static OCTAVES = [-12, 0, 12];
+
+    /** The level of each octave at `y`, equal in power all the way; the ends are level for a little, so they are easy to reach. */
+    static levels(y) {
+        const at = Math.max(0, Math.min(2, ((y - 0.08) / 0.84) * 2));
+        return [0, 1, 2].map(k => Math.cos(Math.min(1, Math.abs(at - k)) * Math.PI / 2));
+    }
+
+    setHeight(y, time = Tone.now()) {
+        OctaveBlend.levels(y).forEach((level, k) => {
+            const { gain } = this.voices[k].gain;
+            gain.cancelScheduledValues(time);
+            gain.setTargetAtTime(level, time, 0.012);
+        });
+    }
+
+    noteOn(midi, velocity = 0.8, time = Tone.now()) { this.voices.forEach(({ voice, semitones }) => voice.noteOn(midi + semitones, velocity, time)); }
+    noteOff(midi, time = Tone.now()) { this.voices.forEach(({ voice, semitones }) => voice.noteOff(midi + semitones, time)); }
+    cut(midi, time = Tone.now()) { this.voices.forEach(({ voice, semitones }) => voice.cut(midi + semitones, time)); }
+    releaseAll() { this.voices.forEach(({ voice }) => voice.releaseAll()); }
+    bend(midi, toMidi, time = Tone.now(), seconds = 0.1) {
+        this.voices.forEach(({ voice, semitones }) => voice.bend(midi + semitones, toMidi + semitones, time, seconds));
+    }
+    dispose() { this.voices.forEach(({ voice, gain }) => { voice.dispose(); gain.dispose(); }); super.dispose(); }
+}
+
+/** Several players on every note, each a few cents out of tune with the others, as in a section of strings. */
+export class Ensemble extends Instrument {
+    /** @param {{ player: Instrument, cents?: number }[]} players */
+    constructor(players) {
+        super();
+        this.players = players.map(({ player, cents = 0 }) => ({ player: player.connect(this.output), off: cents / 100 }));
+        this.ready = Promise.all(players.map(({ player }) => player.ready));
+    }
+
+    noteOn(midi, velocity = 0.8, time = Tone.now()) { this.players.forEach(({ player, off }) => player.noteOn(midi + off, velocity, time)); }
+    noteOff(midi, time = Tone.now()) { this.players.forEach(({ player, off }) => player.noteOff(midi + off, time)); }
+    cut(midi, time = Tone.now()) { this.players.forEach(({ player, off }) => player.cut(midi + off, time)); }
+    releaseAll() { this.players.forEach(({ player }) => player.releaseAll()); }
+    dispose() { this.players.forEach(({ player }) => player.dispose()); super.dispose(); }
 }
 
 /** Seconds before its time that a scheduled note is handed to a PolySynth voice. */
@@ -170,6 +235,7 @@ export class SampledInstrument extends Instrument {
     constructor(urls, baseUrl, { release = 1, volume = 0 } = {}) {
         super();
         this.loaded = false;
+        this._struck = [];      // { midi, source, start, end }, for cut()
         this.ready = new Promise((resolve, reject) => {
             this.sampler = new Tone.Sampler({
                 urls, baseUrl, release,
@@ -181,10 +247,28 @@ export class SampledInstrument extends Instrument {
     }
 
     noteOn(midi, velocity = 0.8, time = Tone.now()) {
-        if (this.loaded) this.sampler.triggerAttack(pitch(midi), time, velocity);
+        if (!this.loaded) return;
+        this.sampler.triggerAttack(pitch(midi), time, velocity);
+        // Tone's Sampler forgets a note once its release is scheduled, so what it plays is kept here.
+        const now = Tone.now(), known = new Set(this._struck.map(n => n.source));
+        const source = [0, -1, 1].map(k => this.sampler._activeSources.get(Math.round(midi) + k)?.at(-1)).find(s => s && !known.has(s));
+        this._struck = this._struck.filter(n => n.end > now && n.source.state !== 'stopped' || n.start > now);
+        if (source) this._struck.push({ midi, source, start: time, end: Infinity });
     }
     noteOff(midi, time = Tone.now()) {
-        if (this.loaded) this.sampler.triggerRelease(pitch(midi), time);
+        if (!this.loaded) return;
+        this.sampler.triggerRelease(pitch(midi), time);
+        for (const note of this._struck) if (note.midi === midi && note.end === Infinity) note.end = time;
+    }
+    cut(midi, time = Tone.now()) {
+        this.noteOff(midi, time);
+        for (const note of this._struck) {
+            if (note.midi !== midi || note.end <= time) continue;
+            // One that has not started yet never sounds.
+            if (note.start >= time) note.source.disconnect();
+            note.source.stop(Math.max(time, note.start));
+            note.end = time;
+        }
     }
     releaseAll() { this.sampler.releaseAll(); }
     dispose() { this.sampler.dispose(); super.dispose(); }
@@ -275,6 +359,106 @@ export class SlidingSampler extends Instrument {
     }
 
     dispose() { this.releaseAll(); this._buffers?.dispose(); super.dispose(); }
+}
+
+/**
+ * Recordings that sound for as long as a note is held, for drones: the steady part of each is
+ * evened out in loudness and looped with a crossfade (`loopSteady`). A note struck again before
+ * it has faded carries on without a new attack, so a drone can run on from bar to bar.
+ */
+export class DroneSampler extends Instrument {
+    /** The same arguments as SlidingSampler. */
+    constructor(urls, baseUrl, { release = 0.6, volume = 0 } = {}) {
+        super();
+        this.release = release;
+        this._level = 10 ** (volume / 20);
+        this._samples = [];
+        this._voices = new Map();   // midi → { source, gain, level, end }
+        this.ready = new Promise((resolve, reject) => {
+            this._buffers = new Tone.ToneAudioBuffers({
+                urls, baseUrl, onerror: reject,
+                onload: () => {
+                    this._samples = Object.keys(urls).map(note => ({ midi: Tone.Frequency(note).toMidi(), ...loopSteady(this._buffers.get(note).get()) }));
+                    resolve();
+                },
+            });
+        });
+    }
+
+    noteOn(midi, velocity = 0.8, time = Tone.now()) {
+        if (!this._samples.length) return;
+        const level = velocity * this._level, sounding = this._voices.get(midi);
+        if (sounding && time <= sounding.end + 0.05) {
+            const { gain } = sounding.gain;
+            gain.cancelScheduledValues(Math.min(time, sounding.end));
+            gain.setTargetAtTime(level, time, 0.05);
+            // Far enough away to be never, until the next noteOff.
+            sounding.source.stop(time + 3600);
+            Object.assign(sounding, { level, end: Infinity });
+            return;
+        }
+        const sample = this._samples.reduce((best, s) => Math.abs(s.midi - midi) < Math.abs(best.midi - midi) ? s : best);
+        const context = Tone.getContext(), source = context.createBufferSource(), gain = context.createGain();
+        Object.assign(source, { buffer: sample.buffer, loop: true, loopStart: sample.loopStart, loopEnd: sample.loopEnd });
+        source.playbackRate.value = rate({ base: sample.midi }, midi);
+        source.connect(gain);
+        Tone.connect(gain, this.output);
+        gain.gain.setValueAtTime(0, time);
+        gain.gain.linearRampToValueAtTime(level, time + 0.03);
+        const voice = { source, gain, level, end: Infinity };
+        source.onended = () => { if (this._voices.get(midi) === voice) this._voices.delete(midi); gain.disconnect(); };
+        source.start(time, sample.from);
+        this._voices.set(midi, voice);
+    }
+
+    noteOff(midi, time = Tone.now()) {
+        const voice = this._voices.get(midi);
+        if (!voice || voice.end <= time) return;
+        const { gain } = voice.gain;
+        voice.end = time;
+        gain.cancelScheduledValues(time);
+        gain.setTargetAtTime(0, time, this.release / 4);
+        voice.source.stop(time + 1.5 * this.release);
+    }
+
+    releaseAll() { for (const midi of this._voices.keys()) this.noteOff(midi); }
+    dispose() { this.releaseAll(); this._buffers.dispose(); super.dispose(); }
+}
+
+/**
+ * A recording made ready to loop: `{ buffer, from, loopStart, loopEnd }` (seconds), `from` where it
+ * starts to sound. From the attack on, its loudness is held level. The end of the steady part fades into
+ * what comes just before the loop's start, the length chosen so that the two waves line up.
+ */
+function loopSteady(recording) {
+    const x = recording.getChannelData(0), sr = recording.sampleRate, hop = Math.round(sr / 20), half = 2 * hop;
+    const loud = Array.from({ length: Math.floor(x.length / hop) }, (_, i) => {
+        let sum = 0, n = 0;
+        for (let k = Math.max(0, i * hop - half); k < Math.min(x.length, i * hop + half); k++, n++) sum += x[k] * x[k];
+        return Math.sqrt(sum / n);
+    });
+    // The steady part: from the first moment to the last that is at least 0.7 of the loudest.
+    const most = Math.max(...loud), steady = v => v >= 0.7 * most;
+    const s0 = loud.findIndex(steady), s1 = loud.length - 1 - [...loud].reverse().findIndex(steady);
+    const mean = loud.slice(s0, s1 + 1).reduce((a, b) => a + b, 0) / (s1 - s0 + 1);
+    const y = Float32Array.from(x, (v, i) => {
+        const at = Math.max(s0, Math.min(s1, i / hop)), k = Math.floor(at), t = at - k;
+        return v * mean / (loud[k] * (1 - t) + loud[Math.min(k + 1, s1)] * t);
+    });
+    const start = s0 * hop, fade = Math.round(Math.min(sr, (s1 - s0) * hop / 3)), a = start + fade;
+    const alike = b => {
+        let ab = 0, aa = 0, bb = 0;
+        for (let i = 0; i < fade; i += 7) { const p = y[a - fade + i], q = y[b - fade + i]; ab += p * q; aa += p * p; bb += q * q; }
+        return ab / Math.sqrt(aa * bb);
+    };
+    // Within a little more than one period of the lowest notes.
+    let b = s1 * hop, best = -1;
+    for (let k = 0; k < sr / 40; k += 3) { const r = alike(s1 * hop - k); if (r > best) { best = r; b = s1 * hop - k; } }
+    for (let i = 0; i < fade; i++) {
+        const into = i / fade, out = 1 - into;
+        y[b - fade + i] = (y[b - fade + i] * out + y[a - fade + i] * into) / Math.sqrt(out * out + into * into + 2 * Math.max(0, best) * out * into);
+    }
+    return { buffer: Tone.ToneAudioBuffer.fromArray(y.subarray(0, b)).get(), from: speaksAt(recording), loopStart: a / sr, loopEnd: b / sr };
 }
 
 /** The playback speed that sounds `midi` on a voice recorded at `base`. */
@@ -389,7 +573,7 @@ export class DrumKit extends Instrument {
 }
 
 /** The note of each drum kit piece, in octave 4 (any octave plays the same piece). */
-export const DRUM_NOTES = { kick: 60, rim: 61, snare: 62, clap: 64, hat: 65, open: 67, tom: 69, crash: 71 };
+export const DRUM_NOTES = { kick: 60, rim: 61, snare: 62, ride: 63, clap: 64, hat: 65, open: 67, tom: 69, crash: 71 };
 
 /**
  * A held noise source. Noise has no pitch, so it is played from a single pad; any
@@ -501,9 +685,9 @@ const TONEJS_INSTRUMENTS = {
     'bassoon':         ['G2', 'C3', 'G3', 'C4', 'E4', 'G4', 'C5'],
     'contrabass':      ['F#1', 'A#1', 'D2', 'F#2', 'A2', 'C#3', 'E3', 'G#3', 'B3'],
 };
-function tonejsInstrument(name, opts, Kind = SampledInstrument) {
+function tonejsInstrument(name, opts, Kind = SampledInstrument, notes = TONEJS_INSTRUMENTS[name]) {
     const urls = Object.fromEntries(
-        TONEJS_INSTRUMENTS[name].map(note => [note, `${note.replace('#', 's')}.mp3`]));
+        notes.map(note => [note, `${note.replace('#', 's')}.mp3`]));
     return new Kind(urls, `${TONEJS_INSTRUMENTS_BASE}${name}/`, opts);
 }
 
@@ -587,6 +771,94 @@ export class ModeledKit extends Instrument {
     releaseAll() { for (const source of this._playing) source.stop(); }
 }
 
+/** Percussion worked out so far, by context rate, sound, and strength: DrumRacks share it. */
+const percussion = new Map();
+
+/**
+ * Plays the sounds of percussion.js, each on a note of its own (`findPercussion(id).midi`), and
+ * works each out when it is first needed, which takes a few milliseconds (`prepare(ids)` does it
+ * ahead). A sound that changes with the stroke has three strengths, and a hit plays the nearest.
+ * Sounds with the same `choke` cut each other off. With `groups` (names from PERCUSSION_GROUPS),
+ * it has a pad for each sound in them.
+ */
+export class DrumRack extends Instrument {
+    constructor({ groups = [], volume = 3 } = {}) {
+        super();
+        this._level = 10 ** (volume / 20);
+        this._playing = new Set();
+        this.pads = PERCUSSION.filter(sound => groups.includes(sound.group)).map(({ label, midi }) => ({ label, midi }));
+        this.prepare(this.pads.map(({ midi }) => PERCUSSION[midi].id));
+    }
+
+    prepare(ids) { for (const id of ids) for (const hard of STRENGTHS) this._buffer(findPercussion(id), hard); }
+
+    _buffer(sound, velocity) {
+        // A stroke that changes nothing but the loudness needs working out once.
+        const hard = sound.render.length < 2 ? STRENGTHS[1] : STRENGTHS.reduce((a, b) => (Math.abs(b - velocity) < Math.abs(a - velocity) ? b : a));
+        const { sampleRate } = Tone.getContext(), key = `${sampleRate} ${sound.id} ${hard}`;
+        if (!percussion.has(key)) percussion.set(key, buffer(renderPercussion(sound, sampleRate, hard)).get());
+        return percussion.get(key);
+    }
+
+    noteOn(midi, velocity = 0.8, time = Tone.now()) {
+        const sound = PERCUSSION[midi];
+        if (!sound || velocity <= 0) return;
+        const context = Tone.getContext(), source = context.createBufferSource(), gain = context.createGain();
+        const at = Math.max(time, context.currentTime);
+        if (sound.choke) for (const hit of this._playing) if (hit.choke === sound.choke && hit.at < at) this._end(hit, at);
+        source.buffer = this._buffer(sound, velocity);
+        gain.gain.value = velocity * this._level;
+        source.connect(gain);
+        Tone.connect(gain, this.output);
+        const hit = { midi, choke: sound.choke, at, source, gain, level: gain.gain.value };
+        source.onended = () => { this._playing.delete(hit); gain.disconnect(); };
+        source.start(at);
+        this._playing.add(hit);
+    }
+
+    /** Fades a hit out in a hundredth of a second from `time`; one that has not begun stays silent. */
+    _end(hit, time) {
+        const at = Math.max(time, hit.at);
+        hit.gain.gain.setValueAtTime(hit.level, at);
+        hit.gain.gain.linearRampToValueAtTime(0, at + 0.01);
+        hit.source.stop(at + 0.012);
+    }
+
+    /** Takes back the hits of a sound that are still to come at `time`; the others ring out. */
+    cut(midi, time = Tone.now()) { for (const hit of this._playing) if (hit.midi === midi && hit.at >= time) this._drop(hit); }
+    _drop(hit) { hit.gain.disconnect(); hit.source.stop(); this._playing.delete(hit); }
+    releaseAll() { for (const hit of this._playing) this._end(hit, Tone.now()); }
+    dispose() { for (const hit of [...this._playing]) this._drop(hit); super.dispose(); }
+}
+const STRENGTHS = [0.3, 0.65, 1];
+
+/** Recordings the demos of Transforming Sound work on, as files of the site and of Tone.js's examples. */
+const RECORDINGS_BASE = new URL('../../demos/sound-maker/samples/', import.meta.url).href;
+export const RECORDINGS = [
+    ...Object.entries({
+        guitar: 'Bossa nova guitar', eguitar: 'Guitar chord', strings: 'String quartet', choir: 'Choir', voice: 'Voice', nightingale: 'Nightingale',
+        djembe: 'Djembe', gong: 'Gong', glass: 'Glass', bowed: 'Piano strings', bottle: 'Blown bottle', drops: 'Water drops', gravel: 'Gravel', vinyl: 'Vinyl noise',
+    }).map(([file, label]) => ({ label, url: `${RECORDINGS_BASE}${file}.mp3` })),
+    ...Object.entries({
+        'loop/chords': 'Chords', 'drum-samples/breakbeat': 'Drum break', 'berklee/femalevoices_aa2_A3': 'Sung note', 'berklee/guitar_chord1': 'Strummed guitar', 'berklee/gong_1': 'Small gong',
+    }).map(([file, label]) => ({ label, url: `https://tonejs.github.io/audio/${file}.mp3` })),
+];
+
+/** The RECORDINGS on pads, one each: a recording plays while its pad is held. */
+export class RecordingPads extends Instrument {
+    constructor({ volume = -6 } = {}) {
+        super();
+        this.pads = RECORDINGS.map(({ label }, i) => ({ label, midi: i }));
+        this.players = RECORDINGS.map(({ url }) => new Tone.Player({ url, volume, fadeOut: 0.08 }).connect(this.output));
+        this.ready = Tone.loaded();
+    }
+
+    noteOn(midi) { const player = this.players[midi]; if (player?.loaded) player.stop().start(); }
+    noteOff(midi) { this.players[midi]?.stop(); }
+    releaseAll() { for (const player of this.players) player.stop(); }
+    dispose() { for (const player of this.players) player.dispose(); super.dispose(); }
+}
+
 /** A kit's sounds by name, on the notes of DrumKit. */
 const onDrumNotes = sounds => Object.fromEntries(Object.entries(sounds).map(([name, render]) => [DRUM_NOTES[name] % 12, render]));
 
@@ -655,11 +927,11 @@ export const SYNTH_ENGINES = [
         oscillator: { type: 'sawtooth' },
         filter: { type: 'lowpass', rolloff: -24 },
         envelope: { attack: 0.01, decay: 0.3, sustain: 0.6, release: 0.5 },
-        filterEnvelope: { attack: 0.01, decay: 0.3, sustain: 0.3, release: 0.5, baseFrequency: 300, octaves: 3 },
+        filterEnvelope: { attack: 0.01, decay: 0.3, sustain: 0.3, release: 0.5, baseFrequency: 2000, octaves: 3 },
     }, params: [
         { key: 'wave', label: 'Wave', options: ['sawtooth', 'square', 'triangle', 'sine'], value: 'sawtooth',
           apply: (s, v) => s.set({ oscillator: { type: v } }) },
-        { key: 'cutoff', label: 'Cutoff', min: 40, max: 5000, step: 1, scale: 'log', unit: 'Hz', value: 300,
+        { key: 'cutoff', label: 'Cutoff', min: 40, max: 5000, step: 1, scale: 'log', unit: 'Hz', value: 2000,
           apply: (s, v) => s.set({ filterEnvelope: { baseFrequency: v } }) },
         { key: 'resonance', label: 'Resonance', min: 0.1, max: 15, step: 0.1, value: 2,
           apply: (s, v) => s.set({ filter: { Q: v } }) },
@@ -719,7 +991,30 @@ export const SYNTH_ENGINES = [
     ] },
 ];
 
-/** A synth from SYNTH_ENGINES, with `set(key, value)` and `get(key)` for its parameters. */
+/** A level on its way from `from` to `to`, `t` seconds in, as Tone's exponential stages move. */
+function approach(from, to, t, seconds) {
+    const at = s => to + (from - to) * Math.exp(-s * Math.log(200) / Math.log(seconds + 1));
+    const bend = 0.9 * seconds;     // the last tenth is a straight line
+    if (t >= seconds) return to;
+    return t < bend ? at(t) : at(bend) + (to - at(bend)) * (t - bend) / (seconds - bend);
+}
+
+/**
+ * The level (0-1) of an envelope as Tone's synths play it, `t` seconds after the note starts: a
+ * straight attack, then a decay and a release that slow down. The note is let go after `hold`
+ * seconds, from whatever level it has reached.
+ */
+export function synthEnvelopeLevel(t, { attack, decay, sustain, release }, hold = Infinity) {
+    const held = s => (s < attack ? s / attack : approach(1, sustain, s - attack, decay));
+    if (t < 0) return 0;
+    return t < hold ? held(t) : approach(held(hold), 0, t - hold, release);
+}
+
+/**
+ * A synth from SYNTH_ENGINES, with `set(key, value)` and `get(key)` for its parameters. `played`
+ * is the latest note (`{ midi, on, off }`, times on the audio clock, `off` null while it is held),
+ * or null, for a view to follow.
+ */
 export class SynthEngine extends PolyInstrument {
     constructor(id) {
         const def = SYNTH_ENGINES.find(d => d.id === id);
@@ -727,7 +1022,36 @@ export class SynthEngine extends PolyInstrument {
         super(def.voice, def.options, { volume: def.volume });
         this.def = def;
         this.values = {};
+        this.played = null;
         for (const param of def.params) this.set(param.key, param.value);
+    }
+
+    noteOn(midi, velocity = 0.8, time = Tone.now()) {
+        super.noteOn(midi, velocity, time);
+        this.played = { midi, on: time, off: null };
+    }
+
+    noteOff(midi, time = Tone.now()) {
+        super.noteOff(midi, time);
+        if (this.played?.midi === midi) this.played.off ??= time;
+    }
+
+    releaseAll() {
+        super.releaseAll();
+        if (this.played) this.played.off ??= Tone.now();
+    }
+
+    /** The four stages of the amplitude envelope. */
+    get envelope() { return { attack: this.get('attack'), decay: this.get('decay'), sustain: this.get('sustain'), release: this.get('release') }; }
+
+    /** Where the envelope has moved the `subtractive` engine's filter at `time`, in Hz. */
+    cutoffAt(time) {
+        const base = this.get('cutoff'), { played } = this;
+        if (!played) return base;
+        const { sustain } = this.def.options.filterEnvelope;
+        const level = synthEnvelopeLevel(time - played.on, { ...this.envelope, sustain }, (played.off ?? Infinity) - played.on);
+        // Tone squares the level, so the filter falls faster than the sound does.
+        return base * (1 + (2 ** this.get('amount') - 1) * level ** 2);
     }
 
     get(key) { return this.values[key]; }
@@ -842,6 +1166,12 @@ export const INSTRUMENTS = [
         new SampledInstrument(salamanderUrls(), SALAMANDER_BASE, { release: 1, volume: -2 }) },
     { id: 'violin',   label: 'Violin',   group: 'Sampled', create: () => tonejsInstrument('violin',   { release: 0.6, volume: -10 }) },
     { id: 'cello',    label: 'Cello',    group: 'Sampled', create: () => tonejsInstrument('cello',    { release: 0.6, volume: -8 }) },
+    // Two violins, playing different recordings so that they do not move together, and a cello under them.
+    { id: 'string-section', label: 'String section', group: 'Sampled', create: () => new Ensemble([
+        { player: tonejsInstrument('violin', { release: 0.7, volume: -13 }, SampledInstrument, ['A3', 'E4', 'C5', 'G5', 'E6', 'C7']), cents: -5 },
+        { player: tonejsInstrument('violin', { release: 0.7, volume: -13 }, SampledInstrument, ['C4', 'G4', 'E5', 'C6', 'G6']), cents: 6 },
+        { player: tonejsInstrument('cello', { release: 0.7, volume: -13 }) },
+    ]) },
     { id: 'flute',    label: 'Flute',    group: 'Sampled', create: () => tonejsInstrument('flute',    { release: 0.4, volume: -7 }) },
     { id: 'clarinet', label: 'Clarinet', group: 'Sampled', create: () => tonejsInstrument('clarinet', { release: 0.4, volume: -11 }) },
     { id: 'trumpet',  label: 'Trumpet',  group: 'Sampled', create: () => tonejsInstrument('trumpet',  { release: 0.4, volume: -8 }) },
@@ -1161,10 +1491,21 @@ export const MODELED_INSTRUMENTS = [
         envelope: { attack: 0.002, decay: 2.6, sustain: 0.06, release: 0.5 },
         filterEnvelope: { attack: 0.002, decay: 0.45, sustain: 0.15, release: 0.5, baseFrequency: 220, octaves: 3.8 },
     }, { volume: -9 }) },
+    // Recordings that do not run out, for drones.
+    { id: 'cello-drone', label: 'Cello (drone)', group: 'Drones', create: () => tonejsInstrument('cello', { release: 0.6, volume: -8 }, DroneSampler) },
+    { id: 'harmonium-drone', label: 'Harmonium (drone)', group: 'Drones', create: () => tonejsInstrument('harmonium', { release: 0.4, volume: -10 }, DroneSampler) },
     kit('hand-drums', 'Hand drums', onDrumNotes(HAND_DRUMS), { layers: [0.25, 0.5, 0.75, 1] }),
+    // The only kit with a ride cymbal.
+    kit('quiet-drums', 'Quiet drums', onDrumNotes(QUIET_DRUMS), { layers: [0.3, 0.6, 0.9] }),
     kit('mouth-drums', 'Mouth', onDrumNotes(MOUTH_DRUMS)),
     kit('found-objects', 'Found objects', onDrumNotes(FOUND_OBJECTS)),
     kit('kitchen-objects', 'Kitchen objects', onDrumNotes(KITCHEN_OBJECTS)),
+    { id: 'mallet', label: 'Mallet synth', group: 'Synths', create: () => new MalletSynth() },
+    { id: 'layered-hit', label: 'Layered impact', group: 'Drums', create: () => new LayeredHit() },
+    // The sounds of percussion.js: all of them, and a kit of pads for each group.
+    { id: 'percussion', label: 'Percussion', group: 'Racks', create: () => new DrumRack() },
+    ...PERCUSSION_GROUPS.map(group => ({ id: `rack-${group.toLowerCase().replace(/[^a-z]+/g, '-')}`, label: group, group: 'Percussion', create: () => new DrumRack({ groups: [group] }) })),
+    { id: 'recordings', label: 'Recordings', group: 'Recordings', create: () => new RecordingPads() },
     // Two syllables in place of the kick and the rim, for counting a cycle aloud.
     kit('counting', 'Counting', { 0: sr => spoken(sr, ['b', 'a', 165], 0.3), 1: sr => spoken(sr, ['d', 'i', 124], 0.22) }),
     // Eight syllables from C upward.

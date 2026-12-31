@@ -1,4 +1,7 @@
-# sound theory
+# Study of Sound
+
+The series is titled "Study of Sound 音の研究" (slug `study-of-sound`). It was called Sound Theory, and the
+repository, the content folder, and the names in the code still are (`sound-theory/`, `SOUND_THEORY_ORDER`).
 
 Notes on sound and music theory, with playable demos. It will be merged into the
 writing site (kynd.info/writing, repo `kynd/writing`), so the site setup is a copy of
@@ -37,7 +40,8 @@ Keep everything mergeable by copying, with no rewriting:
   `index.md` that introduces the category in a sentence or two ("Let's look at…", 「〜見ていきましょう」), without
   going through its pages, and then lists them as plain bullets of
   full titles (`-   [Sound Waves 音の波](/sound-waves)`), with no descriptions. The series
-  index lists every category the same way, its pages nested under it, then
+  index lists every category the same way, its pages nested under it, then Credits
+  (`sound-credits.md`, beside the categories), then
   the Release Plan (not published), then the Working Draft category (pages set aside) last (the
   style of writing's own section pages). A new page goes in its category's folder, both lists, and `SOUND_THEORY_ORDER`. Slugs stay short and flat
   (`/syncopation`), whatever the folder.
@@ -102,6 +106,10 @@ Follow `documentation.md`. In short:
   「メロディック・マイナー」, never 「自然短音階」「和声的短音階」「旋律的短音階」 alone. On each
   page, the first mention gives the Japanese name in parentheses:
   「ハーモニック・マイナー（和声的短音階）」.
+- In Japanese, the scales are 「メジャー・スケール」 and 「マイナー・スケール」 (「Cメジャー・スケール」, always with
+  「スケール」), never 「長音階」 or 「短音階」. Only their first appearance on the Scales page gives the other
+  name: 「メジャー・スケール（長音階）」, 「マイナー・スケール（短音階）」. Keys stay 「長調」 and 「短調」,
+  intervals 「長3度」 and 「短3度」, and a scale in general 「音階」.
 - In Japanese, a mode is 「モード」, never 「旋法」: 「チャーチ・モード」, 「ドリアン・モード」,
   「モード的」. The Church Modes intro alone gives 教会旋法 as the other name.
 - In Japanese demo instructions, invite rather than instruct: 「〜てみましょう」, not
@@ -112,6 +120,8 @@ Follow `documentation.md`. In short:
   Keep the punctuation outside the bold (`**長調**（メジャー）の`), or use `<strong>`.
 - Lists: all English items, then the Japanese intro and all Japanese items. Do not
   interleave.
+- A bullet that starts with a keyword or a name and a colon has it in bold, in both languages: `**Major:** a major third…`,
+  `**メジャー・トライアド：** 長3度の…`. Bullets that are whole sentences or links stay plain.
 - Block math goes between `$$` lines of their own. `$$…$$` on one line renders inline,
   despite what `documentation.md` shows. Use `\dfrac`, not `\frac`.
 - Internal markdown links use the short slug (`[Sound Waves](/sound-waves)`). A link to a
@@ -120,6 +130,8 @@ Follow `documentation.md`. In short:
   `href`/`src` need the full prefix (`/writing/...`).
 - Callouts (`<aside>`) have no icon: no 💡 and no `aside-icon` span, despite what `documentation.md` shows.
   Text pasted from Notion brings the light bulb along, so leave it out.
+- Every recording a demo uses is listed on Credits (`/sound-credits`), with its author, a link, and its
+  license. Add a new one there in the same change.
 - Embed a demo with:
 
   ```html
@@ -171,11 +183,12 @@ Follow `documentation.md`. In short:
   composes library classes and wires controls. Logic another demo could want belongs in
   the library. The library never imports from a demo.
 - `public/lib/audio/` makes and shapes sound: `AudioEngine.js`, `instruments.js`,
-  `effects.js`, `additive.js` (with `Chord`), `tuning.js`, `scales.js`, `sequence.js`, `rhythm.js`,
+  `effects.js`, `effectLoops.js`, `additive.js` (with `Chord`), `tuning.js`, `scales.js`, `sequence.js`, `rhythm.js`,
   `chords.js`, `granular.js`, `gesture.js`, `sampler.js`, `spectral.js`, `vibration.js`,
   `strings.js`, `roughness.js`, `waves.js`, `rooms.js`, `grains.js`, `fm.js`, `player.js`,
   `improvise.js`, `motif.js`, `counterpoint.js`, `models.js` (the synthesizer pages' sound models),
-  `palettes.js` (other sounds for the progressions), `pulses.js` (with `worklets/pulses.js`).
+  `palettes.js` (other sounds for the progressions), `percussion.js` (133 drum and percussion sounds), `grooves.js`
+  (rhythm patterns with free timing), `pulses.js` (with `worklets/pulses.js`).
   No DOM.
 - `public/lib/demo/` is shared demo support: `frame.js` (loaded as a plain script), `viewport.js`, `panel.js`, `controls.js`,
   `colors.js`, `Keyboard.js`, `Scope.js`, `PartialsView.js`, `BeatView.js`,
@@ -186,8 +199,10 @@ Follow `documentation.md`. In short:
   built on `CanvasView.js`: `PlateView.js`, `DrumheadView.js`, `StringView.js`,
   `RoughnessView.js`, `LissajousView.js`, `RippleTankView.js`, `RoomView.js`,
   `GrainView.js`, `PhasorView.js`, `ScoreView.js` (a melody on a staff), and the views of counterpoint,
-  `CounterpointView.js` (several lines in a loop) and `PhraseEditor.js` (a grid to write a phrase on),
-  and `MonochordView.js`, `ChimesView.js`, and `PulseTrainView.js`.
+  `CounterpointView.js` (several lines in a loop) and `PhraseEditor.js` (a grid to write a phrase on), `LevelView.js` (how loud a loop is before and after an effect),
+  `SynthViews.js` (a synth's filter and envelope, small),
+  `HitRoll.js` (a rhythm pattern to edit, off the grid too),
+  and `ChimesView.js` and `PulseTrainView.js`.
 - Every structural change updates `docs/audio-library.md` in the same change. When a
   group of classes shares behavior, write it once as a "common" section.
 - Demo chrome comes from the `dp-*` classes in `public/styles/demo-ui.css`. A new
@@ -198,7 +213,7 @@ Follow `documentation.md`. In short:
 
 The Demo Style page (`/demo-style`) shows the style, agreed with the user: color roles, four
 themes, and a shape for each control. Every demo is in it, the copied ones of Synthesizers and
-Instruments and of Manipulating Sound (`public/demos/sound-maker/`) too, which keep their own
+Instruments and of Transforming Sound (`public/demos/sound-maker/`) too, which keep their own
 drawing library and samples. Apply these rules to every demo, in CSS and on canvas alike.
 
 - **One text style:** one font (Google Sans Code, monospace, `--font`), 13px, weight 400. No
@@ -220,22 +235,35 @@ drawing library and samples. Apply these rules to every demo, in CSS and on canv
   - Third: one more part (a bass, the hi-hat). Fourth, a gray, only when four parts cross.
   - Record: the Record button only.
 - **Four themes, by category:** Sound (Sound and Timbre, Synthesizers and Instruments,
-  Manipulating Sound), Harmony (Pitch and Scales, Chords, Harmony and
-  Progressions, Modern Harmony), Rhythm, and Playing (Making Melodies, Improvising over Chord Changes, Miscellany).
+  Transforming Sound), Harmony (Pitch and Scales, Chords, Harmony and
+  Progressions, Modern Harmony), Rhythm, and Playing (Melody and Phrasing, Advanced Ideas for Improvising, Miscellany).
   The page sets it; `?theme=` in a demo's address overrides it.
 - **Color says what, black says exactly where:** a wave is a black line, over its thin
-  secondary components; a knob, a playhead, and a hand are black.
+  secondary components (two that cross all along, as in `BeatView`, take the third and the primary
+  colors); a knob, a playhead, and a hand are black.
 - **Highlights go one step up:** what is empty or white at rest (a slice, a pad, a white key, a
   chord's name) takes the voice's resting color; what already has that color takes its `-lit`
   one; small black marks and thin lines (a notehead, a black key) are lit at once. A large area
   is never lit.
 - **A shape for each control:** Play is a big circle with a sign and no text (top right of a
-  side panel, left of controls below a picture, centered on a phone); a button is a pale pill;
+  side panel, left of controls below a picture, centered on a phone); a button is a pale pill (one that plays a chord sounds and lights up only while
+  held, like a key: `onPress` and `onRelease`);
   a toggle is a switch beside its name; a choice is a trough with the chosen option filled; a
   slider is a thin track with a black knob; a menu is a box with a colored end; a section is a
   name with a small arrow. Build them with `controls.js`; don't add margins or styles in a demo.
 - **One focus ring:** 2px of ink, 2px outside the shape, for every control. A frame keeps 4px at
   its sides for it (`--edge`), and the page sets frames 4px wider than the text on each side.
+- **Play goes on until Stop:** everything loops. What has an ending (a cadence, a scale, a list of chords) rests for
+  about a bar before it repeats: a progression without `loop`, a `Sequence` with `rest`. Only a single sound that dies
+  away (a pluck, a stroke, a clap) stops by itself.
+- **No setting stops the sound.** While playing:
+  - A change in how it sounds (key, tempo, tuning, sevenths, backing, instrument, any slider) keeps the place. A new key
+    is heard at once.
+  - Choosing something else to play (Example, Scale, Pattern, Phrases, New line) starts it from the top.
+  - A sound that dies away plays again with the new setting if it is still ringing, when the slider is let go
+    (`replayOnRelease`).
+- **A setting never starts the sound.** When stopped, only Play or something struck (a key, a pad, a chord, a string)
+  sounds, or a recording just made or opened.
 - **Nothing is cut off by a setting:** the frame grows when a section unfolds or a row is added
   (`frame.js`), and a menu whose longest option does not fit beside its name puts the box below
   the name. Check every option of a new demo at 786px and at 375px.
@@ -298,7 +326,8 @@ drawing library and samples. Apply these rules to every demo, in CSS and on canv
 src/content/docs/
   index.md                       root (local only, links to the series)
   sound-theory/
-    index.md                     series intro, nested page list  slug: sound-theory
+    index.md                     series intro, nested page list  slug: study-of-sound
+    sound-credits.md             the recordings the demos use, and their licenses
     sound/                       category; index.md has slug: sound-and-timbre
       sound-waves.md  building-waveforms.md  ripple-tank.md  vibrating-strings.md
       chladni-plates.md  rays-in-a-room.md
@@ -310,11 +339,11 @@ src/content/docs/
       subtractive-synthesis.md  additive-synthesis.md  frequency-modulation.md
       fm-arrows.md  karplus-strong.md  struck-objects.md  blown-tube.md
       formant-voice.md  sound-toys.md
-    manipulating-sound/          category; index.md has slug: manipulating-sound
-      sound-as-material.md  tape-speed.md  reversed-sound.md  chopping-samples.md
-      granular-synthesis.md  grains-in-time-and-frequency.md  time-stretching.md
-      spectral-freeze.md  feedback-delay.md  sound-convolution.md  ring-modulation.md
-      distortion.md  resonators.md  cross-synthesis.md
+    transforming-sound/          category; index.md has slug: transforming-sound
+      sound-as-material.md  sampling.md  tape-speed.md  reversed-sound.md
+      chopping-samples.md  granular-synthesis.md  grains-in-time-and-frequency.md  time-stretching.md
+      spectral-freeze.md  effects.md  feedback-delay.md  sound-convolution.md  ring-modulation.md
+      distortion.md  resonators.md  cross-synthesis.md  layering.md
     rhythm/                      category; index.md has slug: rhythm-and-time
       pulse-and-cycles.md  time-signatures.md  rhythm-and-feel.md  syncopation.md
       rhythm-patterns.md  polyrhythm.md  polymeter.md  articulation.md
@@ -325,10 +354,11 @@ src/content/docs/
       functional-harmony.md  diatonic-progressions.md  tension-and-resolution.md
       secondary-dominants.md  tritone-substitution.md  subdominant-minor.md
       using-diminished-sevenths.md  non-diatonic-progressions.md  reharmonization.md
-    melody/                      category; index.md has slug: making-melodies
-      pentatonic-improvisation.md  diatonic-improvisation.md  theme-and-development.md
+      blues.md
+    melody/                      category; index.md has slug: melody-and-phrasing
+      pentatonic-improvisation.md  melody-in-one-key.md  theme-and-development.md
       counterpoint.md  imitation-and-canon.md  bass-lines.md
-    improvisation/               category; index.md has slug: improvising-over-chord-changes
+    improvisation/               category; index.md has slug: advanced-improvising
       outlining-changes.md  walking-bass.md  bebop-scale.md  minor-chord-scales.md
       two-five-improvisation.md  improvising-on-other-chords.md  stella-by-starlight.md
     modern-harmony/              category; index.md has slug: modern-harmony
@@ -336,24 +366,26 @@ src/content/docs/
       triads-in-scales.md  pentatonics-on-other-roots.md  playing-outside.md
       fourths.md  coltrane-changes.md
     miscellany/                  category; index.md has slug: miscellany
-      choice-and-possibility.md  non-western-music.md  blues.md  jazz-history.md
-      idioms.md  breaking-conventions.md  minimal-music.md
+      choice-and-possibility.md  outside-equal-temperament.md  idioms.md
+      breaking-conventions.md  minimal-music.md
     release-plan/                index.md has slug: release-plan. Only its entry in the sidebar: the page is
                                  src/pages/release-plan.astro
     working-draft/               category, last in every list; index.md has slug: working-draft.
                                  Not published
       proposed-contents.md (the order of the series, and the reasons)
-      melodic-idioms.md  demo-style.md (the demos' style)
-      sound-sources.md (a record of the instruments and effects)
+      melodic-idioms.md  jazz-history.md  contemporary-jazz.md
+      demo-style.md (the demos' style)
+      sound-sources.md (a record of the instruments, drums, recordings, and effects; the editable
+                         rhythm patterns. Add a new instrument, sound, or effect to it)
 src/layouts/DocLayout.astro      writing's layout + sound-theory additions
 src/components/                  writing's Sidebar and Breadcrumbs
-public/lib/audio/                AudioEngine.js  instruments.js  effects.js  additive.js
+public/lib/audio/                AudioEngine.js  instruments.js  effects.js  effectLoops.js  additive.js
                                  tuning.js  scales.js  sequence.js  rhythm.js
                                  chords.js  granular.js  gesture.js  sampler.js  spectral.js
                                  vibration.js  strings.js  roughness.js  waves.js
                                  rooms.js  grains.js  fm.js  player.js  improvise.js
                                  motif.js  counterpoint.js  models.js  palettes.js
-                                 pulses.js  worklets/pulses.js
+                                 percussion.js  grooves.js  pulses.js  worklets/pulses.js
 public/lib/demo/                 frame.js  viewport.js  panel.js  controls.js  colors.js
                                  Keyboard.js  Scope.js  PartialsView.js  BeatView.js
                                  FifthsRing.js  ScaleView.js  CycleView.js  PulseView.js
@@ -364,8 +396,8 @@ public/lib/demo/                 frame.js  viewport.js  panel.js  controls.js  c
                                  CanvasView.js  PlateView.js  DrumheadView.js  StringView.js
                                  RoughnessView.js  LissajousView.js  RippleTankView.js
                                  RoomView.js  GrainView.js  PhasorView.js  ScoreView.js
-                                 CounterpointView.js  PhraseEditor.js  MonochordView.js
-                                 ChimesView.js  PulseTrainView.js
+                                 CounterpointView.js  PhraseEditor.js  LevelView.js  SynthViews.js
+                                 ChimesView.js  PulseTrainView.js  HitRoll.js
 public/demos/<name>/             index.html + main.js per demo
 public/demos/sound-maker/        demos copied from kynd/sound_maker, with their own lib/ and samples/
 public/demos/demo-style/         the parts of the style on one sheet, for the Demo Style page

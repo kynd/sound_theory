@@ -11,7 +11,7 @@ Barry Harris (1929–2021) was a bebop pianist from Detroit who taught for decad
 
 The C major sixth diminished scale is the major scale with G♯ (or A♭) added between the 5th and the 6th: C, D, E, F, G, G♯, A, B. Harmonized in four-part close position, each note with the scale notes a third and a fifth and a seventh above it (every other note of the scale), it alternates strictly between two chord qualities.
 
-Cのメジャー・シックス・ディミニッシュ・スケールは、長音階の5番目と6番目の音のあいだにG♯（またはA♭）を加えたものです。C、D、E、F、G、G♯、A、B。4声の密集配置で和声づけすると、つまりそれぞれの音の上に音階の音をひとつおきに3つ重ねると、和音は2つの種類のあいだを厳密に交互します。
+Cのメジャー・シックス・ディミニッシュ・スケールは、メジャー・スケールの5番目と6番目の音のあいだにG♯（またはA♭）を加えたものです。C、D、E、F、G、G♯、A、B。4声の密集配置で和声づけすると、つまりそれぞれの音の上に音階の音をひとつおきに3つ重ねると、和音は2つの種類のあいだを厳密に交互します。
 
 | Note 音 | Chord 和音 | Notes 構成音 |
 |---|---|---|
@@ -64,7 +64,7 @@ Compare **Plain chords**, with one chord per bar, and **Harmonized**. **In minor
 
 Bebop lines often run in continuous eighth notes. Starting on a chord tone on the beat and running down a seven-note scale, the chord tones and the other notes trade places partway through: an odd number of notes per octave means the pattern of on-beat and off-beat notes shifts each time the line passes the octave. Down the C major scale over C6, the beats get C and A, then F, D, and B, which are not in the chord, before G, E, and C come back on the beats in the next octave.
 
-ビバップの旋律は、途切れない8分音符で進むことがよくあります。拍の上の和音の音から始めて7音の音階を下っていくと、途中で和音の音とそれ以外の音の位置が入れ替わります。1オクターブに奇数個の音があるため、旋律がオクターブを越えるたびに、拍の上の音と裏の音のパターンがずれるのです。C6の上でCの長音階を下ると、拍の上にはCとAが来て、そのあとは和音にないF、D、Bが続き、次のオクターブでようやくG、E、Cが拍の上に戻ってきます。
+ビバップの旋律は、途切れない8分音符で進むことがよくあります。拍の上の和音の音から始めて7音の音階を下っていくと、途中で和音の音とそれ以外の音の位置が入れ替わります。1オクターブに奇数個の音があるため、旋律がオクターブを越えるたびに、拍の上の音と裏の音のパターンがずれるのです。C6の上でCメジャー・スケールを下ると、拍の上にはCとAが来て、そのあとは和音にないF、D、Bが続き、次のオクターブでようやくG、E、Cが拍の上に戻ってきます。
 
 The eighth note fixes this. With G♯ added between G and A, the scale has eight notes, an even number, so a line starting on a chord tone on the beat keeps the chord tones on the beats. Down the sixth diminished scale from C, the beats get C, A, G, and E, the notes of C6, and the off-beats get B, G♯, F, and D, the notes of the diminished chord. The line itself alternates between rest and tension, just as the harmonized scale does. The bebop dominant scale does the same for a dominant chord, with its extra note between ♭7 and the root.
 

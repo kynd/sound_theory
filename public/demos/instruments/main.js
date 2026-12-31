@@ -1,12 +1,13 @@
 import { startAudio, MasterBus } from '../../lib/audio/AudioEngine.js';
-import { INSTRUMENTS, createInstrument } from '../../lib/audio/instruments.js';
-import { EffectChain } from '../../lib/audio/effects.js';
+import { INSTRUMENTS, MODELED_INSTRUMENTS, createInstrument } from '../../lib/audio/instruments.js';
+import { EFFECTS, EffectChain } from '../../lib/audio/effects.js';
 import { Keyboard } from '../../lib/demo/Keyboard.js';
 import { Scope } from '../../lib/demo/Scope.js';
 import { addChoice, addSelect, addRange, addEffectControls, unwrap } from '../../lib/demo/controls.js';
 
 const master = new MasterBus();
-const effects = new EffectChain().connect(master.input);
+// Every effect of the site, in the order of their list, each off until it is turned up.
+const effects = new EffectChain(EFFECTS.map(({ id }) => id)).connect(master.input);
 const scope = new Scope(document.getElementById('canvas'), effects.output);
 
 // Empty unless something is loading or failed; the page text explains how to play.
@@ -35,10 +36,15 @@ async function useInstrument(id) {
     }
 }
 
+// Every instrument of the site by group. The kits that stand in for the drum kit in a pattern are
+// left out, as their sounds are in the percussion groups.
+const PRESETS = [...INSTRUMENTS, ...MODELED_INSTRUMENTS].filter(({ group }) => !['Kits', 'Racks'].includes(group));
+const GROUPS = ['Waveforms', 'Synths', 'Abstract', 'Sampled', 'Drones', 'Modeled', 'Drums', 'Percussion', 'Recordings', 'Noise'];
+
 const soundControls = document.getElementById('sound-controls');
 addSelect(soundControls, {
     label: 'Preset',
-    options: INSTRUMENTS.map(({ id, label, group }) => ({ value: id, label, group })),
+    options: GROUPS.flatMap(name => PRESETS.filter(({ group }) => group === name)).map(({ id, label, group }) => ({ value: id, label, group })),
     value: 'sine',
     onChange: useInstrument,
 });
@@ -47,7 +53,7 @@ addRange(soundControls, {
     onChange: v => { master.volume = v; },
 });
 const effectControls = document.getElementById('effect-controls');
-addEffectControls(effectControls, effects);
+addEffectControls(effectControls, effects, { collapsed: true });
 unwrap(soundControls);
 unwrap(effectControls);
 

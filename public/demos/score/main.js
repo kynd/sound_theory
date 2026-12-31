@@ -16,6 +16,7 @@ const part = ({ id, level }) => {
 };
 const sounds = progressionSounds(LINE);
 const backing = part(sounds.chords), melody = part(sounds.melody);
+const drums = LINE.drums ? part({ id: 'drums', level: 0 }) : null;
 
 const status = document.getElementById('status');
 status.textContent = 'Loading samples…';
@@ -25,7 +26,7 @@ Promise.all([backing.ready, melody.ready]).then(
 
 const view = new ScoreView(document.getElementById('canvas'));
 view.update(LINE);
-const player = new ProgressionPlayer(backing, { melodyInstrument: melody, bassInstrument: backing, onMelody: i => view.setNote(i) });
+const player = new ProgressionPlayer(backing, { melodyInstrument: melody, bassInstrument: sounds.bass ? backing : null, drums, onMelody: i => view.setNote(i) });
 player.setProgression(LINE);
 
 const controls = document.getElementById('controls');

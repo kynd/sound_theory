@@ -2,179 +2,188 @@
 title: "Bass Lines ベースライン"
 slug: bass-lines
 ---
-Let's look at bass lines from different kinds of music.
+Bass lines give music a foundation for both rhythm and harmony. They work with the drums to shape the groove and with the chords to support the harmony. A bass line is a phrase, too. Its rhythm, shape, spaces, and repetitions all give it character. Some stay on one note or around one chord. Others move through a progression or become melodies of their own. Let's listen to how different bass lines use notes, rhythm, and repetition.
 
-いろいろな音楽のベースラインを見てみましょう。
+ベースラインは、リズムと和声の両方を支えます。ドラムと一緒にグルーヴを作り、コードと一緒に和声を支えます。ベースラインもひとつのフレーズです。リズムや音の動き、間の取り方、繰り返し方によって、それぞれ違った個性が生まれます。ひとつの音やコードのまわりにとどまるラインもあれば、コード進行に沿って動いたり、それ自体がメロディになったりするラインもあります。いろいろなベースラインで、音やリズム、繰り返しがどう使われているかを聴いてみましょう。
 
-The bass is the foundation of a band, for both rhythm and harmony. With the drums, it sets the pulse and the groove. As the lowest voice, it also tells the ear what the chord is: the same notes on top can sound like a different chord when the bass moves. Every line on this page does both jobs. What differs is how many notes it uses, where they fall, and how much it repeats.
+There are a few examples to compare in each style. They're written in the general style of the genre, not transcribed from specific songs.
 
-ベースは、リズムと和声の両方でバンドの土台になります。ドラムとともに拍とグルーヴを作り、いちばん低い声部として、いまどの和音なのかを耳に伝えます。上の音が同じでも、ベースが動くと別の和音に聞こえることがあります。このページのラインは、どれもこの2つの役割を果たしています。違うのは、音の数、音を置く場所、そしてどれだけ繰り返すかです。
+それぞれのスタイルには、聴き比べられる例をいくつか用意しました。特定の曲を採譜したものではなく、そのジャンルのおおまかなスタイルに沿って作っています。
 
-The bass is drawn in blue in the demos, and each one has two or three examples to compare. They are written in the general style of the songs mentioned, and are not transcriptions of them.
+Like the examples in [Rhythm Patterns](/rhythm-patterns), these demos are simplified imitations. Many use simple sounds, so they may sound a little cheap. Try listening to the real recordings linked here and see if you can hear the patterns in them.
 
-デモではベースが青で描かれ、どのデモにも聴き比べるための例が2つか3つあります。どれも紹介する曲のおおまかなスタイルで書いたもので、曲をそのまま写したものではありません。
+[リズム・パターン](/rhythm-patterns)と同じく、ここにあるデモはそれぞれのスタイルを簡略化してまねたものです。シンプルな音源を使っている例も多いので、少し安っぽく聞こえるかもしれません。このページで紹介している実際の録音も聴いて、パターンを探してみましょう。
 
 # Start with the Root
 # ルートから始める
 
-The simplest line plays only the root of each chord. That is already enough to make the harmony clear, so the next question is rhythm. A held note leaves the drums and chords in front. Repeated in steady eighth notes, the same root pushes the music forward, a sound found all over rock and pop. Adam Clayton does this in U2's "[With or Without You](https://www.youtube.com/watch?v=ujNeHIo7oTE)": the four chords go around and around, and the steady bass lets everything above it grow.
+The simplest bass line plays just the root of each chord. Holding each note leaves more room for the drums and chords. Repeating the root in steady eighth notes gives the music more forward motion, as you'll often hear in rock and pop.
 
-いちばん単純なラインは、それぞれの和音のルートだけを弾くものです。和声をはっきりさせるにはそれで十分なので、次に考えるのはリズムです。長く伸ばした音は、ドラムや和音を前に出します。同じルートを一定の8分音符で繰り返すと、音楽が前へ押し出されます。ロックやポップスのいたるところで聴ける音です。U2の「[With or Without You](https://www.youtube.com/watch?v=ujNeHIo7oTE)」で、アダム・クレイトンがこれをしています。4つの和音がぐるぐると巡り、変わらないベースの上で、ほかのすべてが大きくなっていきます。
+いちばんシンプルなベースラインは、それぞれのコードのルートだけを弾きます。音を伸ばしておくと、ドラムやコードが前に出ます。同じルートを一定の8分音符で繰り返すと、音楽に推進力が生まれます。ロックやポップスでよく聴かれる弾き方です。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=roots-held,roots-eighths&key" title="Roots, held and in eighth notes" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=roots-held,roots-eighths&key&palette=bass-band" title="Roots, held and in eighth notes" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # A Simple Phrase
 # シンプルなフレーズ
 
-A few notes with a shape of their own can become the part everyone remembers. Ben E. King's "[Stand by Me](https://www.youtube.com/watch?v=pKtLNYNWbBw)" opens with the bass, and the same figure returns through the whole song over [I–vi–IV–V](/diatonic-progressions). It is easy to play, but a lot of thought is packed into it.
+Even a few notes can make a phrase that people remember. Ben E. King's "[Stand by Me](https://www.youtube.com/watch?v=pKtLNYNWbBw)" opens with a memorable bass line.
 
-独自の形を持ついくつかの音だけで、誰もが覚えているパートになることがあります。ベン・E・キングの「[Stand by Me](https://www.youtube.com/watch?v=pKtLNYNWbBw)」はベースで始まり、同じ音型が[I–vi–IV–V](/diatonic-progressions)の上で曲を通して戻ってきます。弾くのは簡単ですが、そこには多くの工夫が詰まっています。
+わずかな音でも、印象に残るフレーズを作れます。ベン・E・キングの「[Stand by Me](https://www.youtube.com/watch?v=pKtLNYNWbBw)」は、印象的なベースラインで始まります。
 
-The demo builds a line of its own along the same thinking, one step at a time.
+The demo builds a bass line one step at a time. It starts with each chord's root on beat 1, then adds a simple rhythm that repeats in every bar. The repetition gives the line a memorable shape, while the rests leave room for the singer. Finally, two short notes at the end of each bar lead into the next root.
 
--   **1. Roots:** each root on beat 1 says which chord this is.
--   **2. Rhythm:** a long note, a short one, then silence. The rhythm is the same in every bar, so the ear hears one phrase that moves, not four separate notes. The gap gives the singer room.
--   **3. Pickups:** two short notes at the end of the bar step toward the next root. The listener feels the change coming, and the last bar leads back to the first.
+デモでは、ベースラインを少しずつ組み立てます。まずそれぞれのコードのルートを1拍目に置き、次に毎小節繰り返すシンプルなリズムを加えます。繰り返すことで覚えやすい形になり、休符が歌のための余白を残します。最後に、小節の終わりに短い音を2つ加えて、次のルートへつなぎます。
 
-デモでは、同じ考え方で別のラインを1段階ずつ組み立てます。
-
--   **1. Roots：** 1拍目のルートが、どの和音なのかを示します。
--   **2. Rhythm：** 長い音、短い音、そして沈黙。リズムがどの小節でも同じなので、4つのばらばらな音ではなく、動いていく1つのフレーズに聞こえます。空いたところは、歌のための場所になります。
--   **3. Pickups：** 小節の終わりの2つの短い音が、次のルートへ向かって一歩ずつ進みます。聞き手は和音が変わるのを予感し、最後の小節は最初へとつながります。
-
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=simple-roots,simple-rhythm,simple-pickups&key" title="A simple bass phrase in three steps" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=simple-roots,simple-rhythm,simple-pickups&key&palette=bass-band" title="A simple bass phrase in three steps" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Roots, Fifths, and Runs
 # ルート、5度、ラン
 
-In a lot of country music, the bass plays only on beats 1 and 3, alternating the root and the fifth, and the guitar answers on 2 and 4: "boom-chick." The fifth adds movement without changing the harmony, since it belongs to almost every chord. Just before the chord changes, the bass may fill the gaps with a run, two or three quarter notes that step up or down the scale to the next root. The bass gets busy only when it has somewhere to go.
+In many country songs, the bass alternates between the root and fifth on beats 1 and 3, while the guitar or piano answers on beats 2 and 4. This gives us a "boom-chick" pattern. Just before a chord change, the bass might fill the gap with a short run, moving up or down the scale toward the next root. Listen to Johnny Cash's "[I Walk the Line](https://www.youtube.com/watch?v=J-6fW66IUY4)" for an example.
 
-多くのカントリーでは、ベースは1拍目と3拍目だけでルートと5度を交互に弾き、ギターが2拍目と4拍目で答えます。「ブン・チャッ」という形です。5度はほとんどの和音に含まれるので、和声を変えずに動きを加えられます。和音が変わる直前には、ベースがその隙間をランで埋めることがあります。次のルートまで音階を上り下りする、2つか3つの4分音符です。行き先があるときにだけ、よく動くのです。
+多くのカントリー曲では、ベースが1拍目と3拍目にルートと5度を交互に弾き、ギターやピアノが2拍目と4拍目で応えます。すると「ブン・チャッ」というパターンになります。コードが変わる直前には、次のルートへ向かって音階を上り下りする短いフレーズを入れることもあります。ジョニー・キャッシュの「[I Walk the Line](https://www.youtube.com/watch?v=J-6fW66IUY4)」を聴いてみましょう。
 
-Compare the two examples. In **With runs**, A and B lead up from G to C, a chromatic C♯ leads from C to D, and the next run comes all the way down from D to G. In Johnny Cash's "[I Walk the Line](https://www.youtube.com/watch?v=J-6fW66IUY4)," runs on the low strings of the guitar lead from one verse to the next, which is often in a new key.
+Compare the two examples. **Roots and fifths** plays just two notes per bar. **With runs** adds notes to connect the chords.
 
-2つの例を聴き比べてみましょう。**With runs**では、AとBがGからCへ上り、半音のC♯がCからDへ導き、次のランはDからGまでひと続きに下りてきます。ジョニー・キャッシュの「[I Walk the Line](https://www.youtube.com/watch?v=J-6fW66IUY4)」では、ギターの低い弦のランが次のヴァースへ導き、そのヴァースは新しい調になっていることがよくあります。
+2つの例を聴き比べてみましょう。**Roots and fifths**では、どの小節でも2つの音だけを弾きます。**With runs**では、コードをつなぐ音を加えます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=country-roots,country-runs&key" title="Country bass with and without runs" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=country-roots,country-runs&key&palette=bass-band" title="Country bass with and without runs" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
-# Motown
-# モータウン
+# Soul
+# ソウル
 
-James Jamerson played bass on many of Motown's 1960s hits, and showed how much a bass part could do in a pop song. Sometimes a few notes were enough: the Temptations' "[My Girl](https://www.youtube.com/watch?v=C7ht_xsRkAY)" is recognizable from its opening bass figure alone. At other times, as in Marvin Gaye's "[What's Going On](https://www.youtube.com/watch?v=xBvnBzjLJsc)," the bass is nearly a second melody under the voice.
+Soul bass lines can be simple and memorable, or they can move melodically beneath the voice. You can recognize the Temptations' "[My Girl](https://www.youtube.com/watch?v=C7ht_xsRkAY)" from its opening bass figure alone. In Marvin Gaye's "[What's Going On](https://www.youtube.com/watch?v=xBvnBzjLJsc)," the bass feels almost like a second melody beneath the voice. James Jamerson played on many of Motown's 1960s soul hits, showing how much a bass part can add to a pop song.
 
-ジェームス・ジェマーソンは、1960年代のモータウンの多くのヒット曲でベースを弾き、ポップ・ソングの中でベースにどれほどのことができるかを示しました。いくつかの音だけで十分なこともあります。テンプテーションズの「[My Girl](https://www.youtube.com/watch?v=C7ht_xsRkAY)」は、最初のベースの音型だけでそれとわかります。一方、マーヴィン・ゲイの「[What's Going On](https://www.youtube.com/watch?v=xBvnBzjLJsc)」では、ベースは歌の下のもうひとつのメロディのようです。
+ソウルには、シンプルで印象的なベースラインもあれば、歌の下で旋律的に動くラインもあります。テンプテーションズの「[My Girl](https://www.youtube.com/watch?v=C7ht_xsRkAY)」は、冒頭のベースだけでそれとわかります。一方、マーヴィン・ゲイの「[What's Going On](https://www.youtube.com/watch?v=xBvnBzjLJsc)」では、ベースが歌の下でもうひとつのメロディのように動きます。ジェームス・ジェマーソンは、1960年代のモータウンのソウル・ヒットの多くでベースを弾き、ポップ・ソングでベースがどれほどの役割を果たせるかを示しました。
 
-All three examples outline the same four chords. **One-bar phrase** lands on beat 1, waits, and then climbs through the chord to the octave. The same shape moves to each new root, so it stays catchy while the harmony changes. **Syncopated** also puts the root on beat 1, but then runs through the chord tones in uneven rhythms and pushes ahead of the beat. It can afford to, because the drums are marking the beat. A note a half step away leads into each new root: G♯ into A, C♯ into D, A♭ into G, and C♯ into C.
+The demo uses a gospel-derived chord progression. The bass climbs from E to A (E–F–F♯–G–A), mostly by half steps, while the notes above it barely move. C/G and Am7 even share the same upper notes, so only the bass distinguishes them. In **Roots**, the bass plays one note per chord, making the ascent easy to hear.
 
-3つの例は、どれも同じ4つの和音を描き出します。**One-bar phrase**は1拍目に着地し、少し待ってから、和音の中をオクターブまで上ります。同じ形が新しいルートへ移っていくので、和声が変わっても覚えやすいままです。**Syncopated**も1拍目にルートを置きますが、そのあとは不均等なリズムで和音の音を駆けめぐり、拍より前に食い込みます。それができるのは、ドラムが拍を示しているからです。新しいルートへは、半音隣の音が導きます。G♯からA、C♯からD、A♭からG、C♯からCへ。
+デモでは、ゴスペルに由来するコード進行を使っています。ベースはEからAまで（E–F–F♯–G–A）、ほとんど半音ずつ上がりますが、その上の音はほとんど動きません。C/GとAm7では上の音がまったく同じなので、ベースの音だけで両者を聴き分けます。**Roots**では、ベースが1つのコードにつき1音だけを弾くので、この上昇がよく聞こえます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=soul-roots,soul-phrase,soul-syncopated&key" title="Motown bass lines" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+In **One-bar phrase**, the bass repeats the same rhythm in every bar, keeping the phrase catchy as the harmony changes. **Syncopated** uses a more complex rhythm, with short notes and rests that vary from bar to bar. It always anticipates the second chord by half a beat.
 
-# Disco Octaves
-# ディスコのオクターブ
+**One-bar phrase**では、ベースが毎小節同じリズムを繰り返し、コードが変わっても耳に残るフレーズを保ちます。**Syncopated**では、短い音と休符を組み合わせた複雑なリズムが小節ごとに変わります。2つ目のコードには、いつも半拍早く入ります。
 
-In disco, the kick drum lands on every beat, so the bass doesn't need to keep time by itself. It can bounce: the root on the beat with the kick, and the same note an octave higher between the beats, with the open hi-hat. Because both are the same note, the harmony stays simple while the line jumps up and down. Listen for octaves in the Trammps' "[Disco Inferno](https://www.youtube.com/watch?v=cWqcgPmCbDQ)."
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=soul-roots,soul-phrase,soul-syncopated&key&palette=bass-band" title="Soul bass lines" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
-ディスコではバスドラムがすべての拍で鳴るので、ベースが1人で拍を刻む必要はありません。その代わりに弾むことができます。拍の上ではバスドラムと一緒にルートを、拍のあいだではオープン・ハイハットと一緒に1オクターブ上の同じ音を弾きます。どちらも同じ音なので、ラインが上下に跳ねても和声は単純なままです。トランプスの「[Disco Inferno](https://www.youtube.com/watch?v=cWqcgPmCbDQ)」でオクターブに耳を傾けてみましょう。
+# Disco
+# ディスコ
 
-**With steps** gives up the last octave in each bar for two notes that lead to the next chord, the same idea as the pickups above.
+In many disco tracks, the kick lands on every beat, so the bass doesn't have to keep time on its own. It often plays more notes to add a bouncy feel.
 
-**With steps**では、小節の最後のオクターブの代わりに、次の和音へ導く2つの音を弾きます。上のシンプルなフレーズの終わりと同じ考え方です。
+多くのディスコ曲では、キックが毎拍鳴るので、ベースが単独で拍を刻む必要はありません。その分、ベースは音数を増やして弾むような感じを出すことも多いです。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=disco-octaves,disco-steps&key" title="Disco octaves" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+In **Octaves**, the bass plays the root with the kick on each beat, then plays it an octave higher between beats with the open hi-hat. Listen to the Trammps' "[Disco Inferno](https://www.youtube.com/watch?v=cWqcgPmCbDQ)" too. **With steps** replaces the last octave in each bar with two notes leading into the next chord, using the same idea as the pickups above. **Melodic** moves mostly among the root, fifth, and third in an uneven rhythm, while the steady kick fills the short gaps between notes.
+
+**Octaves**では、ベースが拍ごとにキックと一緒にルートを弾き、拍の間にはオープン・ハイハットと一緒に1オクターブ上の音を弾きます。トランプスの「[Disco Inferno](https://www.youtube.com/watch?v=cWqcgPmCbDQ)」も聴いてみましょう。**With steps**では、それぞれの小節の最後のオクターブ音を、次のコードへつなぐ2つの音に置き換えます。上で紹介したピックアップと同じ考え方です。**Melodic**では、ベースが主にルート、5度、3度の間を不均等なリズムで動きます。その音と音の短い隙間を、規則的に鳴るキックが埋めます。
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=disco-octaves,disco-steps,disco-melodic&key&palette=bass-band" title="Disco bass lines" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Funk
 # ファンク
 
-Funk treats the bass as a drum. The first beat, "the one," gets the strongest note, and the rest of the bar is a pattern of short notes and silences that locks with the kick and the guitar. Larry Graham went as far as thumping the strings with his thumb and plucking them with his fingers to stand in for a drummer, as on Sly and the Family Stone's "[Thank You (Falettinme Be Mice Elf Agin)](https://www.youtube.com/watch?v=NOa5UOHdwnc)." A good funk phrase can also outlive its song: Bernard Edwards's line for Chic's "[Good Times](https://www.youtube.com/watch?v=c3Hqy88oLIg)" became the base of the Sugarhill Gang's "Rapper's Delight."
+Funk bass often has a percussive feel and locks in with the kick and guitar or keyboard. Many lines emphasize the first beat, "the one," and use short notes and rests to shape the groove.
 
-ファンクでは、ベースをドラムのように扱います。1拍目の「ワン」にいちばん強い音を置き、小節の残りは、短い音と沈黙のパターンがバスドラムやギターとかみ合います。ラリー・グラハムは、ドラマーの代わりをするために、弦を親指で叩き、指ではじくことまでしました。スライ＆ザ・ファミリー・ストーンの「[Thank You (Falettinme Be Mice Elf Agin)](https://www.youtube.com/watch?v=NOa5UOHdwnc)」がその例です。よいファンクのフレーズは、曲を越えて生き続けることもあります。シックの「[Good Times](https://www.youtube.com/watch?v=c3Hqy88oLIg)」でバーナード・エドワーズが弾いたラインは、シュガーヒル・ギャングの「Rapper's Delight」の土台になりました。
+ファンクのベースは打楽器のように、キックやギター、キーボードとかみ合います。多くのラインでは「ワン」と呼ばれる1拍目を強調し、短い音や休符でグルーヴを作ります。
 
-Start with **Sparse** and notice how strong beat 1 feels when little follows it. **Filled in** keeps the same accents and drops soft notes and octaves into the gaps.
+Start with **Sparse** and notice how strong beat 1 feels when little follows it. **Filled in** keeps the same accents and adds short notes, softer notes, and an octave-up note in the gaps.
 
-まず**Sparse**を聴いて、あとに続く音が少ないと1拍目がどれほど強く感じられるかに注目してみましょう。**Filled in**では、同じアクセントを残したまま、隙間に弱い音やオクターブを入れます。
+まず**Sparse**を聴いて、あとに続く音が少ないと1拍目がどれほど強く感じられるかに注目してみましょう。**Filled in**では、同じアクセントを保ちながら、隙間に短い音や弱い音、1オクターブ上の音を加えます。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=funk-sparse,funk-filled&key" title="A funk bass phrase" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=funk-sparse,funk-filled&key&palette=bass-band" title="A funk bass phrase" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+
+I couldn't reproduce the sound of slap bass in this demo, but it's an iconic funk technique that's now used in many other styles too. Larry Graham is widely credited with developing it. While playing with his mother without a drummer, he began thumping the strings with his thumb and plucking them with his fingers to create a drum-like rhythm. You can hear his technique on Sly and the Family Stone's "[Thank You (Falettinme Be Mice Elf Agin)](https://www.youtube.com/watch?v=NOa5UOHdwnc)."
+
+このデモではスラップ・ベースの音を再現できませんでしたが、スラップはファンクを象徴する奏法で、今ではほかのさまざまなスタイルでも使われています。ラリー・グラハムは、この奏法を生み出した人物として広く知られています。ドラマー抜きで母親と演奏していたとき、ドラムのようなリズムを作るために、親指で弦を叩き、指ではじくようになりました。スライ＆ザ・ファミリー・ストーンの「[Thank You (Falettinme Be Mice Elf Agin)](https://www.youtube.com/watch?v=NOa5UOHdwnc)」でもこのテクニックを聴けます。
+
+# City Pop
+# シティポップ
+
+City pop wasn't an established genre at the time. In the late 1970s and 1980s, Japanese musicians were making polished pop influenced by soul, disco, and other styles. It had an urban image, and record companies used phrases like "city music" and "city pop" to advertise it. DJs and collectors began to rediscover this music in the 2000s. Then, from the late 2010s to 2020, songs such as Mariya Takeuchi's "[Plastic Love](https://www.youtube.com/watch?v=T_lC2O1oIew)" and Miki Matsubara's "[Mayonaka no Door / Stay With Me](https://www.youtube.com/watch?v=nuU2YHtxMik)" suddenly spread online and became known around the world, and "city pop" stuck as an easy name for it all.
+
+シティポップというジャンルが、当時からはっきりとあったわけではありません。1970年代後半から80年代の日本のミュージシャンは、ソウルやディスコなどに影響を受けた洗練されたポップスを作っていました。そこには都会的なイメージがあり、レコード会社も「シティ・ミュージック」や「シティ・ポップ」といった言葉を宣伝に使っていました。2000年代にDJやコレクターがこうした音楽を再発掘し始め、2010年代後半から2020年にかけて、竹内まりやの「[プラスティック・ラヴ](https://www.youtube.com/watch?v=T_lC2O1oIew)」や松原みきの「[真夜中のドア〜Stay With Me](https://www.youtube.com/watch?v=nuU2YHtxMik)」などがネットで急に広まります。世界的に知られるようになり、「シティポップ」という分かりやすい名前が定着しました。
+
+With this history, it's hard to define the style strictly. Still, many of the songs usually called city pop have a groove built on sixteenth notes. Placing chords on the sixteenth notes between the beats, or coming into a bar a sixteenth note early (see [Syncopation and Anticipation](/syncopation#anticipation)), helps to create the mood.
+
+このような経緯なので、スタイルを厳密に決めるのは難しいのですが、一般にシティポップとされる曲には、16分音符のノリの曲が多くあります。コードを16分音符のタイミングで入れたり、小節の入りを16分音符1つ分前に食ったりすると、雰囲気が出ます（[シンコペーションとアンティシペーション](/syncopation#anticipation)を参照）。
+
+Bass lines range from simple rhythmic patterns on a single note to more active lines, depending on the mood and development of the song. The demo lets you compare three different bass lines.
+
+ベースラインには、シンプルな単音でリズムを刻むものから、より動きのあるものまであり、曲の雰囲気や展開に合わせて使い分けられます。デモでは、3種類のベースラインを比べられます。
+
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=city-roots,city-short,city-melodic&key&palette=bass-band" title="City pop bass lines" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Riffs
 # リフ
 
-A riff is a bass phrase strong enough to be the main idea of a song. Many rock riffs come from the minor pentatonic or the blues scale. Jack Bruce came up with the riff of Cream's "[Sunshine of Your Love](https://www.youtube.com/watch?v=f3y8jf01UY8)" on the bass. It moves up with the harmony when the chord changes to IV.
+A riff is a short, memorable musical phrase that repeats. It can be played on bass, guitar, or another instrument, and it may become a central idea in a song. Cream's "[Sunshine of Your Love](https://www.youtube.com/watch?v=f3y8jf01UY8)" features one of the best-known bass riffs, played by Jack Bruce.
 
-リフとは、曲の中心になるほど強いベースのフレーズです。ロックのリフの多くは、マイナー・ペンタトニックかブルース・スケールからできています。クリームの「[Sunshine of Your Love](https://www.youtube.com/watch?v=f3y8jf01UY8)」のリフは、ジャック・ブルースがベースで考えたものです。和音がIVに変わると、リフも一緒に上へ移ります。
+リフとは、繰り返し演奏される短く印象的なフレーズです。ベースやギターをはじめ、いろいろな楽器で演奏され、曲の中心になることもあります。クリームの「[Sunshine of Your Love](https://www.youtube.com/watch?v=f3y8jf01UY8)」には、ジャック・ブルースが弾く有名なベースリフが登場します。
 
-A riff can also stay where it is while the chords change above it. In **Riff stays**, the same notes are heard differently in each bar: E is the root of Em, but the 3rd of C, the 6th of G, and the 9th of D.
+A riff can stay the same while the chords above it change. In **Riff stays**, the same notes sound different over each chord. E is the root of Em, but the 3rd of C, the 6th of G, and the 9th of D.
 
-和音が変わっても、リフは同じ場所にとどまることもできます。**Riff stays**では、同じ音が小節ごとに違って聞こえます。EはEmのルートですが、Cでは3度、Gでは6度、Dでは9度です。
+コードが変わっても、リフを同じところにとどめることもできます。**Riff stays**では、同じ音がコードごとに違って聞こえます。EはEmのルートですが、Cでは3度、Gでは6度、Dでは9度になります。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=riff-moves,riff-stays&key" title="A riff that moves and a riff that stays" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
-
-Repeating a bass phrase under changing music is much older than rock. Baroque composers called it a ground bass. In "[When I am laid in earth](https://www.youtube.com/watch?v=jq1K_cnVo6Q)," from Henry Purcell's opera *Dido and Aeneas*, a bass phrase that sinks by half steps is heard eleven times, while the voice begins and ends its own phrases in different places above it.
-
-変化する音楽の下でベースのフレーズを繰り返すことは、ロックよりずっと古くからありました。バロック時代にはグラウンド・ベースと呼ばれました。ヘンリー・パーセルのオペラ『Dido and Aeneas』の「[When I am laid in earth](https://www.youtube.com/watch?v=jq1K_cnVo6Q)」では、半音ずつ沈んでいくベースのフレーズが11回繰り返され、その上で歌は、ベースとは違うところでフレーズを始めたり終えたりします。
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=riff-moves,riff-stays&key&palette=bass-band" title="A riff that moves and a riff that stays" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Leaving Out the Downbeat
 # 1拍目を空ける
 
-In all the lines so far, the bass marks the start of the bar. It doesn't have to. **Reggae** bass is often deep and melodic, with rests as important as the notes, as in Aston "Family Man" Barrett's playing on Bob Marley and the Wailers' "[Stir It Up](https://www.youtube.com/watch?v=1hwL3S3Gtzs)." In the demo, beat 1 has only a soft hi-hat, and the phrase comes in after it.
+So far, every bass line has marked the start of the bar, but it doesn't have to. Reggae bass lines are often spacious and melodic, with rests as important as the notes. Listen to Aston "Family Man" Barrett's playing on Bob Marley and the Wailers' "[Stir It Up](https://www.youtube.com/watch?v=1hwL3S3Gtzs)." In the demo, only a soft hi-hat plays on beat 1, and the bass phrase comes in afterward.
 
-ここまでのラインでは、どれもベースが小節の始まりを示していました。けれども、そうしなくてもかまいません。**Reggae**のベースは深く、旋律的で、休符が音と同じくらい大切なことがよくあります。ボブ・マーリー＆ザ・ウェイラーズの「[Stir It Up](https://www.youtube.com/watch?v=1hwL3S3Gtzs)」でのアストン・“ファミリー・マン”・バレットの演奏がその例です。デモでは、1拍目には弱いハイハットしか鳴らず、フレーズはそのあとから入ってきます。
+ここまでのベースラインはどれも小節の始まりに音を置いていましたが、必ずしもそうする必要はありません。レゲエのベースラインは、ゆったりとして旋律的なことが多く、休符も音と同じくらい大切です。ボブ・マーリー＆ザ・ウェイラーズの「[Stir It Up](https://www.youtube.com/watch?v=1hwL3S3Gtzs)」で、アストン・“ファミリー・マン”・バレットの演奏を聴いてみましょう。デモでは1拍目に弱いハイハットだけが鳴り、ベースのフレーズはそのあとに入ります。
 
-The **Tumbao** of Cuban son and salsa goes further. It plays the root on beat 4, a beat before the chord it belongs to, so by the time the bar begins, the bass has already arrived (see [Syncopation and Anticipation](/syncopation#anticipation)). Listen for it in Buena Vista Social Club's "[Chan Chan](https://www.youtube.com/watch?v=o5cELP06Mik)."
+In Cuban son and salsa, a bass pattern called the tumbao can also leave beat 1 empty. In this demo, the bass plays the next chord's root on beat 4, one beat before the chord change, so it has already reached that note when the new bar begins (see [Syncopation and Anticipation](/syncopation#anticipation)). Listen to Buena Vista Social Club's "[Chan Chan](https://www.youtube.com/watch?v=o5cELP06Mik)" too.
 
-キューバのソンやサルサの**Tumbao**（トゥンバオ）は、さらに先へ行きます。和音が変わる1拍前の4拍目に、その和音のルートを弾くので、小節が始まるときには、ベースはもう着いています（[シンコペーションとアンティシペーション](/syncopation#anticipation)を参照）。ブエナ・ビスタ・ソシアル・クラブの「[Chan Chan](https://www.youtube.com/watch?v=o5cELP06Mik)」で聴いてみましょう。
+キューバのソンやサルサで使われるトゥンバオというベース・パターンでも、1拍目を空けることがあります。このデモでは、コードが変わる1拍前の4拍目に次のコードのルートを弾きます。新しい小節が始まるときには、ベースはすでにその音に到達しています（[シンコペーションとアンティシペーション](/syncopation#anticipation)を参照）。ブエナ・ビスタ・ソシアル・クラブの「[Chan Chan](https://www.youtube.com/watch?v=o5cELP06Mik)」も聴いてみましょう。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=space-reggae,space-tumbao&key" title="Bass lines that leave out beat 1" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=space-reggae,space-tumbao&key&palette=bass-band" title="Bass lines that leave out beat 1" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # House and Techno
 # ハウスとテクノ
 
-In electronic dance music, the bass is often a short sequence played by a machine. Donna Summer's "[I Feel Love](https://www.youtube.com/watch?v=nTNcCKq6V2c)", produced by Giorgio Moroder and Pete Bellotte, ran a sequenced synthesizer bass over a steady kick, and pointed the way to house and techno. The chord may hardly change for minutes, so the bass isn't there to outline a progression. It works with the kick, and two low sounds at once blur together, so one simple solution is to put the bass where the kick isn't.
+In many house and techno tracks, the chords change little or not at all. The bass often focuses on making a rhythm with the kick rather than following chord changes. Placing bass notes between kicks can also keep the low end from sounding muddy. Donna Summer's "[I Feel Love](https://www.youtube.com/watch?v=nTNcCKq6V2c)," produced by Giorgio Moroder and Pete Bellotte, paired a sequenced synthesizer bass with a steady kick and helped pave the way for these styles.
 
-エレクトロニック・ダンス・ミュージックのベースは、機械が演奏する短いシーケンスであることがよくあります。ジョルジオ・モロダーとピート・ベロッテがプロデュースしたドナ・サマーの「[I Feel Love](https://www.youtube.com/watch?v=nTNcCKq6V2c)」は、一定のバスドラムの上でシンセサイザーのベースをシーケンサーで走らせ、ハウスやテクノへの道を示しました。何分ものあいだ和音がほとんど変わらないこともあるので、ベースの役目はコード進行を描くことではなく、バスドラムとかみ合うことです。低い音が2つ同時に鳴ると濁りやすいため、バスドラムのないところにベースを置くのが、シンプルな解決方法の1つです。
+ハウスやテクノでは、コードがほとんど変わらない曲も多く、ベースはコードの変化を追うよりも、キックと一緒にリズムを作る役割を担います。キックの間にベースの音を置くと、低音が濁るのを防ぐこともできます。ジョルジオ・モロダーとピート・ベロッテがプロデュースしたドナ・サマーの「[I Feel Love](https://www.youtube.com/watch?v=nTNcCKq6V2c)」は、シーケンサーで演奏するシンセサイザーのベースと規則的に鳴るキックを組み合わせ、これらのスタイルへの道を開きました。
 
-All three examples stay on one chord. **Off-beat** answers each kick with one note, and **Rolling** with three quick ones. **Acid** is a sixteen-step loop in the style of the Roland TB-303, a machine made to give solo guitarists a bass accompaniment. The Chicago group Phuture found another use for it in "[Acid Tracks](https://www.youtube.com/watch?v=yKHGv6Es610)": the notes repeat while the tone keeps changing, as someone turns the filter knobs. In the demo, listen to the two notes that slide.
+All three examples stay on one chord. **Off-beat** answers each kick with one note, while **Rolling** answers with three quick notes. **Acid** is a sixteen-step loop in the style of the Roland TB-303, a machine originally meant to stand in for a bass player. The Chicago group Phuture found a distinctive use for it in "[Acid Tracks](https://www.youtube.com/watch?v=yKHGv6Es610)": the notes repeat while the tone changes as the filter knobs turn.
 
-3つの例は、どれも1つの和音にとどまります。**Off-beat**はバスドラムのたびに1つの音で、**Rolling**は3つの速い音で答えます。**Acid**は、Roland TB-303風の16ステップのループです。TB-303は、1人で弾くギタリストにベースの伴奏をつけるための機械でした。シカゴのグループPhutureは「[Acid Tracks](https://www.youtube.com/watch?v=yKHGv6Es610)」で、別の使い方を見つけました。フィルターのつまみを回し、同じ音を繰り返しながら音色を変え続けるのです。デモでは、滑るように動く2つの音に耳を傾けてみましょう。
+3つの例は、どれも1つのコードにとどまります。**Off-beat**はキックのたびに1音で応え、**Rolling**は3つの速い音で応えます。**Acid**は、Roland TB-303風の16ステップのループです。TB-303は、もともとベーシストの代わりをするために作られた機械でした。シカゴのグループPhutureは、「[Acid Tracks](https://www.youtube.com/watch?v=yKHGv6Es610)」でフィルターのつまみを回して音色を変えながら、同じ音を繰り返す独自の使い方を見つけました。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=house,techno,acid&key" title="House, techno, and acid bass" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=house,techno,acid&key&palette=bass-band" title="House, techno, and acid bass" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Boogie-Woogie and Rock and Roll
 # ブギウギとロックンロール
 
-The last two kinds of line walk: they play a new note on every beat, or nearly so. Boogie-woogie is a blues piano style in which the left hand keeps a bass figure going while the right hand plays over it. "[Pine Top's Boogie Woogie](https://www.youtube.com/watch?v=gwj04mvn0Oc)," recorded by Pine Top Smith in 1928, helped give the style its name. A classic figure climbs the root, 3rd, 5th, and 6th, reaches the flat 7th, and comes back down. The same shape simply starts again on the root of each chord.
+Boogie-woogie is a blues piano style in which the left hand keeps a bass figure going while the right hand plays over it. "[Pine Top's Boogie Woogie](https://www.youtube.com/watch?v=gwj04mvn0Oc)," recorded by Pine Top Smith in 1928, helped give the style its name. A classic figure climbs through the root, 3rd, 5th, and 6th, reaches the flat 7th, then comes back down. The same shape starts again on the root of each chord.
 
-最後の2つは歩くラインで、ほとんどすべての拍で新しい音を弾きます。ブギウギはブルース・ピアノのスタイルで、左手がベースの音型を弾き続け、その上で右手が弾きます。パイントップ・スミスが1928年に録音した「[Pine Top's Boogie Woogie](https://www.youtube.com/watch?v=gwj04mvn0Oc)」は、このスタイルの名前が広まるきっかけのひとつになりました。代表的な音型は、ルート、3度、5度、6度と上がり、短7度に届いてから下りてきます。同じ形を、それぞれの和音のルートから始めるだけです。
+ブギウギはブルース・ピアノのスタイルで、左手がベースの音型を弾き続け、その上で右手が演奏します。パイントップ・スミスが1928年に録音した「[Pine Top's Boogie Woogie](https://www.youtube.com/watch?v=gwj04mvn0Oc)」は、このスタイルの名前が広まるきっかけのひとつになりました。代表的な音型は、ルート、3度、5度、6度と上がり、短7度に達してから下ります。同じ形を、それぞれのコードのルートから始めます。
 
-The demo plays it over a [twelve-bar blues](/blues#the-twelve-bar-blues), one note per beat, then in a **Shuffle** with every note doubled. This doubled version is sometimes called "eight to the bar." Bassists and guitarists carried figures like these into rhythm and blues and rock and roll, and later into pop. Paul McCartney walks in quarter notes through the verses of the Beatles' "[All My Loving](https://www.youtube.com/watch?v=TSpiwK5fig0)."
+The demo first plays the figure over a [twelve-bar blues](/blues#the-twelve-bar-blues), with one note per beat, then doubles every note in a **Shuffle**. This doubled version is sometimes called "eight to the bar." Bassists and guitarists carried figures like these into rhythm and blues and rock and roll, and later into pop. Paul McCartney walks in quarter notes through the verses of the Beatles' "[All My Loving](https://www.youtube.com/watch?v=TSpiwK5fig0)."
 
-デモでは、この音型を[12小節のブルース](/blues#the-twelve-bar-blues)の上で、まず1拍に1音ずつ、次に**Shuffle**で、どの音も2回ずつ弾きます。2回ずつ弾く形は「eight to the bar」（1小節に8つ）と呼ばれることもあります。ベーシストやギタリストは、こうした音型をリズム・アンド・ブルースやロックンロールへ、のちにはポップスへと持ち込みました。ビートルズの「[All My Loving](https://www.youtube.com/watch?v=TSpiwK5fig0)」では、ポール・マッカートニーがヴァースを通して4分音符で歩いています。
+デモでは、この音型を[12小節のブルース](/blues#the-twelve-bar-blues)に合わせ、まず1拍に1音ずつ弾きます。次に**Shuffle**ではそれぞれの音を2回ずつ弾きます。この形は「eight to the bar」（1小節に8つ）と呼ばれることもあります。ベーシストやギタリストは、こうした音型をリズム・アンド・ブルースやロックンロールに取り入れ、のちにはポップスにも広めました。ビートルズの「[All My Loving](https://www.youtube.com/watch?v=TSpiwK5fig0)」では、ポール・マッカートニーがヴァースを通して4分音符で歩くようなラインを弾いています。
 
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=boogie-quarters,boogie-shuffle&key&bars=4" title="A boogie bass line" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
+<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=boogie-quarters,boogie-shuffle&key&palette=bass-band&bars=4" title="A boogie bass line" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Baroque Bass
 # バロックのベース
 
-Much Baroque music rests on the basso continuo, a bass line that runs through the whole piece, with a keyboard or lute filling in chords above it (see [Figured Bass](/chord-notation#figured-bass)). The bass often moves in even notes while the melody above it sings freely. In the [Air](https://www.youtube.com/watch?v=tuB104s0Yas) from Johann Sebastian Bach's Orchestral Suite No. 3, it walks in steady eighth notes, many of them leaping an octave, under long, held notes in the violins.
+Much Baroque music is built on the basso continuo: a bass line that runs throughout a piece, with a keyboard or lute supplying chords above it (see [Figured Bass](/chord-notation#figured-bass)). The bass often moves in even notes while the melody above it sings freely. In the [Air](https://www.youtube.com/watch?v=tuB104s0Yas) from Johann Sebastian Bach's Orchestral Suite No. 3, the bass moves in steady eighth notes, many leaping an octave, beneath long, sustained notes in the violins.
 
-バロック音楽の多くは、通奏低音に支えられています。曲を通して続く低音の旋律で、その上の和音を鍵盤楽器やリュートが埋めていきます（[数字付き低音](/chord-notation#figured-bass)を参照）。上の旋律が自由に歌うあいだ、低音は均等な音で動くことがよくあります。ヨハン・ゼバスティアン・バッハの管弦楽組曲第3番の「[Air](https://www.youtube.com/watch?v=tuB104s0Yas)」では、ヴァイオリンの長く伸ばした音の下を、低音が一定の8分音符で歩き、その多くがオクターブを跳びます。
+バロック音楽の多くは、通奏低音を基盤としています。曲を通して続く低音の旋律があり、その上に鍵盤楽器やリュートがコードを添えます（[数字付き低音](/chord-notation#figured-bass)を参照）。低音が均等な音で動き、その上で旋律が自由に歌うこともあります。ヨハン・ゼバスティアン・バッハの管弦楽組曲第3番の「[Air](https://www.youtube.com/watch?v=tuB104s0Yas)」では、ヴァイオリンが音を長く伸ばす下で、低音が一定の8分音符で進み、その多くでオクターブを跳びます。
 
-In **Steps**, the line descends the scale from D and turns back up toward the end. The notes that fall between chords, such as the C♯ between D and B, connect one root to the next. **Octave leaps** plays the same line with each note answered an octave higher. The direction is still clear, but the bass now has a pulse of its own.
+In **Steps**, the line descends the scale from D to the E below, then climbs back up. Notes between chords, such as the C♯ between D and B, connect one root to the next. In **Octave leaps**, each note is answered an octave higher. The direction remains clear, but the bass now has a pulse of its own.
 
-**Steps**では、旋律がDから音階を下り、終わりに向かって上へ向きを変えます。DとBのあいだのC♯のように、和音のあいだに入る音が、ルートと次のルートをつなぎます。**Octave leaps**は同じ旋律で、どの音にも1オクターブ上の音が答えます。進む方向ははっきりしたまま、ベースに独自の脈動が生まれます。
+**Steps**では、旋律がDから音階を下のEまで下り、そこから上がっていきます。DとBの間にあるC♯のような音が、ルートから次のルートへとつなぎます。**Octave leaps**では、同じ旋律のそれぞれの音に1オクターブ上の音が応えます。旋律の進む方向ははっきりしたまま、ベースには独自の脈動が生まれます。
 
 <div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=continuo-steps,continuo-octaves&key" title="A Baroque bass line" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
-
-[ALT]
-
-<div class="demo-wrap"><iframe src="/writing/demos/progression/index.html?set=bass-lines&example=continuo-steps,continuo-octaves&key&palette=continuo" title="A Baroque bass on harpsichord and cello" allow="autoplay" loading="lazy" style="height: 480px"></iframe></div>
 
 # Writing Your Own
 # 自分で作る
 
-To make a bass line of your own, start with only the roots. Then try one change at a time: add the fifth or the octave, step into the next root, repeat a rhythm until it becomes a phrase, or take a note away. Often the last of these does the most. Listen to the kick drum, too. In many styles the two lock together, and the groove lives in how they share the bar (see [Rhythm Patterns](/rhythm-patterns)). Another way is to leave the pattern behind and take a new path through the chords each time. That is the subject of [Walking Bass](/walking-bass).
+If you're making your own bass line, start with the roots. From there, try adding a fifth or an octave, moving step by step to the next root, repeating a rhythm, or leaving out a note. Listen to how the bass fits with the kick, too. The way they play together can make a big difference to the groove. You can also try a different path through the chords each time, as in [Walking Bass](/walking-bass).
 
-自分でベースラインを作るには、まずルートだけから始めます。それから、1つずつ変えてみましょう。5度やオクターブを足す、次のルートへ順次進行で入る、リズムを繰り返してフレーズにする、あるいは音を1つ抜く。いちばん効くのは、最後のものかもしれません。バスドラムもよく聴いてみましょう。多くのスタイルでは、この2つがぴったりかみ合い、小節をどう分け合うかにグルーヴが宿ります（[リズム・パターン](/rhythm-patterns)を参照）。決まったパターンから離れ、毎回新しい道筋で和音の中を進んでいく作り方もあります。それについては[ウォーキング・ベース](/walking-bass)で見ていきます。
+自分でベースラインを作るには、まずはルートだけを弾いてみましょう。そこから、5度やオクターブを加えたり、次のルートまで順番に音をつなげたり、リズムを繰り返したり、音をひとつ抜いたりしてみます。ベースとキックがどうかみ合っているかにも耳を傾けてみましょう。2つの組み合わせ方で、グルーヴは大きく変わります。[ウォーキング・ベース](/walking-bass)のように、コードの中を毎回違う道筋で進む方法もあります。
 
 <aside>
   <div class="aside-body">

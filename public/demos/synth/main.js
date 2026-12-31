@@ -3,11 +3,13 @@ import { INSTRUMENTS, SYNTH_ENGINES, SynthEngine, createInstrument } from '../..
 import { EffectChain } from '../../lib/audio/effects.js';
 import { Keyboard } from '../../lib/demo/Keyboard.js';
 import { Scope } from '../../lib/demo/Scope.js';
+import { FilterView, NoteEnvelopeView } from '../../lib/demo/SynthViews.js';
 import { addChoice, addSelect, addEngineControls, addEffectControls, unwrap } from '../../lib/demo/controls.js';
 
 // What to offer: ?engine= names one synth engine or several (comma-separated, offered
 // in a select) with sliders for their parameters; ?presets offers the instrument
-// presets instead; ?effects= names the effects in the chain, in signal order.
+// presets instead; ?effects= names the effects in the chain, in signal order. ?pictures adds
+// the subtractive engine's filter and envelope, moving with the notes.
 const params = new URLSearchParams(location.search);
 const engineIds = params.get('engine')?.split(',') ?? [];
 const effectIds = params.get('effects')?.split(',') ?? [];
@@ -15,6 +17,17 @@ const effectIds = params.get('effects')?.split(',') ?? [];
 const master = new MasterBus();
 const effects = new EffectChain(effectIds).connect(master.input);
 const scope = new Scope(document.getElementById('canvas'), effects.output);
+
+const minis = document.getElementById('minis'), pictures = [];
+if (params.has('pictures')) {
+    for (const View of [FilterView, NoteEnvelopeView]) {
+        const wrap = document.createElement('div'), canvas = document.createElement('canvas');
+        wrap.className = 'canvas-wrap';
+        wrap.append(canvas);
+        minis.append(wrap);
+        pictures.push(new View(canvas));
+    }
+} else minis.remove();
 
 // Empty unless something is loading or failed.
 const status = document.getElementById('status');
@@ -48,6 +61,7 @@ function useEngine(id) {
     use(engine);
     engineControls.replaceChildren();
     addEngineControls(engineControls, engine);
+    pictures.forEach(view => view.follow(engine));
 }
 
 const soundControls = document.getElementById('sound-controls');
